@@ -1,0 +1,334 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-06-15T18:30:00",
+  "scope": "/Users/ciel",
+  "total_top_level": 11,
+  "depth_covered": 2,
+  "note": "depth=0 顶层 + depth=1 二层。深层目录未展开，避免 JSON 爆炸。Agent 需要深层信息时用 terminal 或 search_files 实时查询。",
+  "tree": {
+    "_meta": "/Users/ciel 用户根目录",
+    "children": {
+      "Desktop": {
+        "path": "Desktop",
+        "depth": 0,
+        "note": "macOS 系统默认桌面",
+        "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+        "children": {}
+      },
+      "Documents": {
+        "path": "Documents",
+        "depth": 0,
+        "note": "macOS 系统默认文档",
+        "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+        "children": {}
+      },
+      "Downloads": {
+        "path": "Downloads",
+        "depth": 0,
+        "note": "macOS 系统默认下载",
+        "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+        "children": {}
+      },
+      "Movies": {
+        "path": "Movies",
+        "depth": 0,
+        "note": "macOS 系统默认视频",
+        "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+        "children": {}
+      },
+      "Music": {
+        "path": "Music",
+        "depth": 0,
+        "note": "macOS 系统默认音乐",
+        "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+        "children": {}
+      },
+      "Pictures": {
+        "path": "Pictures",
+        "depth": 0,
+        "note": "macOS 系统默认图片",
+        "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+        "children": {}
+      },
+      "Public": {
+        "path": "Public",
+        "depth": 0,
+        "note": "macOS 系统默认共享",
+        "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+        "children": {}
+      },
+      "Library": {
+        "path": "Library",
+        "depth": 0,
+        "note": "macOS 系统隐藏（app 配置、缓存、钥匙串等，⚠️ 不要手动改）",
+        "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+        "children": {}
+      },
+      "Data": {
+        "path": "Data",
+        "depth": 0,
+        "note": "⭐ 软件运行时数据（PascalCase 大写 D）。对应 Windows D:\\Data\\。⚠️ 不应污染核心工作区。一个软件一个文件夹，按子类型细分。",
+        "info": {"exists": true, "dirs_count": 13, "files_count": 0},
+        "children": {
+          "AppConfig": {
+            "path": "Data/AppConfig",
+            "depth": 1,
+            "note": "软件配置数据（Obsidian/VSCode/x-cmd/MuseScore 等）",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          },
+          "Cache": {
+            "path": "Data/Cache",
+            "depth": 1,
+            "note": "缓存黑洞（可定期清理）。Adobe/CloudMusic/DingTalk/Office/VSCode/WPS 等。",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          },
+          "Collaboration": {
+            "path": "Data/Collaboration",
+            "depth": 1,
+            "note": "协作软件本地数据。微信/钉钉/飞书/QQ/腾讯会议 的聊天数据库主体。",
+            "info": {"exists": true, "dirs_count": 5, "files_count": 0},
+            "children": {}
+          },
+          "Classin": {
+            "path": "Data/Classin",
+            "depth": 1,
+            "note": "ClassIn 教室数据（待需要时建）",
+            "info": {"exists": false},
+            "children": {}
+          },
+          "DaVinciResolve": {
+            "path": "Data/DaVinciResolve",
+            "depth": 1,
+            "note": "⭐ DaVinci Resolve 21 数据（已建好）。Cache/Projects/Stills 三分类。",
+            "info": {"exists": true, "dirs_count": 3, "files_count": 0},
+            "children": {}
+          },
+          "Engineering": {
+            "path": "Data/Engineering",
+            "depth": 1,
+            "note": "工程类数据（电气/数据/下载/固件，按需建子目录）",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          },
+          "i4Tools9": {
+            "path": "Data/i4Tools9",
+            "depth": 1,
+            "note": "⚠️ Windows 工具，macOS 不需要（待需要时删）",
+            "info": {"exists": false},
+            "children": {}
+          },
+          "Utilities": {
+            "path": "Data/Utilities",
+            "depth": 1,
+            "note": "工具类数据",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          },
+          "Virtualization": {
+            "path": "Data/Virtualization",
+            "depth": 1,
+            "note": "虚拟机数据（macOS 用 Parallels/UTM 替代 VMware）",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          },
+          "Zotero": {
+            "path": "Data/Zotero",
+            "depth": 1,
+            "note": "Zotero 文献管理。含 sqlite + storage（PDF 附件）+ locate。papers 引用此处。",
+            "info": {"exists": true, "dirs_count": 2, "files_count": 0},
+            "children": {}
+          }
+        }
+      },
+      "Development": {
+        "path": "Development",
+        "depth": 0,
+        "note": "⭐ 底层算力发动机舱。对应 Windows D:\\Development\\。Runtime + SDK + AI 引擎。",
+        "info": {"exists": true, "dirs_count": 3, "files_count": 0},
+        "children": {
+          "AI_Engines": {
+            "path": "Development/AI_Engines",
+            "depth": 1,
+            "note": "AI 模型引擎。Ollama 本地大模型（llama/embedding 等）。blobs/cache/manifests/models。",
+            "info": {"exists": true, "dirs_count": 1, "files_count": 0},
+            "children": {}
+          },
+          "Home": {
+            "path": "Development/Home",
+            "depth": 1,
+            "note": "模拟其他平台用户目录的副本（用于特殊场景，按需建）",
+            "info": {"exists": false},
+            "children": {}
+          },
+          "Runtimes": {
+            "path": "Development/Runtimes",
+            "depth": 1,
+            "note": "编程语言运行时。Cargo/Miniconda/Node.js/pnpm/pnpm-store/Rustup。",
+            "info": {"exists": true, "dirs_count": 6, "files_count": 0},
+            "children": {}
+          },
+          "SDKs": {
+            "path": "Development/SDKs",
+            "depth": 1,
+            "note": "软件开发工具包。AndroidSDK/Flutter/（VisualStudio macOS 不需要）。",
+            "info": {"exists": true, "dirs_count": 2, "files_count": 0},
+            "children": {}
+          }
+        }
+      },
+      "Tools": {
+        "path": "Tools",
+        "depth": 0,
+        "note": "⭐ 便携软件与脚本集合。对应 Windows D:\\Tools\\。无注册表依赖（macOS 天然）。",
+        "info": {"exists": true, "dirs_count": 5, "files_count": 0},
+        "children": {
+          "Dev": {
+            "path": "Tools/Dev",
+            "depth": 1,
+            "note": "开发便携工具（CC-switch 等）",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          },
+          "Media": {
+            "path": "Tools/Media",
+            "depth": 1,
+            "note": "媒体处理便携工具（ffmpeg 等）",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          },
+          "Network": {
+            "path": "Tools/Network",
+            "depth": 1,
+            "note": "网络工具（Clash/Motrix/v2rayN 等）",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          },
+          "Scripts": {
+            "path": "Tools/Scripts",
+            "depth": 1,
+            "note": "用户脚本集合（ZJU-live-better/zju-learning-assistant 等）",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          },
+          "System": {
+            "path": "Tools/System",
+            "depth": 1,
+            "note": "系统工具（Geek/WizTree 等）",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          }
+        }
+      },
+      "Inbox": {
+        "path": "Inbox",
+        "depth": 0,
+        "note": "⭐ 临时中转站。扁平化，定期清理或转移。大部分内容很快过期。",
+        "info": {"exists": true, "dirs_count": 3, "files_count": 0},
+        "children": {
+          "Browser": {
+            "path": "Inbox/Browser",
+            "depth": 1,
+            "note": "浏览器默认下载。临时查阅（也可直接放 ~/Downloads）",
+            "info": {"exists": false},
+            "children": {}
+          },
+          "Installers": {
+            "path": "Inbox/Installers",
+            "depth": 1,
+            "note": ".dmg/.pkg 安装包。装完后立即清空。",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          },
+          "Netdisks": {
+            "path": "Inbox/Netdisks",
+            "depth": 1,
+            "note": "网盘同步临时缓存（Baidu/Quark）",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          },
+          "Received": {
+            "path": "Inbox/Received",
+            "depth": 1,
+            "note": "从聊天软件收到的文件（钉钉/QQ/微信/其他）",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          }
+        }
+      },
+      "Projects": {
+        "path": "Projects",
+        "depth": 0,
+        "note": "⭐ 核心工程与实验沙盒（提升到根目录）。编号-Name 格式。",
+        "info": {"exists": true, "dirs_count": 1, "files_count": 0},
+        "children": {
+          "Sandbox": {
+            "path": "Projects/Sandbox",
+            "depth": 1,
+            "note": "实验场/Plobi 素材池。空目录多（Drawing/Illustration/Music/Video）。",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          }
+        }
+      },
+      "Research": {
+        "path": "Research",
+        "depth": 0,
+        "note": "⭐ 第二课堂（提升到根目录）。SRTP/课题文献。",
+        "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+        "children": {}
+      },
+      "Vault": {
+        "path": "Vault",
+        "depth": 0,
+        "note": "⭐ Obsidian 知识金库（提升到根目录）。Skills + Context + Plan + Knowledge + Journal + Research。",
+        "info": {"exists": true, "dirs_count": 7, "files_count": 0},
+        "children": {
+          "Skills": {
+            "path": "Vault/Skills",
+            "depth": 1,
+            "note": "个人 skill 库（含后续新增的 skills）。",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          },
+          "Context": {
+            "path": "Vault/Context",
+            "depth": 1,
+            "note": "Agent 启动时读取的上下文（memory/persona/rules/computer-map.json）。",
+            "info": {"exists": true, "dirs_count": 3, "files_count": 1},
+            "children": {}
+          },
+          "Plan": {
+            "path": "Vault/Plan",
+            "depth": 1,
+            "note": "长期规划文档（College Plan / Plobi OS Plan / 文件结构守则 / naming-debt）。",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          },
+          "Knowledge": {
+            "path": "Vault/Knowledge",
+            "depth": 1,
+            "note": "学科知识笔记。中英双语目录（数学/物理/计算机/AI/工具/工程/语言）。",
+            "info": {"exists": true, "dirs_count": 7, "files_count": 0},
+            "children": {}
+          },
+          "Journal": {
+            "path": "Vault/Journal",
+            "depth": 1,
+            "note": "日记。",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          },
+          "Research": {
+            "path": "Vault/Research",
+            "depth": 1,
+            "note": "研究项目的笔记和总览（与根目录 ~/Research/ 区分：这里是 Obsidian 笔记，实际工程文件在 ~/Research/）。",
+            "info": {"exists": true, "dirs_count": 0, "files_count": 0},
+            "children": {}
+          }
+        }
+      }
+    }
+  }
+}
