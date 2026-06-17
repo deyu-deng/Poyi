@@ -1,0 +1,23 @@
+{
+  "id": "conv-1780317023108-y2jtgtqht",
+  "providerId": "claude",
+  "title": "Write personal profile in context",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780317023108,
+  "updatedAt": 1780802941286,
+  "lastResponseAt": 1780328010631,
+  "sessionId": "97ac1e29-0edf-4219-a862-eab5d9896a63",
+  "providerState": {
+    "providerSessionId": "97ac1e29-0edf-4219-a862-eab5d9896a63"
+  },
+  "usage": {
+    "model": "haiku",
+    "inputTokens": 50771,
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 57666,
+    "contextWindow": 200000,
+    "contextTokens": 108437,
+    "percentage": 54,
+    "contextWindowIsAuthoritative": true
+  }
+}

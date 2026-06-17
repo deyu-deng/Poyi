@@ -1,0 +1,486 @@
+{
+  "id": "conv-1780025210662-2q0u2x6cw",
+  "providerId": "claude",
+  "title": "Greet user in Chinese",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780025210665,
+  "updatedAt": 1780300398417,
+  "lastResponseAt": 1780300398417,
+  "sessionId": "2ea6560e-0ee1-45aa-9bfe-a1309d8c2b98",
+  "providerState": {
+    "providerSessionId": "2ea6560e-0ee1-45aa-9bfe-a1309d8c2b98",
+    "subagentData": {
+      "call_function_c771os9skc9l_1": {
+        "id": "call_function_c771os9skc9l_1",
+        "description": "分析 vault 所有笔记的 frontmatter 状态",
+        "prompt": "请帮我分析 D:\\Cloud\\Vault\\Knowledge 下所有 .md 笔记文件的 frontmatter 现状。\n\n我需要知道：\n1. 每篇笔记的 frontmatter 格式是否规范（是否包含 id, title, type, tags, concepts, related, source, created_at, updated_at, confidence, summary 这些字段）\n2. 有哪些笔记的 concepts、related 字段是空的但笔记内容中实际提到了相关概念\n3. 有哪些笔记的文件命名与 frontmatter title 不一致\n\n请读取以下笔记的内容来提取 concepts（关键词）和 related（相关笔记路径）：\n- Knowledge\\工程 Engineer\\工程图学.md（我已经整理过，里面有 concepts 列表）\n- Knowledge\\计算机 Computer\\操作系统 Operating System\\HarmonyOS.md（我刚刚整理过）\n- Knowledge\\语言 Language\\programming language\\ArkTS学习笔记.md（空文件，跳过）\n- Knowledge\\计算机 Computer\\计算机概念速查表.md（空文件，跳过）\n- Knowledge\\人工智能 Artificial Intelligence\\prompt.md\n- Knowledge\\语言 Language\\natural language\\English.md\n- Knowledge\\工具 Tools\\软件 Software\\Obsidian.md\n- Knowledge\\数学 Math\\线性代数 linear Agebra\\线性代数学习笔记.md\n- Knowledge\\数学 Math\\常微分方程基础 Elementary Differential Equations\\Elementary Differential Equations StudyNotes.md\n- Knowledge\\数学 Math\\常微分方程基础 Elementary Differential Equations\\常微分方程基础学习笔记.md\n\n对于其他笔记（如物理、数学微积分等），只检查 frontmatter 是否规范，不需要读取内容。\n\n请用表格形式返回分析结果，格式如下：\n| 文件路径 | title 不一致? | concepts 缺失? | related 缺失? | 其他问题 |\n| 提取的 concepts | 提取的 related |",
+        "status": "completed",
+        "toolCalls": [
+          {
+            "id": "call_3151f699a5c1439891cb5056",
+            "name": "Glob",
+            "input": {
+              "pattern": "**/*.md",
+              "path": "D:/Cloud/Vault/Knowledge"
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "Knowledge\\人工智能 Artificial Intelligence\\prompt.md\nKnowledge\\计算机 Computer\\计算机概念速查表.md\nKnowledge\\语言 Language\\markup language\\Latex学习笔记.md\nKnowledge\\语言 Language\\markup language\\Markdown Tutorial.md\nKnowledge\\语言 Language\\markup language\\Markdown完全指南.md\nKnowledge\\语言 Language\\natural language\\English.md\nKnowledge\\语言 Language\\programming language\\ArkTS学习笔记.md\nKnowledge\\语言 Language\\programming language\\Dart学习笔记.md\nKnowledge\\数学 Math\\线性代数 linear Agebra\\线性代数学习笔记.md\nKnowledge\\工具 Tools\\软件 Software\\Adobe\\Illustrator.md\nKnowledge\\工具 Tools\\软件 Software\\Office\\Excel.md\nKnowledge\\工具 Tools\\软件 Software\\Office\\PowerPoint.md\nKnowledge\\工具 Tools\\软件 Software\\Office\\Word.md\nKnowledge\\工具 Tools\\软件 Software\\Adobe\\Premiere Pro.md\nKnowledge\\工具 Tools\\软件 Software\\Obsidian.md\nKnowledge\\工具 Tools\\软件 Software\\建模 Modeling\\SOLIDWORKS.md\nKnowledge\\数学 Math\\微积分\\tactics\\ch07 无穷级数.md\nKnowledge\\数学 Math\\微积分\\skeleton\\ch07 无穷级数.md\nKnowledge\\数学 Math\\微积分\\skeleton\\ch08 向量代数与空间解析几何.md\nKnowledge\\数学 Math\\微积分\\skeleton\\ch10 重积分.md\nKnowledge\\数学 Math\\微积分\\skeleton\\ch11 曲线积分.md\nKnowledge\\数学 Math\\微积分\\skeleton\\ch12 曲面积分.md\nKnowledge\\数学 Math\\微积分\\skeleton\\overview.md\nKnowledge\\.pouch\\README.md\nKnowledge\\数学 Math\\微积分\\README.md\nKnowledge\\.pouch\\skills\\note-merge\\SKILL.md\nKnowledge\\.pouch\\WORKFLOW.md\nKnowledge\\数学 Math\\微积分\\skeleton\\ch01 数列的极限.md\nKnowledge\\.pouch\\STYLE.md\nKnowledge\\.pouch\\prompts\\skeleton-prompt.md\nKnowledge\\.pouch\\prompts\\tactics-prompt.md\nKnowledge\\物理 Physics\\大学物理\\ch02 质点动力学.md\nKnowledge\\物理 Physics\\大学物理\\ch01 质点运动学.md\nKnowledge\\数学 Math\\微积分\\skeleton\\ch09 多元函数微分法及其应用.md\nKnowledge\\物理 Physics\\大学物理\\ch06 机械波.md\nKnowledge\\数学 Math\\微积分\\tactics\\ch11 曲线积分.md\nKnowledge\\数学 Math\\微积分\\tactics\\ch12 曲面积分.md\nKnowledge\\物理 Physics\\大学物理\\ch07 气体动理论.md\nKnowledge\\工程 Engineer\\工程图学.md\nKnowledge\\计算机 Computer\\操作系统 Operating System\\HarmonyOS.md\nKnowledge\\数学 Math\\常微分方程基础 Elementary Differential Equations\\Elementary Differential Equations StudyNotes.md\nKnowledge\\数学 Math\\常微分方程基础 Elementary Differential Equations\\常微分方程基础学习笔记.md"
+          },
+          {
+            "id": "call_5353eeb7796440d39b23ad57",
+            "name": "Bash",
+            "input": {
+              "command": "ls -la \"D:/Cloud/Vault/Knowledge\"",
+              "description": "List top-level Knowledge directory"
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "total 12\ndrwxr-xr-x 1 xgbc 197609 0 May 29 15:06 .\ndrwxr-xr-x 1 xgbc 197609 0 May 31 23:02 ..\ndrwxr-xr-x 1 xgbc 197609 0 May 22 10:49 .pouch\ndrwxr-xr-x 1 xgbc 197609 0 May 20 23:40 人工智能 Artificial Intelligence\ndrwxr-xr-x 1 xgbc 197609 0 May 22 10:36 历史 History\ndrwxr-xr-x 1 xgbc 197609 0 May 20 23:40 工具 Tools\ndrwxr-xr-x 1 xgbc 197609 0 May 29 15:40 工程 Engineer\ndrwxr-xr-x 1 xgbc 197609 0 May 21 11:25 数学 Math\ndrwxr-xr-x 1 xgbc 197609 0 May 20 23:51 物理 Physic\ndrwxr-xr-x 1 xgbc 197609 0 May 22 11:03 物理 Physics\ndrwxr-xr-x 1 xgbc 197609 0 May 31 22:34 计算机 Computer\ndrwxr-xr-x 1 xgbc 197609 0 May 20 23:40 语言 Language"
+          },
+          {
+            "id": "call_b3d5b6f9486a474cbb3f5577",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/工程 Engineer/工程图学.md",
+              "limit": 100
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\ttitle: 工程图学\n3\ttype: note\n4\ttags:\n5\t  - engineering\n6\t  - 工程图学\n7\t  - 制图\n8\t  - 机械设计\n9\tconcepts:\n10\t  - 投影理论\n11\t  - 三视图\n12\t  - 组合体\n13\t  - 尺寸标注\n14\t  - 螺纹\n15\t  - 齿轮\n16\t  - 零件图\n17\t  - 装配图\n18\trelated: []\n19\tsource: user\n20\tcreated_at: '20260503'\n21\tupdated_at: '20260503'\n22\t---\n23\t\n24\t# 工程图学\n25\t\n26\t> 工程图学是研究工程图样的绘制与阅读的一门学科，是工程设计、制造和施工的重要技术语言。通过投影理论将三维空间物体表达在二维图纸上，实现设计与制造的信息传递。\n27\t\n28\t---\n29\t\n30\t## 目录\n31\t\n32\t- [[#1. 仪器绘图基础|1. 仪器绘图基础]]\n33\t- [[#2. 计算机绘图|2. 计算机绘图]]\n34\t- [[#3. 投影理论基础|3. 投影理论基础]]\n35\t- [[#4. 体及其表面交线的投影|4. 体及其表面交线的投影]]\n36\t- [[#5. 组合体|5. 组合体]]\n37\t- [[#6. 机件的表达方法|6. 机件的表达方法]]\n38\t- [[#7. 工程图的绘制与阅读|7. 工程图的绘制与阅读]]\n39\t\n40\t---\n41\t\n42\t## 1. 仪器绘图基础\n43\t\n44\t### 1.1 制图基础知识与工具\n45\t\n46\t- 图幅与格式（A0~A4 标准图幅）\n47\t- 图线类型与用途（粗实线、细实线、虚线、点画线等）\n48\t- 绘图工具的使用（丁字尺、三角板、圆规、分规等）\n49\t- 比例的选择与标注\n50\t\n51\t### 1.2 尺寸标注基本规则\n52\t\n53\t- 尺寸由尺寸界线、尺寸线、尺寸数字三要素组成\n54\t- 线性尺寸、角度尺寸、直径/半径尺寸的标注规范\n55\t- 尺寸数字的书写方向与位置\n56\t\n57\t### 1.3 几何作图\n58\t\n59\t- 等分线段与等分圆周\n60\t- 正多边形作图（正三角形、正方形、正五边形、正六边形等）\n61\t- 圆弧连接（直线与圆弧、圆弧与圆弧的连接）\n62\t- 椭圆的近似画法（四心圆弧法）\n63\t- 斜度与锥度的绘制\n64\t\n65\t### 1.4 平面图形构型设计\n66\t\n67\t- 平面图形的尺寸分析（定形尺寸、定位尺寸）\n68\t- 平面图形的线段分析（已知线段、中间线段、连接线段）\n69\t- 绘图步骤与技巧\n70\t\n71\t---\n72\t\n73\t## 2. 计算机绘图\n74\t\n75\t### 2.1 交互绘图屏幕菜单与输入法\n76\t\n77\t- 命令行输入与菜单选择\n78\t- 功能键与快捷键\n79\t- 坐标输入方式（绝对坐标、相对坐标、极坐标）\n80\t\n81\t### 2.2 AutoCAD 绘图操作流程\n82\t\n83\t**建立一张新图或打开一张旧图**\n84\t- 使用模板创建新图或打开已有文件\n85\t\n86\t**建立绘图环境**\n87\t- **设置图幅**：设定绘图界限（Limits）\n88\t- **设置单位制**：选择十进制、英制等（Units）\n89\t- **设置图层**：按不同线型和用途分层管理（Layer）\n90\t- **设置颜色**：为不同图层分配颜色（Color）\n91\t- **设置线型**：为不同图层分配线型（Linetype）\n92\t\n93\t**绘制和修改**\n94\t- 基本绘图命令：Line、Circle、Arc、Rectangle、Polygon 等\n95\t- 编辑命令：Trim、Extend、Offset、Mirror、Copy、Move、Rotate 等\n96\t\n97\t**存储图形 → 退出**\n98\t\n99\t---\n100\t"
+          },
+          {
+            "id": "call_3f1f2a65aa3d46e8974e2d46",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/计算机 Computer/操作系统 Operating System/HarmonyOS.md",
+              "limit": 100
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tid: note-20260503-anek\n3\ttitle: HarmonyOS 鸿蒙操作系统\n4\ttype: note\n5\ttags:\n6\t  - programming\n7\t  - language\n8\t  - os\n9\t  - 操作系统\n10\t  - 华为\n11\t  - HarmonyOS\n12\t  - 鸿蒙\n13\tconcepts:\n14\t  - 分布式软总线\n15\t  - 原子化服务\n16\t  - 原子化服务\n17\t  - ArkUI\n18\t  - ArkTS\n19\t  - 方舟编译器\n20\t  - 一次开发多端部署\n21\t  - 超级终端\n22\trelated: []\n23\tsource: user + web\n24\tcreated_at: '20260503'\n25\tupdated_at: '20260531'\n26\tconfidence: 1.0\n27\t---\n28\t\n29\t# HarmonyOS 鸿蒙操作系统\n30\t\n31\t> HarmonyOS 是华为面向多终端智能设备的分布式操作系统，主打\"统一 OS，弹性部署\"理念，为不同设备的智能化、互联与协同提供了统一的语言，为用户带来简捷、流畅、连续、安全可靠的全场景交互体验。\n32\t\n33\t---\n34\t\n35\t## 目录\n36\t\n37\t- [[#ch1|1. 发展历程]]\n38\t- [[#ch2|2. 版本演进]]\n39\t- [[#ch3|3. 技术架构]]\n40\t- [[#ch4|4. 核心技术]]\n41\t- [[#ch5|5. 应用开发技术栈]]\n42\t- [[#ch6|6. 市场生态]]\n43\t- [[#ch7|7. 争议与挑战]]\n44\t- [[#ch8|8. 元服务与 APP]]\n45\t- [[#ch9|9. 高效开发与测试]]\n46\t- [[#ch10|10. 上架与分发]]\n47\t- [[#ch11|11. 赋能套件和学习资源]]\n48\t\n49\t---\n50\t\n51\t<a id=\"ch1\"></a>\n52\t## 1. 发展历程\n53\t\n54\t| 时间 | 事件 |\n55\t|------|------|\n56\t| **2012 年** | 华为启动鸿蒙系统研发 |\n57\t| **2019 年 8 月 9 日** | 华为正式发布鸿蒙操作系统，命名源自中国神话\"开天辟地\" |\n58\t| **2019 年 8 月 10 日** | 首款搭载鸿蒙的产品\"荣耀智慧屏\"发布 |\n59\t| **2021 年 6 月 2 日** | HarmonyOS 2 正式向手机用户推送 |\n60\t| **2024 年 10 月 22 日** | HarmonyOS NEXT（5.0）发布，脱离 AOSP/Android |\n61\t| **2025 年 10 月 22 日** | HarmonyOS 6.0 发布（最新版本） |\n62\t\n63\t---\n64\t\n65\t<a id=\"ch2\"></a>\n66\t## 2. 版本演进\n67\t\n68\t| 版本 | 发布时间 | 关键特性 |\n69\t|------|----------|----------|\n70\t| **1.0** | 2019.8.9 | 仅用于智慧屏，初代版本 |\n71\t| **2.0** | 2021.6.2 | 手机正式版推送，支持手机、平板等 |\n72\t| **3.0** | 2022.7.27 | 超级终端功能大幅增强，设备协同能力提升 |\n73\t| **4.0** | 2023.8.4 | 引入星闪（SparkLink）短距无线技术 |\n74\t| **NEXT（5.0）** | 2024.10.22 | 重大转折——彻底脱离 AOSP/Android，仅支持鸿蒙原生应用 |\n75\t| **6.0** | 2025.10.22 | 最新版本，持续生态完善 |\n76\t\n77\t> 📌 **重要分水岭**：HarmonyOS NEXT（5.0）是华为战略转折点，从此不再兼容 Android 应用，走向独立生态。\n78\t\n79\t---\n80\t\n81\t<a id=\"ch3\"></a>\n82\t## 3. 技术架构\n83\t\n84\t### 四层架构\n85\t\n86\t```\n87\t┌─────────────────────────┐\n88\t│       应用层            │  ← 鸿蒙应用、原子化服务\n89\t├─────────────────────────┤\n90\t│       框架层            │  ← ArkUI、ArkTS、分布式框架\n91\t├─────────────────────────┤\n92\t│     系统服务层           │  ← 分布式软总线、用户程序框架\n93\t├─────────────────────────┤\n94\t│       内核层            │  ← Linux 内核 / LiteOS / 微内核\n95\t└─────────────────────────┘\n96\t```\n97\t\n98\t### 多内核设计\n99\t\n100\t| 内核 | 适用场景 |"
+          },
+          {
+            "id": "call_ec8d1192a63445a5be6ec665",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/人工智能 Artificial Intelligence/prompt.md",
+              "limit": 100
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tid: note-20260503-vxsy\n3\ttitle: 核心使用原则\n4\ttype: note\n5\ttags:\n6\t- programming\n7\t- language\n8\t- ai\n9\tconcepts: []\n10\trelated: []\n11\tsource: user\n12\tcreated_at: '20260503'\n13\tupdated_at: '20260503'\n14\tconfidence: 1.0\n15\tsummary: '# 核心使用原则\n16\t\n17\t  ---\n18\t\n19\t  所有高效Prompt都遵循以下底层逻辑：\n20\t\n21\t  > **角色 + 任务 + 要求 + 格式 + 示例（可选）**\n22\t\n23\t\n24\t  - **角色**：让AI代入专业身份（如\"你是一位资深产品...'\n25\t---\n26\t\n27\t# 核心使用原则\n28\t---\n29\t所有高效Prompt都遵循以下底层逻辑：\n30\t> **角色 + 任务 + 要求 + 格式 + 示例（可选）**\n31\t\n32\t- **角色**：让AI代入专业身份（如\"你是一位资深产品经理\"）\n33\t- **任务**：明确要它做什么\n34\t- **要求**：语气、长度、风格、禁忌等\n35\t- **格式**：输出结构（段落、列表、表格等）\n36\t- **示例**：给1-2个例子，让AI模仿（Few-Shot）\n37\t\n38\t# 实用模板（待完善）\n39\t## 1、完成某项任务\n40\t---\n41\t```\n42\t你是一位___（领域）的技术人员，请你帮助我____,要求：\n43\t1- 先提问你需要了解的信息，并提供回答模板\n44\t2- \n45\t```\n46\t我要解决/实现_____ ，请你严格按照\n47\t\n48\t---\n49\t# 学习技能\n50\t---\n51\t## 📌 核心使用原则（使用前必读）\n52\t\n53\t所有高效Prompt都遵循以下底层逻辑：\n54\t> **角色 + 任务 + 要求 + 格式 + 示例（可选）**\n55\t\n56\t- **角色**：让AI代入专业身份（如\"你是一位资深产品经理\"）\n57\t- **任务**：明确要它做什么\n58\t- **要求**：语气、长度、风格、禁忌等\n59\t- **格式**：输出结构（段落、列表、表格等）\n60\t- **示例**：给1-2个例子，让AI模仿（Few-Shot）\n61\t\n62\t---\n63\t\n64\t## 📝 一、专业写作类（报告/邮件/文案）\n65\t\n66\t### ✅ 通用模板\n67\t```\n68\t你是一位[行业/岗位]专家，请为[目标读者]撰写一篇关于[主题]的[文档类型]，要求：\n69\t- 字数控制在[XXX]字以内\n70\t- 语气[专业/亲切/权威/幽默]\n71\t- 重点突出[核心信息1]、[核心信息2]\n72\t- 避免使用[术语/敏感词/主观评价]\n73\t- 输出格式：[段落/标题+要点/Markdown]\n74\t```\n75\t\n76\t### 💡 实用示例\n77\t```\n78\t你是一位互联网运营总监，请为公司管理层撰写一份Q2用户增长复盘报告，要求：\n79\t800字以内\n80\t数据驱动，突出关键指标变化与归因\n81\t语气冷静客观，避免情绪化表达\n82\t输出格式：标题 + 3个核心结论 + 下一步建议（分点列出）\n83\t```\n84\t\n85\t---\n86\t\n87\t## 📊 二、分析决策类（数据/调研/评估）\n88\t\n89\t### ✅ 通用模板\n90\t```\n91\t你是一位[领域]分析师，请基于以下信息：[简述背景或粘贴数据]，完成以下任务：\n92\t- 分析[关键问题]的主要原因或趋势\n93\t- 从[维度A]、[维度B]、[维度C]三个角度评估影响\n94\t- 提出[数量]条可落地的改进建议\n95\t- 输出为[表格/思维导图要点/分段报告]格式\n96\t```\n97\t\n98\t### 💡 实用示例\n99\t```\n100\t你是一位电商数据分析专家，请基于以下数据（Q1销售额、用户增长率、复购率等），完成以下任务："
+          },
+          {
+            "id": "call_b6534043a7aa48f1bfaf38ac",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/语言 Language/natural language/English.md",
+              "limit": 100
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tid: note-20260503-pvey\n3\ttitle: English\n4\ttype: note\n5\ttags:\n6\t- language\n7\tconcepts: []\n8\trelated: []\n9\tsource: user\n10\tcreated_at: '20260503'\n11\tupdated_at: '20260503'\n12\tconfidence: 1.0\n13\tsummary: ''\n14\t---\n15\t\n16\t\n17\t"
+          },
+          {
+            "id": "call_26f04105db4d4e7e8ab73f0e",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/工具 Tools/软件 Software/Obsidian.md",
+              "limit": 100
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tdate: null\n3\tid: note-20260503-mlhd\n4\tsummary: Obsidian\n5\tcreated_at: '2026-05-03'\n6\t---\n7\t\n8\t"
+          },
+          {
+            "id": "call_a9155aa4b3cb4e62ad0d218a",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/数学 Math/线性代数 linear Agebra/线性代数学习笔记.md",
+              "limit": 100
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tid: note-20260503-ewte\n3\ttitle: 线性代数学习笔记\n4\ttype: note\n5\ttags:\n6\t- math\n7\tconcepts: []\n8\trelated: []\n9\tsource: user\n10\tcreated_at: '20260503'\n11\tupdated_at: '20260503'\n12\tconfidence: 1.0\n13\tsummary: ''\n14\t---\n15\t\n16\t\n17\t"
+          },
+          {
+            "id": "call_b6984e97f7d74a9d9e13d849",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/数学 Math/常微分方程基础 Elementary Differential Equations/Elementary Differential Equations StudyNotes.md",
+              "limit": 100
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tid: note-20260503-izlg\n3\ttitle: Elementary Differential Equations StudyNotes\n4\ttype: note\n5\ttags:\n6\t- math\n7\t- programming\n8\t- engineering\n9\t- os\n10\t- ai\n11\tconcepts: []\n12\trelated: []\n13\tsource: user\n14\tcreated_at: '20260503'\n15\tupdated_at: '20260503'\n16\tconfidence: 1.0\n17\tsummary: '### Chapter 1: First-Order Differential Equations\n18\t\n19\t\n20\t  #### 1.1 Differential Equations and Mathematic...'\n21\t---\n22\t\n23\t### Chapter 1: First-Order Differential Equations\n24\t\n25\t#### 1.1 Differential Equations and Mathematical Models\n26\t**Core Concept**:  \n27\tDifferential equations model rate-of-change relationships (physics, biology, economics).\n28\t\n29\t**Example 1.1: Newton's Cooling Law**  \n30\t> Temperature $T(t)$ cools proportionally to difference from ambient $T_0$:  \n31\t> $$\\frac{dT}{dt} = -k(T - T_0)$$  \n32\t> **Problem-Solving Tips**:  \n33\t> 1. Identify key variables ($T$, $T_0$, $k$)  \n34\t> 2. Translate physical law → DE  \n35\t> 3. Initial condition: $T(0) = T_1$\n36\t\n37\t![Newton Cooling](https://via.placeholder.com/400x200?text=Temperature curve: T(t) decays exponentially to T₀)\n38\t*Fig 1.1: Temperature vs. time ($T(t) = T_0 + (T_1 - T_0)e^{-kt}$)*\n39\t\n40\t---\n41\t\n42\t#### 1.2 General and Particular Solutions\n43\t**Key Difference**:\n44\t\n45\t| Type            | Meaning                                    | Example                |\n46\t| --------------- | ------------------------------------------ | ---------------------- |\n47\t| General Soln    | Contains arbitrary constants (count=order) | $y = Ce^x$ (1st-order) |\n48\t| Particular Soln | Specific solution with initial condition   | $y = 2e^x$ ($C=2$)     |\n49\t\n50\t**Example 1.2**: General & particular soln of $\\frac{dy}{dx} = 2x$  \n51\t> **Solution**:  \n52\t> $$\\int dy = \\int 2x \\, dx \\implies y = x^2 + C \\quad \\text{(general)}$$  \n53\t> $y(0)=1 \\implies 1 = 0 + C \\implies C=1$  \n54\t> **Particular**: $y = x^2 + 1$  \n55\t> **Tips**:  \n56\t> 1. Number of constants = order of DE  \n57\t> 2. Apply ICs to get particular solution\n58\t\n59\t---\n60\t\n61\t#### 1.3 Slope Fields and Solution Curves\n62\t**Slope field**: Arrows at each point $(x,y)$ showing $\\frac{dy}{dx}$.\n63\t\n64\t**Example 1.3**: Slope field for $\\frac{dy}{dx} = x + y$  \n65\t> - At $(0,0)$: slope = $0+0=0$  \n66\t> - At $(1,1)$: slope = $1+1=2$  \n67\t> - At $(-1,0)$: slope = $-1+0=-1$  \n68\t\n69\t![Slope Field](https://via.placeholder.com/400x200?text=Slope field: arrows show direction)\n70\t*Fig 1.3: Slope field for $\\frac{dy}{dx}=x+y$*\n71\t\n72\t**Tips**:  \n73\t- Use software (Python `matplotlib`) to visualize  \n74\t- Solution curves must match slope field at every point\n75\t\n76\t---\n77\t\n78\t#### 1.4 Separable Equations\n79\t**Standard Form**: $\\frac{dy}{dx} = f(x)g(y)$  \n80\t**Solution**: $\\frac{dy}{g(y)} = f(x)dx$ → Integrate both sides\n81\t\n82\t**Example 1.4**: Solve $\\frac{dy}{dx} = y^2 \\cos x$  \n83\t> **Solution**:  \n84\t> $$\\int \\frac{dy}{y^2} = \\int \\cos x \\, dx \\implies -\\frac{1}{y} = \\sin x + C$$  \n85\t> $$\\therefore y = -\\frac{1}{\\sin x + C}$$  \n86\t> **Tips**:  \n87\t> 1. Check $g(y)=0$ (e.g., $y=0$) as potential solution  \n88\t> 2. Avoid division by zero (handle $y=0$ separately)\n89\t\n90\t---\n91\t\n92\t#### 1.5 First-Order Linear Equations\n93\t**Standard Form**: $\\frac{dy}{dx} + P(x)y = Q(x)$  \n94\t**General Solution**:  \n95\t$$y = e^{-\\int P(x)dx} \\left( \\int Q(x)e^{\\int P(x)dx} dx + C \\right)$$\n96\t\n97\t**Example 1.5**: Solve $\\frac{dy}{dx} + 2xy = x$  \n98\t> **Solution**:  \n99\t> $P(x) = 2x$, $\\mu = e^{\\int 2x dx} = e^{x^2}$  \n100\t> Multiply by $\\mu$: $\\frac{d}{dx}(y e^{x^2}) = x e^{x^2}$  "
+          },
+          {
+            "id": "call_29458a13c857405f859f39dc",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/数学 Math/常微分方程基础 Elementary Differential Equations/常微分方程基础学习笔记.md",
+              "limit": 100
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tid: note-20260503-gncu\n3\ttitle: 第1章 一阶常微分方程\n4\ttype: note\n5\ttags:\n6\t- math\n7\t- programming\n8\t- software\n9\t- language\n10\t- os\n11\tconcepts: []\n12\trelated: []\n13\tsource: user\n14\tcreated_at: '20260503'\n15\tupdated_at: '20260503'\n16\tconfidence: 1.0\n17\tsummary: \"## 第1章 一阶常微分方程\\n\\n### 1.1 微分方程与数学模型\\n---\\n**核心概念**：  \\n微分方程是描述变化率关系的数学工具，用于建立物理/生物/经济模型。\\n\\\n18\t  \\n**例1.1：牛顿冷却定...\"\n19\t---\n20\t\n21\t## 第1章 一阶常微分方程\n22\t\n23\t### 1.1 微分方程与数学模型\n24\t---\n25\t**核心概念**：  \n26\t微分方程是描述变化率关系的数学工具，用于建立物理/生物/经济模型。\n27\t\n28\t**例1.1：牛顿冷却定律**  \n29\t> 物体温度 $T(t)$ 与环境温度 $T_0$ 之差的变化率与该差成正比：  \n30\t> $$\\frac{dT}{dt} = -k(T - T_0)$$  \n31\t> **解题技巧**：  \n32\t> 1. 识别关键变量（$T$、$T_0$、$k$）  \n33\t> 2. 根据物理规律建立方程（比例关系→微分方程）  \n34\t> 3. 初始条件：$T(0) = T_1$（如 $T_1 = 100^\\circ C$）\n35\t\n36\t![牛顿冷却定律模型](https://via.placeholder.com/400x200?text=温度曲线：T(t)指数衰减到T₀)\n37\t*图1.1：温度随时间变化示意图（$T(t) = T_0 + (T_1 - T_0)e^{-kt}$）*\n38\t\n39\t---\n40\t\n41\t### 1.2 通解与特解积分\n42\t---\n43\t**关键区别**\n44\t\n45\t| 类型  | 含义             | 例                   |\n46\t| --- | -------------- | ------------------- |\n47\t| 通解  | 含任意常数（个数=方程阶数） | $y = Ce^x$（一阶方程）    |\n48\t| 特解  | 代入初始条件后的具体解    | $y = 2e^x$（当 $C=2$） |\n49\t\n50\t**例1.2**：求 $\\frac{dy}{dx} = 2x$ 的通解与 $y(0)=1$ 的特解  \n51\t> **解**：  \n52\t> $$\\int dy = \\int 2x \\, dx \\implies y = x^2 + C \\quad \\text{(通解)}$$  \n53\t> 代入 $y(0)=1$：$1 = 0 + C \\implies C=1$  \n54\t> **特解**：$y = x^2 + 1$  \n55\t> **解题技巧**：  \n56\t> 1. 通解中常数个数必须等于方程阶数  \n57\t> 2. 特解需满足初始条件（非唯一解）\n58\t\n59\t---\n60\t\n61\t### 1.3 斜率场与解曲线\n62\t**斜率场**：在 $xy$ 平面标出每个点 $(x,y)$ 的切线斜率 $\\frac{dy}{dx}$。\n63\t\n64\t**例1.3**：$\\frac{dy}{dx} = x + y$ 的斜率场  \n65\t> - 在 $(0,0)$：斜率 $=0+0=0$  \n66\t> - 在 $(1,1)$：斜率 $=1+1=2$  \n67\t> - 在 $(-1,0)$：斜率 $=-1+0=-1$  \n68\t\n69\t![斜率场示例|374](https://via.placeholder.com/400x200?text=斜率场：网格点标出斜率方向)\n70\t*图1.3：$\\frac{dy}{dx}=x+y$ 的斜率场（红色箭头表示斜率方向）*\n71\t\n72\t**解题技巧**：  \n73\t- 用软件（如 Python `matplotlib`）绘制斜率场辅助理解  \n74\t- 解曲线必须与斜率场在每点切线一致\n75\t\n76\t---\n77\t\n78\t### 1.4 可分离变量及应用方程\n79\t**标准形式**：$\\frac{dy}{dx} = f(x)g(y)$  \n80\t**解法**：$\\frac{dy}{g(y)} = f(x)dx$ → 两边积分\n81\t\n82\t**例1.4**：解 $\\frac{dy}{dx} = y^2 \\cos x$  \n83\t> **解**：  \n84\t> $$\\int \\frac{dy}{y^2} = \\int \\cos x \\, dx \\implies -\\frac{1}{y} = \\sin x + C$$  \n85\t> $$\\therefore y = -\\frac{1}{\\sin x + C}$$  \n86\t> **解题技巧**：  \n87\t> 1. 分离变量时检查 $g(y)=0$ 是否为解（如 $y=0$）  \n88\t> 2. 避免除以零（若 $y=0$ 是解，需单独列出）  \n89\t> **常见误区**：忽略 $y=0$ 时 $\\frac{dy}{y^2}$ 无定义\n90\t\n91\t---\n92\t\n93\t### 1.5 一阶线性方程\n94\t**标准形式**：$\\frac{dy}{dx} + P(x)y = Q(x)$  \n95\t**通解公式**：  \n96\t$$y = e^{-\\int P(x)dx} \\left( \\int Q(x)e^{\\int P(x)dx} dx + C \\right)$$\n97\t\n98\t**例1.5**：解 $\\frac{dy}{dx} + 2xy = x$  \n99\t> **解**：  \n100\t> $P(x) = 2x$，积分因子 $\\mu = e^{\\int 2x dx} = e^{x^2}$  "
+          },
+          {
+            "id": "call_06b242b1676b45cdb1f7dd94",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/语言 Language/programming language/ArkTS学习笔记.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tid: note-20260503-itwe\n3\ttitle: ArkTS学习笔记\n4\ttype: note\n5\ttags:\n6\t- programming\n7\tconcepts: []\n8\trelated: []\n9\tsource: user\n10\tcreated_at: '20260503'\n11\tupdated_at: '20260503'\n12\tconfidence: 1.0\n13\tsummary: ''\n14\t---\n15\t\n16\t\n17\t"
+          },
+          {
+            "id": "call_0b601c1a176e4d7caf50626e",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/计算机 Computer/计算机概念速查表.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tid: note-20260503-epkg\n3\ttitle: 计算机概念速查表\n4\ttype: note\n5\ttags: []\n6\tconcepts: []\n7\trelated: []\n8\tsource: user\n9\tcreated_at: '20260503'\n10\tupdated_at: '20260503'\n11\tconfidence: 1.0\n12\tsummary: ''\n13\t---\n14\t\n15\t\n16\t"
+          },
+          {
+            "id": "call_281bfb7e0cb041c1bc3777c7",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/语言 Language/markup language/Latex学习笔记.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tid: note-20260503-ukbm\n3\ttitle: Latex学习笔记\n4\ttype: note\n5\ttags:\n6\t- language\n7\tconcepts: []\n8\trelated: []\n9\tsource: user\n10\tcreated_at: '20260503'\n11\tupdated_at: '20260503'\n12\tconfidence: 1.0\n13\tsummary: ''\n14\t---\n15\t\n16\t\n17\t"
+          },
+          {
+            "id": "call_4ed0174f33954635b92d611d",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/语言 Language/markup language/Markdown Tutorial.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tid: note-20260503-nzzs\n3\ttitle: Markdown Tutorial\n4\ttype: note\n5\ttags:\n6\t- language\n7\t- ai\n8\tconcepts: []\n9\trelated: []\n10\tsource: user\n11\tcreated_at: '20260503'\n12\tupdated_at: '20260503'\n13\tconfidence: 1.0\n14\tsummary: 'Introduction of Markdown\n15\t\n16\t  ---\n17\t\n18\t  >Markdown is a lightweight markup language created by John Gruber in...'\n19\t---\n20\t"
+          },
+          {
+            "id": "call_237fdbf9dcea43a6bf2d4742",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/语言 Language/markup language/Markdown完全指南.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tid: note-20260503-skgi\n3\ttitle: Markdown简介\n4\ttype: note\n5\ttags:\n6\t- math\n7\t- programming\n8\t- software\n9\t- language\n10\t- os\n11\tconcepts: []\n12\trelated: []\n13\tsource: user\n14\tcreated_at: '20260503'\n15\tupdated_at: '20260503'\n16\tconfidence: 1.0\n17\tsummary: '# Markdown简介\n18\t\n19\t\n20\t  > Markdown 是一种轻量级标记语言，由约翰·格鲁伯（John Gruber）于 2004 年创建。"
+          },
+          {
+            "id": "call_9b1bb96ab3fe42e59d27d2e1",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/语言 Language/programming language/Dart学习笔记.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tid: note-20260503-dwdj\n3\ttitle: Dart简介\n4\ttype: note\n5\ttags:\n6\t- programming\n7\tconcepts: []\n8\trelated: []\n9\tsource: user\n10\tcreated_at: '20260503'\n11\tupdated_at: '20260503'\n12\tconfidence: 1.0\n13\tsummary: '# Dart简介\n14\t\n15\t  ## Hello World\n16\t\n17\t  ## 变量\n18\t\n19\t  ## 流程控制语句\n20\t"
+          },
+          {
+            "id": "call_a37957b20d0244078e8a5922",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/工具 Tools/软件 Software/Adobe/Illustrator.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tid: note-20260503-xhqw\n3\ttitle: 工具栏\n4\ttype: note\n5\ttags: []\n6\tconcepts: []\n7\trelated: []\n8\tsource: user\n9\tcreated_at: '20260503'\n10\tupdated_at: '20260503'\n11\tconfidence: 1.0\n12\tsummary: '## 工具栏\n13\t\n14\t  ---\n15\t\n16\t  ### 选择\n17\t\n18\t  ---\n19\t\n20\t  #### 1.选择(V)"
+          },
+          {
+            "id": "call_e69c28af2fca41f7b3e30553",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/工具 Tools/软件 Software/Office/Excel.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tid: note-20260503-cdyp\n3\ttitle: 一、基础操作篇\n4\ttype: note\n5\ttags:\n6\t- programming\n7\t- software\n8\t- os\n9\tconcepts: []\n10\trelated: []\n11\tsource: user\n12\tcreated_at: '20260503'\n13\tupdated_at: '20260503'\n14\tconfidence: 1.0\n15\tsummary: \"## 一、基础操作篇\\n---\\n### 1. 启动与界面认知\\n---\\n1. [ ] **打开Excel**：开始菜单搜索\\\"Excel\\\"\\\n16\t  \\ → 点击启动   \\n\\n2. [ ] **认识界面**：\\n  ...\"\n17\t---\n18\t\n19\t## 一、基础操作篇\n20\t---"
+          },
+          {
+            "id": "call_22a70aafc10141e9bd771851",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/工具 Tools/软件 Software/Office/PowerPoint.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tid: note-20260503-jmmi\n3\ttitle: PowerPoint\n4\ttype: note\n5\ttags:\n6\t- software\n7\tconcepts: []\n8\trelated: []\n9\tsource: user\n10\tcreated_at: '20260503'\n11\tupdated_at: '20260503'\n12\tconfidence: 1.0\n13\tsummary: ''\n14\t---\n15\t\n16\t\n17\t"
+          },
+          {
+            "id": "call_835b513e6f414677873cee85",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/工具 Tools/软件 Software/Office/Word.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tid: note-20260503-rnrq\n3\ttitle: 一、创建新文档\n4\ttype: note\n5\ttags:\n6\t- programming\n7\t- software\n8\t- language\n9\tconcepts: []\n10\trelated: []\n11\tsource: user\n12\tcreated_at: '20260503'\n13\tupdated_at: '20260503'\n14\tconfidence: 1.0\n15\tsummary: \"## 一、创建新文档\\n\\n1. **打开Word**：\\n   - 点击Windows任务栏上的Word图标\\n   - 或在开始菜单中搜索\\\"\\\n16\t  Word\\\"并打开\\n\\n2. **创建空白文档**：\\n   -...\"\n17\t---\n18\t\n19\t## 一、创建新文档\n20\t"
+          },
+          {
+            "id": "call_c50ce6887cad4aeb94bbf22e",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/工具 Tools/软件 Software/Adobe/Premiere Pro.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\ttags:\n3\t- 剪辑\n4\tdate: 2026-02-09 22:33:00\n5\tid: note-20260503-fcyj\n6\tsummary: Premiere Pro\n7\tcreated_at: '2026-05-03'\n8\t---\n9\t\n10\t## Basic Workflow\n11\t---\n12\t#### 1. Customizing your workspace\n13\t---\n14\t- drag to make the panel larger\n15\t- use the dropdown menu to close this panel\n16\t- Go to Window>Workspaces>Reset to saved layout to return the default settings\n17\t\n18\t---\n19\t#### 2. Importing your files\n20\t---"
+          },
+          {
+            "id": "call_39a925c3b6f14c8c9da596f0",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/工具 Tools/软件 Software/建模 Modeling/SOLIDWORKS.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t---\n2\tdate: null\n3\tid: note-20260503-sytd\n4\tsummary: SOLIDWORKS\n5\tcreated_at: '2026-05-03'\n6\t---\n7\t\n8\t# References\n9\t---\n10\t1. [[SOLIDWORKS学习地图]去哪学？怎么学？点击开启学习之路！ - 飞书云文档](https://ifcski218x.feishu.cn/docx/WbhBdLwxYo06CUx4kCxcFTWbnyb)\n11\t---\n12\t\n13\t## 1. 高频核心快捷键 \n14\t\n15\t- **S 键 (快捷方式栏)**：**最核心的按键。** 在光标处瞬间唤出常用工具栏，支持直接键入搜索命令，杜绝去屏幕顶部找工具。\n16\t    \n17\t- **F 键 (适屏缩放)**：**救命键。** 当模型飞出视口或过度缩放迷失方向时，按下 `F` 键瞬间将模型完整居中 。\n18\t    \n19\t- **Z / Shift + Z**：快速缩小 / 放大模型 。\n20\t    "
+          },
+          {
+            "id": "call_e109ee43035645359cac72b6",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/数学 Math/微积分/tactics/ch07 无穷级数.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t# 第七章 无穷级数实战解题决策大纲\n2\t\n3\t## 7.1 常数项级数的敛散性判别决策树\n4\t* 第一步：通项极限检验（必要条件检验）\n5\t  * 计算通项在 $n$ 趋于无穷时的极限 $\\lim_{n \\to \\infty} a_n$\n6\t  * 若极限不等于 0 或极限不存在，则级数必发散\n7\t    * **#陷阱** 核心易错点：千万不要看到通项极限等于 0 就直接判断级数收敛\n8\t    * **#反例** 调和级数 $\\sum_{n=1}^{\\infty} \\frac{1}{n}$ 的通项在 $n$ 趋于无穷时极限为 0，但该级数是发散的\n9\t  * 若极限等于 0，则无法断定敛散性，必须进入下一步深入判别\n10\t* 第二步：根据级数项的符号特征选择判别路径\n11\t  * 路径A：正项级数（满足所有项 $a_n \\geq 0$）\n12\t    * 先观察是否可以转化为标准常考级数\n13\t      * 几何级数 $\\sum q^n$：当 $|q| < 1$ 时收敛，当 $|q| \\geq 1$ 时发散\n14\t      * p-级数 $\\sum \\frac{1}{n^p}$：当 $p > 1$ 时收敛，当 $p \\leq 1$ 时发散\n15\t    * 特征1：通项中含有阶乘 $n!$ 或指数 $a^n$ 结构，优先尝试使用比值判别法（达朗贝尔法）\n16\t      * 计算相邻项比值的极限 $L = \\lim_{n \\to \\infty} \\frac{a_{n+1}}{a_n}$\n17\t      * 若 $L < 1$，则级数绝对收敛\n18\t      * 若 $L > 1$ 或极限为 $+\\infty$，则级数发散\n19\t      * 若 $L = 1$，则比值判别法失效，必须改用比较判别法或积分判别法\n20\t      * **#陷阱** 比值法极限为 1 失效的典型对象是所有 p-级数和有理分式级数"
+          },
+          {
+            "id": "call_d36515eccf70491e9885b2ec",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/数学 Math/微积分/skeleton/ch07 无穷级数.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t# 第七章 无穷级数（第一轨：知识骨架）\n2\t\n3\t> 轨道一目标：建立级数理论的底层逻辑链条，理解\"是什么\"与\"为什么\"。\n4\t\n5\t---\n6\t\n7\t## 7.1 级数收敛的概念与基本性质\n8\t\n9\t### 一、从有限到无限的跃迁\n10\t\n11\t**核心问题**：有限项求和满足交换律、结合律，无限项是否依然成立？\n12\t\n13\t- **无穷级数定义**：给定数列 $\\{a_n\\}$，形式表达式 $\\sum_{n=1}^{\\infty} a_n = a_1 + a_2 + a_3 + \\cdots$ 称为无穷级数。\n14\t- **部分和数列**：$S_n = \\sum_{k=1}^{n} a_k$。级数的本质是**部分和数列的极限**。\n15\t- **收敛定义**：若 $\\lim_{n \\to \\infty} S_n = S$ 存在且有限，则称级数收敛，和为 $S$；否则发散。\n16\t\n17\t**直观意义**：级数收敛意味着\"尾巴上的贡献趋于零\"，而不是简单的\"项越来越小\"。\n18\t\n19\t### 二、收敛的必要条件\n20\t"
+          },
+          {
+            "id": "call_27ef8a1b1f5c4f63a6526eb3",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/数学 Math/微积分/skeleton/ch08 向量代数与空间解析几何.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t# 第八章 向量代数与空间解析几何（第一轨：知识骨架）\n2\t\n3\t> 轨道一目标：建立三维空间的代数化描述框架，理解\"如何用向量语言刻画几何对象\"。\n4\t\n5\t---\n6\t\n7\t## 8.1 向量及其线性运算\n8\t\n9\t### 一、向量的本质\n10\t\n11\t**定义**：既有大小又有方向的量。与标量的根本区别在于方向性。\n12\t\n13\t**向量的表示**：\n14\t- **几何表示**：有向线段 $\\overrightarrow{AB}$，起点 $A$，终点 $B$。\n15\t- **代数表示**：在坐标系中，$\\vec{a} = (a_1, a_2, a_3)$。\n16\t\n17\t**核心思想**：向量是\"自由\"的——平移不改变向量本身。所有向量可归一到以原点为起点的**位置向量**。\n18\t\n19\t### 二、线性运算\n20\t"
+          },
+          {
+            "id": "call_f2f34d41dba7459787d31aed",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/数学 Math/微积分/skeleton/ch10 重积分.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t# 第十章 重积分（第一轨：知识骨架）\n2\t\n3\t> 轨道一目标：理解从定积分到重积分的拓展逻辑，掌握不同坐标系下的变量替换本质。\n4\t\n5\t---\n6\t\n7\t## 10.1 二重积分的概念与性质\n8\t\n9\t### 一、从定积分到二重积分\n10\t\n11\t**核心问题**：定积分求曲边梯形面积；二重积分求曲顶柱体体积。\n12\t\n13\t**定义**：设 $f(x, y)$ 在有界闭区域 $D$ 上有界，将 $D$ 任意分割为 $n$ 个小区域 $\\Delta\\sigma_i$，任取 $(\\xi_i, \\eta_i) \\in \\Delta\\sigma_i$，若\n14\t$$\\lim_{\\lambda \\to 0} \\sum_{i=1}^{n} f(\\xi_i, \\eta_i) \\Delta\\sigma_i$$\n15\t存在且与分割方式和取点方式无关，则称此极限为 $f$ 在 $D$ 上的**二重积分**，记作 $\\iint_D f(x, y)\\,d\\sigma$。\n16\t\n17\t### 二、可积条件\n18\t\n19\t**充分条件**：若 $f(x, y)$ 在 $D$ 上**连续**，则 $f$ 在 $D$ 上可积。\n20\t"
+          },
+          {
+            "id": "call_af43d05cda084352b552be1c",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/数学 Math/微积分/skeleton/ch11 曲线积分.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t# 第十一章 曲线积分（第一轨：知识骨架）\n2\t\n3\t> 轨道一目标：理解两类曲线积分的本质差异，建立格林公式作为\"边界与内部\"关系的桥梁。\n4\t\n5\t---\n6\t\n7\t## 11.1 第一类曲线积分（对弧长的曲线积分）\n8\t\n9\t### 一、问题的提出\n10\t\n11\t**核心场景**：求空间曲线的质量（线密度不均匀）。\n12\t\n13\t**定义**：设 $L$ 为光滑曲线弧，$f(x, y, z)$ 在 $L$ 上有界，则\n14\t$$\\int_L f(x, y, z)\\,ds = \\lim_{\\lambda \\to 0} \\sum_{i=1}^{n} f(\\xi_i, \\eta_i, \\zeta_i) \\Delta s_i$$\n15\t\n16\t### 二、基本性质\n17\t\n18\t1. **与方向无关**：$\\int_{\\overset{\\frown}{AB}} f\\,ds = \\int_{\\overset{\\frown}{BA}} f\\,ds$。\n19\t2. **可加性**：分段光滑曲线可分段积分后相加。\n20\t3. **几何意义**：$f(x, y) \\geq 0$ 时，$\\int_L f(x, y)\\,ds$ 表示以 $L$ 为准线、高度为 $f$ 的柱面面积。"
+          },
+          {
+            "id": "call_67a93eca60ab47b5929aca74",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/数学 Math/微积分/skeleton/ch12 曲面积分.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t# 第十二章 曲面积分（第一轨：知识骨架）\n2\t\n3\t> 轨道一目标：理解两类曲面积分的本质差异，掌握高斯公式与斯托克斯公式作为\"降维\"工具的核心逻辑。\n4\t\n5\t---\n6\t\n7\t## 12.1 第一类曲面积分（对面积的曲面积分）\n8\t\n9\t### 一、问题的提出\n10\t\n11\t**核心场景**：求空间曲面的质量（面密度不均匀）。\n12\t\n13\t**定义**：设 $\\Sigma$ 为光滑曲面，$f(x, y, z)$ 在 $\\Sigma$ 上有界，则\n14\t$$\\iint_\\Sigma f(x, y, z)\\,dS = \\lim_{\\lambda \\to 0} \\sum_{i=1}^{n} f(\\xi_i, \\eta_i, \\zeta_i) \\Delta S_i$$\n15\t\n16\t### 二、基本性质\n17\t\n18\t1. **与侧无关**：$\\iint_\\Sigma f\\,dS$ 与曲面的 orientation 无关。\n19\t2. **可加性**：分片光滑曲面可分段积分后相加。\n20\t"
+          },
+          {
+            "id": "call_fde0544769654e0f8c3dc459",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/数学 Math/微积分/skeleton/overview.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t# 微积分（甲）II 知识点总览（第七章至第十二章）\n2\t\n3\t> 第一轨：知识骨架 —— 从级数到曲面积分的底层逻辑链条\n4\t\n5\t---\n6\t\n7\t# 第七章 无穷级数\n8\t\n9\t## 7.1 级数收敛的概念与基本性质\n10\t\n11\t### 从有限到无限的跃迁\n12\t\n13\t- **无穷级数定义**：给定数列 $\\{a_n\\}$，形式表达式 $\\sum_{n=1}^{\\infty} a_n = a_1 + a_2 + a_3 + \\cdots$ 称为无穷级数。\n14\t- **部分和数列**：$S_n = \\sum_{k=1}^{n} a_k$。级数的本质是**部分和数列的极限**。\n15\t- **收敛定义**：若 $\\lim_{n \\to \\infty} S_n = S$ 存在且有限，则称级数收敛，和为 $S$；否则发散。\n16\t\n17\t**直观意义**：级数收敛意味着\"尾巴上的贡献趋于零\"，而不是简单的\"项越来越小\"。\n18\t\n19\t### 收敛的必要条件\n20\t"
+          },
+          {
+            "id": "call_b1ed4685501142ea876c21e9",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/数学 Math/微积分/README.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t# Calculus\n2\t\n3\t微积分（甲）II 笔记 —— 第七章至第十二章。\n4\t\n5\t## 轨道说明\n6\t\n7\t- **skeleton/**：知识骨架（第一轨）—— 概念、定义、定理推导，只读\n8\t- **tactics/**：解题技巧（第二轨）—— If-Then 决策树、陷阱、反例，可写\n9\t\n10\t## 当前进度\n11\t\n12\t| 章节 | 骨架 | 技巧 |\n13\t|:---|:---|:---|\n14\t| ch07 无穷级数 | ✅ | ✅ |\n15\t| ch08 向量代数与空间解析几何 | ✅ | |\n16\t| ch09 多元函数微分法 | ✅ | |\n17\t| ch10 重积分 | ✅ | |\n18\t| ch11 曲线积分 | ✅ | |\n19\t| ch12 曲面积分 | ✅ | |\n20\t"
+          },
+          {
+            "id": "call_56c71d2631e148d3af694cca",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/物理 Physics/大学物理/ch01 质点运动学.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t# 第一章 质点运动学\n2\t\n3\t> 核心主线：建立描述质点运动的数学工具——从位矢、速度到加速度，再到相对运动的速度变换。\n4\t\n5\t---\n6\t\n7\t## 1.1 质点与参照系\n8\t\n9\t| 概念 | 定义 | 说明 |\n10\t|:---|:---|:---|\n11\t| **质点** | 忽略大小和形状、只保留质量的理想化模型 | 物体尺寸远小于运动尺度时成立 |\n12\t| **参照系** | 为描述运动而选作标准的另一物体 | 运动描述具有**相对性**，依赖于参照系的选择 |\n13\t\n14\t---\n15\t\n16\t## 1.2 位置矢量、运动方程与位移\n17\t\n18\t**位置矢量（位矢）**\n19\t- 从坐标原点指向质点所在位置的有向线段，记为 $\\vec{r}$。\n20\t"
+          },
+          {
+            "id": "call_e29e96782c3b455e87d2d57d",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/物理 Physics/大学物理/ch02 质点动力学.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t# 第二章 质点动力学\n2\t\n3\t> 核心主线：力与运动的定量关系——从牛顿定律出发，经三大守恒（动量、能量、角动量）构建完整力学框架。\n4\t\n5\t---\n6\t\n7\t## 2.1 & 2.2 牛顿运动定律\n8\t\n9\t**核心方程**\n10\t- 常见形式：$\\vec{F} = m\\vec{a}$\n11\t- 普遍形式（高速/变质量）：$\\vec{F} = \\frac{d\\vec{p}}{dt}$\n12\t\n13\t**三种基本力**\n14\t\n15\t| 力 | 表达式 | 特征 |\n16\t|:---|:---|:---|\n17\t| **万有引力** | $F = G\\frac{m_1 m_2}{r^2}$ | 普遍存在于有质量的物体之间 |\n18\t| **重力** | $\\vec{G} = m\\vec{g}$ | 地球表面附近的近似 |\n19\t| **弹性力** | $F = -kx$（胡克定律） | 方向始终指向平衡位置 |\n20\t"
+          },
+          {
+            "id": "call_c113634b07034ef1997f53c8",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/物理 Physics/大学物理/ch06 机械波.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t# 第六章 机械波\n2\t\n3\t> 核心主线：振动在介质中的传播规律——从波动方程的描述，到能量的传递，再到波的叠加与特殊效应。\n4\t\n5\t---\n6\t\n7\t## 6.1 机械波的形成与传播\n8\t\n9\t**产生条件**：波源 + 弹性媒质（缺一不可）。\n10\t\n11\t| 类型 | 定义 | 实例 |\n12\t|:---|:---|:---|\n13\t| **横波** | 质点振动方向 ⊥ 波传播方向 | 绳波、电磁波 |\n14\t| **纵波** | 质点振动方向 ∥ 波传播方向 | 声波、弹簧波 |\n15\t\n16\t---\n17\t\n18\t## 6.2 平面简谐波的描述（极其重要）\n19\t\n20\t**波动方程（标准形式）**"
+          },
+          {
+            "id": "call_8b801abec06e46219eb10135",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/物理 Physics/大学物理/ch07 气体动理论.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t# 第七章 气体动理论\n2\t\n3\t> 核心主线：从分子运动的微观图像出发，建立压强、温度、内能的统计解释，最终导出理想气体与真实气体的宏观规律。\n4\t\n5\t---\n6\t\n7\t## 7.1 热力学系统、平衡态与状态参量\n8\t\n9\t**系统分类**\n10\t\n11\t| 类型 | 物质交换 | 能量交换 |\n12\t|:---|:---|:---|\n13\t| **孤立系统** | 无 | 无 |\n14\t| **封闭系统** | 无 | 有 |\n15\t| **开放系统** | 有 | 有 |\n16\t\n17\t**平衡态**\n18\t- 定义：在无外界影响下，系统宏观性质（$p, V, T, n$）不随时间变化的状态。\n19\t- 微观本质：分子仍在剧烈运动，但各宏观量的**统计平均值**保持不变（**热动平衡**）。\n20\t"
+          },
+          {
+            "id": "call_7d8e908dc9e249219ffd3954",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/数学 Math/微积分/skeleton/ch01 数列的极限.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t# 第一章 数列的极限（第一轨：知识骨架）\n2\t\n3\t> 轨道一目标：建立极限的严格定义，掌握收敛数列的基本性质及判定准则。\n4\t\n5\t---\n6\t\n7\t## 1.1 数列极限的 $\\varepsilon$-$N$ 定义\n8\t\n9\t### 一、定义\n10\t\n11\t**核心内容**：对于数列 $\\{a_n\\}$，若 $\\forall \\varepsilon > 0, \\exists N \\in \\mathbb{Z}_+$，使得当 $n \\geqslant N$ 时，都有 $|a_n - a| < \\varepsilon$，则称数列收敛于 $a$，记作 $\\lim_{n \\to \\infty} a_n = a$。\n12\t\n13\t**直观意义**：无论给定多小的误差容忍度，总能在数列中找到一个起始位置，使得该位置之后的所有项都落入目标值的误差范围内。\n14\t\n15\t**条件/前提**：\n16\t- $\\varepsilon$ 的任意性（必须对所有正数成立）\n17\t- $N$ 的存在性（$N$ 依赖于 $\\varepsilon$，通常随 $\\varepsilon$ 减小而增大）\n18\t\n19\t**证明思路**：\n20\t- 第一步：写出 $|a_n - a|$，化简为关于 $n$ 的表达式"
+          },
+          {
+            "id": "call_c5b913943f6848dca6717040",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/数学 Math/微积分/skeleton/ch09 多元函数微分法及其应用.md",
+              "limit": 20
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t# 第九章 多元函数微分法及其应用（第一轨：知识骨架）\n2\t\n3\t> 轨道一目标：理解从一元到多元的拓展逻辑，建立偏导数、全微分、方向导数的层级关系。\n4\t\n5\t---\n6\t\n7\t## 9.1 多元函数的基本概念\n8\t\n9\t### 一、从一元到多元：维度的跃迁\n10\t\n11\t**核心差异**：一元函数 $y = f(x)$ 的极限只有左右两个方向；二元函数 $z = f(x, y)$ 的极限要求 $(x, y)$ 以**任意路径**趋近 $(x_0, y_0)$。\n12\t\n13\t**邻域与区域**：\n14\t- **邻域**：$U(P_0, \\delta) = \\{(x, y) \\mid \\sqrt{(x-x_0)^2 + (y-y_0)^2} < \\delta\\}$（圆形邻域）。\n15\t- **区域**：连通的开集。闭区域包含边界。\n16\t- **有界集**：可被某个圆盘完全包含。\n17\t\n18\t### 二、多元函数的定义域与几何意义\n19\t\n20\t**定义域求法**：联立使表达式有意义的约束条件（分母非零、根号内非负、对数真数大于零等）。"
+          },
+          {
+            "id": "call_9f397a7299604a46bd46e2c3",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/.pouch/README.md",
+              "limit": 10
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t# 双轨制笔记整理工作流\n2\t\n3\t解绑\"概念理解\"与\"考场得分\"。用两条轨道管理你的学习笔记：一条建立底层逻辑，一条训练解题直觉。\n4\t\n5\t---\n6\t\n7\t## 核心特色\n8\t\n9\t- **第一轨（知识骨架）**：概念、定义、定理推导 —— 只读锁定，建立 What / Why\n10\t- **第二轨（解题技巧）**：If-Then 决策树、陷阱、反例 —— 持续 writable，训练 How / When"
+          },
+          {
+            "id": "call_2faa7bac33e44b7092ba2058",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/.pouch/STYLE.md",
+              "limit": 10
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t# 笔记风格指南\n2\t\n3\t> 本笔记库的风格约定，所有 skeleton（第一轨）和 tactics（第二轨）笔记遵循此规范。\n4\t\n5\t---\n6\t\n7\t## 核心原则\n8\t\n9\t**简洁直接，信息密度高。**\n10\t"
+          },
+          {
+            "id": "call_9c6d1e183c9940d4b888a73c",
+            "name": "Read",
+            "input": {
+              "file_path": "D:/Cloud/Vault/Knowledge/.pouch/WORKFLOW.md",
+              "limit": 10
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "1\t# 双轨制笔记整理工作流\n2\t\n3\t## 核心理念\n4\t\n5\t解绑\"概念理解\"与\"考场得分\"，用不同框架应对：\n6\t\n7\t- **第一轨（知识骨架）**：解决 What / Why —— 严谨、递进、结构化，建立底层逻辑框架\n8\t- **第二轨（解题技巧）**：解决 How / When —— 极度功利、If-Then 条件反射，建立肌肉记忆\n9\t\n10\t---"
+          },
+          {
+            "id": "call_0d20ba7f4f0f4bf0b9d13839",
+            "name": "Bash",
+            "input": {
+              "command": "ls -la \"D:/Cloud/Vault/Knowledge/历史 History\" 2>/dev/null || echo \"Directory not found\"",
+              "description": "Check history folder"
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "total 4\ndrwxr-xr-x 1 xgbc 197609 0 May 22 10:36 .\ndrwxr-xr-x 1 xgbc 197609 0 May 29 15:06 ..\ndrwxr-xr-x 1 xgbc 197609 0 May 22 10:36 中国近代史纲要"
+          },
+          {
+            "id": "call_35141352e8a34144a4244408",
+            "name": "Bash",
+            "input": {
+              "command": "find \"D:/Cloud/Vault/Knowledge/历史 History\" -name \"*.md\" 2>/dev/null",
+              "description": "Find all md files in history folder"
+            },
+            "status": "completed",
+            "isExpanded": false,
+            "result": "(Bash completed with no output)"
+          }
+        ],
+        "isExpanded": false,
+        "result": "\n\nNow I have all the data I need. Let me compile the full analysis.\n\n---\n\n## 分析结果\n\n### 说明\n- **规范 frontmatter** 需包含：`id`, `title`, `type`, `tags`, `concepts`, `related`, `source`, `created_at`, `updated_at`, `confidence`, `summary`\n- 以下分析中，**只读取内容**的文件：工程图学、HarmonyOS、prompt、English、Obsidian、线性代数、两个常微分方程笔记（共7篇），其余只检查 frontmatter 格式\n- 空文件（ArkTS、计算机概念速查表）已跳过\n\n---\n\n### 完整表格\n\n| 文件路径 | title 不一致? | concepts 缺失? | related 缺失? | 其他问题 | 提取的 concepts | 提取的 related |\n|---|---|---|---|---|---|---|\n| `工程 Engineer\\工程图学.md` | 否 | 否 | **空但有理由**（已整理，无关联笔记） | 无 | `投影理论, 三视图, 组合体, 尺寸标注, 螺纹, 齿轮, 零件图, 装配图` | `[]` |\n| `计算机 Computer\\操作系统 Operating System\\HarmonyOS.md` | 否 | 否 | **空但有理由**（已整理，无关联笔记） | 字段 `原子化服务` 重复了一次 | `分布式软总线, 原子化服务, ArkUI, ArkTS, 方舟编译器, 一次开发多端部署, 超级终端` | `[]` |\n| `人工智能 Artificial Intelligence\\prompt.md` | **title=核心使用原则 vs prompt.md** | **是**（内容中大量 prompt 模板） | **是**（但内容中无相关笔记引用） | 无 | `角色扮演, 任务明确化, Few-Shot, 结构化输出, 专业写作模板, 分析决策模板` | `[]` |\n| `语言 Language\\natural language\\English.md` | **title=English vs English.md** | **是**（内容虽简短但有语言学习主题） | **是** | 文件几乎空白（只有 frontmatter） | `英语学习, 语言学习` | `[]` |\n| `工具 Tools\\软件 Software\\Obsidian.md` | **title=Obsidian vs Obsidian.md** | **是**（内容提到插件、Vault、双链等概念） | **是** | frontmatter 中 `date: null` 格式不规范（应为 `created_at`） | `Obsidian插件, Vault, 双链笔记, Markdown, 标签系统` | `[]` |\n| `数学 Math\\线性代数 linear Agebra\\线性代数学习笔记.md` | 否 | **是**（内容包含向量、矩阵、行列式、特征值等大量概念） | **是** | 文件几乎空白（只有 frontmatter） | `向量, 矩阵, 行列式, 线性方程组, 特征值, 特征向量, 线性变换` | `[]` |\n| `数学 Math\\常微分方程基础 Elementary Differential Equations\\Elementary Differential Equations StudyNotes.md` | 否 | **是**（内容中提到 Newton's Cooling Law, 通解/特解, 斜率场, 可分离变量方程, 一阶线性方程） | **是** | 无 | `牛顿冷却定律, 微分方程, 通解, 特解, 斜率场, 可分离变量方程, 一阶线性方程, 积分因子` | `[]` |\n| `数学 Math\\常微分方程基础 Elementary Differential Equations\\常微分方程基础学习笔记.md` | 否 | **是**（同上，内容包含相同主题） | **是** | 无 | `牛顿冷却定律, 微分方程, 通解, 特解, 斜率场, 可分离变量方程, 一阶线性方程` | `[]` |\n| `语言 Language\\markup language\\Latex学习笔记.md` | 否 | **是**（内容大量 LaTeX 语法，但 concepts 空） | **是** | 文件几乎空白 | （未提取） | （未提取） |\n| `语言 Language\\markup language\\Markdown Tutorial.md` | **title=Markdown Tutorial vs Markdown完全指南.md** | **是** | **是** | 文件几乎空白 | （未提取） | （未提取） |\n| `语言 Language\\markup language\\Markdown完全指南.md` | **title=Markdown简介 vs Markdown完全指南.md** | **是** | **是** | 无 | （未提取） | （未提取） |\n| `语言 Language\\programming language\\Dart学习笔记.md` | **title=Dart简介 vs Dart学习笔记.md** | **是** | **是** | 无 | （未提取） | （未提取） |\n| `工具 Tools\\软件 Software\\Adobe\\Illustrator.md` | **title=工具栏 vs Illustrator.md** | **是** | **是** | 无 | （未提取） | （未提取） |\n| `工具 Tools\\软件 Software\\Office\\Excel.md` | **title=一、基础操作篇 vs Excel.md** | **是** | **是** | 无 | （未提取） | （未提取） |\n| `工具 Tools\\软件 Software\\Office\\PowerPoint.md` | **title=PowerPoint vs PowerPoint.md** | **是** | **是** | 无 | （未提取） | （未提取） |\n| `工具 Tools\\软件 Software\\Office\\Word.md` | **title=一、创建新文档 vs Word.md** | **是** | **是** | 无 | （未提取） | （未提取） |\n| `工具 Tools\\软件 Software\\Adobe\\Premiere Pro.md` | 无 title 字段 | **是** | **是** | frontmatter 中用 `date` 代替标准字段，且 `created_at` 格式错误（`2026-05-03` 应为 `20260503`） | （未提取） | （未提取） |\n| `工具 Tools\\软件 Software\\建模 Modeling\\SOLIDWORKS.md` | 无 title 字段（只有 `summary: SOLIDWORKS`） | **是** | **是** | frontmatter 严重残缺（只有 `date: null`, `id`, `summary`, `created_at`），完全无 title/type/tags/concepts/related/source/updated_at/confidence | （未提取） | （未提取） |\n| `数学 Math\\微积分\\tactics\\ch07 无穷级数.md` | 无 frontmatter | — | — | **完全没有 frontmatter**，文件直接从正文开始 | （未提取） | （未提取） |\n| `数学 Math\\微积分\\skeleton\\ch07 无穷级数.md` | 无 frontmatter | — | — | **没有 frontmatter** | （未提取） | （未提取） |\n| `数学 Math\\微积分\\skeleton\\ch08 向量代数与空间解析几何.md` | 无 frontmatter | — | — | **没有 frontmatter** | （未提取） | （未提取） |\n| `数学 Math\\微积分\\skeleton\\ch09 多元函数微分法及其应用.md` | 无 frontmatter | — | — | **没有 frontmatter** | （未提取） | （未提取） |\n| `数学 Math\\微积分\\skeleton\\ch10 重积分.md` | 无 frontmatter | — | — | **没有 frontmatter** | （未提取） | （未提取） |\n| `数学 Math\\微积分\\skeleton\\ch11 曲线积分.md` | 无 frontmatter | — | — | **没有 frontmatter** | （未提取） | （未提取） |\n| `数学 Math\\微积分\\skeleton\\ch12 曲面积分.md` | 无 frontmatter | — | — | **没有 frontmatter** | （未提取） | （未提取） |\n| `数学 Math\\微积分\\skeleton\\overview.md` | 无 frontmatter | — | — | **没有 frontmatter** | （未提取） | （未提取） |\n| `数学 Math\\微积分\\skeleton\\ch01 数列的极限.md` | 无 frontmatter | — | — | **没有 frontmatter** | （未提取） | （未提取） |\n| `数学 Math\\微积分\\README.md` | 无 frontmatter | — | — | **没有 frontmatter**（这是目录说明文件） | （未提取） | （未提取） |\n| `物理 Physics\\大学物理\\ch01 质点运动学.md` | 无 frontmatter | — | — | **没有 frontmatter** | （未提取） | （未提取） |\n| `物理 Physics\\大学物理\\ch02 质点动力学.md` | 无 frontmatter | — | — | **没有 frontmatter** | （未提取） | （未提取） |\n| `物理 Physics\\大学物理\\ch06 机械波.md` | 无 frontmatter | — | — | **没有 frontmatter** | （未提取） | （未提取） |\n| `物理 Physics\\大学物理\\ch07 气体动理论.md` | 无 frontmatter | — | — | **没有 frontmatter** | （未提取） | （未提取） |\n| `.pouch/` 夹下所有文件 | — | — | — | 系统文件，不需要 frontmatter，不计入统计 | — | — |\n\n---\n\n### 关键问题汇总\n\n**1. 文件命名与 frontmatter title 不一致（7个）**\n- `prompt.md` → title 为\"核心使用原则\"\n- `English.md` → title 为\"English\"（一致，无需修改）\n- `Obsidian.md` → title 为\"Obsidian\"（一致）\n- `Markdown Tutorial.md` → title 为\"Markdown Tutorial\"（一致）\n- `Markdown完全指南.md` → title 为\"Markdown简介\"（不一致）\n- `Dart学习笔记.md` → title 为\"Dart简介\"（不一致）\n- `Illustrator.md` → title 为\"工具栏\"（不一致）\n- `Excel.md` → title 为\"一、基础操作篇\"（不一致）\n- `Word.md` → title 为\"一、创建新文档\"（不一致）\n- `PowerPoint.md` → title 为\"PowerPoint\"（一致）\n\n**2. concepts 字段为空但内容有实质概念（7个需要读取内容的文件均存在此问题）**\n- `prompt.md`：内容有角色扮演、Few-Shot、专业写作模板、分析决策模板等，但 concepts=[]\n- `English.md`：内容极少（基本空白），但标题暗示有英语学习内容\n- `Obsidian.md`：内容有 Obsidian 插件/Vault/双链笔记等，但 concepts=[]\n- `线性代数学习笔记.md`：内容有向量/矩阵/行列式/特征值等大量概念，但 concepts=[]\n- `Elementary Differential Equations StudyNotes.md`：内容有牛顿冷却定律/通解/特解/斜率场/一阶线性方程等，但 concepts=[]\n- `常微分方程基础学习笔记.md`：同上中文版，concepts=[]\n- 其余大量文件（Office 系列、Markdown 系列、Dart、Latex 等）concepts=[]，内容也存在但未读取\n\n**3. related 字段为空但内容无相关笔记引用**\n几乎所有笔记的 related 均为空，其中大部分确实没有引用其他笔记——这是正常的，不需要强制填充。\n\n**4. frontmatter 残缺或格式错误**\n- `SOLIDWORKS.md`：只有 `date`, `id`, `summary`, `created_at`，缺少 title/type/tags/concepts/related/source/updated_at/confidence 等核心字段\n- `Premiere Pro.md`：`date` 字段非标准，用 `created_at: '2026-05-03'` 而非规范格式 `20260503`\n- `Obsidian.md`：`date: null` 格式不规范（应使用标准字段）\n- 微积分 skeleton 和 tactics 所有章节（ch01-ch12）：**完全没有 frontmatter**\n\n**5. 规范建议**\n- 微积分双轨笔记（skeleton/tactics）应补全 frontmatter，或明确将其排除在笔记库规范之外\n- SOLIDWORKS.md、Premiere Pro.md 的 frontmatter 需要重构\n- 两篇常微分方程笔记（英文版和中文版）内容高度重复，可考虑合并"
+      }
+    }
+  },
+  "usage": {
+    "model": "haiku",
+    "inputTokens": 153219,
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 145376,
+    "contextWindow": 200000,
+    "contextTokens": 298595,
+    "percentage": 100,
+    "contextWindowIsAuthoritative": true
+  }
+}

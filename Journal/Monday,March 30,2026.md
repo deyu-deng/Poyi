@@ -1,0 +1,8 @@
+  Today is weekday so I have many class to take. I got up at 7:30 without     
+eating breakfast and pivoted to overextend Claude on refining my personal website.(I don't have enough money to pay for Pro of Claude, so I purchase membership of Gemini).I think vibe coding has lowered the threshold of coding ,even though full-stack development .I was the  crazy exponent of development of AI .They exponentially improve the ability of generate and unleash human's imagination.AI is never adversary, the real adversaries are fear of new things and  lack of study ability.
+That's all for today, I need enough sleep to make my concentration impervious tomorrow.
+
+---
+Today is ~~weekday~~a weekday, so I have many ~~class~~classes to ~~take~~attend. I got up at 7:30 ~~without eating~~skipping breakfast and ~~pivoted to overextend Claude on refining~~dove straight into using Claude to refine my personal website. (I ~~don't have enough money to pay~~cannot afford ~~for Pro of Claude~~a Claude Pro subscription, so I ~~purchase~~purchased a membership ~~of~~for Gemini).
+I think "vibe coding" has lowered the ~~threshold of~~barrier to coding, ~~even though~~even for full-stack development. I ~~was the crazy exponent of development of AI~~am a passionate advocate for AI development. ~~They~~These tools exponentially improve ~~the ability of generate~~generative capabilities and unleash ~~human's~~human imagination. AI is never ~~adversary~~an adversary; the real adversaries are ~~fear of new things~~the fear of novelty and a lack of ~~study ability~~learning agility.
+That's all for today; I need enough sleep to ~~make my concentration impervious~~ensure my focus remains sharp tomorrow.

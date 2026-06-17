@@ -1,0 +1,24 @@
+{
+  "id": "conv-1780455899119-uqm77mb26",
+  "providerId": "claude",
+  "title": "Learn chapter 7",
+  "titleGenerationStatus": "success",
+  "createdAt": 1780455899120,
+  "updatedAt": 1780471557272,
+  "lastResponseAt": 1780471557272,
+  "sessionId": "a9432560-13bc-4b6a-98c8-873f7f9cb24d",
+  "providerState": {
+    "providerSessionId": "a9432560-13bc-4b6a-98c8-873f7f9cb24d"
+  },
+  "currentNote": "Knowledge/物理 Physics/大学物理/ch07 气体动理论.md",
+  "usage": {
+    "model": "haiku",
+    "inputTokens": 18567,
+    "cacheCreationInputTokens": 0,
+    "cacheReadInputTokens": 32736,
+    "contextWindow": 200000,
+    "contextTokens": 51303,
+    "percentage": 26,
+    "contextWindowIsAuthoritative": true
+  }
+}
