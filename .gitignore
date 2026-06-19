@@ -41,3 +41,6 @@ Thumbs.db
 # ============================================
 # DaVinci Resolve 自动建的空目录软链接
 "Blackmagic Design"
+
+# Claudian 插件会话记录（每次对话生成一个 JSON，会堆积）
+.claudian/sessions/
