@@ -8,6 +8,12 @@
 # 插件数据
 .plugins/
 
+# Claude Code 本地配置（不同机器不同）
+.claude/
+
+# Agent 临时写入区（v2 重构）
+_Inbox/
+
 # 临时文件
 *.tmp
 *.log
