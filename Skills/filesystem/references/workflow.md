@@ -1,6 +1,5 @@
 # Filesystem Skill — 文件操作工作流
 
-> **合并自 cleaning-checklist.md + scan-then-ask-workflow.md（2026-06-15）**
 > **本文是 filesystem §0 陷阱 0.7 的详细操作手册。**
 > **任何文件操作任务（删除/重命名/移动/新建）都必须按这个流程走。**
 

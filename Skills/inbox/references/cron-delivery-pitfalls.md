@@ -2,7 +2,6 @@
 
 > **本文件聚焦 cron 模式下「简报怎么送到用户手里」+ 「次级工具调用为什么失败」**。
 > wechat-cli 自身的字段解析坑已沉淀在 `wechat-cli-pitfalls.md`；scout 子模块专属坑在 `scout-pitfalls.md`；**MSYS 路径陷阱（跨 skill 通用）见 §F**。
-> 本文件只覆盖 cron job 这一执行环境下特有的两类问题，避免重复。
 
 ---
 

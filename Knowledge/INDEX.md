@@ -1,7 +1,6 @@
 # Aether · Knowledge Index
 
 > 个人知识金库 · 学科地图
-> 最后更新：2026-06-19（v2 重构）
 
 ---
 
@@ -55,7 +54,3 @@ AI 与机器学习笔记、提示工程、代码骨架
 | `Templates/` | Obsidian 模板目录 |
 
 > 📖 完整 vault 结构 + Agent 写入规范见 `Context/RULES.md`
-
----
-
-*本索引由 v2 重构生成。学科子目录采用 PascalCase 命名（去掉"数学 Math"格式前缀）。*

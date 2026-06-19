@@ -33,7 +33,3 @@
 | **Resources** | 借来的外部资料 | 短期参考，可丢弃 |
 
 > Resources 是借来的，Knowledge 是我的。如果一份 Resources 笔记被你反复修改 → 提炼到 Knowledge。
-
----
-
-_最后更新：2026-06-19（v2 重构）_

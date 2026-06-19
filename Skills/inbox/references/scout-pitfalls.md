@@ -1,6 +1,5 @@
 # Scout 实战踩坑（2026-06-15 起 · 2026-06-16 扩展）
 
-> 本文件是 inbox skill 的 `modules/scout.md` 在 cron 实战中沉淀的子模块专属经验。
 > SKILL.md 路由表指向 `modules/scout.md`；本文件存在 `references/` 下，由 skill_manage 可写。
 > scout.md 引用本文的方式：按需在执行 scout 前 `skill_view inbox references/scout-pitfalls.md` 加载。
 
