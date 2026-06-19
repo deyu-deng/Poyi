@@ -1,7 +1,7 @@
 # Aether Vault · Meta 配置
 
 > 本文件汇总：用户偏好 + 记忆 + 命名规则 + 多平台配置。
-> 偏好的高频信息会同步到 SOUL.md；本文件保留**操作规范**层面。
+> 高频信息会同步到 Persona.md；本文件保留**操作规范**层面。
 
 ---
 
@@ -96,13 +96,14 @@ _Inbox/             # Agent 临时区，不入库
 | GitHub | `Deng-Deyu` |
 | 时区 | 中国（UTC+8） |
 
-更详细的画像见 `Context/SOUL.md`。
+更详细的画像见 `Context/Persona.md`。
 
 ---
 
 ## 六、扩展阅读
 
-- `Context/SOUL.md` — Agent 人格 + 用户画像
+- `Context/SOUL.md` — Agent 人格
+- `Context/Persona.md` — 用户画像
 - `Context/RULES.md` — Agent 写入决策树
 - `Knowledge/.pouch/STYLE.md` — 笔记风格完整规范（如存在）
 
