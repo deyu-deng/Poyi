@@ -44,3 +44,6 @@ Thumbs.db
 
 # Claudian 插件会话记录（每次对话生成一个 JSON，会堆积）
 .claudian/sessions/
+
+# Beacon SDK 本地数据缓存（macOS 某个应用状态数据库）
+.beacon/
