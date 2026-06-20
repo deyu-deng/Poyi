@@ -9,7 +9,8 @@
 
 ```
 Q1: 这是要按时间记录的事件吗？
-  ✅ 是 → Journal/<YYYY-MM-DD>.md（不存在则新建，append 流水）
+  ✅ 是 → Journal/<YYYY-MM-DD-Weekday>.md（不存在则新建，append 流水）
+        例：2026-04-10-Friday.md
   ❌ 否 → Q2
 
 Q2: 这是某个具体项目的进展/产出吗？
@@ -93,7 +94,7 @@ summary: 一句话说明笔记核心
 | 顶层 | 内容 | 写入方式 |
 |------|------|---------|
 | `_Inbox/` | Agent 临时区（gitignored） | append |
-| `Journal/` | 日记，按日期命名 | append |
+| `Journal/` | 日记（`<YYYY-MM-DD-Weekday>.md`） | append |
 | `Knowledge/` | 主题知识（学科分类） | **合并** |
 | `Projects/` | 当前项目 | append（每项目一个 notes.md） |
 | `Areas/` | 长期持续责任 | **合并** |
