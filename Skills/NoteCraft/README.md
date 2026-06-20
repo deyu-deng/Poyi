@@ -38,7 +38,7 @@
 ## 文件结构
 
 ```
-.pouch/
+NoteCraft/
 ├── README.md          # 本文件：项目介绍与快速入门
 ├── WORKFLOW.md        # 完整工作流：双轨制策略、格式规范、风险控制
 ├── prompts/           # NotebookLM 提示词模板
@@ -49,7 +49,7 @@
         └── SKILL.md      # /note-merge skill 的完整定义
 ```
 
-你的工作笔记保持原有结构不变，`.pouch` 只存放工作流配置。
+你的工作笔记保持原有结构不变，NoteCraft 只存放工作流配置。
 
 学科笔记示例：
 

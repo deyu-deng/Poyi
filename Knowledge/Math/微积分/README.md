@@ -55,4 +55,4 @@ summary: ''
 
 ## 策略
 
-- 双轨制策略见根目录 `.pouch/WORKFLOW.md`
+- 双轨制策略见 `Skills/NoteCraft/WORKFLOW.md`
