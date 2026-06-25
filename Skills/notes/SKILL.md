@@ -25,7 +25,7 @@ metadata:
 
 ### 阶段三：风格审查
 
-读取 `D:\Cloud\Vault\Knowledge\.pouch\STYLE.md` 和 `WORKFLOW.md` 获取当前风格规范。对每个文件检查：
+读取 `Skills/NoteCraft/STYLE.md` 和 `WORKFLOW.md` 获取当前风格规范。对每个文件检查：
 
 | 检查项 | 合规标准 |
 |:---|:---|

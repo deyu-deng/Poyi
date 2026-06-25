@@ -8,7 +8,6 @@ total_skills: 8
 # Vault/Skills/ 总索引
 
 > **8 个 skill，命名简洁（≤1 词），全部走 kebab-case。**
-> **最后更新：2026-06-13（v2.0.0 大重构）。**
 
 ---
 

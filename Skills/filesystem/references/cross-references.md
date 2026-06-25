@@ -1,6 +1,5 @@
 # Filesystem skill 交叉引用清单
 
-> 本文件记录 filesystem skill 与其他 skill 之间的交叉引用关系。
 > 任何更新 filesystem skill 时，先检查此清单避免遗漏。
 
 ---
