@@ -55,6 +55,67 @@ assert last_ts[:10] >= session_last_ts[:10], f"可能被截断！group={chat} hi
 
 **能用 search 的极少数情况**：明确知道要找的关键词在旧分片里（比如历史档案复盘）。
 
+## 12. wechat-cli 在 2026-06-18 之后的真实安装位置 + venv 依赖（digest 翻车 · 2026-06-18）
+
+旧文档（`modules/digest.md` 之前版本）写：
+```
+wechat-cli 路径：D:\Software\Marvis\MarvisAgent\1.0.1100.193\runtime\python311\Scripts\wechat-cli.exe
+```
+
+**实际情况**（2026-06-18 实测）：
+- `Scripts\wechat-cli.exe` **不存在**——wechat-cli 不是装成可执行文件，而是装成 Python module
+- 实际源码在：`C:\Users\xgbc\AppData\Local\Temp\wechat-cli-extract\wechat-cli-main\`（从 pip cache wheel 解压出来的副本）
+- 运行时 Python 已升级到 `1.0.1100.219`，旧路径 `1.0.1100.193` **整个目录都不存在**
+- 该 venv 里**没有**装 wechat_cli 模块的依赖，依次报：
+  1. `ModuleNotFoundError: No module named 'click'` → `pip install click`
+  2. `ModuleNotFoundError: No module named 'Crypto'` → `pip install pycryptodome`
+  3. `ModuleNotFoundError: No module named 'zstandard'` → `pip install zstandard`
+
+**调用模板**（2026-06-18 digest 实测验证可用）：
+
+```bash
+PYBIN="D:/Software/Marvis/MarvisAgent/1.0.1100.219/runtime/python311/python.exe"
+SRC="C:/Users/xgbc/AppData/Local/Temp/wechat-cli-extract/wechat-cli-main"
+# PYTHONPATH 必须是 SRC（不是 SITE）—— 见 §1 的正确姿势，2026-06-18 验证
+PYTHONPATH="$SRC" "$PYBIN" -m wechat_cli sessions --limit 30
+PYTHONPATH="$SRC" "$PYBIN" -m wechat_cli history "群名" --start-time "2026-06-15" --limit 300
+```
+
+**注意 SRC 路径里有空格**（`AppData\Local\Temp` → `AppData\Local\Temp` 没空格，但 `wechat-cli-extract` 也无空格——可以直接引用）。如果以后源码迁到带空格的路径，shell 调用必须 `"$SRC"` 双引号包住。
+
+**首次跑前的预检命令**（加在 cron 脚本开头）：
+
+```bash
+PYBIN="D:/Software/Marvis/MarvisAgent/1.0.1100.219/runtime/python311/python.exe"
+# 检查 1：PYBIN 是否存在
+[ -x "$PYBIN" ] || { echo "PYBIN missing: $PYBIN"; exit 1; }
+# 检查 2：wechat_cli 源码是否还在 temp（用户清 temp 就没了）
+[ -d "C:/Users/xgbc/AppData/Local/Temp/wechat-cli-extract/wechat-cli-main" ] || {
+  echo "wechat-cli source missing in temp; need to re-extract from pip cache:"
+  echo "  ls /c/Users/xgbc/AppData/Local/pip/cache/wheels/  # 找 wechat_cli-*.whl"
+  echo "  # 解压到 wechat-cli-extract/wechat-cli-main/"
+  exit 1
+}
+# 检查 3：依赖是否齐全
+PYTHONPATH="C:/Users/xgbc/AppData/Local/Temp/wechat-cli-extract/wechat-cli-main" "$PYBIN" -c "import click, Crypto.Cipher, zstandard" 2>/dev/null || {
+  echo "Missing deps. Run: $PYBIN -m pip install click pycryptodome zstandard"
+  exit 1
+}
+```
+
+**为什么源码在 temp 而不是 site-packages**：用户从未 `pip install wechat_cli`，源码是某次安装失败时解压到 temp 留的副本。如果用户清理 `%TEMP%` 或重启时 temp 被清，**wechat-cli 就消失了**——必须从 pip cache 重提取 wheel 或重装。如果发现脚本能跑但 PATH 找不到源码，**这就是信号**。
+
+**公众号 `--limit 200` 在 7 天窗口不够**（digest 翻车 #4 · 2026-06-18）：
+
+公众号（is_group=false）发文频率比群聊低得多，单次推送就一篇文章。`--limit 200` 在活跃群能拉满 7 天，但在公众号**经常返回 0 条**——例如浙大青志、ZJU能小源等。**digest 扫公众号必须 `--limit 300`**，否则会把有效推送当空群跳过。`scripts/digest_scan.py` 已修。
+
+**公众号 `[链接]` 占位符在 digest 里同样无解**（digest 翻车 #5 · 2026-06-18）：
+
+§9 / §9.5 已说明公众号 `[链接]` 不存 URL，scout 子模块已用 `web_search site:xxx` 绕过。**digest 也会撞同一个坑**——公众号推送常常包含「明天/本周五的活动报名」（如浙大图书馆「我著·我说」分享会、浙江大学学生会暑期社会实践招募）。处理方式：
+1. 简报里**单独列一节「明天可能有的活动（公众号链接本地不可读）」**，写明标题 + 「详见公众号原推文」
+2. 不要**为了 URL 用 `web_search` 反查**——这是 scout 子模块的工作，digest 不重复
+3. 如果某条公众号通知明显是紧急 DDL（@所有人 + 截止日期），**用 web_search 反查拿 URL**——这是 digest 允许的例外（与 §A.3「绝不静默假内容」不冲突，因为有公开网页可查）
+
 ## 4. 群名含 emoji 时 shell 转义炸
 
 含 `1️⃣🟦👑` 等 emoji 的群名在 bash for 循环里作为文件名 / 命令参数会被部分替换，导致命令找不到群。

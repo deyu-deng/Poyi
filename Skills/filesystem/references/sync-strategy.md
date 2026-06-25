@@ -99,3 +99,45 @@ ls "D:/Cloud/Vault/Skills/"
 | 2026-06-13 晚上 | 又用 `skill_manage` 写了 project-scaffolder，同样问题 | 同样删除 |
 
 **结论**：`skill_manage(action='create')` 对**这个用户**是反模式——用户的 skill 库在 `D:\Cloud\Vault\Skills\`，永远用 `write_file` 直接写。
+
+## Agent 不要把两个库当成同一个东西（2026-06-19 新增）
+
+**核心警告**：听到"我们的 skill 库"时，**默认指 `D:\Cloud\Vault\Skills\`（8 个）**，不是 `~/.hermes/skills/`（70+）。
+
+两个库虽然通过 `external_dirs` 联动，但本质上是**两套独立的系统**：
+
+| 维度 | `D:\Cloud\Vault\Skills\`（Vault 私有库） | `~/.hermes/skills/`（Hermes 运行时库） |
+|---|---|---|
+| 规模 | 8 个，由 INDEX.md 严格管控 | 70+，Agent 创建的临时 skill 落点 |
+| 命名 | ≤ 1 词，kebab-case 硬约束 | 任意 |
+| 规范 | 有 `INDEX.md` 维护规则 + 依赖图 | 简单 frontmatter |
+| owner | 用户（私人策划） | Agent + bundled skills + hub-installed |
+| 修改方式 | `write_file` 直接写 | `skill_manage` API |
+| 版本控制 | git 仓库（`D:\Cloud\Vault` 是 git repo） | 通常不入库 |
+
+**当用户说以下话时，默认指向 Vault**：
+
+- "我们的 skill 库" / "skill 库" / "我的 skill" / "vault skill"
+- "在 skill 里加 X" / "建一个新 skill"
+- "更新 INDEX.md"
+- 引用具体 skill 名（filesystem / inbox / papers / notes / exam / zju / newproject / profile）
+
+**当用户说以下话时，默认指向 Hermes 运行时**：
+
+- "agent 能用什么 skill" / "加载 skill"（指 agent 启动时扫描的范围）
+- "临时测试一个 skill" / "调试 skill"
+- "hub 装的 skill" / "bundled skill"
+- "uninstall skill"
+
+**特别注意**：执行外部 skill 仓库（如 vibe-motion/skills）的入库任务时：
+
+1. **不要用 `skill_manage(create)` 批量入库**——会落到 Hermes 库
+2. **明确分类后写入对应位置**：
+   - 工具型（可执行）→ 写入 Vault `Skills/<name>/SKILL.md`（用户决策）
+   - 学习型（代码研究）→ 写入 Vault `Skills/<topic>/arsenal/` 子目录（用户决策）
+   - 临时测试 → `skill_manage(create)` 写到 Hermes（完成后迁移或删除）
+
+**反模式**：
+
+- ❌ "我要把 vibe-motion 的 12 个 skill 加到我们的 skill 库" → 全部塞 `~/.hermes/skills/`（混淆两个库）
+- ✅ "用户决定哪些进 Vault，哪些进 Hermes"（中间必须 `clarify` 问）

@@ -1,5 +1,5 @@
 ---
-INDEX_version: 2.0.0
+INDEX_version: 2.1.0
 last_updated: 2026-06-13
 owner: Deng-Deyu
 total_skills: 8
@@ -32,15 +32,24 @@ total_skills: 8
 ```yaml
 skills:
   - name: filesystem
-    old_names: [filesystem, filesystem]
-    type: spec
-    triggers: [放哪里, 命名, 目录结构, 找位置, 在哪]
-    depends_on: []
-    location: Vault/Skills/filesystem/SKILL.md
-    data_file: Vault/Context/computer-map.json
-    scripts: [Vault/Skills/filesystem/scripts/generate-map.py]
-    created: 2026-06-13
-    status: active
+      old_names: [cloud-file-orchestrator, host-context]
+      type: spec
+      triggers: [放哪里, 命名, 目录结构, 找位置, 在哪, C盘, 清理]
+      depends_on: []
+      location: Vault/Skills/filesystem/SKILL.md
+      data_file: Vault/Context/computer-map.json
+      scripts: [Vault/Skills/filesystem/scripts/generate-map.py]
+      references:
+        - workflow.md                # 5 步工作流（合并 cleaning-checklist + scan-then-ask）
+        - naming-workflow.md         # skill 命名流程
+        - sync-strategy.md           # D:/Cloud vs ~/.hermes 同步
+        - cleanup-recipes.md         # 14 个清理 recipe
+        - scan-rules.md              # Python iterdir + bash 子 shell 陷阱
+        - c-drive-audit.md           # C 盘特化（假病毒识别 + Desktop 隐藏空间）
+        - misc-conventions.md        # 命名/位置/Sandbox 杂项
+        - cross-references.md        # skill 间引用图
+      created: 2026-06-13
+      status: active
 
   - name: newproject
     old_names: [newproject]
@@ -175,6 +184,13 @@ zju（独立工具）
 ---
 
 ## 更新日志
+
+### 2026-06-13 (v2.1.0) — filesystem references 完善
+
+- filesystem YAML 条目新增 `references:` 字段，列出全部 8 个 references
+- 修正 `old_names:` 从占位符 → `[cloud-file-orchestrator, host-context]` 真实历史
+- 触发关键词扩充：补 C盘/清理
+- INDEX_version: 2.0.0 → 2.1.0
 
 ### 2026-06-13 (v2.0.0) — 大重构
 
