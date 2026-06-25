@@ -1,18 +1,20 @@
 # ============================================
-# 跨平台通用规则
+# Mind GitIgnore（覆盖 Loom + Vault）
 # ============================================
 
 # Obsidian 本地设置（不同设备不同）
+Loom/.obsidian/
 .obsidian/
 
-# 插件数据
-.plugins/
+# Claude Code 会话记录
+Loom/.claude/sessions/
+Loom/.claudian/sessions/
 
-# Claude Code 本地配置（不同机器不同）
-.claude/
+# Beacon SDK
+Loom/.beacon/
 
-# Agent 临时写入区（v2 重构）
-_Inbox/
+# Agent 临时写入
+Loom/_Inbox/
 
 # 临时文件
 *.tmp
@@ -23,27 +25,5 @@ _Inbox/
 .DS_Store
 Thumbs.db
 
-# ============================================
-# macOS 专属
-# ============================================
-*.swp
-*~
-.Trash/
-
-# ============================================
-# 平台特定配置（按需启用）
-# ============================================
-# .gitignore.win   - Windows
-# .gitignore.mac   - macOS
-
-# ============================================
-# 软链接（避免跨设备问题）
-# ============================================
-# DaVinci Resolve 自动建的空目录软链接
+# 软链接
 "Blackmagic Design"
-
-# Claudian 插件会话记录（每次对话生成一个 JSON，会堆积）
-.claudian/sessions/
-
-# Beacon SDK 本地数据缓存（macOS 某个应用状态数据库）
-.beacon/
