@@ -5,7 +5,7 @@ owner: Deng-Deyu
 total_skills: 8
 ---
 
-# Vault/Skills/ 总索引
+# Loom/skills/ 总索引
 
 > **8 个 skill，命名简洁（≤1 词），全部走 kebab-case。**
 
@@ -35,9 +35,9 @@ skills:
       type: spec
       triggers: [放哪里, 命名, 目录结构, 找位置, 在哪, C盘, 清理]
       depends_on: []
-      location: Vault/Skills/filesystem/SKILL.md
-      data_file: Vault/Context/computer-map.json
-      scripts: [Vault/Skills/filesystem/scripts/generate-map.py]
+      location: Loom/skills/filesystem/SKILL.md
+      data_file: Vault/meta/computer-map.win.json
+      scripts: [Loom/skills/filesystem/scripts/generate-map.py]
       references:
         - workflow.md                # 5 步工作流（合并 cleaning-checklist + scan-then-ask）
         - naming-workflow.md         # skill 命名流程
@@ -55,7 +55,7 @@ skills:
     type: executor
     triggers: [建项目, 新建, 开始做XX]
     depends_on: [filesystem]
-    location: Vault/Skills/newproject/SKILL.md
+    location: Loom/skills/newproject/SKILL.md
     created: 2026-06-13
     status: active
 
@@ -64,7 +64,7 @@ skills:
     type: data
     triggers: [修改用户信息, 加群, 改组织]
     depends_on: []
-    location: Vault/Skills/profile/SKILL.md
+    location: Loom/skills/profile/SKILL.md
     created: 2026-06-13
     status: active
 
@@ -73,11 +73,11 @@ skills:
     type: hub
     triggers: [待办, 热点, 机会, 今天要做什么]
     depends_on: [profile]
-    location: Vault/Skills/inbox/SKILL.md
+    location: Loom/skills/inbox/SKILL.md
     modules:
-      - digest: Vault/Skills/inbox/modules/digest.md
-      - radar: Vault/Skills/inbox/modules/radar.md
-      - scout: Vault/Skills/inbox/modules/scout.md
+      - digest: Loom/skills/inbox/modules/digest.md
+      - radar: Loom/skills/inbox/modules/radar.md
+      - scout: Loom/skills/inbox/modules/scout.md
     created: 2026-06-13
     status: active
 
@@ -86,14 +86,14 @@ skills:
     type: spec
     triggers: [文献, 论文, SRTP, 科研, 写论文]
     depends_on: [filesystem]
-    location: Vault/Skills/papers/SKILL.md
+    location: Loom/skills/papers/SKILL.md
     schemas:
-      - folder-structure: Vault/Skills/papers/schemas/folder-structure.md
-      - citation-format: Vault/Skills/papers/schemas/citation-format.md
-      - naming: Vault/Skills/papers/schemas/naming.md
+      - folder-structure: Loom/skills/papers/schemas/folder-structure.md
+      - citation-format: Loom/skills/papers/schemas/citation-format.md
+      - naming: Loom/skills/papers/schemas/naming.md
     projects:
-      - srtp: Vault/Skills/papers/projects/srtp.md
-      - thesis: Vault/Skills/papers/projects/thesis.md
+      - srtp: Loom/skills/papers/projects/srtp.md
+      - thesis: Loom/skills/papers/projects/thesis.md
     created: 2026-06-13
     status: active
 
@@ -102,7 +102,7 @@ skills:
     type: executor
     triggers: [整理笔记, 统一笔记风格, 规范化笔记]
     depends_on: [filesystem]
-    location: Vault/Skills/notes/SKILL.md
+    location: Loom/skills/notes/SKILL.md
     created: 2026-06-13
     status: active
 
@@ -111,7 +111,7 @@ skills:
     type: executor
     triggers: [收集试卷, 历年卷, OCR 试卷]
     depends_on: [filesystem]
-    location: Vault/Skills/exam/SKILL.md
+    location: Loom/skills/exam/SKILL.md
     created: 2026-06-13
     status: active
 
@@ -120,7 +120,7 @@ skills:
     type: tool
     triggers: [启动签到, 自动签到]
     depends_on: []
-    location: Vault/Skills/zju/SKILL.md
+    location: Loom/skills/zju/SKILL.md
     created: 2026-06-13
     status: active
 ```

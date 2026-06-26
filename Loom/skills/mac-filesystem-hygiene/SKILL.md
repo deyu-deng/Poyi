@@ -322,7 +322,7 @@ The user came from Windows with this layout on `D:\`:
 |---|---|---|
 | `D:\Cloud\Projects\` | `~/Projects/` | ✅ Lifted to root |
 | `D:\Cloud\Research\` | `~/Research/` | ✅ Lifted to root |
-| `D:\Cloud\Vault\` | `~/Documents/` (rebranded as Document) | ✅ System folder repurposed |
+| `D:\Mind\Vault\` | `~/Documents/` (rebranded as Document) | ✅ System folder repurposed |
 | `D:\Data\` | `~/Data/` | ✅ Direct map |
 | `D:\Development\` | `~/Development/` | ✅ Direct map |
 | `D:\Tools\` | `~/Tools/` | ✅ Direct map |

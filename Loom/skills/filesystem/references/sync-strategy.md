@@ -15,7 +15,7 @@ external_dirs:
   - D:/Cloud/Vault/Skills
 ```
 
-这告诉 Hermes："除了默认 `~/.hermes/skills/`，也从 `D:/Cloud/Vault/Skills/` 加载 skill"。
+这告诉 Hermes："除了默认 `~/.hermes/skills/`，也从 `D:/Cloud/Loom/skills/` 加载 skill"。
 
 **问题**：Agent 用 `skill_manage(create)` 创建 skill 时，**默认写到 `~/.hermes/skills/`**（因为这是 skill 系统的"主目录"）。如果用户期望 skill 在 `D:\Cloud\Vault\Skills\`（因为那是用户的私有库），就会产生**两个版本**：
 
@@ -84,7 +84,7 @@ ls ~/.hermes/skills/ | grep -E "filesystem|newproject|profile|inbox|papers|notes
 
 # 2. 检查 D:\Cloud\Vault\Skills/ 是否有
 echo "===== D:\Cloud\Vault\Skills\ ====="
-ls "D:/Cloud/Vault/Skills/"
+ls "D:/Cloud/Loom/skills/"
 
 # 3. 任何 ~/.hermes/skills/ 里的同名目录都应该和 D:\Cloud\Vault\Skills\ 一致
 #    如果不一致 → 删 ~/.hermes/skills/ 的版本（让它从 external_dirs 重新加载）

@@ -1,3 +1,14 @@
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: 67e28a0cadea4c0368daeffdef023791_9459e08670ab11f1897e5254002afed2
+    ReservedCode1: 0bexrf6WeYyV2BzEFbzspp7iwvSohtYw37h1SCHKVxF+lcm7eM6qYvTq3spEhjLb9soTEsUnCHo4S/7wLW03gNI3q2q4CybrYtmu/AVsfrAxvn5WIx/p3uyOYaJC+iEnn58hS4Vpx+Fejz+LOYOv/ErhvZqnsUk8VQCBnVxE7h8lZZmrru/guSw7cyc=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: 67e28a0cadea4c0368daeffdef023791_9459e08670ab11f1897e5254002afed2
+    ReservedCode2: 0bexrf6WeYyV2BzEFbzspp7iwvSohtYw37h1SCHKVxF+lcm7eM6qYvTq3spEhjLb9soTEsUnCHo4S/7wLW03gNI3q2q4CybrYtmu/AVsfrAxvn5WIx/p3uyOYaJC+iEnn58hS4Vpx+Fejz+LOYOv/ErhvZqnsUk8VQCBnVxE7h8lZZmrru/guSw7cyc=
+---
+
 # Decisions — 架构决策记录
 
 > 记录 Mind 结构的关键决策，按时间倒序排列。
@@ -30,3 +41,4 @@
 **依据**：用户反馈"视觉负担"
 
 ---
+*（内容由AI生成，仅供参考）*

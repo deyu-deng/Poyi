@@ -3,7 +3,7 @@ name: newproject
 version: 1.2.0
 description: "为新建项目自动生成标准目录结构。根据项目类型（engineering/research/coursework/content/experimental/document）选择对应模板，强制执行 filesystem §4 的标准子目录布局。触发词：'建项目'、'新建'、'开始做XX'。Sandbox/ 下的目录是用户主动维护的素材池，不主动清理。"
 metadata:
-  scope: D:\\Cloud\\Projects\\, D:\\Cloud\\Research\\, D:\\Cloud\\Courses\\, D:\\Cloud\\Media\\, D:\\Cloud\\Vault\\Knowledge\\
+  scope: D:\\Cloud\\Projects\\, D:\\Cloud\\Research\\, D:\\Cloud\\Courses\\, D:\\Cloud\\Media\\, D:\\Mind\\Vault\\
   depends_on: filesystem
 ---
 
@@ -36,7 +36,7 @@ metadata:
 | `coursework` | 课程大作业 | `Courses/{学期-课名}/Homework/{编号-作业名}/` |
 | `content` | 内容创作（视频/动画/设计） | `Media/{分类}/{名称}/` |
 | `experimental` | 一次性实验 / 可能废弃 | `Projects/Sandbox/{类型}/{名称}/` |
-| `document` | 文档 / 知识库章节 | `Vault/Knowledge/{学科}/...` |
+| `document` | 文档 / 知识库章节 | `Vault/{学科}/...` |
 
 ### Step 2: 取编号 / 命名确认
 
@@ -313,20 +313,20 @@ EOF
 
 **触发条件**：用户说「写一份文档 / 整理 XX 知识 / 做知识库章节」。
 
-**目标路径**：`Vault/Knowledge/{学科}/...`
+**目标路径**：`Vault/{学科}/...`
 
 **目录结构**：
 
 ```bash
 # 学科下新建章节
-mkdir -p Vault/Knowledge/{学科}/{主题}/{assets}
+mkdir -p Vault/{学科}/{主题}/{assets}
 ```
 
 **初始化文件**：
 
 ```bash
-# Vault/Knowledge/{学科}/{主题}/README.md
-cat > Vault/Knowledge/{学科}/{主题}/README.md << 'EOF'
+# Vault/{学科}/{主题}/README.md
+cat > Vault/{学科}/{主题}/README.md << 'EOF'
 # {主题}
 
 > 学科：{学科} | 创建：{YYYY-MM-DD}

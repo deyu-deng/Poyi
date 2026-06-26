@@ -6,7 +6,7 @@ metadata:
   scope: D:\\ 整盘 + C:\\ 用户目录（不含 Windows/Program Files）
   priority: critical
   depends_on: user-profile（仅项目编号生成时）
-  data_file: Vault/Context/computer-map.json
+  data_file: Vault/meta/computer-map.win.json
   scripts: [scripts/generate-map.py]
   supersedes: cloud-file-orchestrator + host-context
 ---
@@ -246,9 +246,9 @@ metadata:
 |---|---|
 | 你的项目代码 | `D:\Cloud\Projects\01-Prism\` 等 |
 | SRTP 文献 | `D:\Cloud\Research\01-SRTP\Lit\` |
-| 你的笔记 | `D:\Cloud\Vault\Knowledge\` |
-| 你的日记 | `D:\Cloud\Vault\Journal\` |
-| 个人 skill | `D:\Cloud\Vault\Skills\` |
+| 你的笔记 | `D:\Mind\Vault\notes\` |
+| 你的日记 | `D:\Mind\Vault\journal\` |
+| 知识库决策/工作流 | `D:\Mind\Vault\meta\` |
 | **破解版安装包收藏** | `D:\Cloud\Library\`（CAD/Media/Game/Dev 分组） |
 | **已装软件本地** | `D:\Software\` |
 | 临时安装包 | `D:\Inbox\` 根（扁平化） |
@@ -297,10 +297,10 @@ X 是什么类型？
 │   ├── 课程录像？→ Cloud/Courses/{学期-课名}/Slides/
 │   └── 项目截图？→ Cloud/Projects/{项目}/Photos/
 ├── Markdown 笔记 (.md)
-│   ├── 课程笔记？→ Cloud/Vault/Knowledge/{学科}/...
-│   ├── 通用知识？→ Cloud/Vault/Knowledge/...
+│   ├── 课程笔记？→ Cloud/Vault/{学科}/...
+│   ├── 通用知识？→ Cloud/Vault/...
 │   ├── 项目进展？→ Cloud/Projects/{项目}/Docs/CHANGELOG.md
-│   └── 日记？      → Cloud/Vault/Journal/{星期, 月 日, 年}.md
+│   └── 日记？      → Cloud/Vault/journal/{星期, 月 日, 年}.md
 ├── 安装包 (.exe/.msi)
 │   ├── 临时？→ Inbox/ 根（已扁平化，装完后清空）
 │   └── 长期收藏？→ Cloud/Library/（按 CAD/Media/Game/Dev 分组）

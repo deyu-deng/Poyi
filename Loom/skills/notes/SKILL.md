@@ -14,7 +14,7 @@ metadata:
 
 ### 阶段一：定位与扫描
 
-1. 确定目标课程目录，通常格式为 `D:\Cloud\Vault\Knowledge\<学科名>\skeleton\`
+1. 确定目标课程目录，通常格式为 `D:\Mind\Vault\<学科名>\skeleton\`
 2. 派发 file-agent 扫描目标目录下所有 `.md` 文件，列出文件名、路径、修改时间
 
 ### 阶段二：去重
@@ -63,18 +63,18 @@ metadata:
 
 ### 阶段五：更新索引
 
-读取课程目录下的 `README.md`（如 `D:\Cloud\Vault\Knowledge\人工智能 AI\README.md`），更新：
+在课程目录（如 `D:\Mind\Vault\notes\人工智能 AI\`）下检查并维护课程级索引文件：
 - 进度表：标注实际完成状态
 - 快速链接：确保指向正确的文件名
-- 如有缺失章节（README 标记已完成但文件不存在），标注为「待整理」
+- 如有缺失章节，标注为「待整理」
 
 ## 参考资料获取
 
 **教材和其他参考资料去 Course 目录里找**：
 
-`D:\Cloud\Vault\Course\<对应课程名>\`
+`D:\Cloud\Courses\<对应课程名>\`
 
-例如整理人工智能笔记时，教材位置为 `D:\Cloud\Vault\Course\人工智能\`。
+例如整理人工智能笔记时，教材位置为 `D:\Cloud\Courses\人工智能\`。
 
 在阶段四重写/扩充阶段，让 file-agent 先读取 `STYLE.md` 和 `WORKFLOW.md` 获取格式规范，再读取 Course 目录下对应的教材文件获取章节内容，据此扩充笔记。
 
@@ -93,7 +93,7 @@ metadata:
 ## 使用说明
 
 Main Agent 加载本 skill 后，应：
-1. 先确认目标课程（如果用户未指定，从 Knowledge 目录结构推断或询问）
+1. 先确认目标课程（如果用户未指定，从 `D:\Mind\Vault\notes\` 目录结构推断或询问）
 2. 按五阶段流程顺序执行
 3. 每阶段完成后向用户汇报进展
 4. 全部完成后用 `yyb-product` 声明所有更新过的文件

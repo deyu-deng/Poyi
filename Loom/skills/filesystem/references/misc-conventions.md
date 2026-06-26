@@ -2,7 +2,7 @@
 
 ## Journal/ 日记文件命名
 
-**位置**：`D:\Cloud\Vault\Journal\`
+**位置**：`D:\Mind\Vault\journal\`
 
 **命名格式**：`{Weekday}, {Month} {Day}, {Year}.md`
 
@@ -32,7 +32,7 @@
 
 ## 文件结构守则.md 的迁移
 
-**状态**：原 `D:\Cloud\Vault\Plan\文件结构守则.md` 已经被 `filesystem` skill 替代。
+**状态**：原 `D:\Mind\Vault\Plan\文件结构守则.md` 已经被 `filesystem` skill 替代。
 
 **位置保留**：Plan/ 下的旧文件**不删**，作为"为什么这样组织"的设计哲学层保留。
 
@@ -40,7 +40,7 @@
 
 ## `naming-debt.md` 的处理
 
-**位置**：`D:\Cloud\Vault\Plan\naming-debt.md`
+**位置**：`D:\Mind\Vault\Plan\naming-debt.md`
 
 **内容**：历史下划线命名的清单（`Projects/05-Plobi_Animation`、`Sandbox/Code/extract_outline_v3.py` 等）。
 
@@ -50,7 +50,7 @@
 
 ## `INDEX.md` 的更新规则
 
-**位置**：`D:\Cloud\Vault\Skills\INDEX.md`
+**位置**：`D:\Mind\Loom\skills\INDEX.md`
 
 **何时更新**：
 - 新建 skill
@@ -62,11 +62,11 @@
 
 ## Obsidian Vault 的位置
 
-**注意**：用户的 Obsidian vault **就是** `D:\Cloud\Vault\`。
+**注意**：用户的 Obsidian vault **就是** `D:\Mind\Vault\`。
 
 - 双链在 `.md` 文件里写 `[[另一个文件名]]` 即可
-- Obsidian 插件配置在 `D:\Cloud\Vault\.obsidian\`（**别删**）
-- Dataview/Templater 等插件如果启用，相关文件在 `D:\Cloud\Vault\.obsidian\plugins\`
+- Obsidian 插件配置在 `D:\Mind\Vault\.obsidian\`（**别删**）
+- Dataview/Templater 等插件如果启用，相关文件在 `D:\Mind\Vault\.obsidian\plugins\`
 
 **Agent 不要修改 Obsidian 配置**（除非用户明确要求）。
 
@@ -78,15 +78,15 @@
 
 **不要主动清理、合并、重命名**。详见 filesystem §0 陷阱 0.8 和 newproject skill 的"Sandbox/ 特殊规则"。
 
-## D:\Cloud\Vault\Skills\ vs ~/.hermes/skills\
+## D:\Mind\Loom\skills\ vs ~/.hermes/skills\
 
 详见 `references/sync-strategy.md`。
 
-**核心**：永远只编辑 `D:\Cloud\Vault\Skills\`，`~/.hermes/skills/` 是只读副本。
+**核心**：永远只编辑 `D:\Mind\Loom\skills\`，`~/.hermes/skills/` 是只读副本。
 
 ## 关于"个人知识管理"约定
 
-- **所有笔记、计划、知识整理**都放在 `D:\Cloud\Vault\` 下
+- **所有笔记、计划、知识整理**都放在 `D:\Mind\Vault\` 下
 - **双链**优先于文件夹嵌套
 - **不用** Git 管理 `D:\Cloud\`（云盘同步即可，用户选择）
 - **定期备份** Vault（云盘自动 + 手动）

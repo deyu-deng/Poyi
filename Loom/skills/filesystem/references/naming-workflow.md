@@ -65,7 +65,7 @@
 
 ### Step 5: 验证
 
-- `grep -r "旧名" 整个 Vault/Skills/` 应该返回 0
+- `grep -r "旧名" 整个 Loom/skills/` 应该返回 0
 - `skill_view 新名` 能正确加载
 - `skill_view 旧名` 应该报错（不存在）
 

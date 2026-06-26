@@ -3,7 +3,7 @@ name: papers
 version: 1.1.0
 description: "科研文件管理 Skill。统一 Research/ 下所有课题的文件结构、命名、引用规范。原 research-workflow + srtp-research-rules 已整合。触发词：'文献'、'论文'、'SRTP'、'科研'、'写论文'、'投稿'。"
 metadata:
-  scope: D:\\Cloud\\Research\\, D:\\Cloud\\Vault\\Research\\
+  scope: D:\\Cloud\\Research\\, D:\\Mind\\Vault\\Research\\
   depends_on: filesystem
   supersedes: research-workflow + srtp-research-rules
 ---
