@@ -1,13 +1,13 @@
 ---
-INDEX_version: 2.1.0
-last_updated: 2026-06-13
+INDEX_version: 2.2.0
+last_updated: 2026-06-26
 owner: Deng-Deyu
-total_skills: 8
+total_skills: 9
 ---
 
 # Loom/skills/ 总索引
 
-> **8 个 skill，命名简洁（≤1 词），全部走 kebab-case。**
+> **9 个 skill，命名简洁（≤1 词），全部走 kebab-case。**
 
 ---
 
@@ -23,6 +23,7 @@ total_skills: 8
 | 6 | **notes** | notes | 执行 | 整理笔记、统一风格 | filesystem |
 | 7 | **exam** | exam | 执行 | 收集试卷、历年卷 | filesystem |
 | 8 | **zju** | zju | 工具 | 启动签到、自动签到 | — |
+| 9 | **english** | — | 执行 + 知识 | 英语表达、翻译、英语学习 | filesystem |
 
 ---
 
@@ -123,6 +124,23 @@ skills:
     location: Loom/skills/zju/SKILL.md
     created: 2026-06-13
     status: active
+
+  - name: english
+    old_names: []
+    type: executor
+    triggers: [英语表达, 翻译, 英语学习, 这个用英语怎么说, 英文怎么说]
+    depends_on: [filesystem]
+    location: Loom/skills/english/SKILL.md
+    knowledge_domains:
+      - Vault/notes/人工智能 AI/
+      - Vault/notes/数学 Math/
+      - Vault/notes/物理 Physics/
+      - Vault/notes/计算机 Computer/
+      - Vault/notes/工程 Engineer/
+      - Vault/notes/语言 Language/
+    trace_dir: Loom/wiki/english-data/
+    created: 2026-06-26
+    status: active
 ```
 
 ---
@@ -145,6 +163,8 @@ profile（共享数据）
         └─ scout（机会）
 
 zju（独立工具）
+
+english（执行 + 知识：英语学习增强，依赖 filesystem + Vault 知识域）
 ```
 
 ---
@@ -183,6 +203,15 @@ zju（独立工具）
 ---
 
 ## 更新日志
+
+### 2026-06-26 (v2.2.0) — 新增 english 技能
+
+- 新增 **english** 技能：英语学习增强体系
+- 核心机制：知识锚点类比法 —— 用 Vault 中已有学科笔记（AI/数学/物理/计算机/工程）类比解释新英语表达
+- 四阶段工作流：理解问题 → 检索知识库锚点 → 生成关联解释 → 记录学习痕迹
+- 学习痕迹写入 Vault/notes/语言 Language/natural language/English/（expressions/ tech-english/ grammar/ daily-notes/）
+- 触发词：英语表达、翻译、英语学习、这个用英语怎么说
+- 依赖 filesystem + Vault 6 个知识域
 
 ### 2026-06-13 (v2.1.0) — filesystem references 完善
 

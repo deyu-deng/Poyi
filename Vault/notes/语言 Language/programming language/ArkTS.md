@@ -12,9 +12,6 @@ updated_at: '20260503'
 confidence: 1.0
 summary: ''
 ---
-
-# ArkTS 学习笔记
-
 ## 一、ArkTS 概述
 
 ArkTS 是华为 HarmonyOS 生态的主力应用开发语言，基于 TypeScript 扩展，融合了声明式 UI、状态管理和组件化等现代框架理念。ArkTS 在标准 TypeScript 基础上增加了 ArkUI 框架的声明式开发范式，并针对高性能场景做了静态类型优化。
