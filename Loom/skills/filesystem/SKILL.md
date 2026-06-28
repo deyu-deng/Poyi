@@ -1,12 +1,9 @@
 ---
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 67e28a0cadea4c0368daeffdef023791_31bac6f5720e11f1b2f55254006c9bbf
-    ReservedCode1: lx+0FX/c9qUxwhd0bgWWvgBwWz9j2qWCyE2BakUaebGkacMk7wmsDJKglh4M0jlKEH7CMidG510CiC5PzWBld9R5S557c84vEPYupJt3t2Hw6mTGUS1xVlpxC3dlqSAxtkmoTNgJz2VFAXUveLhgM7nDmwMTcX7dHkfU16IgpFz9/6WJ/WH7BuZr5Z8=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 67e28a0cadea4c0368daeffdef023791_31bac6f5720e11f1b2f55254006c9bbf
-    ReservedCode2: lx+0FX/c9qUxwhd0bgWWvgBwWz9j2qWCyE2BakUaebGkacMk7wmsDJKglh4M0jlKEH7CMidG510CiC5PzWBld9R5S557c84vEPYupJt3t2Hw6mTGUS1xVlpxC3dlqSAxtkmoTNgJz2VFAXUveLhgM7nDmwMTcX7dHkfU16IgpFz9/6WJ/WH7BuZr5Z8=
+name: filesystem
+version: 3.0.0
+description: "跨平台文件系统规则：约束 Agent 在所有文件操作中的路径、命名、目录结构行为。平台检测 + 决策树 + 自查机制。触发词：'放哪里'、'命名'、'建项目'、'装依赖'、'文件结构'、'系统盘满了'。"
+metadata:
+  layer: foundation
 ---
 
 

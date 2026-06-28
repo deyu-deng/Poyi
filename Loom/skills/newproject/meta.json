@@ -1,0 +1,18 @@
+{
+  "author": "Marvis",
+  "author_icon": "",
+  "description": "为新建项目自动生成标准目录结构。根据项目类型选择对应模板，强制执行 filesystem 的标准子目录布局。",
+  "detail_describe": "根据项目类型（engineering/research/coursework/content/experimental/document）选择对应模板，强制生成标准子目录布局。Sandbox/ 下的目录是用户主动维护的素材池，不主动清理。",
+  "display_description": "新建项目自动生成标准目录结构",
+  "display_name": "newproject",
+  "icon": "",
+  "name": "newproject",
+  "scope": ["main"],
+  "type": "办公学习",
+  "use_cases": [
+    "建项目",
+    "新建",
+    "开始做XX"
+  ],
+  "version": "1.0.0"
+}

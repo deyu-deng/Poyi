@@ -1,27 +1,13 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 67e28a0cadea4c0368daeffdef023791_33a86fb3720e11f1b2f55254006c9bbf
-    ReservedCode1: qfdgckLBHHsIrOz44USkpie/B9nOPDVyPFBw1Ltiqz7BzF88sB1thmpaYqnX6FmCshASkr8gRbH3ZEOUudUcvvCxf4nDRlvqkPptoRZBgjQtxDpYI3j/uGNE+qM/ibTP6cDkLQEIR5w/XJ64BYn6E9Gc7VAsSWoaFXOOC8cxdaPdp1e5ycXmB+SIsIg=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 67e28a0cadea4c0368daeffdef023791_33a86fb3720e11f1b2f55254006c9bbf
-    ReservedCode2: qfdgckLBHHsIrOz44USkpie/B9nOPDVyPFBw1Ltiqz7BzF88sB1thmpaYqnX6FmCshASkr8gRbH3ZEOUudUcvvCxf4nDRlvqkPptoRZBgjQtxDpYI3j/uGNE+qM/ibTP6cDkLQEIR5w/XJ64BYn6E9Gc7VAsSWoaFXOOC8cxdaPdp1e5ycXmB+SIsIg=
----
-
 <!-- source: filesystem -->
 ---
 name: filesystem
 version: 3.0.0
-description: "跨平台文件系统 skill。Agent 在任何目录执行 mkdir / mv / npm install / 写新文件 / 寻找位置 之前必须加载。解决：乱命名、找不到文件夹、反复装依赖、新旧混杂、空间占用、系统盘 vs 数据盘职责混淆、危险操作（杀进程）。"
+description: "跨平台文件系统规则：约束 Agent 在所有文件操作中的路径、命名、目录结构行为。平台检测 + 决策树 + 自查机制。触发词：'放哪里'、'命名'、'建项目'、'装依赖'、'文件结构'、'系统盘满了'。"
 metadata:
-  scope: 整台电脑的文件系统（不含操作系统核心目录）
-  priority: critical
-  depends_on: user-profile（仅项目编号生成时）
-  data_file: 平台特定，见 platforms/ 下的对应文件
-  scripts: [generate-map.py（平台特定）]
-  supersedes: cloud-file-orchestrator + host-context + mac-filesystem-hygiene
+  layer: foundation
 ---
+
+
 
 # Filesystem — 跨平台文件系统 skill
 
@@ -441,10 +427,22 @@ filesystem/
 ---
 
 *（本 skill 由 AI 基于合并需求 + 用户命名偏好 + 多次自我修正生成）*
+*（内容由AI生成，仅供参考）*
 
 
 ---
 ## 附录: references/platforms/macos.md
+
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: 67e28a0cadea4c0368daeffdef023791_32547b07720e11f1986d525400d9a7a1
+    ReservedCode1: imixFZZU4mJ4Nzey/rlDzdFvWBg96G0hCRvmjqY5+xiyO1/a99fXQYrl3Xcy8X+svcmid4Tm6VDd6+8UJw5kYBJiuBgq31jDm9R7iLJjeh42LIiHKR8UnQryssBdiQ3D1B+Ws6XU9N9xhzdPNHCbOD9n2S3uSiyHZReJHTg+KAZhsmhvai71IhzasRc=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: 67e28a0cadea4c0368daeffdef023791_32547b07720e11f1986d525400d9a7a1
+    ReservedCode2: imixFZZU4mJ4Nzey/rlDzdFvWBg96G0hCRvmjqY5+xiyO1/a99fXQYrl3Xcy8X+svcmid4Tm6VDd6+8UJw5kYBJiuBgq31jDm9R7iLJjeh42LIiHKR8UnQryssBdiQ3D1B+Ws6XU9N9xhzdPNHCbOD9n2S3uSiyHZReJHTg+KAZhsmhvai71IhzasRc=
+---
 
 # macOS 平台文件结构
 
@@ -655,10 +653,22 @@ Agent 首次执行时 `ls ~/`，与实际对比：
 ---
 
 *基于 2026-06-27 实际扫描 + 2026-06-16 mac-filesystem-hygiene 设计去芜存菁*
+*（内容由AI生成，仅供参考）*
 
 
 ---
 ## 附录: references/platforms/windows.md
+
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: 67e28a0cadea4c0368daeffdef023791_32b90165720e11f1897e5254002afed2
+    ReservedCode1: VLA2uAfz9o8gO2cOKfw0ao07X5WnAwfnMxeuB9sjyO7jpahSt0E9EFRlG6Xi3uRNJz/2ICTfUmIbJd/wv3BgIs6S9ycOtI1wYZnZb1OxAo5K61tswtYRmLP0xOwpg0Oey638Ocig6dO33cEjcChSozMP3wmR1AD/fEUV4++6luq2lvQbWWwonhY/QS4=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: 67e28a0cadea4c0368daeffdef023791_32b90165720e11f1897e5254002afed2
+    ReservedCode2: VLA2uAfz9o8gO2cOKfw0ao07X5WnAwfnMxeuB9sjyO7jpahSt0E9EFRlG6Xi3uRNJz/2ICTfUmIbJd/wv3BgIs6S9ycOtI1wYZnZb1OxAo5K61tswtYRmLP0xOwpg0Oey638Ocig6dO33cEjcChSozMP3wmR1AD/fEUV4++6luq2lvQbWWwonhY/QS4=
+---
 
 # Windows 平台文件结构
 
@@ -770,10 +780,22 @@ Windows 下 `computer-map.json` 位置：`D:\Cloud\Vault\Context\computer-map.js
 | `D:\Software\` 已装软件 | `/Applications/` + `~/Data/<App>/` |
 | `D:\Inbox\` 临时中转 | `~/Downloads/` 替代 |
 | Vault 在 `D:\Mind\Vault\` | Vault 在 `~/Documents/` 内 |
+*（内容由AI生成，仅供参考）*
 
 
 ---
 ## 附录: references/self-update.md
+
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: 67e28a0cadea4c0368daeffdef023791_33264caf720e11f1897e5254002afed2
+    ReservedCode1: Bms4KyFBSf82Z8E3U0pnKxd3+1UI9jGya1/6HbtnsH1W+/j9yeEEfkFVIVHh8WP13UIcnXoa6nzQWxjy51dEoHnQjqkvniPEHvwrYNzGKq7OmWkf5OnEUjt/hs253PsxHcBughbGonzBNMTRq5uUTGqKFM6zR6Dw1cG5glrDfUejmgDRztN4O0apoxY=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: 67e28a0cadea4c0368daeffdef023791_33264caf720e11f1897e5254002afed2
+    ReservedCode2: Bms4KyFBSf82Z8E3U0pnKxd3+1UI9jGya1/6HbtnsH1W+/j9yeEEfkFVIVHh8WP13UIcnXoa6nzQWxjy51dEoHnQjqkvniPEHvwrYNzGKq7OmWkf5OnEUjt/hs253PsxHcBughbGonzBNMTRq5uUTGqKFM6zR6Dw1cG5glrDfUejmgDRztN4O0apoxY=
+---
 
 # 自更新机制
 
@@ -888,6 +910,7 @@ changelog:
 ---
 
 *创建于 2026-06-27，随 filesystem v3.0.0 发布*
+*（内容由AI生成，仅供参考）*
 
 
 ---
@@ -1495,4 +1518,3 @@ echo "回复 OK/go/执行 我才真动"
 3. **Desktop 是 C 盘隐藏空间的"重灾区"**——先扫 Desktop
 4. **任何 mv/rm 之前必须 dry-run**——绝对不要凭感觉
 5. **不要因为"C 盘满了"就急着清理**——先问清楚用户痛点
-*（内容由AI生成，仅供参考）*
