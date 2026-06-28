@@ -1,0 +1,26 @@
+{
+  "author": "Deng Deyu",
+  "author_icon": "",
+  "description": "历年试卷收集OCR解答LaTeX生成",
+  "detail_describe": "从微信公众号收集历年试卷，OCR提取题目，AI自行解答，生成统一排版的LaTeX PDF文档",
+  "display_description": "从微信公众号收集历年试卷AI解答生成PDF",
+  "display_name": "exam",
+  "download_count": 0,
+  "download_url": "",
+  "icon": "",
+  "id": 1001,
+  "is_downloaded": false,
+  "last_modified_time": "2026-06-28 09:55:51",
+  "md5": "",
+  "name": "exam",
+  "scope": [
+    "main"
+  ],
+  "type": "办公学习",
+  "use_cases": [
+    "收集这门课的历年试卷",
+    "做一份历年卷合集",
+    "OCR提取试卷上的题目"
+  ],
+  "version": "1.0.0"
+}

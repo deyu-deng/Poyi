@@ -131,6 +131,8 @@ inbox/
 │   ├── digest.md      ← 原 message-digest 完整内容（带公众号扫描）
 │   ├── radar.md       ← 原 info-radar 完整内容
 │   └── scout.md       ← 原 opportunity-scout 完整内容
+├── data/
+│   └── activity_state.md       ← 已报名活动状态（从 profile 迁移，digest/scout 读取）
 ├── references/
 │   ├── wechat-cli-pitfalls.md  ← wechat-cli 实战踩坑（多 DB 分片、emoji 转义、启动方式、JSON 容错、**$TEMP 路径修正**）
 │   └── cron-delivery-pitfalls.md  ← cron 模式限制（**$TEMP 路径修正**）

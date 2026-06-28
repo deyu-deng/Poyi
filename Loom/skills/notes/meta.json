@@ -1,0 +1,26 @@
+{
+  "author": "Deng Deyu",
+  "author_icon": "",
+  "description": "批量课程笔记整理与风格统一",
+  "detail_describe": "扫描目录→去重→风格审查→逐章重写/扩充→更新索引，适配双轨笔记工作流",
+  "display_description": "扫描去重风格审查逐章重写更新索引",
+  "display_name": "notes",
+  "download_count": 0,
+  "download_url": "",
+  "icon": "",
+  "id": 1008,
+  "is_downloaded": false,
+  "last_modified_time": "2026-06-28 09:55:51",
+  "md5": "",
+  "name": "notes",
+  "scope": [
+    "main"
+  ],
+  "type": "办公学习",
+  "use_cases": [
+    "整理我的课程笔记",
+    "统一笔记风格",
+    "规范化笔记格式"
+  ],
+  "version": "1.0.0"
+}

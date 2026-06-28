@@ -1,4 +1,4 @@
-# Aether
+# Mind
 
 > 基于 Obsidian + Claude 的个人知识引擎
 

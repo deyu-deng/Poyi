@@ -1,3 +1,14 @@
+---
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: 67e28a0cadea4c0368daeffdef023791_69903231721a11f1897e5254002afed2
+    ReservedCode1: AntNJO75UVvTEbxGcf6SPY59vKLdVnAL+FC99uMkVNwIy9HYGvkfN/r7cYZBFWGdOA2flO/y6vZu5HfFkJSw7/JPCNxp3sl6BCODNDX/oXAXiuXTZbcsFxq/gh/WvoNDGIRJV/HVy3mkSScjuip6CvwuRjFQlPvHQm9/8Np6IBRY/Ak2MkrV7V/LSEA=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: 67e28a0cadea4c0368daeffdef023791_69903231721a11f1897e5254002afed2
+    ReservedCode2: AntNJO75UVvTEbxGcf6SPY59vKLdVnAL+FC99uMkVNwIy9HYGvkfN/r7cYZBFWGdOA2flO/y6vZu5HfFkJSw7/JPCNxp3sl6BCODNDX/oXAXiuXTZbcsFxq/gh/WvoNDGIRJV/HVy3mkSScjuip6CvwuRjFQlPvHQm9/8Np6IBRY/Ak2MkrV7V/LSEA=
+---
+
 # 词与搭配
 
 ## ontological
@@ -57,5 +68,15 @@ To add more detail, substance, or depth to something that currently exists only 
 Doing something without stopping what you're already doing — making adjustments, fixes, or decisions in real time as events unfold, without prior preparation.
 
 - *He fixed the bug on the fly during the demo.*（他在演示过程中当场修了那个 bug。）
+
+2026-06-27
+
+## syllabus
+
+/ˈsɪləbəs/  (n.) 课程大纲，教学计划。
+
+A document that outlines the topics, readings, assignments, and grading policies for a course.
+
+- *The professor handed out the syllabus on the first day of class.*（教授在第一天上课就发了课程大纲。）
 
 2026-06-27

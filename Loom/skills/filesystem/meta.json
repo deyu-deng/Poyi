@@ -1,0 +1,26 @@
+{
+  "author": "Deng Deyu",
+  "author_icon": "",
+  "description": "项目文件系统布局与命名规范",
+  "detail_describe": "定义项目目录结构、文件命名规范、跨平台路径约定和同步策略，支持多平台",
+  "display_description": "定义项目目录结构、文件命名规范、跨平台路径约定",
+  "display_name": "filesystem",
+  "download_count": 0,
+  "download_url": "",
+  "icon": "",
+  "id": 1002,
+  "is_downloaded": false,
+  "last_modified_time": "2026-06-28 09:55:51",
+  "md5": "",
+  "name": "filesystem",
+  "scope": [
+    "main"
+  ],
+  "type": "办公学习",
+  "use_cases": [
+    "新建一个工程类项目",
+    "这个文件应该放在哪个目录下",
+    "帮我按规范整理项目目录结构"
+  ],
+  "version": "1.0.0"
+}

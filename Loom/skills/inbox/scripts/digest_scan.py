@@ -1,7 +1,7 @@
 """Cron-mode digest scan: pull P0/P1 wechat groups + 公众号 near 7 days, save to JSON.
 
 Usage (cron mode, no execute_code allowed):
-    PYBIN="/d/Software/Marvis/MarvisAgent/1.0.1100.193/runtime/python311/python.exe"
+    PYBIN="/d/Software/Marvis/MarvisAgent/<version>/runtime/python311/python.exe"
     "$PYBIN" "$TEMP/digest_scan.py"
 
 Output: $TEMP/digest_raw.json  (also printed summary to stdout)
@@ -17,8 +17,20 @@ import os
 import re
 from datetime import datetime, timedelta
 
-PYBIN = r"D:\Software\Marvis\MarvisAgent\1.0.1100.193\runtime\python311\python.exe"
-SITE = r"D:\Software\Marvis\MarvisAgent\1.0.1100.193\runtime\python311\Lib\site-packages"
+# TODO: macOS 适配 — PYBIN 自动检测
+# 当前脚本为 Windows 设计。macOS 上无 wechat-cli / MarvisAgent 等价物，
+# 以下逻辑优先从 MARVIS_PYBIN 环境变量读取，未设置时 fallback 到硬编码版本号。
+# 更换 MarvisAgent 版本时需更新 fallback 中的版本号，或设置环境变量。
+
+def _detect_pybin():
+    env_pybin = os.environ.get("MARVIS_PYBIN")
+    if env_pybin:
+        return env_pybin, os.path.join(os.path.dirname(os.path.dirname(env_pybin)), "Lib", "site-packages")
+    # fallback — Windows only
+    fallback_base = r"D:\Software\Marvis\MarvisAgent\1.0.1100.193\runtime\python311"
+    return os.path.join(fallback_base, "python.exe"), os.path.join(fallback_base, "Lib", "site-packages")
+
+PYBIN, SITE = _detect_pybin()
 
 # --- P0/P1 微信群 (username, display_name) from profile
 WECHAT_GROUPS = {

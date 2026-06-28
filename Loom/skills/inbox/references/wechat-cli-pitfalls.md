@@ -9,8 +9,9 @@
 正确姿势：
 
 ```bash
-PYBIN="/d/Software/Marvis/MarvisAgent/<version>/runtime/python311/python.exe"
-SITE="/d/Software/Marvis/MarvisAgent/<version>/runtime/python311/Lib/site-packages"
+# PYBIN 自动检测：优先读 MARVIS_PYBIN 环境变量，fallback 见脚本内 _detect_pybin()
+PYBIN="{PYBIN_AUTO}"    # 占位符 — 实际值由脚本或环境变量确定
+SITE="{PYBIN_AUTO}/../Lib/site-packages"
 PYTHONPATH="$SITE" "$PYBIN" -m wechat_cli <subcommand> [args...]
 ```
 
@@ -74,9 +75,10 @@ wechat-cli 路径：D:\Software\Marvis\MarvisAgent\1.0.1100.193\runtime\python31
 **调用模板**（2026-06-18 digest 实测验证可用）：
 
 ```bash
-PYBIN="D:/Software/Marvis/MarvisAgent/1.0.1100.219/runtime/python311/python.exe"
+# PYBIN 自动检测：优先读 MARVIS_PYBIN 环境变量，fallback 见脚本内 _detect_pybin()
+PYBIN="{PYBIN_AUTO}"
 SRC="C:/Users/xgbc/AppData/Local/Temp/wechat-cli-extract/wechat-cli-main"
-# PYTHONPATH 必须是 SRC（不是 SITE）—— 见 §1 的正确姿势，2026-06-18 验证
+# PYTHONPATH 必须是 SRC（不是 SITE）— 见 §1 的正确姿势，2026-06-18 验证
 PYTHONPATH="$SRC" "$PYBIN" -m wechat_cli sessions --limit 30
 PYTHONPATH="$SRC" "$PYBIN" -m wechat_cli history "群名" --start-time "2026-06-15" --limit 300
 ```

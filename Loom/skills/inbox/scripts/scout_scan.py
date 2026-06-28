@@ -1,13 +1,13 @@
 """Cron-mode scout scan: pull P0/P1 wechat groups + 公众号 near 7 days, filter for opportunity keywords, save to JSON.
 
 Usage (cron mode, no execute_code allowed):
-    cd "C:/Users/xgbc/AppData/Local/Temp" && "D:/Software/Marvis/MarvisAgent/1.0.1100.193/runtime/python311/python.exe" "C:/Users/xgbc/AppData/Local/Temp/scout_scan.py"
+    cd "C:/Users/xgbc/AppData/Local/Temp" && "<PYBIN>" "C:/Users/xgbc/AppData/Local/Temp/scout_scan.py"
 
 Output: $TEMP/scout_raw.json  (also printed summary to stdout)
 
 Companion to digest_scan.py — same 30-channel coverage, but filters messages for
 opportunity keywords (比赛 / 科研 / 奖学金 / 讲座 / 实践 / 实习) and excludes
-已报名活动 (profile-driven) 例行通知.
+已报名活动 (now read from data/activity_state.md) 例行通知.
 
 Handles the wechat_cli history quirks documented in:
   - references/wechat-cli-pitfalls.md §11  (messages: list[str] not list[dict])
@@ -22,12 +22,22 @@ import os
 import re
 from datetime import datetime, timedelta
 
-# ⚠️ 注意：cron 模式下 PYBIN 作为 subprocess.run cmd[0] 时必须用 D:/ 前斜杠盘符形式，
-# 不能用 /d/Software/...（MSYS 翻译只在 shell 层生效，subprocess 列表不翻译）。
-# 也不能用 r"D:\..." 反斜杠形式（虽然 CreateProcess 接受，但跨平台/跨 shell 不一致）。
-# 与 digest_scan.py 保持完全一致。
-PYBIN = "D:/Software/Marvis/MarvisAgent/1.0.1100.193/runtime/python311/python.exe"
-SITE = "D:/Software/Marvis/MarvisAgent/1.0.1100.193/runtime/python311/Lib/site-packages"
+# TODO: macOS 适配 — PYBIN 自动检测
+# 当前脚本为 Windows 设计。macOS 上无 wechat-cli / MarvisAgent 等价物，
+# 以下逻辑优先从 MARVIS_PYBIN 环境变量读取，未设置时 fallback 到硬编码版本号。
+# 更换 MarvisAgent 版本时需更新 fallback 中的版本号，或设置环境变量。
+# ⚠️ cron 模式下 PYBIN 作为 subprocess.run cmd[0] 时必须用 D:/ 前斜杠盘符形式
+# （MSYS 翻译只在 shell 层生效，subprocess 列表不翻译）。
+
+def _detect_pybin():
+    env_pybin = os.environ.get("MARVIS_PYBIN")
+    if env_pybin:
+        return env_pybin, os.path.join(os.path.dirname(os.path.dirname(env_pybin)), "Lib", "site-packages")
+    # fallback — Windows only
+    fallback_base = "D:/Software/Marvis/MarvisAgent/1.0.1100.193/runtime/python311"
+    return os.path.join(fallback_base, "python.exe"), os.path.join(fallback_base, "Lib", "site-packages")
+
+PYBIN, SITE = _detect_pybin()
 
 # --- P0/P1 微信群 (username, display_name) — 与 digest_scan.py 保持完全一致
 WECHAT_GROUPS = {
