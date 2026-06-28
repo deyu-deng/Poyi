@@ -11,9 +11,9 @@
 	<key>beacon_logid_gLogIdDict</key>
 	<dict>
 		<key>beacon_logid_normal_event.0MAC06Y3ZMNM1MH4</key>
-		<integer>8534</integer>
+		<integer>8569</integer>
 		<key>beacon_logid_realtime_event.0MAC06Y3ZMNM1MH4</key>
-		<integer>1856</integer>
+		<integer>1884</integer>
 	</dict>
 	<key>beacon_logid_last_day_gLogIdDict</key>
 	<dict>
