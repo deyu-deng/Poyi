@@ -1,8 +1,12 @@
 ---
 type: meta
 title: "Operation Log"
-updated: 2026-06-25
+updated: 2026-06-27
 ---
+
+### 2026-06-27
+- INDEX v3.2：新增 review 技能（自测驱动 + 间隔重复复习），english skill Vault 路径修正
+- hot.md 同步刷新
 
 # Operation Log — 操作日志
 
@@ -27,3 +31,22 @@ updated: 2026-06-25
 - 创建 wiki/overview.md：知识图谱概览
 - 创建 wiki/meta/ 目录
 - 系统状态：架构完整，待第一批 ingest
+
+## 2026-06-27 scaffold | Wiki 核心技能迁移
+
+- 从 claude-obsidian 源码迁移 7 个核心技能到 Loom/skills/：
+  - **mind**: 知识引擎编排器（路由 + scaffold + hot cache 管理）
+  - **ingest**: 源文件吞入（10 步流程 + delta 追踪 + 矛盾检测）
+  - **query**: 三层知识查询（Quick/Standard/Deep）
+  - **lint**: Wiki 健康检查（8 类检查 + 严重性分级 + 自动修复）
+  - **save**: 对话归档（5 种笔记类型决策）
+  - **research**: 自主研究循环（3 轮迭代 → 归档）
+  - **think**: 10 原则思考框架（元技能，可被所有其他技能引用）
+- 适配要点：
+  - 剥离 Claude Code 专用层（transport、hooks、concurrency locks、mode awareness、Obsidian CSS、community footer）
+  - 保留全部核心逻辑（delta tracking、contradiction detection、8-class lint、3-tier query、5-note-type save、3-round research loop）
+  - 路径适配为 Loom/ 体系（wiki/ → Loom/wiki/，skills/ → Loom/skills/）
+  - 每个技能附加「How to think」10 原则映射表
+- 更新 Loom/skills/INDEX.md 至 v3.0（+7 技能，总计 16）
+- 更新 wiki/hot.md 和本日志
+- System status: Wiki 核心体系就绪，待第一批 ingest

@@ -103,8 +103,9 @@ for grp in GROUPS:
 
 ```python
 # ✅ cron scan 脚本统一用这个形式（Windows 前斜杠盘符 + Python 字符串）
-PYBIN = "D:/Software/Marvis/MarvisAgent/1.0.1100.193/runtime/python311/python.exe"
-SITE  = "D:/Software/Marvis/MarvisAgent/1.0.1100.193/runtime/python311/Lib/site-packages"
+# PYBIN 自动检测：优先读 MARVIS_PYBIN 环境变量，fallback 见脚本内 _detect_pybin()
+PYBIN = "{PYBIN_AUTO}"  # 占位符 — 实际值由脚本或环境变量确定
+SITE  = "{PYBIN_AUTO}/../Lib/site-packages"
 
 cmd = [PYBIN, "-m", "wechat_cli", "history", grp_name, "--start-time", start, "--limit", "500"]
 env = os.environ.copy()
@@ -131,9 +132,9 @@ proc = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=120,
 **调用方式模板**（2026-06-16 scout 实测验证可用）：
 
 ```bash
-# cd 到脚本所在目录 + 绝对路径调用
+# cd 到脚本所在目录 + 绝对路径调用；PYBIN 从环境变量或脚本内 _detect_pybin() 确定
 cd "C:/Users/xgbc/AppData/Local/Temp" && \
-  "D:/Software/Marvis/MarvisAgent/1.0.1100.193/runtime/python311/python.exe" \
+  "{PYBIN_AUTO}" \
   "C:/Users/xgbc/AppData/Local/Temp/scout_scan.py"
 ```
 

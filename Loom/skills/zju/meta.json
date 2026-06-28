@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "author": "Marvis",
   "author_icon": "",
   "description": "浙大校园自动化脚本集：自动签到（学在浙大雷达+数字签到）、作业待办、课程素材下载、图书续借等。",
@@ -16,3 +17,30 @@
   ],
   "version": "1.0.0"
 }
+=======
+  "author": "Deng Deyu",
+  "author_icon": "",
+  "description": "浙大校园事务自动化脚本集",
+  "detail_describe": "自动签到、作业待办、智云课堂语音转Markdown、图书馆查询",
+  "display_description": "自动签到作业待办智云课堂语音转Markdown",
+  "display_name": "zju",
+  "download_count": 0,
+  "download_url": "",
+  "icon": "",
+  "id": 1016,
+  "is_downloaded": false,
+  "last_modified_time": "2026-06-28 09:55:51",
+  "md5": "",
+  "name": "zju",
+  "scope": [
+    "main"
+  ],
+  "type": "办公学习",
+  "use_cases": [
+    "帮我自动签到",
+    "查看作业待办",
+    "查图书馆某本书"
+  ],
+  "version": "1.0.0"
+}
+>>>>>>> origin/main

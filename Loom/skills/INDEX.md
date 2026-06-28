@@ -1,17 +1,19 @@
 ---
-INDEX_version: 2.2.0
-last_updated: 2026-06-26
+INDEX_version: 3.2.0
+last_updated: 2026-06-27
 owner: Deng-Deyu
-total_skills: 9
+total_skills: 17
 ---
 
 # Loom/skills/ 总索引
 
-> **9 个 skill，命名简洁（≤1 词），全部走 kebab-case。**
+> **16 个 skill，命名简洁（≤1 词），全部走 kebab-case。**
 
 ---
 
 ## 表格视图（人读）
+
+### 用户技能（9）
 
 | # | Skill | 旧名 | 类型 | 触发关键词 | 依赖 |
 |---|---|---|---|---|---|
@@ -24,6 +26,19 @@ total_skills: 9
 | 7 | **exam** | exam | 执行 | 收集试卷、历年卷 | filesystem |
 | 8 | **zju** | zju | 工具 | 启动签到、自动签到 | — |
 | 9 | **english** | — | 执行 + 知识 | 英语表达、翻译、英语学习 | filesystem |
+| 10 | **review** | — | 执行 | 复习、自测、刷题、掌握度、费曼 | mind |
+
+### Wiki 核心技能（7）
+
+| # | Skill | 类型 | 触发关键词 | 依赖 |
+|---|---|---|---|---|
+| 11 | **mind** | 编排 | wiki、知识库、scaffold、搭 wiki | — |
+| 12 | **ingest** | 执行 | ingest、吞入、处理这篇、吞 | mind |
+| 13 | **query** | 查询 | wiki 查询、搜索知识库 | mind |
+| 14 | **lint** | 维护 | lint、健康检查、清理 wiki | mind |
+| 15 | **save** | 归档 | 保存、归档、/save | mind |
+| 16 | **research** | 执行 | 研究、auto research、调研 | mind, ingest |
+| 17 | **think** | 元技能 | /think、深度思考 | — |
 
 ---
 
@@ -132,14 +147,90 @@ skills:
     depends_on: [filesystem]
     location: Loom/skills/english/SKILL.md
     knowledge_domains:
-      - Vault/notes/人工智能 AI/
-      - Vault/notes/数学 Math/
-      - Vault/notes/物理 Physics/
-      - Vault/notes/计算机 Computer/
-      - Vault/notes/工程 Engineer/
-      - Vault/notes/语言 Language/
+      - /Users/ciel/Documents/Vault/notes/人工智能 AI/
+      - /Users/ciel/Documents/Vault/notes/数学 Math/
+      - /Users/ciel/Documents/Vault/notes/物理 Physics/
+      - /Users/ciel/Documents/Vault/notes/计算机 Computer/
+      - /Users/ciel/Documents/Vault/notes/工程 Engineer/
+      - /Users/ciel/Documents/Vault/notes/语言 Language/
     trace_dir: Loom/wiki/english-data/
     created: 2026-06-26
+    status: active
+
+  - name: review
+    old_names: []
+    type: executor
+    triggers: [复习, 自测, 刷题, 掌握度, 费曼, 抽题]
+    depends_on: [mind]
+    location: Loom/skills/review/SKILL.md
+    data_files:
+      - Loom/wiki/review/<subject>/mastery.json
+      - Loom/wiki/review/<subject>/session-log.md
+    created: 2026-06-27
+    status: active
+
+  - name: mind
+    old_names: []
+    type: orchestrator
+    triggers: [wiki, 知识库, scaffold, 搭 wiki, 初始化 wiki]
+    depends_on: []
+    location: Loom/skills/mind/SKILL.md
+    routes_to: [ingest, query, lint, save, research, think]
+    created: 2026-06-27
+    status: active
+
+  - name: ingest
+    old_names: []
+    type: executor
+    triggers: [ingest, 吞入, 处理这篇, 吞这个]
+    depends_on: [mind]
+    location: Loom/skills/ingest/SKILL.md
+    created: 2026-06-27
+    status: active
+
+  - name: query
+    old_names: []
+    type: query
+    triggers: [wiki 查询, 搜索知识库, wiki 里有没有]
+    depends_on: [mind]
+    location: Loom/skills/query/SKILL.md
+    created: 2026-06-27
+    status: active
+
+  - name: lint
+    old_names: []
+    type: maintenance
+    triggers: [lint, 健康检查, 清理 wiki, wiki 质量]
+    depends_on: [mind]
+    location: Loom/skills/lint/SKILL.md
+    created: 2026-06-27
+    status: active
+
+  - name: save
+    old_names: []
+    type: archiver
+    triggers: [保存, 归档, /save, 存档]
+    depends_on: [mind]
+    location: Loom/skills/save/SKILL.md
+    created: 2026-06-27
+    status: active
+
+  - name: research
+    old_names: []
+    type: executor
+    triggers: [研究, auto research, 调研, 帮我研究]
+    depends_on: [mind, ingest]
+    location: Loom/skills/research/SKILL.md
+    created: 2026-06-27
+    status: active
+
+  - name: think
+    old_names: []
+    type: meta
+    triggers: [/think, 深度思考, 帮我分析, 权衡]
+    depends_on: []
+    location: Loom/skills/think/SKILL.md
+    created: 2026-06-27
     status: active
 ```
 
@@ -148,6 +239,8 @@ skills:
 ## Skill 依赖关系图
 
 ```
+用户技能
+==========
 filesystem（规范 + 上下文）
     ↓
     ├── newproject（执行：建项目骨架）
@@ -163,8 +256,19 @@ profile（共享数据）
         └─ scout（机会）
 
 zju（独立工具）
-
 english（执行 + 知识：英语学习增强，依赖 filesystem + Vault 知识域）
+review（执行：主动复习系统，自测驱动 + 间隔重复 + 掌握度追踪，依赖 mind）
+
+Wiki 核心技能
+==============
+think（元技能：10 原则框架，无依赖）
+mind（编排：路由 + scaffold + hot cache）
+    ↓
+    ├── ingest（执行：源文件吞入 → wiki）
+    ├── query（查询：三层检索 hot→index→pages）
+    ├── lint（维护：8 类健康检查）
+    ├── save（归档：对话 → wiki 页面）
+    └── research（执行：自主研究循环 → wiki）
 ```
 
 ---
@@ -203,6 +307,26 @@ english（执行 + 知识：英语学习增强，依赖 filesystem + Vault 知�
 ---
 
 ## 更新日志
+
+### 2026-06-27 (v3.2.0) — 新增 review 技能
+
+- 新增 **review** 技能：学科主动复习系统
+- 自测驱动 + 间隔重复 + 加权选题（不会 5× > 模糊 3× > 熟 1×）
+- 三种模式：标准复习 / 刷题模式 / 费曼输出 / 概念图
+- 所有产物落盘 Loom/wiki/review/，不污染 Vault
+- 大学物理 mastery.json 已初始化（8 章，全部未测）
+
+### 2026-06-27 (v3.1.0) — Obsidian 特性补全
+
+- 7 个 wiki 核心技能逐行对比 claude-obsidian 源码后补全 Obsidian 相关特性：
+  - **mind**: +Obsidian 语法标准、`.raw/` 隐藏机制、modes 决策表、`_templates/` 生成、`.obsidian/snippets/vault-colors.css`、vault CLAUDE.md 模板、git 初始化
+  - **ingest**: +Obsidian 语法标准、`defuddle` URL 清洗、图片附件路径修正（`_attachments/images/`）、manifest 路径修正（`.raw/`）、contradiction callout 依赖说明、source frontmatter schema
+  - **lint**: +过期 index 条目检查（第 8 项）、命名规范检查（第 9 项）、写作风格检查（第 10 项）、Dataview 仪表盘、Canvas 地图、自动修复前置确认
+  - **save**: +目标根目录决策（Step 0）
+  - **query**: 格式完善
+  - **research**: 结构完善
+  - **think**: 已完整
+- 故意跳过：DragonScale（opt-in/bash 依赖）、Transport（Claude Code 层）、Mode awareness（固定 D+E）、Community footer（商业推广）
 
 ### 2026-06-26 (v2.2.0) — 新增 english 技能
 

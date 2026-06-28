@@ -1,27 +1,26 @@
 ---
 type: meta
 title: "Hot Cache"
-updated: 2026-06-25
+updated: 2026-06-27
 ---
 
 # Recent Context
 
 ## Last Updated
-2026-06-25. Mind 系统完成 claude-obsidian 内核全面整合。
+2026-06-27. INDEX v3.2: 新增 review 技能（主动复习系统），english skill Vault 路径修正，复习产物全部走 Loom 侧不污染 Vault。
 
 ## Key Recent Facts
-- Mind 系统从旧 Vault 架构迁移完成，Loom 织机工作区已成型
-- Skills 路径已更新，位于 `D:\Mind\Loom\skills\`
-- claude-obsidian 核心机制完全整合：10 原则思考框架、热缓存协议、六种 Wiki 模式、8 类 Lint 检查、矛盾检测协议、交叉引用协议
-- AGENTS.md 已完全重写为自包含的系统说明书
-- wiki 核心页面（hot.md / index.md / log.md / overview.md）已创建
+- 17 个技能：9 用户 + 1 review + 7 wiki 核心
+- review 技能：自测驱动 + 间隔重复 + 加权选题（不会 5× / 模糊 3× / 熟 1×）
+- review 支持四种模式：标准复习、刷题、费曼输出、概念图
+- 大学物理 mastery.json 已初始化（8 章，全部未测）
+- 所有复习产物写入 Loom/wiki/review/<学科>/，Vault 零污染
+- english skill 全部 Vault 引用已改为绝对路径 /Users/ciel/Documents/Vault/
 
 ## Recent Changes
-- Created: AGENTS.md (完全重写), [[Hot Cache]], [[Wiki Index]], [[Operation Log]], [[Wiki Overview]]
-- Created: wiki/meta/ 目录
-- Integrated: claude-obsidian 全部核心机制
+- Created: [[review/SKILL]]，Loom/wiki/review/physics/mastery.json
+- Updated: [[INDEX]] (v3.1→v3.2, +review YAML), [[english/SKILL]] (Vault 路径修正), [[Hot Cache]]
 
 ## Active Threads
-- 用户正在进行 Mind 系统的 claude-obsidian 内核整合
-- 下一步：开始 ingest 第一批源文件，充实 wiki 内容
-- 开放问题：是否需要调整 wiki 结构或模式配置
+- 下一步：用户首次运行 review 物理，验证完整流程（加权选题→出题→反馈→更新 mastery）
+- 开放问题：其他学科（AI/数学/计算机）是否也建 mastery.json
