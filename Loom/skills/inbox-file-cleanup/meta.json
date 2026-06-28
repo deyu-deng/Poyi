@@ -1,0 +1,20 @@
+{
+  "author": "Marvis",
+  "author_icon": "",
+  "description": "扫描 D:\\Inbox 中的文件，按决策树分类归档到 Courses/Library/Tools/Research/Archive，确认后批量执行。",
+  "detail_describe": "遍历 D:\\Inbox 下所有文件，根据文件类型和内容自动推断归属目录（课程课件→对应课程目录、工具→D:\\Tools、破解版软件→删除、乐谱→对应课程等），对无法自动判定的文件读取内容后给出分类建议，用户拍板后派发 file-agent 执行移动/删除/重命名。",
+  "display_description": "扫描 Inbox 文件并按规则分类归档，清理临时下载",
+  "display_name": "inbox-file-cleanup",
+  "icon": "",
+  "name": "inbox-file-cleanup",
+  "scope": ["main"],
+  "type": "办公学习",
+  "use_cases": [
+    "整理 Inbox 里的文件",
+    "清理下载文件夹",
+    "把 Inbox 的课件归档到对应课程",
+    "Inbox 太乱了帮我整理一下",
+    "清一下 Inbox"
+  ],
+  "version": "1.0.0"
+}
