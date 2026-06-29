@@ -1,5 +1,4 @@
 {
-<<<<<<< HEAD
   "author": "Marvis",
   "author_icon": "",
   "description": "统一的用户画像 skill。从各子模块提取，作为唯一权威来源。被 inbox 等 skill 引用。",
@@ -17,30 +16,3 @@
   ],
   "version": "1.0.0"
 }
-=======
-  "author": "Deng Deyu",
-  "author_icon": "",
-  "description": "统一的用户画像数据管理",
-  "detail_describe": "从多个skill提取用户信息，作为唯一权威来源，被inbox等skill引用，避免重复维护",
-  "display_description": "从多个skill提取用户信息作为唯一来源",
-  "display_name": "profile",
-  "download_count": 0,
-  "download_url": "",
-  "icon": "",
-  "id": 1010,
-  "is_downloaded": false,
-  "last_modified_time": "2026-06-28 09:55:51",
-  "md5": "",
-  "name": "profile",
-  "scope": [
-    "main"
-  ],
-  "type": "办公学习",
-  "use_cases": [
-    "更新我的用户信息",
-    "查看当前用户画像",
-    "修改群组设置"
-  ],
-  "version": "1.0.0"
-}
->>>>>>> origin/main
