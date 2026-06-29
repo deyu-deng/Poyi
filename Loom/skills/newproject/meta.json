@@ -1,5 +1,4 @@
 {
-<<<<<<< HEAD
   "author": "Marvis",
   "author_icon": "",
   "description": "为新建项目自动生成标准目录结构。根据项目类型选择对应模板，强制执行 filesystem 的标准子目录布局。",
@@ -17,30 +16,3 @@
   ],
   "version": "1.0.0"
 }
-=======
-  "author": "Deng Deyu",
-  "author_icon": "",
-  "description": "一键生成标准项目目录结构",
-  "detail_describe": "根据项目类型自动生成标准子目录布局，支持engineering/research/coursework/content/experimental/document六种模板",
-  "display_description": "根据项目类型自动生成标准子目录布局",
-  "display_name": "newproject",
-  "download_count": 0,
-  "download_url": "",
-  "icon": "",
-  "id": 1007,
-  "is_downloaded": false,
-  "last_modified_time": "2026-06-28 09:55:51",
-  "md5": "",
-  "name": "newproject",
-  "scope": [
-    "main"
-  ],
-  "type": "办公学习",
-  "use_cases": [
-    "新建一个深度学习研究项目",
-    "帮我创建课程作业的项目结构",
-    "开始做XX项目"
-  ],
-  "version": "1.0.0"
-}
->>>>>>> origin/main

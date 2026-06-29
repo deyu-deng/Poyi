@@ -1,5 +1,4 @@
 {
-<<<<<<< HEAD
   "author": "Marvis",
   "author_icon": "",
   "description": "消息中枢：聚合消息扫描、热点雷达、机会挖掘三个子模块。加载本 skill 后，Agent 按用户意图路由到对应子模块。",
@@ -19,30 +18,3 @@
   ],
   "version": "1.4.0"
 }
-=======
-  "author": "Deng Deyu",
-  "author_icon": "",
-  "description": "消息聚合中枢：待办+热点+机会挖掘",
-  "detail_describe": "聚合消息扫描、热点雷达、机会挖掘三个子模块，按用户意图智能路由到对应子模块",
-  "display_description": "聚合消息扫描、热点雷达、机会挖掘三个子模块",
-  "display_name": "inbox",
-  "download_count": 0,
-  "download_url": "",
-  "icon": "",
-  "id": 1003,
-  "is_downloaded": false,
-  "last_modified_time": "2026-06-28 09:55:51",
-  "md5": "",
-  "name": "inbox",
-  "scope": [
-    "main"
-  ],
-  "type": "办公学习",
-  "use_cases": [
-    "今天有什么待办",
-    "最近有什么热点",
-    "看看今天有什么活动机会"
-  ],
-  "version": "1.0.0"
-}
->>>>>>> origin/main

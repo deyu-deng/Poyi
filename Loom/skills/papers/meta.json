@@ -1,5 +1,4 @@
 {
-<<<<<<< HEAD
   "author": "Marvis",
   "author_icon": "",
   "description": "科研文件管理 Skill。统一 Research/ 下所有课题的文件结构、命名、引用规范。",
@@ -20,30 +19,3 @@
   ],
   "version": "1.0.0"
 }
-=======
-  "author": "Deng Deyu",
-  "author_icon": "",
-  "description": "科研文献管理与投稿规范",
-  "detail_describe": "统一Research下所有课题的文件结构、命名和引用规范，覆盖投稿全流程",
-  "display_description": "统一Research下所有课题的文件结构命名引用规范",
-  "display_name": "papers",
-  "download_count": 0,
-  "download_url": "",
-  "icon": "",
-  "id": 1009,
-  "is_downloaded": false,
-  "last_modified_time": "2026-06-28 09:55:51",
-  "md5": "",
-  "name": "papers",
-  "scope": [
-    "main"
-  ],
-  "type": "办公学习",
-  "use_cases": [
-    "整理我的论文文献",
-    "SRTP项目需要规范文件结构",
-    "帮我准备论文投稿"
-  ],
-  "version": "1.0.0"
-}
->>>>>>> origin/main
