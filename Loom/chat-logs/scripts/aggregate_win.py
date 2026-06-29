@@ -503,20 +503,19 @@ if __name__ == "__main__":
     print(f"\n--- Total: {len(all_results)} sessions from {len(agents_found)} agents: {agents_found} ---\n")
 
     if all_results:
+        # Phase 1 摘要（轻量，仍然在此完成）
         digest(all_results)
     else:
-        print("[Digest] No sessions to digest, creating empty stubs")
+        print("[Digest] No sessions to digest")
         ensure_dirs()
+
+    # 日锁：写入 summary.md 防止重复运行
+    if not LOCK_FILE.exists():
         with open(LOCK_FILE, "w", encoding="utf-8") as f:
-            f.write(f"# 对话摘要 {TODAY}\n\n- 无数据\n")
-        with open(DIGESTED_TODAY / "decisions.json", "w", encoding="utf-8") as f:
-            json.dump({"date": TODAY, "decisions": []}, f, ensure_ascii=False, indent=2)
-        with open(DIGESTED_TODAY / "preferences.json", "w", encoding="utf-8") as f:
-            json.dump({"date": TODAY, "preferences": []}, f, ensure_ascii=False, indent=2)
-        with open(DIGESTED_TODAY / "knowledge.json", "w", encoding="utf-8") as f:
-            json.dump({"date": TODAY, "knowledge": []}, f, ensure_ascii=False, indent=2)
+            f.write(f"# 对话摘要 {TODAY}\n\n- 聚合完成，等待 Phase 2 消化\n")
 
-    cleanup_raw()
-    git_commit()
+    # NOTE: cleanup_raw() 和 git_commit() 移交给 Phase 2 消化任务负责
+    # raw 目录保留供 LLM 消化任务读取
 
-    print("\nDone.")
+    print(f"\nAggregation done. Raw files in {RAW_TODAY}")
+    print("Phase 2 digestion will be handled by Marvis scheduled task.")

@@ -1,6 +1,6 @@
 ---
 name: filesystem
-version: 3.0.0
+version: 3.1.0
 description: "跨平台文件系统规则：约束 Agent 在所有文件操作中的路径、命名、目录结构行为。平台检测 + 决策树 + 自查机制。触发词：'放哪里'、'命名'、'建项目'、'装依赖'、'文件结构'、'系统盘满了'。"
 metadata:
   layer: foundation
@@ -393,6 +393,11 @@ filesystem/
 ---
 
 ## 9. changelog
+
+### 2026-06-30 v3.1.0
+
+- **新增 `references/platforms/windows.md` §Agent 产出文件禁令**：Agent 产出严禁写入 C 盘
+- **更新 `references/platforms/windows.md` 路径速查**：新增 npm 全局路径 `D:\Development\Runtimes\npm-global\`
 
 ### 2026-06-27 v3.0.0
 

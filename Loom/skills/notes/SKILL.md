@@ -1,6 +1,6 @@
 ---
 name: notes
-version: 1.1.0
+version: 1.2.0
 description: "批量整理课程笔记：扫描目录 → 去重 → 风格审查 → 逐章重写/扩充 → 更新索引。Designed for the dual-track note workflow (STYLE.md + WORKFLOW.md)。触发词：'整理笔记'、'统一笔记风格'、'规范化笔记'。"
 metadata:
   depends_on: filesystem
@@ -70,11 +70,11 @@ metadata:
 
 ## 参考资料获取
 
-**教材和其他参考资料去 Course 目录里找**：
+**教材和其他参考资料去 Course 目录里找**（实际路径含学期层级）：
 
-`D:\Cloud\Courses\<对应课程名>\`
+`D:\Cloud\Course\<学期>\<课程名>\教材\`
 
-例如整理人工智能笔记时，教材位置为 `D:\Cloud\Courses\人工智能\`。
+例如整理人工智能笔记时，教材位置为 `D:\Cloud\Course\2025秋冬\人工智能\教材\`。标准结构：`D:\Cloud\Course\<学期>\<课程>\课件\|作业\|教材\|资料`。
 
 在阶段四重写/扩充阶段，让 file-agent 先读取 `STYLE.md` 和 `WORKFLOW.md` 获取格式规范，再读取 Course 目录下对应的教材文件获取章节内容，据此扩充笔记。
 

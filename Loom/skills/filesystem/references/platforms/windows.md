@@ -59,6 +59,13 @@ Windows 使用盘符（C: / D: / ...）区分物理/逻辑分区：
 | 钉钉本地数据库 | `D:\Data\Collaboration\DingTalk\` |
 | Ollama 模型 | `D:\Development\AI\OllamaModels\` |
 | Python 环境 | `D:\Development\Runtimes\Miniconda\` |
+| npm 全局路径 | `D:\Development\Runtimes\npm-global\` |
+
+---
+
+## Agent 产出文件禁令
+
+**Agent 生成的任何文件（文档、代码、截图、日志、导出 JSON 等）严禁写入 C 盘任意位置。** 所有产出强制走 Marvis 工作目录（`workspace\conv_*\output\`）或用户显式指定的 D 盘路径。
 
 ---
 

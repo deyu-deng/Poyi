@@ -1,6 +1,6 @@
 ---
 name: papers
-version: 1.1.0
+version: 1.2.0
 description: "科研文件管理 Skill。统一 Research/ 下所有课题的文件结构、命名、引用规范。原 research-workflow + srtp-research-rules 已整合。触发词：'文献'、'论文'、'SRTP'、'科研'、'写论文'、'投稿'。"
 metadata:
   scope: D:\\Cloud\\Research\\, D:\\Mind\\Vault\\Research\\
@@ -52,6 +52,10 @@ metadata:
 ---
 
 ## 通用规则摘要（详见 schemas/）
+
+### PDF 读取强制约束
+
+**Agent 处理文献/论文时必须调用 `read_file` 读取 PDF 实际内容，严禁仅凭文件名、路径或元数据判断。** 违例场景：只扫文件名声称"已找到 X 篇论文"而不读取正文；仅凭 bib 条目做摘要；用 `search_file` 替代 `read_file` 处理 PDF。
 
 ### 课题根目录命名
 
