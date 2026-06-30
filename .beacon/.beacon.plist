@@ -11,9 +11,9 @@
 	<key>beacon_logid_gLogIdDict</key>
 	<dict>
 		<key>beacon_logid_normal_event.0MAC06Y3ZMNM1MH4</key>
-		<integer>8569</integer>
+		<integer>8665</integer>
 		<key>beacon_logid_realtime_event.0MAC06Y3ZMNM1MH4</key>
-		<integer>1884</integer>
+		<integer>1900</integer>
 	</dict>
 	<key>beacon_logid_last_day_gLogIdDict</key>
 	<dict>
@@ -23,7 +23,7 @@
 		<integer>1742</integer>
 	</dict>
 	<key>rqd_heartbeat</key>
-	<string>2026-06-28</string>
+	<string>2026-06-29</string>
 	<key>rqd_not_first_usage</key>
 	<true/>
 </dict>
