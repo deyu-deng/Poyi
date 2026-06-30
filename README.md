@@ -1,40 +1,31 @@
-# Mind
+# Mind — 双平台同步的第二大脑
 
-> 基于 Obsidian + Claude 的个人知识引擎
+> 结构以 `AGENTS.md` 为准。本文件为人类速查摘要。
 
-## 双区隔离架构
+---
 
-| 区域 | 目录 | 职责 |
-|------|------|------|
-| **Vault** | `Vault/` | 知识库 — 笔记、日记、项目文档、元数据 |
-| **Loom** | `Loom/` | 技能引擎 — Claude Code 技能、Claudian 配置、Wiki |
+## Vault（人类前台）
 
-## 快速导航
+手动维护：项目文档、学期规划、人格画像、日记。
 
-- [Vault 知识库](Vault/)
-- [Loom Wiki](Loom/wiki/index.md)
-- [Loom 技能清单](Loom/skills/INDEX.md)
-- [Loom 总控 (AGENTS.md)](Loom/AGENTS.md)
+- `Vault/projects/INDEX.md` — 7 个项目入口
+- `Vault/meta/Persona.md` — 用户画像
+- `Vault/meta/semester-spring-2026.md` — 学期规划
 
-## 核心技能速查
+## Loom（AI 后台）
 
-| 命令/触发词 | 技能 | 说明 |
-|-------------|------|------|
-| 放哪里 / 命名 / 目录结构 | `filesystem` | 文件组织规范与上下文感知 |
-| 建项目 / 新建 / 开始做 XX | `newproject` | 项目骨架搭建 |
-| 修改用户信息 / 加群 | `profile` | 用户档案管理 |
-| 待办 / 热点 / 机会 | `inbox` | 信息中枢（digest / radar / scout） |
-| 文献 / 论文 / SRTP / 科研 | `papers` | 科研文献管理规范 |
-| 整理笔记 / 统一风格 | `notes` | 笔记规范化执行 |
-| 收集试卷 / 历年卷 | `exam` | 试卷收集与 OCR |
-| 启动签到 / 自动签到 | `zju` | 自动签到工具 |
+Agent 自动产出：23 个技能、消化后的对话、元信息。
 
-## 启动方式
+- `Loom/skills/INDEX.md` — 技能全文索引
+- `Loom/meta/propagation-map.md` — 知识传播矩阵
+- `Loom/chat-logs/digested/` — 已消化对话摘要
 
-在 Claude Code 中打开此目录：
+## Agent 入口
 
-```bash
-cd /Users/ciel/Documents && claude
-```
+见 `AGENTS.md`。本文件不为 AI 提供结构描述。
 
-Claude Code 将自动识别 `.claude/skills/` 下的技能，Claudian 读取 `.claudian/` 配置。
+## 跨平台
+
+- Mac 端定时导出对话到 `Loom/chat-logs/raw/`
+- Win 端定期消化 raw/ 并更新 propagation-map
+- Git 做版本历史，云盘做同步

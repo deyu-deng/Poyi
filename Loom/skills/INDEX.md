@@ -1,5 +1,5 @@
 ---
-INDEX_version: 3.3.0
+INDEX_version: 3.4.0
 last_updated: 2026-06-30
 owner: Deng-Deyu
 total_skills: 23
@@ -7,13 +7,13 @@ total_skills: 23
 
 # Loom/skills/ 总索引
 
-> **16 个 skill，命名简洁（≤1 词），全部走 kebab-case。**
+> **23 个 skill（含 1 个 raw-arsenal），命名简洁（≤1 词），全部走 kebab-case。**
 
 ---
 
 ## 表格视图（人读）
 
-### 用户技能（12）
+### 用户技能（13）
 
 | # | Skill | 旧名 | 类型 | 触发关键词 | 依赖 |
 |---|---|---|---|---|---|
@@ -27,21 +27,24 @@ total_skills: 23
 | 8 | **zju** | zju | 工具 | 启动签到、自动签到 | — |
 | 9 | **english** | — | 执行 + 知识 | 英语表达、翻译、英语学习 | filesystem |
 | 10 | **review** | — | 执行 | 复习、自测、刷题、掌握度、费曼 | mind |
+| 11 | **inbox-file-cleanup** | — | 执行 | 整理 Inbox、清理 Inbox、清空 Inbox、Inbox 清理 | filesystem |
+| 12 | **NoteCraft** | — | 规范 + 工具 | 双轨笔记、整理笔记、/note-merge | filesystem |
+| 13 | **animation** | — | raw-arsenal | 动画、Remotion、Three.js | — |
 
 ### Wiki 核心技能（10）
 
 | # | Skill | 类型 | 触发关键词 | 依赖 |
 |---|---|---|---|---|
-| 11 | **mind** | 编排 | wiki、知识库、scaffold、搭 wiki | — |
-| 12 | **ingest** | 执行 | ingest、吞入、处理这篇、吞 | mind |
-| 13 | **query** | 查询 | wiki 查询、搜索知识库 | mind |
-| 14 | **lint** | 维护 | lint、健康检查、清理 wiki | mind |
-| 15 | **save** | 归档 | 保存、归档、/save | mind |
-| 16 | **research** | 执行 | 研究、auto research、调研 | mind, ingest |
-| 17 | **think** | 元技能 | /think、深度思考 | — |
-| 18 | **canvas** | 执行 | 生成 Canvas 可视化图谱、/canvas | mind |
-| 19 | **wiki-mode** | 编排 | 切换方法论模式、/wiki-mode | mind |
-| 20 | **wiki-retrieve** | 查询 | 混合语义检索、/retrieve | query, ingest, mind |
+| 14 | **mind** | 编排 | wiki、知识库、scaffold、搭 wiki | — |
+| 15 | **ingest** | 执行 | ingest、吞入、处理这篇、吞 | mind |
+| 16 | **query** | 查询 | wiki 查询、搜索知识库 | mind |
+| 17 | **lint** | 维护 | lint、健康检查、清理 wiki | mind |
+| 18 | **save** | 归档 | 保存、归档、/save | mind |
+| 19 | **research** | 执行 | 研究、auto research、调研 | mind, ingest |
+| 20 | **think** | 元技能 | /think、深度思考 | — |
+| 21 | **canvas** | 执行 | 生成 Canvas 可视化图谱、/canvas | mind |
+| 22 | **wiki-mode** | 编排 | 切换方法论模式、/wiki-mode | mind |
+| 23 | **wiki-retrieve** | 查询 | 混合语义检索、/retrieve | query, ingest, mind |
 
 ---
 
@@ -60,7 +63,6 @@ skills:
       references:
         - workflow.md                # 5 步工作流（合并 cleaning-checklist + scan-then-ask）
         - naming-workflow.md         # skill 命名流程
-        - sync-strategy.md           # Vault vs Loom 双重维护问题（此文件已被删除）
         - cleanup-recipes.md         # 14 个清理 recipe
         - scan-rules.md              # Python iterdir + bash 子 shell 陷阱
         - c-drive-audit.md           # C 盘特化（假病毒识别 + Desktop 隐藏空间）
@@ -150,12 +152,12 @@ skills:
     depends_on: [filesystem]
     location: Loom/skills/english/SKILL.md
     knowledge_domains:
-      - /Users/ciel/Documents/Vault/notes/人工智能 AI/
-      - /Users/ciel/Documents/Vault/notes/数学 Math/
-      - /Users/ciel/Documents/Vault/notes/物理 Physics/
-      - /Users/ciel/Documents/Vault/notes/计算机 Computer/
-      - /Users/ciel/Documents/Vault/notes/工程 Engineer/
-      - /Users/ciel/Documents/Vault/notes/语言 Language/
+      - D:\Mind\Vault\notes\人工智能 AI\
+      - D:\Mind\Vault\notes\数学 Math\
+      - D:\Mind\Vault\notes\物理 Physics\
+      - D:\Mind\Vault\notes\计算机 Computer\
+      - D:\Mind\Vault\notes\工程 Engineer\
+      - D:\Mind\Vault\notes\语言 Language\
     trace_dir: Loom/wiki/english-data/
     created: 2026-06-26
     status: active
@@ -171,6 +173,35 @@ skills:
       - Loom/wiki/review/<subject>/session-log.md
     created: 2026-06-27
     status: active
+
+  - name: inbox-file-cleanup
+    old_names: []
+    type: executor
+    triggers: [整理 Inbox, 清理 Inbox, 清空 Inbox, Inbox 清理]
+    depends_on: [filesystem]
+    location: Loom/skills/inbox-file-cleanup/SKILL.md
+    created: 2026-06-28
+    status: active
+
+  - name: NoteCraft
+    old_names: []
+    type: spec
+    triggers: [双轨笔记, /note-merge, 笔记工作流, 知识骨架, 解题技巧]
+    depends_on: [filesystem]
+    location: Loom/skills/NoteCraft/README.md
+    sub_skill: Loom/skills/NoteCraft/skills/note-merge/SKILL.md
+    created: 2026-06-28
+    status: active
+
+  - name: animation
+    old_names: []
+    type: raw-arsenal
+    triggers: [动画, Remotion, Three.js, 代码驱动动画]
+    depends_on: []
+    location: Loom/skills/animation/INDEX.md
+    note: 12 个 vibe-motion 模块（30MB），待消化后转化，不作为可用 skill
+    created: 2026-06-19
+    status: raw-arsenal
 
   - name: mind
     old_names: []
@@ -260,7 +291,10 @@ profile（共享数据）
 
 zju（独立工具）
 english（执行 + 知识：英语学习增强，依赖 filesystem + Vault 知识域）
-review（执行：主动复习系统，自测驱动 + 间隔重复 + 掌握度追踪，依赖 mind）
+review（执行：主动复习系统，依赖 mind）
+inbox-file-cleanup（执行：Inbox 清理归档，依赖 filesystem）
+NoteCraft（规范 + 工具：双轨制笔记工作流，依赖 filesystem）
+animation（raw-arsenal：动画资产库，非 skill，待消化）
 
 Wiki 核心技能
 ==============
@@ -310,6 +344,17 @@ mind（编排：路由 + scaffold + hot cache）
 ---
 
 ## 更新日志
+
+### 2026-06-30 (v3.4.0) — 全物理盘点补全
+
+- 补全 3 个缺失 skill 到索引：**inbox-file-cleanup** / **NoteCraft** / **animation**
+- 表格视图：用户技能 12 → 13（animation 标为 raw-arsenal 不计数）
+- YAML 视图：新增 inbox-file-cleanup / NoteCraft / animation 三个条目
+- 修正：english YAML `knowledge_domains` 路径从 macOS 改为 Windows (`D:\Mind\Vault\notes\`)
+- 修正：filesystem YAML 移除已删除的 `sync-strategy.md` 引用
+- 修正：正文 "16 个 skill" → "23 个 skill（含 1 个 raw-arsenal）"
+- Wiki 核心技能编号更新 11-20 → 14-23
+- 依赖关系图补充 3 个新技能
 
 ### 2026-06-27 (v3.2.0) — 新增 review 技能
 

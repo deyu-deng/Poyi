@@ -107,7 +107,7 @@ def export_hermes():
                 "tool_call_id": m["tool_call_id"],
             })
 
-        fname = safe_filename(f"hermes_{sess_id}_{sess['title'] or 'untitled'}.json")
+        fname = safe_filename(f"hermes-win_{sess_id}_{sess['title'] or 'untitled'}.json")
         filepath = RAW_TODAY / fname
         with open(filepath, "w", encoding="utf-8") as f:
             json.dump(output, f, ensure_ascii=False, indent=2)
@@ -202,7 +202,7 @@ def export_antigravity():
                 "stats": {"message_count": len(messages), "tool_call_count": tool_call_count},
             }
 
-            fname = safe_filename(f"antigravity_{brain_id}_{ts}_{title}.json", maxlen=150)
+            fname = safe_filename(f"antigravity-win_{brain_id}_{ts}_{title}.json", maxlen=150)
             filepath = RAW_TODAY / fname
             with open(filepath, "w", encoding="utf-8") as f:
                 json.dump(output, f, ensure_ascii=False, indent=2)
@@ -286,7 +286,7 @@ def export_marvis():
                     "tool_call_id": m["tool_call_id"],
                 })
 
-            fname = safe_filename(f"marvis_{user_id}_{conv_id}_{conv['title'] or 'untitled'}.json", maxlen=150)
+            fname = safe_filename(f"marvis-win_{user_id}_{conv_id}_{conv['title'] or 'untitled'}.json", maxlen=150)
             filepath = RAW_TODAY / fname
             with open(filepath, "w", encoding="utf-8") as f:
                 json.dump(output, f, ensure_ascii=False, indent=2)

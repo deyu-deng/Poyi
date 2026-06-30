@@ -64,7 +64,7 @@ Agent 加载本 skill 后，**第一步**检测当前操作系统：
 
 ### 陷阱 1.2：命名不要凭程序员审美
 
-- ❌ 差名字示例：`cloudfile`、`papers`、`notes`、`exam`、`profile`、`scaffold`、`host`、`sign`
+- ❌ 差名字示例：`ilcloudfe`、`papers`、`notes`、`exam`、`profile`、`scaffold`、`host`、`sign`
 - ✅ 用户最终拍板的名字反映**真实用途**：filesystem / newproject / papers / notes / inbox / exam / profile / zju
 - **规则**：建/改 skill 名前，**必须问用户**。给候选时至少给 3 个，每个带语义解释
 - **强化**：用户明确"一个词最佳，最多两个词"，**严格 ≤ 2 词**

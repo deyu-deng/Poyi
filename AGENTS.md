@@ -1,160 +1,172 @@
-# AGENTS.md — Mind 系统启动入口
+# AGENTS.md — Mind 系统唯一入口
 
-> 这是你与 Aether 知识库交互的唯一入口文件。读完本文件后，你会知道一切。
-
----
-
-## 1. 架构：双区隔离
-
-Aether 位于 `~/Documents`，分为两个并行目录：
-
-| 区 | 目录 | 角色 | 规则 |
-|---|---|---|---|
-| **Vault** | `Vault/` | 人类视觉界面 | 极简，只放人需要看的笔记。禁止元标签、AIGC 声明、冗余目录 |
-| **Loom** | `Loom/` | AI 读写区 | 所有数据碎片、累积记录、配置、技能归入此处。人永远不会打开 |
-
-**铁律**：Vault 里不能出现指向 Loom 的链接或依赖 Loom 才能理解的内容。
+> 本文件是 Mind 的单一事实来源。任何其他文件声称描述 Mind 结构的，以本文件为准。
+> 物理文件系统是最高权威。本文件所有结构描述均基于实际目录扫描生成。
 
 ---
 
-## 2. Vault 结构
+## 1. 物理结构（实际存在）
 
 ```
-Vault/
-├── journal/          # 日记
-├── notes/            # 七大领域笔记
-│   ├── 人工智能 AI/
-│   ├── 数学 Math/
-│   ├── 物理 Physics/
-│   ├── 计算机 Computer/
-│   ├── 工程 Engineer/
-│   ├── 工具 Tools/
-│   └── 语言 Language/
-│       └── natural language/
-│           ├── Words.md      # 英语词汇与搭配
-│           └── Patterns.md   # 英语句式模板
-├── projects/         # 项目笔记
-└── meta/             # 元信息
+D:\Mind\
+├── AGENTS.md              ← 本文件：唯一入口
+├── README.md              ← 人类速查摘要（结构以本文件为准）
+├── .gitignore
+├── .claudian
+├── .beacon/               ← Beacon 数据库（自动维护）
+├── .claude/               ← Claude 配置 + skills 符号链接
+├── .obsidian/             ← Obsidian 配置
+├── .UTSystemConfig/
+│
+├── Loom/                  ← AI 专属工作区（人类永不触碰）
+│   ├── meta/
+│   │   ├── propagation-map.md          ← 知识传播矩阵
+│   │   └── decay-audit-2026-06-30.md   ← 最新腐烂度审计报告
+│   ├── skills/             ← 23 个技能定义（完整索引见 Loom/skills/INDEX.md）
+│   ├── wiki/               ← AI 生成的知识碎片（english-data 为主要内容）
+│   │   ├── english-data/   ← 英语学习痕迹
+│   │   ├── review/         ← 复习掌握度追踪
+│   │   ├── meta/           ← 元记录
+│   │   ├── hot.md          ← 热缓存
+│   │   ├── index.md        ← wiki 导航
+│   │   ├── log.md          ← 操作日志
+│   │   └── overview.md     ← 全局概览
+│   ├── raw/                ← 待消化原始数据（articles/papers/clips/transcripts 目前均为空）
+│   ├── output/             ← 衍生输出（reports/slides 目前均为空）
+│   ├── chat-logs/          ← 多平台对话日志
+│   │   ├── marvis/         ← Marvis 对话记录
+│   │   ├── raw/            ← 待消化原始对话
+│   │   ├── digested/       ← 已消化摘要
+│   │   ├── chatgpt/
+│   │   ├── openai/
+│   │   ├── windsurf/
+│   │   └── scripts/
+│   ├── scripts/
+│   ├── dist/
+│   ├── .claude/
+│   ├── .claudian/
+│   ├── .obsidian/
+│   └── .vault-meta/
+│
+└── Vault/                  ← 人+AI 协作区
+    ├── inbox/              ← 暂未归类
+    ├── journal/            ← 日记（2026-03 至今，17 篇）
+    ├── meta/               ← 元文件：Persona / 学期规划 / 电脑地图 / SOUL / RULES / decisions / workflows
+    ├── notes/              ← 七大领域笔记（AI/数学/物理/计算机/工程/工具/语言）
+    └── projects/           ← 7 个项目：aura / chassis / lab / prism / srtp / vaelis / website
+        └── INDEX.md        ← 项目导航入口
 ```
 
 ---
 
-## 3. Loom 结构
+## 2. 技能系统（23 个，完整列表）
 
-```
-Loom/
-├── wiki/             # AI 知识碎片与累积数据
-│   └── english-data/ # 英语学习原始记录
-├── skills/           # 技能定义（详见下方）
-└── AGENTS.md         # 本文件的副本（如有）
-```
+### 用户域技能（13）
 
----
-
-## 4. 技能系统
-
-Loom/skills/ 下的技能由平台自行发现。当前已定义的技能（22 个）：
-
-### 核心 Wiki 引擎（7）
-
-| 技能 | 文件 | 用途 |
+| # | 技能 | 核心功能 |
 |---|---|---|
-| mind | `Loom/skills/mind/SKILL.md` | Wiki 总编排器：路由 ingest/query/lint/save/research/think，SCAFFOLD 脚手架，hot cache 协议，6 种 wiki 模式 |
-| ingest | `Loom/skills/ingest/SKILL.md` | 资料吞入编译：11 步流程（读源 → 提取实体/概念 → 建页面 → 交叉引用 → 矛盾检测），支持 URL/图片吞入 |
-| query | `Loom/skills/query/SKILL.md` | 知识查询：三层检索（Quick hot+index → Standard hot+index+pages → Deep 全 wiki），主动归档协议 |
-| lint | `Loom/skills/lint/SKILL.md` | Wiki 健康检查：10 项检查（孤儿页/死链/陈旧主张/缺失页面/交叉引用缺口/frontmatter/空白节/过期索引/命名规范/写作风格） |
-| save | `Loom/skills/save/SKILL.md` | 对话归档：5 种笔记类型（synthesis/concept/source/decision/session），三层目标根目录决策 |
-| research | `Loom/skills/research/SKILL.md` | 自主研究循环：8 步循环（搜索→评估→抓取→提取→交叉引用→写入→综合→归档），3 轮默认深度 |
-| think | `Loom/skills/think/SKILL.md` | 10 原则深度思考框架：OBSERVE→LISTEN→THINK→CONNECT→FEEL→ACCEPT→CREATE→GROW |
+| 1 | filesystem | 文件组织规范、路径决策、命名规则 |
+| 2 | newproject | 项目骨架搭建 |
+| 3 | profile | 用户画像数据 |
+| 4 | inbox | 信息中枢（digest/radar/scout 三模块） |
+| 5 | inbox-file-cleanup | D:\Inbox 文件批量清理归档 |
+| 6 | papers | 科研文献管理（SRTP + 毕业论文） |
+| 7 | notes | 笔记规范化整理 |
+| 8 | NoteCraft | 双轨制笔记工作流（skeleton + tactics） |
+| 9 | exam | 试卷收集与 OCR |
+| 10 | zju | 浙大自动签到 |
+| 11 | english | 英语学习增强（知识锚点类比法） |
+| 12 | review | 主动复习系统（间隔重复 + 费曼输出） |
+| 13 | animation | 动画资产库（raw-arsenal，来自 vibe-motion，待消化） |
 
-### 领域技能（13）
+### Wiki 核心技能（10）
 
-| 技能 | 文件 | 用途 |
+| # | 技能 | 核心功能 |
 |---|---|---|
-| filesystem | `Loom/skills/filesystem/SKILL.md` | 文件组织规范：命名/目录结构/平台适配，含 computer-map 和 14 个清理 recipe |
-| newproject | `Loom/skills/newproject/SKILL.md` | 项目骨架搭建：基于 filesystem 规范一键生成项目目录和初始文件 |
-| profile | `Loom/skills/profile/SKILL.md` | 用户画像：身份/组织/辅导员/群聊速查，被 inbox 三模块引用 |
-| inbox | `Loom/skills/inbox/SKILL.md` | 信息中枢：digest（待办）/ radar（热点）/ scout（机会）三模块路由 |
-| inbox-file-cleanup | `Loom/skills/inbox-file-cleanup/SKILL.md` | 收件箱清理：按规则批量整理暂存文件 |
-| papers | `Loom/skills/papers/SKILL.md` | 科研文献管理：SRTP 项目 + 毕业论文，含文件夹结构/引用格式/命名规范 |
-| notes | `Loom/skills/notes/SKILL.md` | 笔记规范化：统一笔记风格，skeleton+tactics 双轨组织 |
-| NoteCraft | `Loom/skills/NoteCraft/SKILL.md` | 笔记精炼：skeleton/tactics 双轨制，笔记深度加工 |
-| exam | `Loom/skills/exam/SKILL.md` | 试卷收集：OCR 试卷、历年卷整理 |
-| review | `Loom/skills/review/SKILL.md` | 主动复习系统：自测驱动 + 间隔重复 + 加权选题（不会 5× > 模糊 3× > 熟 1×），费曼输出 |
-| english | `Loom/skills/english/SKILL.md` | 英语学习：知识锚点类比法，四阶段工作流（理解→检索锚点→生成关联→记录痕迹），语料本自动清理 |
-| animation | `Loom/skills/animation/SKILL.md` | 动画技能：vibe-motion-arsenal 子技能库 |
-| zju | `Loom/skills/zju/SKILL.md` | 浙大自动签到：定时启动签到流程 |
+| 14 | mind | Wiki 总编排器（scaffold / 路由 / hot cache） |
+| 15 | ingest | 资料吞入编译 → wiki |
+| 16 | query | 三层检索（hot → index → pages） |
+| 17 | lint | Wiki 健康检查（10 类） |
+| 18 | save | 对话归档 → wiki |
+| 19 | research | 自主研究循环 |
+| 20 | think | 10 原则深度思考框架 |
+| 21 | canvas | Canvas 可视化图谱 |
+| 22 | wiki-mode | 方法论模式切换 |
+| 23 | wiki-retrieve | 混合语义检索（BM25） |
 
-### 新增技能（2）
-
-| 技能 | 文件 | 用途 |
-|---|---|---|
-| canvas | `Loom/skills/canvas/SKILL.md` | Canvas 画布引擎：将 wiki 知识图谱可视化为 Obsidian Canvas，按类型颜色分组 + 自动布局 + wikilinks 连线 |
-| wiki-mode | `Loom/skills/wiki-mode/SKILL.md` | 方法论模式切换：支持 generic / lyt / para / zettelkasten 四种组织哲学，切换不影响已有文件 |
-
-加载方式取决于平台。若平台不支持自动发现，显式加载 `Loom/skills/<name>/SKILL.md` 即可。
+技能完整详情见 `Loom/skills/INDEX.md`。
 
 ---
 
-## 5. 语料本（英语积累）
+## 3. 全量自举协议（接管流程）
 
-位于 `Vault/notes/语言 Language/natural language/`，两个文件：
+新 Agent 首次进入 Mind 时，需完成以下八个维度的感知。标 ★ 的为强制步骤，其他按需触发。
 
-- **Words.md** — 词汇、固定搭配、短语
-- **Patterns.md** — 句式模板，语法要点内嵌
+### 第一步：结构核验 ★
 
-**条目格式**：
+列出 Loom/ 和 Vault/ 顶层目录，对照 §1 物理结构。不一致时以物理文件系统为准，更新本文件。
 
-```
-## <英文词>
+### 第二步：元信息层 ★
 
-(<词性>) <中文释义>。
+读取 `Loom/meta/propagation-map.md` → 理解知识传播矩阵（哪个技能产出流向哪个区域）。
+读取 `Loom/meta/decay-audit-*.md` 最新一份 → 了解上次审计发现的问题清单。
 
-<英文详细释义>。
+### 第三步：技能系统 ★
 
-- <例句>（<翻译>）
+读取 `Loom/skills/INDEX.md` → 获取每个 skill 的 SKILL.md 路径、依赖关系、触发词。§2 的表格只是摘要，INDEX.md 才有可执行路径。
 
-参见 [[...]]（有自然关联时添加）
+### 第四步：Wiki 知识碎片 ★
 
-<日期>
-```
+读取 `Loom/wiki/index.md` → 了解已有知识碎片的分类与检索入口。
+主要活跃区域：`english-data/`（英语学习痕迹）、`review/`（学科掌握度追踪）。
 
-**自动清理**：扫描 `Vault/journal/` 最近 14 天日记，某条目被用户自然使用 ≥3 次后，从语料本移除。安静消失，不通知。
+### 第五步：对话记忆
 
----
+检查 `Loom/chat-logs/marvis/` 目录 → 按日期找到最近对话。
+检查 `Loom/chat-logs/digested/` → 已有消化摘要，可直接吸收而不必重读原始对话。
+其他平台对话（chatgpt/openai/windsurf）作为补充参考。
 
-## 6. 用户偏好
+### 第六步：Vault 项目区
 
-### 6.1 用户身份
+读取 `Vault/projects/INDEX.md` → 了解 7 个项目的入口路径。
+需要接手某个具体项目时，读取 `<项目目录>/plan.md` + `progress.md`。
 
-完整画像见 `Loom/skills/profile/SKILL.md`。核心摘要：
-- 称呼「德彧」（邓德彧），浙江大学 2025 级能源工程学院本科生
+### 第七步：Vault 元文件
 
-### 6.2 操作偏好
+读取 `Vault/meta/SOUL.md` → 系统灵魂文件（核心信念与红线）。
+读取 `Vault/meta/Persona.md` → 用户画像（可作为对话风格参考）。
+按需读取 `semester-spring-2026.md`（学期规划）、`computer-map.win.json`（电脑路径映射）。
 
-- 文件命名用英文（如 `Words.md`，非 `词汇.md`）
-- 笔记极简：不写元标签、不写 AIGC 声明、不写维护说明
-- 禁止「**释义**」「**例句**」「#tag」等标注
-- 先搭骨架再充实，对低风险改动直接执行，不逐项确认
-- 回复用中文，语气直接不啰嗦
+### 第八步：按需深入
 
----
+- 接手研究任务 → `Vault/notes/` 下对应领域笔记
+- 接手课程作业 → `D:\Cloud\Courses\` 下对应课程目录（触发 filesystem skill）
+- 接手 Inbox 清理 → 触发 inbox-file-cleanup skill
 
-## 7. 接手流程
-
-首次进入本仓库时，按以下顺序自举：
-
-1. 阅读本文件（已完成）
-2. 扫描 `Vault/notes/` 了解知识域分布
-3. 扫描 `Vault/journal/` 了解近期动态
-4. 平台支持技能加载 → 加载 `Loom/skills/` 下所有 SKILL.md
-5. 开始工作
+**关键原则**：物理文件系统是最高权威。本文件为缓存，允许短暂过期，但接手时必须核验。
 
 ---
 
-## 8. 扩展
+## 4. 关键规则
 
-需要新增技能时：
-1. 在 `Loom/skills/<skill-name>/SKILL.md` 书写技能定义
-2. 在本文件第 4 节登记
-3. 技能格式参考 `Loom/skills/english/SKILL.md`
+- **Vault 禁止出现指向 Loom 的链接**：两个区独立呈现
+- **Vault 禁止 AI 元注释**：不写"来源：XX""经 X 消化""最后更新：YYYY-MM-DD"
+- **项目命名 ≤ 1 词**，必要时 kebab-case ≤ 2 词
+- **文件命名用英文**（如 Words.md 而非 词汇.md）
+- **SOUL.md 位于 Vault/meta/SOUL.md** —— 系统灵魂文件
+- **修复腐烂度的审计报告**位于 Loom/meta/decay-audit-*.md
+
+---
+
+## 5. 维护规则
+
+- 新建/删除/重命名技能后，必须更新本文件 §2 和 `Loom/skills/INDEX.md`
+- Mind 结构变更后，必须更新本文件 §1
+- 每次腐烂度审计必须更新本文件末尾的审计日志
+- 本文件是 Mind 的单一事实来源，禁止创建竞争性入口文件
+
+---
+
+## 审计日志
+
+- **2026-06-30**：全物理盘点审计。删除 Loom/AGENTS.md（513 行蓝图残骸）、BOOTSTRAP.md（链路断裂）、.claude/skills/mac-filesystem-hygiene（跨平台污染）。本文件重写为单入口。补全 INDEX.md 缺失的 3 个 skill。修复 english 技能 macOS 路径。P0-P3 全链清零。

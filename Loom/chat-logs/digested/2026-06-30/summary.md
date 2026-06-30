@@ -98,7 +98,8 @@
 - [antigravity] 中文名叫气韵，英文名叫Aura   The current local tim (2 msgs)
 - [antigravity] 这里应该怎么填   The current local time is: 20 (2 msgs)
 - [antigravity] 我们应该怎么填。   The current local time is: 2 (2 msgs)
-- [antigravity] # R11软件著作权登记页面 全部填写+提交门类完整整理 ## 一、文字录入 (3 msgs)
+- [antigravity] # R11软件著作权登记页面 全部填写+提交门类完整整理
+ ## 一、文字录入 (3 msgs)
 - [antigravity] Ran command: `Select-String -Path "entr (2 msgs)
 - [antigravity] 你总结一下我们填写好的信息   The current local time (2 msgs)
 - [antigravity] 你了解一下我们利用adsense变现的手段   The current loc (13 msgs)
@@ -150,7 +151,8 @@
 - [antigravity] 请你用中文和我对话   The current local time is: (2 msgs)
 - [antigravity] 同意   The current local time is: 2026-06 (78 msgs)
 - [antigravity] 那请你上传到github上   The current local time (8 msgs)
-- [antigravity] 依然搜不到。 如果在 Google 等搜索引擎里直接输入拼写 plobi-k (2 msgs)
+- [antigravity] 依然搜不到。
+ 如果在 Google 等搜索引擎里直接输入拼写 plobi-k (2 msgs)
 - [antigravity] 明白啦！原来这个网站的大标题和版权信息写的就是 Plobi-kit。刚才我看你 (17 msgs)
 - [antigravity] 这是什么意思   The current local time is: 202 (2 msgs)
 - [antigravity] 这里要怎么点击   The current local time is: 20 (2 msgs)
@@ -173,7 +175,9 @@
 - [antigravity] 完了，现在三个方法都不行了   The current local time (11 msgs)
 - [antigravity] 但是我就是想用ads.txt的方法通过   The current local (2 msgs)
 - [antigravity] 现在三个方法都不行了，你检查一下是不是三个方法我们都有对应内容了   The (4 msgs)
-- [antigravity] 请按照以下步骤检查并解决此问题：  确认文件位置：请确保该文件位于根目录下 (4 msgs)
+- [antigravity] 请按照以下步骤检查并解决此问题：
+ 
+ 确认文件位置：请确保该文件位于根目录下 (4 msgs)
 - [antigravity] 现在是什么情况   The current local time is: 20 (2 msgs)
 - [antigravity] The current local time is: 2026-06-0 (2 msgs)
 - [antigravity] 做了   The current local time is: 2026-06 (4 msgs)
@@ -273,7 +277,8 @@
 - [antigravity]  (0 msgs)
 - [antigravity]  (0 msgs)
 - [antigravity] I will search the codebase for reference (13 msgs)
-- [antigravity] 鸿蒙线性马达体感疗愈 (Haptic Somatic Healing)： 整 (6 msgs)
+- [antigravity] 鸿蒙线性马达体感疗愈 (Haptic Somatic Healing)：
+ 整 (6 msgs)
 - [antigravity] 我们还有什么计划书里写了但是，还没落实的功能吗？   The current (18 msgs)
 - [antigravity] 可以开始，请你完成后我看看效果   The current local tim (14 msgs)
 - [antigravity] 有没有保持代码的模块化   The current local time is (2 msgs)
@@ -312,7 +317,8 @@
 - [antigravity] 感觉可以试试，记得统一UI风格   The current local tim (6 msgs)
 - [antigravity] 不对，停一下。我有一个想法。快捷打卡是桌面小卡片负责的事情。用户既然点景区AP (3 msgs)
 - [antigravity] 我希望的交互逻辑是，一点开屏幕水母说“[用户昵称]，你今天感觉怎么样？”然后下 (116 msgs)
-- [antigravity] 发现了一些问题。我们一点一点修复。 1、进入后还是有五个卡片。建议改成一个开 (32 msgs)
+- [antigravity] 发现了一些问题。我们一点一点修复。
+ 1、进入后还是有五个卡片。建议改成一个开 (32 msgs)
 - [antigravity] 1、现在水母伸出双手屏幕就放不下了，可以把取消和确定改成矢量符号，像水母拿在手 (20 msgs)
 - [antigravity] 但是现在第一步的滑动条显示不全了， 感觉现在这样拿在手上有一点点奇怪了可以离远 (7 msgs)
 - [antigravity] 我怎么感觉组件之间总是不紧凑呀   The current local tim (8 msgs)
