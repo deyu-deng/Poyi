@@ -383,7 +383,7 @@ EOF
 - 用户**明确问**"Sandbox/Code/Hackathon/ 还能用吗？" — 这种情况给现状报告
 - 其他情况 — **只问不动**
 
-详见 `filesystem` skill §0 陷阱 0.8 和 `references/scan-then-ask-workflow.md`。
+详见 `filesystem` skill §0 陷阱 0.8 和 `references/workflow.md`。
 
 ---
 

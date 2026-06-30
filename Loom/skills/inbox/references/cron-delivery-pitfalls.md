@@ -1,5 +1,7 @@
 # Cron 模式推送与交付坑（2026-06-15 digest 实测 · 2026-06-16 scout 扩展）
 
+> ⚠️ 本文基于 Hermes cron 环境编写，Marvis 环境下需重新验证。
+
 > **本文件聚焦 cron 模式下「简报怎么送到用户手里」+ 「次级工具调用为什么失败」**。
 > wechat-cli 自身的字段解析坑已沉淀在 `wechat-cli-pitfalls.md`；scout 子模块专属坑在 `scout-pitfalls.md`；**MSYS 路径陷阱（跨 skill 通用）见 §F**。
 

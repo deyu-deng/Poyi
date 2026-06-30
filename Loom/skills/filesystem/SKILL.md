@@ -394,6 +394,10 @@ filesystem/
 
 ## 9. changelog
 
+### 2026-06-30 v3.2.0
+
+- **新增 Development 子目录分类**：`references/platforms/windows.md` 增加 Runtimes/SDKs/AI/Libraries/Tools 五类及判定标准（跨项目共享 → Development，绑定项目 → 跟项目）
+
 ### 2026-06-30 v3.1.0
 
 - **新增 `references/platforms/windows.md` §Agent 产出文件禁令**：Agent 产出严禁写入 C 盘

@@ -1,0 +1,23 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_2f54bbb6-d9be-4015-905b-a2297c8341c6_round_3",
+  "title": "我的意思是我们要开始优化了，你要给五个适配工具的代码开发窗口发送一段开工提示词",
+  "model": "Gemini",
+  "started": "2026-06-02T00:30:42Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<USER_REQUEST>\n我的意思是我们要开始优化了，你要给五个适配工具的代码开发窗口发送一段开工提示词\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-02T08:30:42+08:00.\n</ADDITIONAL_METADATA>",
+      "time": "2026-06-02T00:30:42Z"
+    },
+    {
+      "role": "assistant",
+      "content": "为了配合我们即将启动的这 5 个适配器的深度优化开发，我们需要向对应的代码开发窗口（或分配给具体任务的子智能体）发送一份**极度精准、目标明确、包含技术边界**的开工提示词（Kickoff Prompts）。\n\n以下是为您准备的 5 个适配器开发窗口的专属开工提示词：\n\n---\n\n### 1. 窗口一：Cursor 适配器优化 (`cursor.ts`)\n```markdown\n# 【开工指令：Cursor 通信通道原生 MCP 化】\n\n## 1. 优化目标\n废弃 chokidar 被动文件轮询（`.cursor/chat/**/output.md`）机制，将通信桥梁升级为 Cursor 原生支持的项目级 MCP 配置。\n\n## 2. 核心修改点\n- **`injectRules` 升级**：不再注入文件规则，转而在 `.cursor/` 目录下生成 `mcp.json`，配置 Prism 的 `stdio` 执行脚本（指向 `dist/mcp-server.js`）。\n- **`watchOutput` 废弃/重构**：移除对 output.md 的文件监听，通过 MCP 服务的 Server 端直接监听来自 Cursor 客户端的 Tool 调用事件（如 `prism_ask_user`）。\n- **会话状态联动**：重构 `openSession`，确保 sessionId 能通过环境变量或 MCP Tool 参数无缝映射。\n\n## 3. 安全要求\n- 确保对 `.cursor/mcp.json` 的写操作为增量合并，不要覆盖用户原有的其他三方 MCP 服务。\n- 遵循最小修改原则，不改变 `IDEAdapter` 接口的结构签名。\n```\n\n---\n\n### 2. 窗口二：Windsurf 适配器优化 (`windsurf.ts`)\n```markdown\n# 【开工指令：Windsurf Cascade 适配器全局 MCP 整合】\n\n## 1. 优化目标\n将被动的 `.windsurfrules` 文件轮询替换为 Windsurf 的全局/用户级 `mcp_config.json` 自动配置注入，实现毫秒级双向调用。\n\n## 2. 核心修改点\n- **全局配置自动注入**：在 `detect` 或 `injectRules` 时，使用 Node.js 读写 `%USERPROFILE%\\.codeium\\windsurf\\mcp_config.json`，将 Prism 的本地 `sse` 端口（或本地 `stdio` 命令）动态插入 `mcpServers` 节点。\n- **状态同步**：实现 Windsurf 的 Cascade Agent 在触发 Tool 调用时，Prism\n<truncated 1327 bytes>\n致二次拉起失败。\n- 只修改通信控制面，不要破坏现有的 `atomicUpdateTask` 等 Helm 交互逻辑。\n```\n\n---\n\n### 4. 窗口四：Claude Code Terminal 适配器优化 (`ClaudeTerminalAdapter.ts`)\n```markdown\n# 【开工指令：Claude Terminal 适配器 CLI 唤醒与进程控制升级】\n\n## 1. 优化目标\n将目前“简单拉起 Powershell 新终端执行 claude -p”的粗暴模式，升级为“通过 `claude mcp` 命令动态注册 + 精准后台会话生命周期管理”的稳定模式。\n\n## 2. 核心修改点\n- **唤醒命令优化**：不再唤醒独立的无关系终端。在 dispatchIntent 时，首先执行 `claude mcp add` 命令静默挂载 Prism SSE 节点，然后通过子进程以管道模式拉起 `claude` 任务。\n- **生命周期追踪**：对 spawn 的 CLI 子进程做精细的信号监听（如 SIGINT / exit），确保在 Prism 窗口关闭或用户取消任务时，后台的 `claude` 进程能够被立刻 kill 清理。\n- **日志采集**：重构输出解析，从直接轮询 `prism-outbox.md` 演进为捕获子进程的 stdout 缓冲区数据流。\n```\n\n---\n\n### 5. 窗口五：Antigravity 适配器优化 (`AntigravityAdapter.ts`)\n```markdown\n# 【开工指令：Antigravity 适配器原生 Plugin 与全局配置优化】\n\n## 1. 优化目标\n淘汰高开销的 `transcript.jsonl` 日志解析和 `antigravity chat` 重复命令行唤醒方式，全面采用 Antigravity 官方原生的插件注入与全局 `~/.gemini/config/mcp_config.json` 通道。\n\n## 2. 核心修改点\n- **插件自动化部署**：优化 `injectRules`，自动在项目根目录构建符合 Antigravity 插件规范的 `.antigravity/` 包结构，并自动执行 `agy plugin install` 进行静默集成。\n- **全局 MCP 挂载**：在 `~/.gemini/config/mcp_config.json` 自动配置 Prism 本地 SSE 端点。\n- **双向数据打通**：重构 `watchOutput`，使其完全依托于 Antigravity 与 Prism MCP 服务之间的 stdio 双工通道，彻底停用 chokidar 对 `transcript.jsonl` 的监控。\n```",
+      "time": "2026-06-02T00:30:42Z"
+    }
+  ],
+  "stats": {
+    "message_count": 2,
+    "tool_call_count": 0
+  }
+}

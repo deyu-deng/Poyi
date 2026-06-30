@@ -1,0 +1,23 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_460db56a-14a5-4482-b614-3fd9a63e8497_round_10",
+  "title": "中文名叫气韵，英文名叫Aura   The current local tim",
+  "model": "Gemini",
+  "started": "2026-06-16T04:42:19Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<USER_REQUEST>\n中文名叫气韵，英文名叫Aura\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-16T12:42:19+08:00.\n</ADDITIONAL_METADATA>",
+      "time": "2026-06-16T04:42:19Z"
+    },
+    {
+      "role": "assistant",
+      "content": "基于您的名称（中文：**气韵**，英文：**Aura**），这里是两个为您量身定制的**标准填报方案**，您可以直接复制使用：\n\n### 方案一：中英文合并（推荐，中英文均受保护）\n*   **软件全称**：`Aura气韵情绪记录与分析软件` *(直接连写，中间不要加空格或括号)*\n*   **软件简称**：`气韵` 或 `Aura`\n*   **版本号**：`V1.0`\n*   **权利取得方式**：`原始取得`\n*   **权利范围**：`全部权利`\n\n### 方案二：中文全称 + 英文简称（最整洁，国内上架极佳）\n*   **软件全称**：`气韵情绪记录与分析软件`\n*   **软件简称**：`Aura`\n*   **版本号**：`V1.0`\n*   **权利取得方式**：`原始取得`\n*   **权利范围**：`全部权利`\n\n---\n\n### 📝 填报提醒\n建议使用 **方案一** 或 **方案二** 后，立即将选定的 **“软件全称”** 复制保存。您在准备后面的**说明书（用户手册）**和**代码文档**时，文档的所有抬头和页眉都要使用这个完全一致的名称。",
+      "time": "2026-06-16T04:42:19Z"
+    }
+  ],
+  "stats": {
+    "message_count": 2,
+    "tool_call_count": 0
+  }
+}

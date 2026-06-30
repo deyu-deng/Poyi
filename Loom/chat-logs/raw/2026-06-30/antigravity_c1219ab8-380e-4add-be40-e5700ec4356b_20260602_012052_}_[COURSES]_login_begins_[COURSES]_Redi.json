@@ -1,0 +1,23 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_c1219ab8-380e-4add-be40-e5700ec4356b_round_2",
+  "title": "} [COURSES] login begins [COURSES] Redi",
+  "model": "Gemini",
+  "started": "2026-06-02T01:20:52Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<USER_REQUEST>\n}\n[COURSES] login begins\n[COURSES] Redirect: https://courses.zju.edu.cn/user/index\n[Auto Sign-in](Req #4) Failed to fetch rollcalls:  [TypeError: fetch failed] {\n  [cause]: Error: Client network socket disconnected before secure TLS connection was established\n      at TLSSocket.onConnectEnd (node:internal/tls/wrap:1709:19)\n      at TLSSocket.emit (node:events:521:24)\n      at endReadableNT (node:internal/streams/readable:1735:12)\n      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n    code: 'ECONNRESET',\n    path: undefined,\n    host: 'courses.zju.edu.cn',\n    port: 443,\n    localAddress: null\n  }\n}\n[COURSES] login begins\n[COURSES] Redirect: https://courses.zju.edu.cn/user/index\n[Auto Sign-in](Req #5) Failed to fetch rollcalls:  [TypeError: fetch failed] {\n  [cause]: Error: Client network socket disconnected before secure TLS connection was established\n      at TLSSocket.onConnectEnd (node:internal/tls/wrap:1709:19)\n      at TLSSocket.emit (node:events:521:24)\n      at endReadableNT (node:internal/streams/readable:1735:12)\n      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {\n    code: 'ECONNRESET',\n    path: undefined,\n    host: 'courses.zju.edu.cn',\n    port: 443,\n    localAddress: null\n  }\n}这是什么原因，是不是网络问题\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-02T09:20:52+08:00.\n</ADDITIONAL_METADATA>",
+      "time": "2026-06-02T01:20:52Z"
+    },
+    {
+      "role": "assistant",
+      "content": "是的，这确实是**网络连接问题**。\n\n错误提示 `Client network socket disconnected before secure TLS connection was established`（错误码 `ECONNRESET`）表示在与浙大服务器（`courses.zju.edu.cn`）建立安全的 HTTPS 加密连接之前，连接就被网络设备或服务器强制断开了。\n\n常见原因及解决方法如下：\n\n### 1. 代理软件（如 Clash、V2ray 等）干扰\n如果你的电脑开启了代理软件，代理可能会拦截并尝试解析 Node.js 发出的 HTTPS 请求，从而导致 SSL/TLS 握手失败。\n* **解决方法**：尝试**临时关闭代理软件**，或者在代理配置中将 `*.zju.edu.cn` 域名加入**直连（Direct）**白名单。\n\n### 2. 校外网络访问受限\n`courses.zju.edu.cn` 为浙大内部系统，有时在校外网络（如家用宽带、手机热点）直接访问可能会出现连接不稳定或被防火墙拦截的情况。\n* **解决方法**：如果你在校外，请连接 **ZJU RVPN（如 EasyConnect 客户端）** 之后再运行脚本。\n\n### 3. 学校服务器临时波动\n浙大教学网服务器偶尔会有临时性的网络波动或防火墙防护机制限制。\n* **解决方法**：可以稍等几分钟后重试。",
+      "time": "2026-06-02T01:20:53Z"
+    }
+  ],
+  "stats": {
+    "message_count": 2,
+    "tool_call_count": 0
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_f568fbe7-7a7c-43b8-9c09-1a117ac3a0fa_round_32",
+  "title": "",
+  "model": "Gemini",
+  "started": "2026-06-15T15:03:10Z",
+  "messages": [],
+  "stats": {
+    "message_count": 0,
+    "tool_call_count": 0
+  }
+}

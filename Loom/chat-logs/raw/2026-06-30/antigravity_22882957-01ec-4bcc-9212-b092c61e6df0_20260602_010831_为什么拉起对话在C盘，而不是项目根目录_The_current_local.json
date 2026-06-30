@@ -1,0 +1,18 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_22882957-01ec-4bcc-9212-b092c61e6df0_round_4",
+  "title": "为什么拉起对话在C盘，而不是项目根目录   The current local",
+  "model": "Gemini",
+  "started": "2026-06-02T01:08:31Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<USER_REQUEST>\n为什么拉起对话在C盘，而不是项目根目录\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-02T09:08:31+08:00.\n</ADDITIONAL_METADATA>",
+      "time": "2026-06-02T01:08:31Z"
+    }
+  ],
+  "stats": {
+    "message_count": 1,
+    "tool_call_count": 0
+  }
+}

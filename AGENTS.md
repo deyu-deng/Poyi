@@ -53,12 +53,44 @@ Loom/
 
 ## 4. 技能系统
 
-Loom/skills/ 下的技能由平台自行发现。当前已定义的技能：
+Loom/skills/ 下的技能由平台自行发现。当前已定义的技能（22 个）：
+
+### 核心 Wiki 引擎（7）
 
 | 技能 | 文件 | 用途 |
 |---|---|---|
-| english | `Loom/skills/english/SKILL.md` | 英语学习：四阶段工作流 + 语料本同步 + 自动清理 |
-| profile | `Loom/skills/profile/SKILL.md` | 统一用户画像：身份/组织/辅导员/群聊速查。被 inbox 三模块及本入口文件引用 |
+| mind | `Loom/skills/mind/SKILL.md` | Wiki 总编排器：路由 ingest/query/lint/save/research/think，SCAFFOLD 脚手架，hot cache 协议，6 种 wiki 模式 |
+| ingest | `Loom/skills/ingest/SKILL.md` | 资料吞入编译：11 步流程（读源 → 提取实体/概念 → 建页面 → 交叉引用 → 矛盾检测），支持 URL/图片吞入 |
+| query | `Loom/skills/query/SKILL.md` | 知识查询：三层检索（Quick hot+index → Standard hot+index+pages → Deep 全 wiki），主动归档协议 |
+| lint | `Loom/skills/lint/SKILL.md` | Wiki 健康检查：10 项检查（孤儿页/死链/陈旧主张/缺失页面/交叉引用缺口/frontmatter/空白节/过期索引/命名规范/写作风格） |
+| save | `Loom/skills/save/SKILL.md` | 对话归档：5 种笔记类型（synthesis/concept/source/decision/session），三层目标根目录决策 |
+| research | `Loom/skills/research/SKILL.md` | 自主研究循环：8 步循环（搜索→评估→抓取→提取→交叉引用→写入→综合→归档），3 轮默认深度 |
+| think | `Loom/skills/think/SKILL.md` | 10 原则深度思考框架：OBSERVE→LISTEN→THINK→CONNECT→FEEL→ACCEPT→CREATE→GROW |
+
+### 领域技能（13）
+
+| 技能 | 文件 | 用途 |
+|---|---|---|
+| filesystem | `Loom/skills/filesystem/SKILL.md` | 文件组织规范：命名/目录结构/平台适配，含 computer-map 和 14 个清理 recipe |
+| newproject | `Loom/skills/newproject/SKILL.md` | 项目骨架搭建：基于 filesystem 规范一键生成项目目录和初始文件 |
+| profile | `Loom/skills/profile/SKILL.md` | 用户画像：身份/组织/辅导员/群聊速查，被 inbox 三模块引用 |
+| inbox | `Loom/skills/inbox/SKILL.md` | 信息中枢：digest（待办）/ radar（热点）/ scout（机会）三模块路由 |
+| inbox-file-cleanup | `Loom/skills/inbox-file-cleanup/SKILL.md` | 收件箱清理：按规则批量整理暂存文件 |
+| papers | `Loom/skills/papers/SKILL.md` | 科研文献管理：SRTP 项目 + 毕业论文，含文件夹结构/引用格式/命名规范 |
+| notes | `Loom/skills/notes/SKILL.md` | 笔记规范化：统一笔记风格，skeleton+tactics 双轨组织 |
+| NoteCraft | `Loom/skills/NoteCraft/SKILL.md` | 笔记精炼：skeleton/tactics 双轨制，笔记深度加工 |
+| exam | `Loom/skills/exam/SKILL.md` | 试卷收集：OCR 试卷、历年卷整理 |
+| review | `Loom/skills/review/SKILL.md` | 主动复习系统：自测驱动 + 间隔重复 + 加权选题（不会 5× > 模糊 3× > 熟 1×），费曼输出 |
+| english | `Loom/skills/english/SKILL.md` | 英语学习：知识锚点类比法，四阶段工作流（理解→检索锚点→生成关联→记录痕迹），语料本自动清理 |
+| animation | `Loom/skills/animation/SKILL.md` | 动画技能：vibe-motion-arsenal 子技能库 |
+| zju | `Loom/skills/zju/SKILL.md` | 浙大自动签到：定时启动签到流程 |
+
+### 新增技能（2）
+
+| 技能 | 文件 | 用途 |
+|---|---|---|
+| canvas | `Loom/skills/canvas/SKILL.md` | Canvas 画布引擎：将 wiki 知识图谱可视化为 Obsidian Canvas，按类型颜色分组 + 自动布局 + wikilinks 连线 |
+| wiki-mode | `Loom/skills/wiki-mode/SKILL.md` | 方法论模式切换：支持 generic / lyt / para / zettelkasten 四种组织哲学，切换不影响已有文件 |
 
 加载方式取决于平台。若平台不支持自动发现，显式加载 `Loom/skills/<name>/SKILL.md` 即可。
 

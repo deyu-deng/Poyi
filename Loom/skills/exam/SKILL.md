@@ -44,7 +44,7 @@ site:mp.weixin.qq.com "公众号名称" 关键词
 
 ### 第二步：截图收集
 
-派发 `browser` agent：
+派发 `browser`：
 - 在搜狗微信搜索结果中逐篇打开文章
 - 对每篇文章截图保存（题目和答案分别截图）
 - 优先处理核心真题（期末 > 期中 > 模拟题），按年份从新到旧
@@ -109,6 +109,7 @@ Task: 根据以下题目写出完整解答，生成 PDF
 2. **逐级降级**：app-agent → browser → web_fetch/web_search，哪个能获取内容就用哪个
 3. **分批处理**：PDF 生成每批不超过 3 题，避免超时
 4. **复用 agent_id**：同一类任务使用 `inherit_agent_id` 保持上下文，提高效率
+> Hermes-era 概念，Marvis 等效为 dispatch_task 的 inherit_agent_id 参数。
 5. **搜狗优先**：搜狗微信搜索是获取公众号文章最稳定的公开渠道，优先于 Google/Bing
 
 ## 常见坑

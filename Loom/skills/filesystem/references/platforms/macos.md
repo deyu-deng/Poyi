@@ -195,7 +195,7 @@ Agent 首次执行时 `ls ~/`，与实际对比：
 
 ---
 
-## 已知 Bug：Hermes cwd 缓存旧用户名
+## 已知 Bug：Agent cwd 缓存旧用户名
 
 重命名 macOS 账户后 Hermes 可能卡在旧 cwd。两个文件含旧路径：
 1. `~/.hermes/state.db` — SQLite，`sessions.cwd` + `messages.content/tool_calls`

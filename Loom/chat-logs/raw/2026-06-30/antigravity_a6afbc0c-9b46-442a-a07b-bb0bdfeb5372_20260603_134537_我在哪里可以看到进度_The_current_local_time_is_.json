@@ -1,0 +1,23 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_a6afbc0c-9b46-442a-a07b-bb0bdfeb5372_round_18",
+  "title": "我在哪里可以看到进度   The current local time is:",
+  "model": "Gemini",
+  "started": "2026-06-03T13:45:37Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<USER_REQUEST>\n我在哪里可以看到进度\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-03T21:45:37+08:00.\n</ADDITIONAL_METADATA>",
+      "time": "2026-06-03T13:45:37Z"
+    },
+    {
+      "role": "assistant",
+      "content": "您可以通过以下两种方式查看审核进度和结果：\n\n1. **AdSense 控制台（\"Sites\" 页面）**：\n   * 登录 AdSense，点击左侧菜单栏的 **\"Sites\"（网站）**。\n   * 在网站列表中，查看您的域名 `deng-deyu-github-io.pages.dev` 旁边的 **\"Approval status\"（审批状态）**。目前显示的是 \"Getting ready\"（准备中），通过后会变为绿色的 \"Ready\"（已就绪）。\n\n2. **邮件通知（最直接）**：\n   * 审核完成后（无论通过与否），谷歌都会向您的 **AdSense 注册邮箱（Gmail）** 发送一封通知邮件。通过时的邮件标题通常为 *“Good news! Your site is now ready to show AdSense ads”*。",
+      "time": "2026-06-03T13:45:38Z"
+    }
+  ],
+  "stats": {
+    "message_count": 2,
+    "tool_call_count": 0
+  }
+}

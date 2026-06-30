@@ -1,0 +1,18 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_5168948f-268c-41fc-8506-fbb80ead4570_round_24",
+  "title": "等了一天了，怎么还是这样是不是有什么问题   The current loca",
+  "model": "Gemini",
+  "started": "2026-06-08T14:53:59Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<USER_REQUEST>\n等了一天了，怎么还是这样是不是有什么问题\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-08T22:53:59+08:00.\n</ADDITIONAL_METADATA>",
+      "time": "2026-06-08T14:53:59Z"
+    }
+  ],
+  "stats": {
+    "message_count": 1,
+    "tool_call_count": 0
+  }
+}

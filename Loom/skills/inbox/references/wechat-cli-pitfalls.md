@@ -286,6 +286,7 @@ cron 跑 inbox 三模块时会撞到 3 个平时交互模式没有的限制：
 - 修正：**写脚本到 `$TEMP/scout_scan.py`，用 `terminal` 调 `$PYBIN` 跑**。不要在 execute_code 里塞循环 + subprocess 批量拉消息。
 
 **10.2 `hermes send` 跳过自动投递目标**
+> ⚠️ 本节基于 Hermes cron 机制编写，Marvis 环境下需重新验证。
 - 症状：`hermes send --to feishu ...` 返回 `Skipped send_message to feishu:xxx. This cron job will already auto-deliver its final response to that same target.`
 - 根因：cron 任务的最终响应会自动投递到 job 配置的 delivery target；`hermes send` 识别到目标重复就跳过，避免发两次。
 - 修正：**直接把简报内容写在 final response 里**，不要额外 `hermes send`。如果确实要发到另一个 channel（比如微信文件传输助手备份），就用 `--to wechat:filehelper` 这种不同目标。

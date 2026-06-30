@@ -136,8 +136,6 @@ inbox/
 ├── references/
 │   ├── wechat-cli-pitfalls.md  ← wechat-cli 实战踩坑（多 DB 分片、emoji 转义、启动方式、JSON 容错、**$TEMP 路径修正**）
 │   └── cron-delivery-pitfalls.md  ← cron 模式限制（**$TEMP 路径修正**）
-└── shared/
-    └── README.md      ← 子模块间共享配置（已迁移到 profile）
 ```
 
 ---
@@ -162,7 +160,7 @@ inbox/
 - **新坑 #2**：Marvis Python venv 已升级到 `1.0.1100.219`，旧版 `1.0.1100.193` 路径不存在。详见 `references/wechat-cli-pitfalls.md §12`。
 - **新坑 #3**：wechat-cli 源码不在 `Scripts\wechat-cli.exe`——它在 `AppData\Local\Temp\wechat-cli-extract\wechat-cli-main\` 下，**且 venv 里没有装** `click` / `pycryptodome` / `zstandard` 三件依赖，首次跑必须先 `pip install`。详见 `references/wechat-cli-pitfalls.md §12`。
 - **新坑 #4**：公众号 `--limit 200` 在 7 天窗口下经常返回 0 条（公众号发文频率低，N=200 仍只覆盖 1-2 篇文章）。**digest 扫描公众号必须 `--limit 300+`**；公众号 `[链接]` 占位符截断 URL 与 scout 一样无解，简报里点明让用户自查原文。详见 `references/wechat-cli-pitfalls.md §9`（已扩 digest 视角）。
-- **新坑 #5**：`executive_code` 在 cron 模式下被 BLOCKED（已有 §10.1），本次踩到新现象——`hermes_tools.terminal()` 在 cron 模式下**可以**用于跑 subprocess，但**返回字符串长度被截断到 50KB**，长 scan 输出要用 `write_file` 落盘 + `read_file` 分页读。已在 cron-delivery-pitfalls.md §B.5（待补）。
+- **新坑 #5**：`executive_code` 在 cron 模式下被 BLOCKED（已有 §10.1），本次踩到新现象——`hermes_tools.terminal()` 在 cron 模式下**可以**用于跑 subprocess，但**返回字符串长度被截断到 50KB**，长 scan 输出要用 `write_file` 落盘 + `read_file` 分页读。已在 cron-delivery-pitfalls.md §B.5（待补）。 [Hermes-era]
 - **脚本冗余清理**：保留 `scripts/digest_scan.py` 作为权威模板；本次新增的 `scripts/digest_run_2026-06-18.py` 和 `scripts/digest_run_2026-06-18_7d.py` 是带日期的临时跑批副本，下次 digest 跑前**优先复用 `digest_scan.py`**，不要复制 06-18 的副本（路径硬编码了 1.0.1100.193）。
 
 ### 2026-06-15 v1.4.0
@@ -173,8 +171,8 @@ inbox/
 
 ### 2026-06-14 cron 实战要点
 
-scout / digest 跑在 cron 模式时不要用 `execute_code`（被 BLOCKED），改用 `terminal` 调 `C:/tmp/*.py`；不要 `hermes send` 到 cron 自动投递的目标 channel，把简报内容直接写在 final response 里。详见 `references/wechat-cli-pitfalls.md` §10。
+scout / digest 跑在 cron 模式时不要用 `execute_code`（被 BLOCKED），改用 `terminal` 调 `C:/tmp/*.py`；不要 `hermes send` 到 cron 自动投递的目标 channel，把简报内容直接写在 final response 里。详见 `references/wechat-cli-pitfalls.md` §10。 [Hermes-era]
 
-- **1.3.0** 2026-06-14 scout cron 实战沉淀两条新坑：(1) 公众号消息的 `[链接]` 占位符——本地数据库不存真实 URL，需用 `web_search "site:libweb.zju.edu.cn ...` 反查（scout 报告必须给可点链接）；(2) cron job 模式 3 个隐性限制——`execute_code` 被 BLOCKED（改用 `terminal` 调 Python 脚本）、`hermes send` 自动跳过与 cron 投递目标相同的 channel（直接把内容写在 final response）、`subprocess.run` 在 MSYS Python 下 `cwd` 相对路径会触发 `[WinError 267]`。详见 `references/wechat-cli-pitfalls.md` §9 / §10。
+- **1.3.0** 2026-06-14 scout cron 实战沉淀两条新坑：(1) 公众号消息的 `[链接]` 占位符——本地数据库不存真实 URL，需用 `web_search "site:libweb.zju.edu.cn ...` 反查（scout 报告必须给可点链接）；(2) cron job 模式 3 个隐性限制——`execute_code` 被 BLOCKED（改用 `terminal` 调 Python 脚本）、`hermes send` 自动跳过与 cron 投递目标相同的 channel（直接把内容写在 final response）、`subprocess.run` 在 MSYS Python 下 `cwd` 相对路径会触发 `[WinError 267]`。详见 `references/wechat-cli-pitfalls.md` §9 / §10。 [Hermes-era]
 - **1.2.0** ⚠️ **关键坑更新**：wechat-cli `history` 单次调用只看一个 message_*.db 分片，`--limit 60` 在活跃群会截断丢失近期通知（2026-06-13 20:00 cron 翻车现场：漏掉「未来学习中心人脸门禁 24:00 截止」4 小时前才反查发现）。新增规则：`--limit 200` 是默认起点；每次拉完必须对照 sessions 列表的 `last_message.time` 校验是否被截断；`search` 命令不可靠（落旧分片），改用 history + Python 关键词过滤。详见 `references/wechat-cli-pitfalls.md` §2 / §3 / §8。
 - **1.1.0** 公众号从"排除"改为"必扫"（实战发现浙大微学工等带直接行动项）；紧急判定扩展为"今天 ≤ 24h 倒计时也算紧急"；新增 references/wechat-cli-pitfalls.md 沉淀 6 条踩坑。

@@ -42,9 +42,16 @@ _INVALID_FILENAME_CHARS = '<>:"/\\|?*'
 
 def safe_filename(s: str, maxlen: int = 120) -> str:
     """清理字符串使其可用作 Windows 文件名"""
+    # 移除控制字符（\r \n \t 等）
+    s = ''.join(ch if ord(ch) >= 32 or ch in '\n\r\t' else '_' for ch in s)
+    # 移除换行和制表符
+    s = s.replace('\r', '').replace('\n', '').replace('\t', ' ')
     for ch in _INVALID_FILENAME_CHARS:
         s = s.replace(ch, '_')
     s = s.replace(' ', '_')
+    # 去掉连续下划线
+    while '__' in s:
+        s = s.replace('__', '_')
     return s[:maxlen]
 
 
@@ -116,12 +123,12 @@ def export_hermes():
 #  Antigravity 导出
 # ═══════════════════════════════════════════════════════════
 def _find_antigravity_transcripts():
-    """查找所有 transcript_full.jsonl 文件"""
-    pattern = str(USERPROFILE / ".gemini" / "antigravity" / "brain" / "*" / "transcript_full.jsonl")
-    # 也检查子目录变体
+    """查找所有 transcript.jsonl 文件"""
+    pattern = str(USERPROFILE / ".gemini" / "antigravity" / "brain" / "*" / ".system_generated" / "logs" / "transcript.jsonl")
     matches = glob_mod.glob(pattern)
     if not matches:
-        alt_pattern = str(USERPROFILE / ".gemini" / "antigravity" / "brain" / "*" / "*" / "*" / "transcript_full.jsonl")
+        # 备选：直接放在 brain 目录下的变体
+        alt_pattern = str(USERPROFILE / ".gemini" / "antigravity" / "brain" / "*" / "transcript.jsonl")
         matches = glob_mod.glob(alt_pattern)
     return matches
 
@@ -129,13 +136,17 @@ def _find_antigravity_transcripts():
 def export_antigravity():
     transcripts = _find_antigravity_transcripts()
     if not transcripts:
-        print("[Antigravity] transcript_full.jsonl not found, skipping")
+        print("[Antigravity] transcript.jsonl not found, skipping")
         return []
 
     all_results = []
     for transcript_path in transcripts:
-        # 从路径提取 brain id
-        brain_id = Path(transcript_path).parent.parent.name if Path(transcript_path).parent.name in ("logs", ".system_generated") else Path(transcript_path).parent.name
+        # 从路径提取 brain id: brain/{id}/.system_generated/logs/transcript.jsonl
+        p = Path(transcript_path)
+        if p.parent.name == "logs" and p.parent.parent.name == ".system_generated":
+            brain_id = p.parent.parent.parent.name
+        else:
+            brain_id = p.parent.name
 
         with open(transcript_path, encoding="utf-8") as f:
             steps = [json.loads(l) for l in f if l.strip()]

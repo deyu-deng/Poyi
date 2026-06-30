@@ -5,7 +5,7 @@
 | 项目 | 内容 |
 |------|------|
 | 姓名 | 邓德彧（小龟） |
-| 身份 | 浙江大学 · 能源工程学院 · 车辆工程 · 大一下 → 大二过渡 |
+| 身份 | 浙江大学 · 能源工程学院 · 车辆工程 · 大二在读 |
 | 当前 GPA | 4.03 / 5.0（折合 3.76 / 4.0） |
 | 保研目标 | 专业前 20% |
 | 所在城市 | 杭州 |
@@ -30,12 +30,14 @@
 
 ## 在研项目
 
-| 项目 | 角色 | 状态 |
-|------|------|------|
-| SRTP：电动装载机能量-热系统协同管理 | 负责人 | 2025.04 - 2026.03 |
-| 启真车队（Horizon Fleet）| 建模/工程方向 | 进行中 |
-| Plobi Aura | 创始人/开发者 | 开发阶段 |
-| AI 大作业：DQN 能量管理 | 课程任务 | 2025.06 截止 |
+| 项目 | 角色 | 状态 | Vault 索引名 |
+|------|------|------|-------------|
+| SRTP：电动装载机能量-热系统协同管理 | 负责人 | 2025.04 - 2026.03 (已到期，确认状态) | SRTP |
+| FormulaStudentChassis | 建模/工程方向 | 进行中 | FormulaStudentChassis |
+| Vaelis (原名 PlobiOS) | 创始人/开发者 | 开发阶段 | Vaelis |
+| AI 大作业：光伏出力预测 (LightGBM+LSTM) | 课程任务 | 开发中 | — |
+| 06-Website 工具站 | 全栈/运营 | Cloudflare Pages 部署，AdSense 待审核 | — |
+| Aura 鸿蒙应用 | 产品/开发 | Phase 1-4 完成，UX 打磨中 | PlobiOS 子项 |
 
 ### SRTP 核心信息
 
@@ -66,7 +68,7 @@
 
 | 技能 | 熟练度 | 备注 |
 |------|--------|------|
-| After Effects | ~5% | 刚起步，目标是 Lottie |
+| After Effects | ~5% | 刚起步，目标是 Lottie [2025-03 评估，待更新] |
 | 吉他 | 持续精进 | 有演出经历 |
 | 扒谱 | ~30% | 练耳朵中 |
 | 编曲（DAW） | ~15% | 起步阶段 |
@@ -79,6 +81,17 @@
 - 系统性强：有完整的笔记系统、品牌路线图、知识分类规范
 - 执行力强：有详细的周计划模板，时间分配具体到小时
 - 善于用 AI：多工具并用，有 prompt 工程经验
+
+### Antigravity 编程习惯（2026-06-30 dump 消化）
+
+- **模型切换意识强**：根据任务复杂度主动在 Gemini 3.1 Pro 和 Claude Sonnet 4.6 之间切换，复杂架构/竞品分析类任务用 Claude
+- **Artifact 驱动开发**：习惯让 AI 先生成 `implementation_plan.md` + `task.md` 作为里程碑，再逐步执行
+- **编译验证强迫**：每次代码提交前执行完整编译（如 `hvigor assembleApp`），不允许任何 warning/error
+- **竞品意识**：Aura 开发前系统调研 Daylio/Reflectly/How We Feel 等 7 款竞品，确立差异化定位后才动手
+- **科学模型导向**：不满足于简单分类，主动引入 Russell 罗素环形情绪模型（Valence-Arousal 双维度）
+- **AdSense 商业化探索**：已调研 Vercel vs Cloudflare Pages vs VPS 架构方案，最终选择 Cloudflare Pages + 懒加载 AdSense，成本趋零
+- **项目文档三件套**：CLAUDE.md（AI 项目上下文化）+ BLUEPRINT.md（设计蓝图）+ TASK.md（里程碑清单）
+- **多 IDE 协同**：Antigravity（主编程）+ Cursor/Windsurf/Claude Code 多适配器协同
 
 ### 弱点（自我认知）
 
@@ -99,7 +112,7 @@
 ## 已知偏好（硬规则）
 
 - 中文优先笔记
-- 文件命名：二级目录 PascalCase（去掉空格/下划线/中英混合）
+- 文件命名：kebab-case（权威规则见 filesystem skill §2，≤2词，禁下划线/中英混杂）
 - 使用 Obsidian + Claudian 插件
 - 记忆系统：希望 AI 越用越了解用户
 - 考前两周 Plobi 开发冻结

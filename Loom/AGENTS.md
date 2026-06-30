@@ -364,7 +364,7 @@ answer_quality: solid | partial | speculative
 
 **触发**：`lint the wiki`，或"健康检查""清理 wiki"。
 
-**8 类检查**：
+**10 类检查**：
 1. **Orphans**：孤儿页面（没有任何入链的页面）
 2. **Dead links**：死链（指向不存在页面的 wikilinks）
 3. **Stale claims**：陈旧主张（超过 90 天未更新的主张，标记为 review）
@@ -427,17 +427,33 @@ ingest 和 query 时检测矛盾：
 | 命令 | 操作 | 说明 |
 |------|------|------|
 | `/wiki "关键词"` | Query | 在 wiki 中搜索并综合答案 |
+| `/retrieve <query>` | Retrieve | BM25 混合语义检索（query 的兜底路径） |
 | `/ingest <文件路径>` | Ingest | 吞入并编译资料到 wiki |
 | `/ingest all` | Batch Ingest | 批量吞入所有未处理源文件 |
 | `/save` | Save | 归档当前对话到 wiki |
 | `/save <名称>` | Save | 以指定名称归档 |
-| `/lint` | Lint | 运行 8 类健康检查 |
+| `/lint` | Lint | 运行 10 类健康检查 |
 | `/think "问题"` | Think | 应用 10 原则思考框架 |
+| `/canvas` | Canvas | 生成 Obsidian Canvas 可视化图谱 |
+| `/canvas <topic>` | Canvas | 聚焦特定主题生成图谱 |
+| `/canvas full` | Canvas | 全量映射所有 wiki 页面 |
+| `/wiki-mode` | Wiki-mode | 查看当前方法论模式 |
+| `/wiki-mode set <mode>` | Wiki-mode | 切换方法论模式（generic/lyt/para/zettelkasten） |
 | `update hot cache` | Hot Cache | 刷新热缓存 |
 
 ---
 
 ## 交叉项目引用
+
+**新增技能（Phase 1-2）**：
+
+| 技能 | 定位 | 技能文件 |
+|------|------|----------|
+| **canvas** | Canvas 画布引擎 — 将 wiki 知识图谱可视化为 Obsidian Canvas | `skills/canvas/SKILL.md` |
+| **wiki-mode** | 方法论模式切换 — 在 generic/lyt/para/zettelkasten 间切换 | `skills/wiki-mode/SKILL.md` |
+| **wiki-retrieve** | 混合语义检索 — BM25 稀疏检索 + 可选 contextual prefix + cosine rerank | `skills/wiki-retrieve/SKILL.md` |
+
+### 交叉项目引用
 
 其他项目需要引用 Mind 知识库时，在该项目的 AGENTS.md 或 CLAUDE.md 中添加：
 

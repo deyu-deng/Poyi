@@ -78,11 +78,11 @@
 
 **不要主动清理、合并、重命名**。详见 filesystem §0 陷阱 0.8 和 newproject skill 的"Sandbox/ 特殊规则"。
 
-## D:\Mind\Loom\skills\ vs ~/.hermes/skills\
+## D:\Mind\Loom\skills\（唯一 skill 目录）
 
 详见 `references/sync-strategy.md`。
 
-**核心**：永远只编辑 `D:\Mind\Loom\skills\`，`~/.hermes/skills/` 是只读副本。
+**核心**：永远只编辑 `D:\Mind\Loom\skills\`。
 
 ## 关于"个人知识管理"约定
 

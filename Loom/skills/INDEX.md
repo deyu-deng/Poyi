@@ -1,8 +1,8 @@
 ---
-INDEX_version: 3.2.0
-last_updated: 2026-06-27
+INDEX_version: 3.3.0
+last_updated: 2026-06-30
 owner: Deng-Deyu
-total_skills: 17
+total_skills: 23
 ---
 
 # Loom/skills/ 总索引
@@ -13,7 +13,7 @@ total_skills: 17
 
 ## 表格视图（人读）
 
-### 用户技能（9）
+### 用户技能（12）
 
 | # | Skill | 旧名 | 类型 | 触发关键词 | 依赖 |
 |---|---|---|---|---|---|
@@ -28,7 +28,7 @@ total_skills: 17
 | 9 | **english** | — | 执行 + 知识 | 英语表达、翻译、英语学习 | filesystem |
 | 10 | **review** | — | 执行 | 复习、自测、刷题、掌握度、费曼 | mind |
 
-### Wiki 核心技能（7）
+### Wiki 核心技能（10）
 
 | # | Skill | 类型 | 触发关键词 | 依赖 |
 |---|---|---|---|---|
@@ -39,6 +39,9 @@ total_skills: 17
 | 15 | **save** | 归档 | 保存、归档、/save | mind |
 | 16 | **research** | 执行 | 研究、auto research、调研 | mind, ingest |
 | 17 | **think** | 元技能 | /think、深度思考 | — |
+| 18 | **canvas** | 执行 | 生成 Canvas 可视化图谱、/canvas | mind |
+| 19 | **wiki-mode** | 编排 | 切换方法论模式、/wiki-mode | mind |
+| 20 | **wiki-retrieve** | 查询 | 混合语义检索、/retrieve | query, ingest, mind |
 
 ---
 
@@ -57,7 +60,7 @@ skills:
       references:
         - workflow.md                # 5 步工作流（合并 cleaning-checklist + scan-then-ask）
         - naming-workflow.md         # skill 命名流程
-        - sync-strategy.md           # D:/Cloud vs ~/.hermes 同步
+        - sync-strategy.md           # Vault vs Loom 双重维护问题（此文件已被删除）
         - cleanup-recipes.md         # 14 个清理 recipe
         - scan-rules.md              # Python iterdir + bash 子 shell 陷阱
         - c-drive-audit.md           # C 盘特化（假病毒识别 + Desktop 隐藏空间）

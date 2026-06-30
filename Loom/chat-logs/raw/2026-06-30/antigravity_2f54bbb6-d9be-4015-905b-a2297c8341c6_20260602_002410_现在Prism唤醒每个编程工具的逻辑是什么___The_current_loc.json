@@ -1,0 +1,252 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_2f54bbb6-d9be-4015-905b-a2297c8341c6_round_0",
+  "title": "现在Prism唤醒每个编程工具的逻辑是什么   The current loc",
+  "model": "Gemini",
+  "started": "2026-06-02T00:24:10Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<USER_REQUEST>\n现在Prism唤醒每个编程工具的逻辑是什么\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-02T08:24:10+08:00.\n</ADDITIONAL_METADATA>\n<USER_SETTINGS_CHANGE>\nThe user changed setting `Model Selection` from None to Gemini 3.5 Flash (High). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.\n</USER_SETTINGS_CHANGE>",
+      "time": "2026-06-02T00:24:10Z"
+    },
+    {
+      "role": "assistant",
+      "content": "(planning)",
+      "thinking": "",
+      "tool_calls": [
+        {
+          "name": "list_dir",
+          "args": {
+            "DirectoryPath": "\"d:\\\\Cloud\\\\Projects\\\\01-Prism\"",
+            "toolAction": "\"Listing workspace root directory\"",
+            "toolSummary": "\"Workspace root listing\""
+          }
+        }
+      ],
+      "time": "2026-06-02T00:24:10Z"
+    },
+    {
+      "role": "assistant",
+      "content": "(planning)",
+      "thinking": "",
+      "tool_calls": [
+        {
+          "name": "list_dir",
+          "args": {
+            "DirectoryPath": "\"d:\\\\Cloud\\\\Projects\\\\01-Prism\\\\Code\"",
+            "toolAction": "\"Listing Code directory\"",
+            "toolSummary": "\"Code directory listing\""
+          }
+        }
+      ],
+      "time": "2026-06-02T00:24:12Z"
+    },
+    {
+      "role": "assistant",
+      "content": "(planning)",
+      "thinking": "",
+      "tool_calls": [
+        {
+          "name": "list_dir",
+          "args": {
+            "DirectoryPath": "\"d:\\\\Cloud\\\\Projects\\\\01-Prism\\\\Code\\\\Prism\"",
+            "toolAction": "\"Listing Code/Prism directory\"",
+            "toolSummary": "\"Prism code directory listing\""
+          }
+        }
+      ],
+      "time": "2026-06-02T00:24:13Z"
+    },
+    {
+      "role": "assistant",
+      "content": "(planning)",
+      "thinking": "",
+      "tool_calls": [
+        {
+          "name": "view_file",
+          "args": {
+            "AbsolutePath": "\"d:\\\\Cloud\\\\Projects\\\\01-Prism\\\\Code\\\\Prism\\\\README.md\"",
+            "toolAction": "\"Viewing Prism README\"",
+            "toolSummary": "\"Viewing README file\""
+          }
+        }
+      ],
+      "time": "2026-06-02T00:24:14Z"
+    },
+    {
+      "role": "assistant",
+      "content": "(planning)",
+      "thinking": "",
+      "tool_calls": [
+        {
+          "name": "list_dir",
+          "args": {
+            "DirectoryPath": "\"d:\\\\Cloud\\\\Projects\\\\01-Prism\\\\Code\\\\Prism\\\\electron\"",
+            "toolAction": "\"Listing electron folder\"",
+            "toolSummary": "\"Electron folder listing\""
+          }
+        }
+      ],
+      "time": "2026-06-02T00:24:15Z"
+    },
+    {
+      "role": "assistant",
+      "content": "(planning)",
+      "thinking": "",
+      "tool_calls": [
+        {
+          "name": "list_dir",
+          "args": {
+            "DirectoryPath": "\"d:\\\\Cloud\\\\Projects\\\\01-Prism\\\\Code\\\\Prism\\\\electron\\\\adapters\"",
+            "toolAction": "\"Listing electron/adapters\"",
+            "toolSummary": "\"Adapters folder listing\""
+          }
+        }
+      ],
+      "time": "2026-06-02T00:24:17Z"
+    },
+    {
+      "role": "assistant",
+      "content": "(planning)",
+      "thinking": "",
+      "tool_calls": [
+        {
+          "name": "view_file",
+          "args": {
+            "AbsolutePath": "\"d:\\\\Cloud\\\\Projects\\\\01-Prism\\\\Code\\\\Prism\\\\electron\\\\adapters\\\\cursor.ts\"",
+            "toolAction": "\"Viewing electron/adapters/cursor.ts\"",
+            "toolSummary": "\"Viewing cursor adapter\""
+          }
+        }
+      ],
+      "time": "2026-06-02T00:24:18Z"
+    },
+    {
+      "role": "assistant",
+      "content": "(planning)",
+      "thinking": "",
+      "tool_calls": [
+        {
+          "name": "view_file",
+          "args": {
+            "AbsolutePath": "\"d:\\\\Cloud\\\\Projects\\\\01-Prism\\\\Code\\\\Prism\\\\electron\\\\adapters\\\\windsurf.ts\"",
+            "toolAction": "\"Viewing electron/adapters/windsurf.ts\"",
+            "toolSummary": "\"Viewing windsurf adapter\""
+          }
+        }
+      ],
+      "time": "2026-06-02T00:24:20Z"
+    },
+    {
+      "role": "assistant",
+      "content": "(planning)",
+      "thinking": "",
+      "tool_calls": [
+        {
+          "name": "view_file",
+          "args": {
+            "AbsolutePath": "\"d:\\\\Cloud\\\\Projects\\\\01-Prism\\\\Code\\\\Prism\\\\electron\\\\adapters\\\\ClaudeCodeAdapter.ts\"",
+            "StartLine": "1",
+            "toolAction": "\"Viewing ClaudeCodeAdapter.ts\"",
+            "toolSummary": "\"Viewing Claude Code adapter\""
+          }
+        }
+      ],
+      "time": "2026-06-02T00:24:20Z"
+    },
+    {
+      "role": "assistant",
+      "content": "(planning)",
+      "thinking": "",
+      "tool_calls": [
+        {
+          "name": "view_file",
+          "args": {
+            "AbsolutePath": "\"d:\\\\Cloud\\\\Projects\\\\01-Prism\\\\Code\\\\Prism\\\\electron\\\\adapters\\\\AntigravityAdapter.ts\"",
+            "toolAction": "\"Viewing electron/adapters/AntigravityAdapter.ts\"",
+            "toolSummary": "\"Viewing Antigravity adapter\""
+          }
+        }
+      ],
+      "time": "2026-06-02T00:24:21Z"
+    },
+    {
+      "role": "assistant",
+      "content": "(planning)",
+      "thinking": "",
+      "tool_calls": [
+        {
+          "name": "view_file",
+          "args": {
+            "AbsolutePath": "\"d:\\\\Cloud\\\\Projects\\\\01-Prism\\\\Code\\\\Prism\\\\electron\\\\adapters\\\\ClaudeTerminalAdapter.ts\"",
+            "toolAction": "\"Viewing electron/adapters/ClaudeTerminalAdapter.ts\"",
+            "toolSummary": "\"Viewing Claude Terminal adapter\""
+          }
+        }
+      ],
+      "time": "2026-06-02T00:24:22Z"
+    },
+    {
+      "role": "assistant",
+      "content": "(planning)",
+      "thinking": "",
+      "tool_calls": [
+        {
+          "name": "view_file",
+          "args": {
+            "AbsolutePath": "\"d:\\\\Cloud\\\\Projects\\\\01-Prism\\\\Code\\\\Prism\\\\electron\\\\adapters\\\\AdapterManager.ts\"",
+            "toolAction": "\"Viewing electron/adapters/AdapterManager.ts\"",
+            "toolSummary": "\"Viewing adapter manager\""
+          }
+        }
+      ],
+      "time": "2026-06-02T00:24:23Z"
+    },
+    {
+      "role": "assistant",
+      "content": "(planning)",
+      "thinking": "",
+      "tool_calls": [
+        {
+          "name": "grep_search",
+          "args": {
+            "MatchPerLine": "true",
+            "Query": "\"dispatchIntent\"",
+            "SearchPath": "\"d:\\\\Cloud\\\\Projects\\\\01-Prism\\\\Code\\\\Prism\\\\electron\\\\main.ts\"",
+            "toolAction": "\"Searching for dispatchIntent in main.ts\"",
+            "toolSummary": "\"Searching main.ts\""
+          }
+        }
+      ],
+      "time": "2026-06-02T00:24:24Z"
+    },
+    {
+      "role": "assistant",
+      "content": "(planning)",
+      "thinking": "",
+      "tool_calls": [
+        {
+          "name": "view_file",
+          "args": {
+            "AbsolutePath": "\"d:\\\\Cloud\\\\Projects\\\\01-Prism\\\\Code\\\\Prism\\\\electron\\\\main.ts\"",
+            "EndLine": "300",
+            "StartLine": "1",
+            "toolAction": "\"Viewing electron/main.ts lines 1-300\"",
+            "toolSummary": "\"Viewing main.ts\""
+          }
+        }
+      ],
+      "time": "2026-06-02T00:24:25Z"
+    },
+    {
+      "role": "assistant",
+      "content": "在 Prism 中，唤醒和驱动各个编程工具（IDE/CLI 插件）的核心逻辑可以分为 **前置规则注入**、**会话/意图分发（唤醒）** 以及 **双向数据监控（输出监听）** 三个主要阶段。\n\n不同编程工具的唤醒与通信逻辑具体如下：\n\n---\n\n### 1. Claude Code (Terminal 终端模式)\n* **唤醒方式**：通过生成新的操作系统终端窗口直接拉起。\n* **具体逻辑**：\n  1. **会话创建**：在项目根目录的 `.ai/prism-session.json` 写入当前 Session ID、意图类型和文本。\n  2. **消息传递**：将用户消息以 `[[PRISM_MESSAGE]]` 格式写入 `.ai/prism-inbox.md`。\n  3. **终端唤醒**：在 `electron/adapters/ClaudeTerminalAdapter.ts` 中，使用 Node.js 的 `child_process.spawn` 启动一个新的 PowerShell 窗口，执行以下唤醒指令：\n     ```powershell\n     claude -p '请读取 .ai/prism-intent.md 并执行其中的意图指令'\n     ```\n  4. **输出监听**：每 500ms 轮询读取 `.ai/prism-outbox.md` 的新增内容，解析是否包含 `[[PRISM_QUESTION]]` 提问块、构建违规或阶段标记。\n\n---\n\n### 2. Claude Code (Extension 插件模式)\n* **唤醒方式**：通过 **MCP 服务 (Model Context Protocol)** 和 **WebSocket 广播** 进行网络唤醒与常驻进程通信。\n* **具体逻辑**：\n  1. **常驻服务**：Prism 后端在启动时会在 `1436` 端口启动 SSE MCP 服务，并在 `1437` 端口启动 WebSocket 服务。\n  2. **规则注入**：切换到该适配器时，向项目根目录注入 `.clinerules` 和 `.cursorrules`，命令 AI 必须调用 `prism_ask_user` MCP 工具来请求用户输入。\n  3. **意图广播**：意图分发时，写入 `.ai/prism-intent.md` 并通过 WebSocket（端口 `1437`）向连接的 VSCode 插件客户端广播 `intent` 载荷，通知插件端执行。\n  4. **交互唤醒**：当 Claude 需要提问时，它会触发 `prism_ask_user` 工具，该工具通过 MCP 协议挂起响应并通知 Prism 渲染 UI，直到用户在前端回答后才释放\n<truncated 1297 bytes>\n向项目根目录写入或追加 `.cursorrules` 和 `.cursor/rules`，限制 Cursor AI 必须读取 `.ai/prism-intent.md`，且需要提问时必须写入 `[[PRISM_QUESTION]]` 到对应的 `output.md`。\n  2. **会话创建**：在 `.cursor/chat/{sessionId}/session.json` 写入会话配置。\n  3. **消息传递**：向 `.cursor/chat/{sessionId}/input.md` 追加用户消息（`[[PRISM_MESSAGE]]`）。\n  4. **输出监听**：使用 `chokidar` 监听整个 `.cursor/chat/**/output.md` 目录。当 Cursor 侧的 Agent 写入 `output.md` 时触发变更，Prism 读取并解析输出内容。\n\n---\n\n### 5. Windsurf\n* **唤醒方式**：与 Cursor 类似，采用基于文件的被动驱动。\n* **具体逻辑**：\n  1. **规则注入**：激活时向项目根目录注入 `.windsurfrules`，约束 AI 行为。\n  2. **会话与消息**：在 `.windsurf/sessions/{sessionId}/` 下写入 `session.json` 并向 `input.md` 追加用户消息。\n  3. **输出监听**：使用 `chokidar` 监听 `.windsurf/sessions/**/output.md`，一旦 Windsurf 内部的 Agent 写入该文件，Prism 就会捕获并解析其阶段和提问。\n\n---\n\n### 6. Generic File (通用文件适配器 - 兜底方案)\n* **唤醒方式**：直接文件写入，不依赖特定 IDE CLI。\n* **具体逻辑**：\n  - 如果未匹配到上述专有适配器，会退回通用文件适配器。直接向 `.ai/prism-intent.md` 写入意图数据，依赖用户在自己的编辑器/终端中手动加载或运行相应的工具链。\n\n---\n\n### 总结：通用工作流视图\n\n```mermaid\ngraph TD\n    A[用户在 Prism UI 触发分发] --> B{判断当前 Active IDE}\n    B -- ClaudeTerminal --> C[写入 .ai/prism-inbox.md & 命令行拉起 powershell + claude CLI]\n    B -- ClaudeExtension --> D[写入 .ai/prism-session.json & 通过 WebSocket 1437 广播 Intent]\n    B -- Antigravity --> E[写入 input.md & 后台执行 antigravity chat 指令唤醒]\n    B -- Cursor/Windsurf --> F[写入各自 .cursor/ 或 .windsurf/ 会话目录的 input.md & 被动等待 IDE 读取]\n```",
+      "time": "2026-06-02T00:24:26Z"
+    }
+  ],
+  "stats": {
+    "message_count": 16,
+    "tool_call_count": 14
+  }
+}

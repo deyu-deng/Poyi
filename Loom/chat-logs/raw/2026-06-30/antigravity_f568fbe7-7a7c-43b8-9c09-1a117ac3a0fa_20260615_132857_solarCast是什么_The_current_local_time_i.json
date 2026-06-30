@@ -1,0 +1,23 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_f568fbe7-7a7c-43b8-9c09-1a117ac3a0fa_round_18",
+  "title": "solarCast是什么   The current local time i",
+  "model": "Gemini",
+  "started": "2026-06-15T13:28:57Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<USER_REQUEST>\nsolarCast是什么\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-15T21:28:57+08:00.\n</ADDITIONAL_METADATA>",
+      "time": "2026-06-15T13:28:57Z"
+    },
+    {
+      "role": "assistant",
+      "content": "**SolarCast** 是本项目（光伏出力预测系统）的英文名称。\n\n它的名字由两个词组合而成：\n*   **Solar**（太阳能/光伏）\n*   **Forecast**（预测，缩写为 **Cast**）\n合起来就是 **“光伏出力预测系统”**。\n\n---\n\n从技术和工程角度来说，**SolarCast** 是一个**完整的光伏发电功率预测与可视化分析系统**，它的核心内容可以概括为以下五大版块：\n\n### 1. 数据清洗与物理校正（Data pipeline）\n系统对 Kaggle 真实的光伏电站数据进行了严格过滤。清洗了“白天有辐照度但功率为零”的设备故障数据，并将“夜间无辐照度”的时段输出强制校正为零，确保模型学习到真实的物理一致性规律。\n\n### 2. 21 维特征工程（Feature Engineering）\n从原始的时间、温度、辐照度中，构建了高阶的特征矩阵：\n*   **时间周期特征**（正弦/余弦周期编码，帮助模型理解一天中时间的流逝）\n*   **物理衍生特征**（温差、辐照度与板温交互项）\n*   **历史惯性特征**（15~60分钟的历史滞后功率、1~2小时的滚动均值与标准差）\n\n### 3. 多模型协同预测（Multi-Model Forecasting）\n系统实现了两种主流算法的搭建与对比：\n*   **LightGBM（机器学习）**：基于决策树梯度提升，拟合极其精准，预测 $R^2$ 达 **0.9955**。\n*   **LSTM（深度学习）**：基于 PyTorch 搭建的循环神经网络，具备捕获时间序列长短期依赖的能力，预测 $R^2$ 为 **0.9258**。\n\n### 4. 进阶预测功能（Advanced Capabilities）\n*   **多步预测（Seq2Seq）**：不仅能预测下一个 15 分钟，还能连续预测未来 1 小时内不同时间步的出力衰减情况。\n*   **概率区间估计（Quantile Regression）**：输出 80% 置信区间的出力上限和下限，防止突发云层遮挡导致电网崩溃，提供安全备用冗余。\n\n### 5. 可解释性黑盒拆解（SHAP Explainability）\n引入 SHAP 归因算法，定量计算出“辐照度”和“历史功率”对预测结果的贡献度最大，让机器学习模型的决策过程符合光伏发电的物理规律。",
+      "time": "2026-06-15T13:28:57Z"
+    }
+  ],
+  "stats": {
+    "message_count": 2,
+    "tool_call_count": 0
+  }
+}
