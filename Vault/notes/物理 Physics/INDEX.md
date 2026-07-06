@@ -1,4 +1,4 @@
-# Aether · Knowledge Index
+﻿# Mind · Knowledge Index
 
 > 个人知识金库 · 学科地图
 

@@ -1,7 +1,7 @@
----
+﻿---
 INDEX_version: 0.1.0
 last_updated: 2026-06-19
-owner: Deng-Deyu
+owner: deyu-deng
 status: raw-arsenal
 source_repo: https://github.com/vibe-motion/skills
 source_stars: 721

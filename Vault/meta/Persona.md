@@ -1,4 +1,4 @@
-# 用户画像 · 小龟
+﻿# 用户画像 · 小龟
 
 ## 基本信息
 
@@ -12,7 +12,7 @@
 | 时区 | 中国（UTC+8） |
 | 跨端设备 | 🪟 Win 桌面为主生产力；🍎 macOS（首次 MacBook，用户 `ciel`）为轻量移动端 |
 | Apple ID | 中国大陆，3288979284@qq.com |
-| GitHub | `Deng-Deyu` |
+| GitHub | `deyu-deng` |
 
 ## 核心身份标签
 

@@ -1,4 +1,4 @@
-# Aether Vault · Meta 配置
+﻿# Mind Vault · Meta 配置
 
 命名规则 + .gitignore + 多平台配置。笔记语言规范见 `Context/RULES.md`，用户画像见 `Context/Persona.md`。
 
@@ -52,7 +52,7 @@ _Inbox/             # Agent 临时区，不入库
 
 ### 同步策略（三路）
 
-- GitHub: `Deng-Deyu/Aether`（版本控制）—— push 需 `HTTPS_PROXY=http://127.0.0.1:1087`
+- GitHub: `deyu-deng/Mind`（版本控制）—— push 需 `HTTPS_PROXY=http://127.0.0.1:1087`
 - WPS Cloud 2TB（日常备份）
 - 本地（macOS）
 

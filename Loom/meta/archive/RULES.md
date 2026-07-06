@@ -1,6 +1,6 @@
-<!-- 来自 Aether Vault，2026-07-01 归档 -->
+﻿<!-- 来自 Mind Vault，2026-07-01 归档 -->
 
-# Aether Vault · Agent 写入规则
+# Mind Vault · Agent 写入规则
 
 > 本文件为 Agent（Claude Code / Claudian / Copilot）的**强制写入规范**。
 > 每次会话开始必读。每次写入前**先走决策树**。

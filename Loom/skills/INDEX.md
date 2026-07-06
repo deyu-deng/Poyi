@@ -1,7 +1,7 @@
 ---
 INDEX_version: 3.4.0
 last_updated: 2026-06-30
-owner: Deng-Deyu
+owner: deyu-deng
 total_skills: 23
 ---
 
