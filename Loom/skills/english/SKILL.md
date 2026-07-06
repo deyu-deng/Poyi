@@ -1,12 +1,15 @@
 ---
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 67e28a0cadea4c0368daeffdef023791_775b4912713411f1aabe5254007bceed
-    ReservedCode1: e4a+sthwVQehPcX1Xp0ss3BLBHzO0Fh69gpuzZOf4UmfnDiQNsYTWkSjTG0BIFm9rvc/R20CRiGmFU2wipUcdJi/EyOsIBIVfO61XTUR3ll2R021Rfnm8l63NeDv9/MNzoAx9i0aNSVcMEbB7B0UgSzsXc6Z6Zp2Ip+hU56NR2yN5hg77m6mnHufewA=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 67e28a0cadea4c0368daeffdef023791_775b4912713411f1aabe5254007bceed
-    ReservedCode2: e4a+sthwVQehPcX1Xp0ss3BLBHzO0Fh69gpuzZOf4UmfnDiQNsYTWkSjTG0BIFm9rvc/R20CRiGmFU2wipUcdJi/EyOsIBIVfO61XTUR3ll2R021Rfnm8l63NeDv9/MNzoAx9i0aNSVcMEbB7B0UgSzsXc6Z6Zp2Ip+hU56NR2yN5hg77m6mnHufewA=
+name: english
+role: Tutor
+description: "No description provided."
+AIGC: 
+Label: 1
+ContentProducer: 001191440300708461136T1XGW3
+ProduceID: 67e28a0cadea4c0368daeffdef023791_775b4912713411f1aabe5254007bceed
+ReservedCode1: e4a+sthwVQehPcX1Xp0ss3BLBHzO0Fh69gpuzZOf4UmfnDiQNsYTWkSjTG0BIFm9rvc/R20CRiGmFU2wipUcdJi/EyOsIBIVfO61XTUR3ll2R021Rfnm8l63NeDv9/MNzoAx9i0aNSVcMEbB7B0UgSzsXc6Z6Zp2Ip+hU56NR2yN5hg77m6mnHufewA=
+ContentPropagator: 001191440300708461136T1XGW3
+PropagateID: 67e28a0cadea4c0368daeffdef023791_775b4912713411f1aabe5254007bceed
+ReservedCode2: e4a+sthwVQehPcX1Xp0ss3BLBHzO0Fh69gpuzZOf4UmfnDiQNsYTWkSjTG0BIFm9rvc/R20CRiGmFU2wipUcdJi/EyOsIBIVfO61XTUR3ll2R021Rfnm8l63NeDv9/MNzoAx9i0aNSVcMEbB7B0UgSzsXc6Z6Zp2Ip+hU56NR2yN5hg77m6mnHufewA=
 ---
 
 
@@ -46,14 +49,14 @@ AIGC:
 
 | 领域信号 | 搜索路径 | 示例 |
 |:---|:---|:---|
-| AI/深度学习/大模型 | `/Users/ciel/Documents/Vault/notes/人工智能 AI/` | 用户问"gradient descent" → 找 AI 笔记中的梯度下降 |
-| 数学/微积分/线性代数 | `/Users/ciel/Documents/Vault/notes/数学 Math/` | 用户问"convergence" → 找微积分笔记中的收敛 |
-| 物理/力学/电磁学 | `/Users/ciel/Documents/Vault/notes/物理 Physics/` | 用户问"momentum" → 找物理笔记中的动量 |
-| 编程/算法/系统 | `/Users/ciel/Documents/Vault/notes/计算机 Computer/` | 用户问"abstraction" → 找计算机中的抽象层 |
-| 工程/设计/制造 | `/Users/ciel/Documents/Vault/notes/工程 Engineer/` | 用户问"tolerance" → 找工程中的公差概念 |
+| AI/深度学习/大模型 | `Vault/notes/人工智能 AI/` | 用户问"gradient descent" → 找 AI 笔记中的梯度下降 |
+| 数学/微积分/线性代数 | `Vault/notes/数学 Math/` | 用户问"convergence" → 找微积分笔记中的收敛 |
+| 物理/力学/电磁学 | `Vault/notes/物理 Physics/` | 用户问"momentum" → 找物理笔记中的动量 |
+| 编程/算法/系统 | `Vault/notes/计算机 Computer/` | 用户问"abstraction" → 找计算机中的抽象层 |
+| 工程/设计/制造 | `Vault/notes/工程 Engineer/` | 用户问"tolerance" → 找工程中的公差概念 |
 
 **检索方法**：
-1. 先用 `search_file` 的 query 模式搜索 /Users/ciel/Documents/Vault/notes/ 下相关笔记（匹配文件名和正文）
+1. 先用 `search_file` 的 query 模式搜索 `Vault/notes/` 下相关笔记（匹配文件名和正文）
 2. 再用 `read_file` 读取最相关的 1-3 个文件，提取用户已知的概念和术语
 3. 将已知概念作为"类比锚点"，准备用它们解释新的英语表达
 
@@ -113,7 +116,7 @@ AIGC:
 
 ## 阶段五：同步语料本
 
-语料本位于 `/Users/ciel/Documents/Vault/notes/语言 Language/natural language/`，两个文件，无总站：
+语料本位于 `Vault/notes/语言 Language/natural language/`，两个文件，无总站：
 
 | 文件 | 内容 |
 |------|------|
@@ -142,7 +145,7 @@ AIGC:
 
 ## 阶段六：自动清理
 
-定期扫描用户 journal（`/Users/ciel/Documents/Vault/journal/`）中近期日记，检查语料本中的词汇/句型是否已被用户自然使用：
+定期扫描用户 journal（`Vault/journal/`）中近期日记，检查语料本中的词汇/句型是否已被用户自然使用：
 
 1. 搜索 journal 中最近 14 天的 `.md` 文件，匹配语料本中的每个条目
 2. 某条目在日记中自然出现 **≥3 次**（非引用、非解释该词本身），判定为「已掌握」

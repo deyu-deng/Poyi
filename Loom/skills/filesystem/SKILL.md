@@ -1,9 +1,10 @@
 ---
 name: filesystem
-version: 3.1.0
+role: Engineer
 description: "跨平台文件系统规则：约束 Agent 在所有文件操作中的路径、命名、目录结构行为。平台检测 + 决策树 + 自查机制。触发词：'放哪里'、'命名'、'建项目'、'装依赖'、'文件结构'、'系统盘满了'。"
-metadata:
-  layer: foundation
+version: 3.1.0
+metadata: 
+layer: foundation
 ---
 
 
@@ -382,7 +383,6 @@ filesystem/
     ├── self-update.md                     ← 自更新机制
     ├── workflow.md                        ← 5 步工作流（scan → ask → propose → preview → wait）
     ├── naming-workflow.md                 ← skill 命名流程 + 用户否决过的名字库
-    ├── sync-strategy.md                   ← 私有库 vs 运行时库同步策略
     ├── cleanup-recipes.md                 ← 14 个可复用 recipe
     ├── scan-rules.md                      ← Python iterdir 缓存 + bash 子 shell 陷阱
     ├── c-drive-audit.md                   ← 系统盘特化审计（"假病毒"识别 + 隐藏空间挖掘）

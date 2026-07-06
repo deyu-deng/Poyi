@@ -1,26 +1,28 @@
 ---
-type: meta
-title: "Hot Cache"
-updated: 2026-06-27
+AIGC:
+    Label: "1"
+    ContentProducer: 001191440300708461136T1XGW3
+    ProduceID: 67e28a0cadea4c0368daeffdef023791_5308185e788e11f19641525400d9a7a1
+    ReservedCode1: Ciel+xZ9DuMA9S2ZUczWGRawDTymL+DcsR++UlLFMyTtWed+zWHeJYFTPhf8cJI5xHxtYfO41hEXYLDhrkTa3Ad05LkWg88savbu7sw4g5K04hEBo5d8ZISaYqSggd7C4mBXvG4f19a+TlzqhW6couzVW+u91SAahI5CHSmm9cQjKAHuw9XY5WuPLTo=
+    ContentPropagator: 001191440300708461136T1XGW3
+    PropagateID: 67e28a0cadea4c0368daeffdef023791_5308185e788e11f19641525400d9a7a1
+    ReservedCode2: Ciel+xZ9DuMA9S2ZUczWGRawDTymL+DcsR++UlLFMyTtWed+zWHeJYFTPhf8cJI5xHxtYfO41hEXYLDhrkTa3Ad05LkWg88savbu7sw4g5K04hEBo5d8ZISaYqSggd7C4mBXvG4f19a+TlzqhW6couzVW+u91SAahI5CHSmm9cQjKAHuw9XY5WuPLTo=
 ---
 
-# Recent Context
+---
+title: hot
+created: 2026-07-06 00:25:55
+---
 
-## Last Updated
-2026-06-27. INDEX v3.2: 新增 review 技能（主动复习系统），english skill Vault 路径修正，复习产物全部走 Loom 侧不污染 Vault。
+# 热门条目
 
-## Key Recent Facts
-- 17 个技能：9 用户 + 1 review + 7 wiki 核心
-- review 技能：自测驱动 + 间隔重复 + 加权选题（不会 5× / 模糊 3× / 熟 1×）
-- review 支持四种模式：标准复习、刷题、费曼输出、概念图
-- 大学物理 mastery.json 已初始化（8 章，全部未测）
-- 所有复习产物写入 Loom/wiki/review/<学科>/，Vault 零污染
-- english skill 全部 Vault 引用已改为绝对路径 /Users/ciel/Documents/Vault/
+当前 Wiki 仅完成首次 ingestion（2026-07-06 00:25:55），以下 7 个核心概念按系统重要性排序：
 
-## Recent Changes
-- Created: [[review/SKILL]]，Loom/wiki/review/physics/mastery.json
-- Updated: [[INDEX]] (v3.1→v3.2, +review YAML), [[english/SKILL]] (Vault 路径修正), [[Hot Cache]]
-
-## Active Threads
-- 下一步：用户首次运行 review 物理，验证完整流程（加权选题→出题→反馈→更新 mastery）
-- 开放问题：其他学科（AI/数学/计算机）是否也建 mastery.json
+1. [[Mind-系统审计]] — 全量对抗性审计，影响所有下游决策
+2. [[Loom-消化管线]] — v4.0 管线首次跑通，定时任务体系核心
+3. [[Agent-数字分身]] — 硬件方案锁定，进入实施阶段
+4. [[定时任务生态]] — 7轮日扫+3核+签到守护，已在线运行
+5. [[私域内容运营]] — 20套模板+三步路径，商业化方向明确
+6. [[Courses-模块化管理]] — 11门课程待重整，44%进度
+7. [[HarmonyOS-开发]] — 多端同步调研，API对齐进行中
+*（内容由AI生成，仅供参考）*

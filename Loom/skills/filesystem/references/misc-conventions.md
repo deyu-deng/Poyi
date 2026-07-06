@@ -80,9 +80,7 @@
 
 ## D:\Mind\Loom\skills\（唯一 skill 目录）
 
-详见 `references/sync-strategy.md`。
-
-**核心**：永远只编辑 `D:\Mind\Loom\skills\`。
+**核心**：永远只编辑 `D:\Mind\Loom\skills\`。这是 Mind 系统加载 skill 的唯一权威目录。
 
 ## 关于"个人知识管理"约定
 

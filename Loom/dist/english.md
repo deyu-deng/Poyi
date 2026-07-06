@@ -1,13 +1,16 @@
 <!-- source: english -->
 ---
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 67e28a0cadea4c0368daeffdef023791_775b4912713411f1aabe5254007bceed
-    ReservedCode1: e4a+sthwVQehPcX1Xp0ss3BLBHzO0Fh69gpuzZOf4UmfnDiQNsYTWkSjTG0BIFm9rvc/R20CRiGmFU2wipUcdJi/EyOsIBIVfO61XTUR3ll2R021Rfnm8l63NeDv9/MNzoAx9i0aNSVcMEbB7B0UgSzsXc6Z6Zp2Ip+hU56NR2yN5hg77m6mnHufewA=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 67e28a0cadea4c0368daeffdef023791_775b4912713411f1aabe5254007bceed
-    ReservedCode2: e4a+sthwVQehPcX1Xp0ss3BLBHzO0Fh69gpuzZOf4UmfnDiQNsYTWkSjTG0BIFm9rvc/R20CRiGmFU2wipUcdJi/EyOsIBIVfO61XTUR3ll2R021Rfnm8l63NeDv9/MNzoAx9i0aNSVcMEbB7B0UgSzsXc6Z6Zp2Ip+hU56NR2yN5hg77m6mnHufewA=
+name: english
+role: Tutor
+description: "No description provided."
+AIGC: 
+Label: 1
+ContentProducer: 001191440300708461136T1XGW3
+ProduceID: 67e28a0cadea4c0368daeffdef023791_775b4912713411f1aabe5254007bceed
+ReservedCode1: e4a+sthwVQehPcX1Xp0ss3BLBHzO0Fh69gpuzZOf4UmfnDiQNsYTWkSjTG0BIFm9rvc/R20CRiGmFU2wipUcdJi/EyOsIBIVfO61XTUR3ll2R021Rfnm8l63NeDv9/MNzoAx9i0aNSVcMEbB7B0UgSzsXc6Z6Zp2Ip+hU56NR2yN5hg77m6mnHufewA=
+ContentPropagator: 001191440300708461136T1XGW3
+PropagateID: 67e28a0cadea4c0368daeffdef023791_775b4912713411f1aabe5254007bceed
+ReservedCode2: e4a+sthwVQehPcX1Xp0ss3BLBHzO0Fh69gpuzZOf4UmfnDiQNsYTWkSjTG0BIFm9rvc/R20CRiGmFU2wipUcdJi/EyOsIBIVfO61XTUR3ll2R021Rfnm8l63NeDv9/MNzoAx9i0aNSVcMEbB7B0UgSzsXc6Z6Zp2Ip+hU56NR2yN5hg77m6mnHufewA=
 ---
 
 
@@ -54,7 +57,7 @@ AIGC:
 | 工程/设计/制造 | `Vault/notes/工程 Engineer/` | 用户问"tolerance" → 找工程中的公差概念 |
 
 **检索方法**：
-1. 先用 `search_file` 的 query 模式搜索 Vault/notes/ 下相关笔记（匹配文件名和正文）
+1. 先用 `search_file` 的 query 模式搜索 `Vault/notes/` 下相关笔记（匹配文件名和正文）
 2. 再用 `read_file` 读取最相关的 1-3 个文件，提取用户已知的概念和术语
 3. 将已知概念作为"类比锚点"，准备用它们解释新的英语表达
 
@@ -65,9 +68,9 @@ AIGC:
 用锚点知识辅助给出英语表达的解释，必须包含：
 
 ```
-【你要的表达】<英语>
+【你要的表达】<英语>  /音标/
 【字面意思】<直译>
-【你的知识锚点】来自 [[Vault/notes/.../xxx.md]] 中的 <已知概念>
+【你的知识锚点】来自 [[notes/.../xxx]] 中的 <已知概念>
 【类比理解】用已知概念类比新表达：在 <已知概念> 中，<类比关系>；同理，<新表达> 中，<解释>
 【使用场景】<什么时候用、什么语境>
 【搭配/变形】<常见搭配、同义替换>
@@ -95,7 +98,7 @@ AIGC:
 ## <英语表达>
 
 - **日期**: YYYY-MM-DD
-- **锚点**: [[Vault/notes/.../xxx.md]] 中的 <概念>
+- **锚点**: [[notes/.../xxx]] 中的 <概念>
 - **类比**: <一句话类比关系>
 - **例句**: <带上下文的例句>
 - **标签**: #vocabulary #tech #grammar
@@ -128,7 +131,7 @@ AIGC:
 ```
 ## <英文词/句式>
 
-(<词性>) <中文释义>。
+/<音标>/  (<词性>) <中文释义>。
 
 <英文详细释义>。
 

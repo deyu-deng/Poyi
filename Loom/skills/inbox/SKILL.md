@@ -1,11 +1,12 @@
 ---
 name: inbox
-version: 1.4.0
+role: Manager
 description: "消息中枢：聚合消息扫描、热点雷达、机会挖掘三个子模块。加载本 skill 后，Agent 按用户意图路由到对应子模块。触发词：'待办'、'热点'、'机会'、'今日要做'、'今天有什么活动'。"
-metadata:
-  scope: D:\\Mind\\Loom\\skills\\inbox\\
-  depends_on: profile
-  supersedes: message-digest + info-radar + opportunity-scout
+version: 1.4.0
+metadata: 
+scope: D:\\Mind\\Loom\\skills\\inbox\\
+depends_on: profile
+supersedes: message-digest + info-radar + opportunity-scout
 ---
 
 # Daily Info — 每日信息中枢
@@ -65,60 +66,20 @@ metadata:
 
 ---
 
-## 共享依赖
+## 共享依赖与自动化运行时 (True Automation)
 
 所有子模块共享：
-- **用户画像** → 加载 `profile` skill
-- **路径规范** → 加载 `filesystem` skill
-- **微信/钉钉工具** → `wechat-cli` + `dingtalk-exporter`（**2026-06-18 验证路径见下「关键路径声明」**）
-- **inbox 自身 cron 输出路径** → `$TEMP`（**2026-06-15 修正**：见下）
+- **核心大脑** → 归属 `Manager` 主 Agent 托管
+- **用户画像** → 自动挂载 `profile` skill 数据
+- **路径规范** → 自动挂载 `filesystem` 强校验
 
----
+> **重构声明 (2026-07-02)**：
+> 原有的外部脆弱 Bash/Cron 依赖（以及对应的 `wechat-cli` 各种路径坑、MSYS `$TEMP` 解析错误等）已**被彻底废弃**。
+> 目前系统升级为“真·事件驱动的高自动化原生运行时”。所有定时推送与轮询任务，由以下方式接管：
+> 1. **主 Agent 原生 Schedule 工具**：通过直接使用系统原生 `@schedule` 功能下达周期性推送（07:30 radar, 12:00 scout, 20:00 digest）。
+> 2. **Mind Watchdog 守护进程**：由 `Loom/scripts/mind_watchdog.py` 实时监听 `Vault/projects/*/progress.md` 翻转事件，实现 `activity_state.md` 的零延迟自动化同步。
 
-## ⚠️ 关键路径声明（2026-06-18 实测版）
-
-旧版 SKILL / module 文档里散落的路径有几处过期，下面是当前真值，下次写 scan 脚本前先查这里，不要再翻历史 changelog。
-
-| 项目 | 真值 | 旧文档里的错值 |
-|---|---|---|
-| Obsidian vault 根目录 | `D:\Cloud\Vault\` | `D:\Cloud\ObsidianVault\`（不存在） |
-| 微信 Python venv 版本 | `D:\Software\Marvis\MarvisAgent\1.0.1100.219\runtime\python311\python.exe` | `1.0.1100.193`（不存在） |
-| wechat-cli 调用方式 | `PYBIN -m wechat_cli ...` + `PYTHONPATH=$SRC`（SRC 是 `AppData\Local\Temp\wechat-cli-extract\wechat-cli-main`） | `Scripts\wechat-cli.exe`（不存在该 exe） |
-| wechat-cli 必需 pip 依赖 | `click` + `pycryptodome` + `zstandard`（缺一即 `ModuleNotFoundError`） | （旧文档未声明） |
-| vault 下 DDL 子目录 | **不存在**——digest 的 Obsidian DDL 通道默认关闭 | 旧文档假设 `DDL/` 存在 |
-| vault 下 Calendar 子目录 | **不存在**——digest 的 ICS 通道默认关闭 | 旧文档假设 `Calendar\*.ics` 存在 |
-
-**通用规则**：每条「关键路径声明」都带验证日期。下次 cron 跑前如果发现路径变了，**先更新本节**再继续——而不是去改散落的 module 文档。
-
----
-
-## ⚠️ 关键 bug 修复历史：cron 路径
-
-### 问题（2026-06-15）
-
-inbox 的 cron 脚本 `scripts/digest_scan.py` 和 reference 文档里有 5 处用 `/c/tmp/` 或 `C:/tmp/` 作为临时输出路径。**在 Hermes cron 模式下，MSYS bash 把 `/c/tmp/` 解析为 `D:\c\tmp\`**（当前工作目录在 D 盘），导致：
-
-- `D:\c\` 整个目录被自动创建
-- cron 输出文件错误地写入 `D:\c\tmp\`
-- 每次 cron 都产生脏数据
-
-### 修复
-
-**所有路径改用 `$TEMP` 环境变量**（Windows 标准，指向 `C:\Users\xgbc\AppData\Local\Temp\`）：
-
-| 原路径 | 修复后 |
-|---|---|
-| `/c/tmp/digest_scan.py` | `$TEMP/digest_scan.py` |
-| `C:/tmp/digest_raw.json` | `$TEMP/digest_raw.json` |
-| `C:/tmp/scout_scan.py` | `$TEMP/scout_scan.py` |
-
-### 已修改的文件（2026-06-15）
-
-- `scripts/digest_scan.py` docstring
-- `references/cron-delivery-pitfalls.md`（2 处）
-- `references/wechat-cli-pitfalls.md`（1 处）
-
-**下次重写 cron 脚本时**：**永远用 `$TEMP`**，不要写死 `C:/tmp/` 或 `/c/tmp/`——MSYS 路径在不同 cwd 下解析结果不同。
+从此告别写死临时目录、外部 CLI 版本冲突的旧时代。
 
 ---
 

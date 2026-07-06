@@ -1,9 +1,10 @@
 ---
 name: exam
-version: 1.1.0
+role: Tutor
 description: "从微信公众号收集历年试卷，OCR 提取题目，AI 自行解答，生成统一排版的 LaTeX PDF 文档。触发词：'收集试卷'、'历年卷'、'OCR 试卷'。"
-metadata:
-  depends_on: filesystem
+version: 1.1.0
+metadata: 
+depends_on: filesystem
 ---
 
 # 公众号历年试卷收集与排版 Skill

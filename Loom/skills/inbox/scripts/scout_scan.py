@@ -34,7 +34,7 @@ def _detect_pybin():
     if env_pybin:
         return env_pybin, os.path.join(os.path.dirname(os.path.dirname(env_pybin)), "Lib", "site-packages")
     # fallback — Windows only
-    fallback_base = "D:/Software/Marvis/MarvisAgent/1.0.1100.193/runtime/python311"
+    fallback_base = "D:/Software/Marvis/MarvisAgent/1.0.1100.219/runtime/python311"
     return os.path.join(fallback_base, "python.exe"), os.path.join(fallback_base, "Lib", "site-packages")
 
 PYBIN, SITE = _detect_pybin()

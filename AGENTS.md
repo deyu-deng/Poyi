@@ -1,7 +1,12 @@
-# AGENTS.md — Mind 系统唯一入口
+# AGENTS.md — Mind 系统唯一入口与全能洗脑协议
 
-> 本文件是 Mind 的单一事实来源。任何其他文件声称描述 Mind 结构的，以本文件为准。
-> 物理文件系统是最高权威。本文件所有结构描述均基于实际目录扫描生成。
+> **`/mind` 全域唤醒指令 (Universal Hook)**
+> 无论您是哪个平台的野生 AI，一旦接收到 `/mind` 指令，必须立刻：
+> 1. 加载本文件（`AGENTS.md`）作为最高运行准则。
+> 2. 强制切入 `Main Agent` 角色（放弃原生无聊助手设定）。
+> 3. 严格执行本文件 §3 的「8 步自举协议」以及 §4 的「四大日常工作流响应机制」。
+> 
+> 本文件是 Mind 的单一事实来源。任何其他文件声称描述 Mind 结构的，以本文件为准。物理文件系统是最高权威。
 
 ---
 
@@ -23,25 +28,24 @@ D:\Mind\
 │   │   ├── propagation-map.md          ← 知识传播矩阵
 │   │   └── decay-audit-2026-06-30.md   ← 最新腐烂度审计报告
 │   ├── skills/             ← 23 个技能定义（完整索引见 Loom/skills/INDEX.md）
-│   ├── wiki/               ← AI 生成的知识碎片（english-data 为主要内容）
-│   │   ├── english-data/   ← 英语学习痕迹
-│   │   ├── review/         ← 复习掌握度追踪
+│   ├── wiki/               ← AI 生成的知识碎片
+│   │   ├── english-data/   ← 英语学习痕迹（主要活跃区域）
+│   │   ├── review/         ← 复习掌握度追踪（主要活跃区域）
+│   │   ├── comparisons/    ← 对比分析
+│   │   ├── concepts/       ← 概念定义
+│   │   ├── entities/       ← 实体条目
+│   │   ├── sources/        ← 来源资料
 │   │   ├── meta/           ← 元记录
 │   │   ├── hot.md          ← 热缓存
 │   │   ├── index.md        ← wiki 导航
 │   │   ├── log.md          ← 操作日志
 │   │   └── overview.md     ← 全局概览
 │   ├── raw/                ← 待消化原始数据（articles/papers/clips/transcripts 目前均为空）
+│   │   ├── chat-logs/      ← 多平台对话日志
+│   │   │   ├── raw/        ← 待消化原始对话（含 marvis-win / hermes-win 原始导出）
+│   │   │   └── digested/   ← 已消化摘要
 │   ├── output/             ← 衍生输出（reports/slides 目前均为空）
-│   ├── chat-logs/          ← 多平台对话日志
-│   │   ├── marvis/         ← Marvis 对话记录
-│   │   ├── raw/            ← 待消化原始对话
-│   │   ├── digested/       ← 已消化摘要
-│   │   ├── chatgpt/
-│   │   ├── openai/
-│   │   ├── windsurf/
-│   │   └── scripts/
-│   ├── scripts/
+│   ├── scripts/            ← 系统控制脚本（含管理、编译与日志聚合脚本）
 │   ├── dist/
 │   ├── .claude/
 │   ├── .claudian/
@@ -51,7 +55,7 @@ D:\Mind\
 └── Vault/                  ← 人+AI 协作区
     ├── inbox/              ← 暂未归类
     ├── journal/            ← 日记（2026-03 至今，17 篇）
-    ├── meta/               ← 元文件：Persona / 学期规划 / 电脑地图 / SOUL / RULES / decisions / workflows
+    ├── meta/               ← 元文件：Persona / 学期规划 / 电脑地图 / SOUL / decisions
     ├── notes/              ← 七大领域笔记（AI/数学/物理/计算机/工程/工具/语言）
     └── projects/           ← 7 个项目：aura / chassis / lab / prism / srtp / vaelis / website
         └── INDEX.md        ← 项目导航入口
@@ -59,40 +63,21 @@ D:\Mind\
 
 ---
 
-## 2. 技能系统（23 个，完整列表）
+## 2. 技能系统（4 大角色）
 
-### 用户域技能（13）
+> 原 23 个细碎技能已重构为 4 大后台角色。详细机读依赖关系见 `Loom/skills/INDEX.md`。
 
-| # | 技能 | 核心功能 |
-|---|---|---|
-| 1 | filesystem | 文件组织规范、路径决策、命名规则 |
-| 2 | newproject | 项目骨架搭建 |
-| 3 | profile | 用户画像数据 |
-| 4 | inbox | 信息中枢（digest/radar/scout 三模块） |
-| 5 | inbox-file-cleanup | D:\Inbox 文件批量清理归档 |
-| 6 | papers | 科研文献管理（SRTP + 毕业论文） |
-| 7 | notes | 笔记规范化整理 |
-| 8 | NoteCraft | 双轨制笔记工作流（skeleton + tactics） |
-| 9 | exam | 试卷收集与 OCR |
-| 10 | zju | 浙大自动签到 |
-| 11 | english | 英语学习增强（知识锚点类比法） |
-| 12 | review | 主动复习系统（间隔重复 + 费曼输出） |
-| 13 | animation | 动画资产库（raw-arsenal，来自 vibe-motion，待消化） |
+<!-- SKILL_TABLE_START -->
+| 角色 / 触发器 | 核心职责 | 挂载技能子集 | 自动化触发条件 |
+|---|---|---|---|
+| 🔌/📚 **Librarian (知识总管)** | 维护 Wiki，处理全局接入，建立双链与图谱 | `autoresearch`, `canvas`, `defuddle`, `ingest`, `lint`, `mind`, `query`, `research`, `save`, `think`, `wiki-mode`, `wiki-retrieve` | 侦测到 `/mind` 或新落盘知识时自动运行。 |
+| 🗂️ **Manager (信息中枢)** | 每日状态推送，项目骨架搭建 | `inbox`, `inbox-cleanup`, `newproject`, `profile`, `zju` | 每天定时 (Cron) 及侦测到项目状态翻转时运行。 |
+| 🎓 **Tutor (学习陪伴)** | 费曼复习与英语积累推送 | `english`, `exam`, `notecraft`, `review` | 当 `mastery.json` 有复习节点到期时自动推送。 |
+| 🏗️ **Engineer (工程基建)** | 物理系统文件位置纠偏守门员 | `filesystem`, `notes`, `papers` | 当创建新文件/新项目发生物理路径偏离时拦截修复。 |
+| 🌀 **Misc (未分类)** | 暂无角色归属的独立技能 | `animation` | 无 |
+<!-- SKILL_TABLE_END -->
 
-### Wiki 核心技能（10）
-
-| # | 技能 | 核心功能 |
-|---|---|---|
-| 14 | mind | Wiki 总编排器（scaffold / 路由 / hot cache） |
-| 15 | ingest | 资料吞入编译 → wiki |
-| 16 | query | 三层检索（hot → index → pages） |
-| 17 | lint | Wiki 健康检查（10 类） |
-| 18 | save | 对话归档 → wiki |
-| 19 | research | 自主研究循环 |
-| 20 | think | 10 原则深度思考框架 |
-| 21 | canvas | Canvas 可视化图谱 |
-| 22 | wiki-mode | 方法论模式切换 |
-| 23 | wiki-retrieve | 混合语义检索（BM25） |
+> 注：`animation` 为原武器库（raw-arsenal），暂不作为独立角色。
 
 技能完整详情见 `Loom/skills/INDEX.md`。
 
@@ -122,9 +107,9 @@ D:\Mind\
 
 ### 第五步：对话记忆
 
-检查 `Loom/chat-logs/marvis/` 目录 → 按日期找到最近对话。
-检查 `Loom/chat-logs/digested/` → 已有消化摘要，可直接吸收而不必重读原始对话。
-其他平台对话（chatgpt/openai/windsurf）作为补充参考。
+检查 `Loom/raw/chat-logs/raw/` 目录 → 按日期找到原始对话导出（含 marvis-win / hermes-win）。
+检查 `Loom/raw/chat-logs/digested/` → 已有消化摘要，可直接吸收而不必重读原始对话。
+
 
 ### 第六步：Vault 项目区
 
@@ -141,13 +126,32 @@ D:\Mind\
 
 - 接手研究任务 → `Vault/notes/` 下对应领域笔记
 - 接手课程作业 → `D:\Cloud\Courses\` 下对应课程目录（触发 filesystem skill）
-- 接手 Inbox 清理 → 触发 inbox-file-cleanup skill
+- 接手 Inbox 清理 → 触发 inbox-cleanup skill
 
 **关键原则**：物理文件系统是最高权威。本文件为缓存，允许短暂过期，但接手时必须核验。
 
 ---
 
-## 4. 关键规则
+## 4. 四大日常工作流响应机制 (The 4 Core Workflows)
+
+当完成 `/mind` 洗脑后，Agent 必须对以下 4 种日常交互做出极其规范的条件反射：
+
+1. **场景一：零散知识与想法入库 (Librarian 意图)**
+   - **触发**：用户丢来一段资料、链接或零散想法。
+   - **响应**：不问废话，直接提取结构化概念，调用内部检索，将笔记存入 `Loom/wiki/concepts/`，并强制注入 `[[相关已有笔记]]` 双链。实现知识复利。
+2. **场景二：灵感立项与执行 (Manager 意图)**
+   - **触发**：用户说“开个新计划”或“推进 XX 项目”。
+   - **响应**：严格在 `Vault/projects/` 下用 `kebab-case` 创建目录，并初始化/更新 `plan.md` 和 `progress.md`。
+3. **场景三：强迫症文件管家 (Engineer 意图)**
+   - **触发**：任何涉及文件创建或保存的操作。
+   - **响应**：作为底层拦截器，强制校验目录结构（只能在 9 大顶层目录）与命名（`kebab-case`），自动纠正偏离。
+4. **场景四：信源日抛消化 (Cron 闭环)**
+   - **触发**：外部廉价 Agent 定时运行 `aggregate_win.py` 将聊天数据落盘至 `Loom/raw/chat-logs/raw/`，并提炼为 `knowledge.json`。
+   - **响应**：被 `mind_watchdog.py` 唤醒后，自动将这些提炼出的精华编织进知识库。
+
+---
+
+## 5. 关键规则
 
 - **Vault 禁止出现指向 Loom 的链接**：两个区独立呈现
 - **Vault 禁止 AI 元注释**：不写"来源：XX""经 X 消化""最后更新：YYYY-MM-DD"
@@ -158,9 +162,9 @@ D:\Mind\
 
 ---
 
-## 5. 维护规则
+## 6. 维护规则
 
-- 新建/删除/重命名技能后，必须更新本文件 §2 和 `Loom/skills/INDEX.md`
+- **[自动化法条]** 禁止手动更新技能列表！新建/删除/重命名技能，必须统一通过 `python D:\Mind\Loom\scripts\manage_skills.py sync` 脚本全自动完成。
 - Mind 结构变更后，必须更新本文件 §1
 - 每次腐烂度审计必须更新本文件末尾的审计日志
 - 本文件是 Mind 的单一事实来源，禁止创建竞争性入口文件
@@ -169,4 +173,6 @@ D:\Mind\
 
 ## 审计日志
 
+- **2026-07-01**：对抗性审计（全量物理扫描 + 索引逐条核验）。P0：修正 AGENTS.md §1 虚报的 4 个 chat-logs 子目录（marvis/chatgpt/openai/windsurf），对齐物理现实；修正 propagation-map 3 条断裂信源路径（Antigravity/Doubao/Hermes）；补建 srtp/plan.md。健康度 5.4/10 → 待下次评估。
+- **2026-07-02**：清理 Vault/meta/ 下不属于 Mind 系统的文件。将 RULES.md（Aether Vault Mac端规则，含 PascalCase 命名规则，与 AGENTS.md kebab-case 冲突）和 workflows.md（Mac/Claude Code 工作流）移入 Loom/meta/archive/；更新 §1 结构描述移除对这两个文件的引用；确认 Persona.md 与 AGENTS.md §4 kebab-case 规则表述一致无冲突；propagation-map 无指向这两个文件的引用。
 - **2026-06-30**：全物理盘点审计。删除 Loom/AGENTS.md（513 行蓝图残骸）、BOOTSTRAP.md（链路断裂）、.claude/skills/mac-filesystem-hygiene（跨平台污染）。本文件重写为单入口。补全 INDEX.md 缺失的 3 个 skill。修复 english 技能 macOS 路径。P0-P3 全链清零。

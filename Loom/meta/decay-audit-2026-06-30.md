@@ -46,7 +46,7 @@ AIGC:
 
 ### 1.3 已消化日志中的（无需处理）
 
-- `Loom/chat-logs/digested/2026-06-27/summary.md`、`2026-06-28/summary.md`：agent 名称出现在 summary 中是正常归档行为
+- `Loom/raw/chat-logs/digested/2026-06-27/summary.md`、`2026-06-28/summary.md`：agent 名称出现在 summary 中是正常归档行为
 - `Loom/chat-logs/raw/hermes-win/`：整个目录是 Hermes 历史归档，保留
 
 ---

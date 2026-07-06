@@ -1,6 +1,9 @@
 ---
+name: research
+role: Librarian
+description: "No description provided."
 type: meta
-title: "research — 自治研究循环"
+title: research — 自治研究循环
 created: 2026-06-27
 status: active
 ---

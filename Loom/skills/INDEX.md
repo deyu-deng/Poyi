@@ -11,40 +11,21 @@ total_skills: 23
 
 ---
 
-## 表格视图（人读）
+## 代理角色视图 (Agent Roles View)
 
-### 用户技能（13）
+> **重构说明**：为了实现高自动化并降低认知负荷，原散落的 23 个 Skill 已收拢封装至 4 大后台自主 Sub-Agent。用户无需手动触发细分 Skill，只需与主 Agent 意图交互。
 
-| # | Skill | 旧名 | 类型 | 触发关键词 | 依赖 |
-|---|---|---|---|---|---|
-| 1 | **filesystem** | filesystem + filesystem | 规范 + 上下文 | 放哪里、命名、目录结构、找位置 | — |
-| 2 | **newproject** | newproject | 执行 | 建项目、新建、开始做 XX | filesystem |
-| 3 | **profile** | profile | 数据 | 修改用户信息、加群 | — |
-| 4 | **inbox** | inbox | 信息中枢 | 待办、热点、机会 | profile |
-| 5 | **papers** | papers | 规范 | 文献、论文、SRTP、科研 | filesystem |
-| 6 | **notes** | notes | 执行 | 整理笔记、统一风格 | filesystem |
-| 7 | **exam** | exam | 执行 | 收集试卷、历年卷 | filesystem |
-| 8 | **zju** | zju | 工具 | 启动签到、自动签到 | — |
-| 9 | **english** | — | 执行 + 知识 | 英语表达、翻译、英语学习 | filesystem |
-| 10 | **review** | — | 执行 | 复习、自测、刷题、掌握度、费曼 | mind |
-| 11 | **inbox-file-cleanup** | — | 执行 | 整理 Inbox、清理 Inbox、清空 Inbox、Inbox 清理 | filesystem |
-| 12 | **NoteCraft** | — | 规范 + 工具 | 双轨笔记、整理笔记、/note-merge | filesystem |
-| 13 | **animation** | — | raw-arsenal | 动画、Remotion、Three.js | — |
+<!-- SKILL_TABLE_START -->
+| 角色 / 触发器 | 核心职责 | 挂载技能子集 | 自动化触发条件 |
+|---|---|---|---|
+| 🔌/📚 **Librarian (知识总管)** | 维护 Wiki，处理全局接入，建立双链与图谱 | `autoresearch`, `canvas`, `defuddle`, `ingest`, `lint`, `mind`, `query`, `research`, `save`, `think`, `wiki-mode`, `wiki-retrieve` | 侦测到 `/mind` 或新落盘知识时自动运行。 |
+| 🗂️ **Manager (信息中枢)** | 每日状态推送，项目骨架搭建 | `inbox`, `inbox-cleanup`, `newproject`, `profile`, `zju` | 每天定时 (Cron) 及侦测到项目状态翻转时运行。 |
+| 🎓 **Tutor (学习陪伴)** | 费曼复习与英语积累推送 | `english`, `exam`, `notecraft`, `review` | 当 `mastery.json` 有复习节点到期时自动推送。 |
+| 🏗️ **Engineer (工程基建)** | 物理系统文件位置纠偏守门员 | `filesystem`, `notes`, `papers` | 当创建新文件/新项目发生物理路径偏离时拦截修复。 |
+| 🌀 **Misc (未分类)** | 暂无角色归属的独立技能 | `animation` | 无 |
+<!-- SKILL_TABLE_END -->
 
-### Wiki 核心技能（10）
-
-| # | Skill | 类型 | 触发关键词 | 依赖 |
-|---|---|---|---|---|
-| 14 | **mind** | 编排 | wiki、知识库、scaffold、搭 wiki | — |
-| 15 | **ingest** | 执行 | ingest、吞入、处理这篇、吞 | mind |
-| 16 | **query** | 查询 | wiki 查询、搜索知识库 | mind |
-| 17 | **lint** | 维护 | lint、健康检查、清理 wiki | mind |
-| 18 | **save** | 归档 | 保存、归档、/save | mind |
-| 19 | **research** | 执行 | 研究、auto research、调研 | mind, ingest |
-| 20 | **think** | 元技能 | /think、深度思考 | — |
-| 21 | **canvas** | 执行 | 生成 Canvas 可视化图谱、/canvas | mind |
-| 22 | **wiki-mode** | 编排 | 切换方法论模式、/wiki-mode | mind |
-| 23 | **wiki-retrieve** | 查询 | 混合语义检索、/retrieve | query, ingest, mind |
+> 注：`animation` 为原武器库（raw-arsenal），暂不作为独立角色。
 
 ---
 
@@ -174,22 +155,22 @@ skills:
     created: 2026-06-27
     status: active
 
-  - name: inbox-file-cleanup
-    old_names: []
+  - name: inbox-cleanup
+    old_names: [inbox-file-cleanup]
     type: executor
     triggers: [整理 Inbox, 清理 Inbox, 清空 Inbox, Inbox 清理]
     depends_on: [filesystem]
-    location: Loom/skills/inbox-file-cleanup/SKILL.md
+    location: Loom/skills/inbox-cleanup/SKILL.md
     created: 2026-06-28
     status: active
 
-  - name: NoteCraft
-    old_names: []
+  - name: notecraft
+    old_names: [NoteCraft]
     type: spec
     triggers: [双轨笔记, /note-merge, 笔记工作流, 知识骨架, 解题技巧]
     depends_on: [filesystem]
-    location: Loom/skills/NoteCraft/README.md
-    sub_skill: Loom/skills/NoteCraft/skills/note-merge/SKILL.md
+    location: Loom/skills/notecraft/README.md
+    sub_skill: Loom/skills/notecraft/skills/note-merge/SKILL.md
     created: 2026-06-28
     status: active
 
@@ -270,42 +251,25 @@ skills:
 
 ---
 
-## Skill 依赖关系图
+## Agent 编排依赖关系图
 
-```
-用户技能
-==========
-filesystem（规范 + 上下文）
-    ↓
-    ├── newproject（执行：建项目骨架）
-    ├── papers（规范：科研文献）
-    ├── notes（执行：笔记整理）
-    └── exam（执行：试卷收集）
-
-profile（共享数据）
-    ↓
-    inbox（信息中枢：3 模块路由）
-        ├─ digest（待办）
-        ├─ radar（热点）
-        └─ scout（机会）
-
-zju（独立工具）
-english（执行 + 知识：英语学习增强，依赖 filesystem + Vault 知识域）
-review（执行：主动复习系统，依赖 mind）
-inbox-file-cleanup（执行：Inbox 清理归档，依赖 filesystem）
-NoteCraft（规范 + 工具：双轨制笔记工作流，依赖 filesystem）
-animation（raw-arsenal：动画资产库，非 skill，待消化）
-
-Wiki 核心技能
-==============
-think（元技能：10 原则框架，无依赖）
-mind（编排：路由 + scaffold + hot cache）
-    ↓
-    ├── ingest（执行：源文件吞入 → wiki）
-    ├── query（查询：三层检索 hot→index→pages）
-    ├── lint（维护：8 类健康检查）
-    ├── save（归档：对话 → wiki 页面）
-    └── research（执行：自主研究循环 → wiki）
+```text
+Main Agent (意图识别与分发)
+  ├── 📚 Librarian (异步构建知识网络)
+  │     ├─ 核心逻辑: mind 路由
+  │     └─ 挂载: ingest, query, lint, save, research, wiki-retrieve 等
+  │
+  ├── 🗂️ Manager (定时与事件驱动推送)
+  │     ├─ 核心逻辑: inbox 三模块 (digest/radar/scout)
+  │     └─ 挂载: profile, newproject, inbox-cleanup, zju
+  │
+  ├── 🎓 Tutor (个性化间隔重复与吸收)
+  │     ├─ 核心逻辑: review, english
+  │     └─ 挂载: notecraft, exam
+  │
+  └── 🏗️ Engineer (物理系统守门员)
+        ├─ 核心逻辑: filesystem 强校验
+        └─ 挂载: papers, notes
 ```
 
 ---
@@ -347,9 +311,9 @@ mind（编排：路由 + scaffold + hot cache）
 
 ### 2026-06-30 (v3.4.0) — 全物理盘点补全
 
-- 补全 3 个缺失 skill 到索引：**inbox-file-cleanup** / **NoteCraft** / **animation**
+- 补全 3 个缺失 skill 到索引：**inbox-cleanup** / **notecraft** / **animation**
 - 表格视图：用户技能 12 → 13（animation 标为 raw-arsenal 不计数）
-- YAML 视图：新增 inbox-file-cleanup / NoteCraft / animation 三个条目
+- YAML 视图：新增 inbox-cleanup / notecraft / animation 三个条目
 - 修正：english YAML `knowledge_domains` 路径从 macOS 改为 Windows (`D:\Mind\Vault\notes\`)
 - 修正：filesystem YAML 移除已删除的 `sync-strategy.md` 引用
 - 修正：正文 "16 个 skill" → "23 个 skill（含 1 个 raw-arsenal）"

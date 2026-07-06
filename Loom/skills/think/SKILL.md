@@ -1,6 +1,9 @@
 ---
+name: think
+role: Librarian
+description: "No description provided."
 type: meta
-title: "think — 10 原则思考框架"
+title: think — 10 原则思考框架
 created: 2026-06-27
 status: active
 ---

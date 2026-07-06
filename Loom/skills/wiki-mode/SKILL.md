@@ -1,6 +1,9 @@
 ---
+name: wiki-mode
+role: Librarian
+description: "No description provided."
 type: orchestrator
-title: "wiki-mode — Loom 方法论模式切换器"
+title: wiki-mode — Loom 方法论模式切换器
 version: 1.0.0
 created: 2026-06-30
 status: active

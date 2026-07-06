@@ -1,6 +1,9 @@
 ---
+name: wiki-retrieve
+role: Librarian
+description: "No description provided."
 type: query
-title: "wiki-retrieve — Loom 混合语义检索引擎"
+title: wiki-retrieve — Loom 混合语义检索引擎
 version: 1.0.0
 created: 2026-06-30
 status: active
@@ -28,7 +31,7 @@ depends_on: [query, ingest, mind]
 | 命令 | 行为 |
 |------|------|
 | `/retrieve <query>` | 对 Loom/wiki/ 下所有 .md 文件执行三层混合检索，返回 final top-5 + 页码引用 |
-| `/retrieve build-index` | 手动触发全量 BM25 索引重建（一般由 setup-retrieve.ps1 或 ingest 后自动触发） |
+| `/retrieve build-index` | 手动触发全量 BM25 索引重建（一般由 setup_retrieve.py 或 ingest 后自动触发） |
 | `/retrieve status` | 查看索引状态（索引文件大小、覆盖文件数、最后更新时间） |
 
 ---
@@ -50,7 +53,7 @@ depends_on: [query, ingest, mind]
 - 英文/混合：空格分割 + 小写化 + 去停用词
 - Wikilinks 特殊处理：`[[Page Name]]` 中的 Page Name 作为完整 token 保留
 
-**优雅降级**：BM25 索引不可用时（首次未构建），警告用户执行 `/retrieve build-index` 或运行 `setup-retrieve.ps1`。
+**优雅降级**：BM25 索引不可用时（首次未构建），警告用户执行 `/retrieve build-index` 或运行 `setup_retrieve.py`。
 
 ### Layer 2: 上下文前缀层（可选 — 需 egress 同意）
 
@@ -114,9 +117,8 @@ depends_on: [query, ingest, mind]
 
 ### 全量构建
 
-```powershell
-# Windows PowerShell
-D:\Mind\Loom\scripts\setup-retrieve.ps1
+```bash
+python D:\Mind\Loom\scripts\setup_retrieve.py --force
 ```
 
 首次部署时运行，构建完整 BM25 索引。
@@ -215,7 +217,7 @@ L3(cosine via ollama/nomic-embed-text) → final top-5:
 首次加载本技能时：
 
 1. 检查 `Loom/wiki/.retrieve-bm25/index.pkl` 是否存在
-   - 不存在 → 提示用户运行 `D:\Mind\Loom\scripts\setup-retrieve.ps1` 构建索引
+   - 不存在 → 提示用户运行 `python D:\Mind\Loom\scripts\setup_retrieve.py --force` 构建索引
 2. 检查 `Loom/wiki/.retrieve-bm25/manifest.json` 中的文件数是否与 wiki 实际 .md 文件数一致
    - 不一致 → 提示增量更新或全量重建
 3. 测试 ollama 是否可用：`ollama list | findstr "nomic-embed-text\|bge-m3"`

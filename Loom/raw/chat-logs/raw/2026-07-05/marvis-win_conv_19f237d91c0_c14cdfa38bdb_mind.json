@@ -1,0 +1,28 @@
+{
+  "agent": "marvis",
+  "session_id": "conv_19f237d91c0_c14cdfa38bdb",
+  "user_id": "EFCD4BECB526397CD8BDF71BECA093CE",
+  "title": "/mind",
+  "started": "2026-07-02T23:40:59.712885",
+  "updated": "2026-07-02T23:41:32.327646",
+  "messages": [
+    {
+      "role": "user",
+      "content": "/mind",
+      "time": "2026-07-02T23:41:00.801030",
+      "tool_name": null,
+      "tool_call_id": null
+    },
+    {
+      "role": "assistant",
+      "content": "/mind 是什么暗号？哥们，我这没收录这个指令。你是想让我打开思维导图、切换到某种模式，还是单纯在测试我的反应速度？说清楚点，别让我猜谜。",
+      "time": "2026-07-02T23:41:31.654179",
+      "tool_name": null,
+      "tool_call_id": null
+    }
+  ],
+  "stats": {
+    "message_count": 2,
+    "tool_call_count": 0
+  }
+}

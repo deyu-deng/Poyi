@@ -1,10 +1,11 @@
 ---
 name: profile
-version: 1.2.0
+role: Manager
 description: "统一的用户画像 skill。从 message-digest / info-radar / opportunity-scout 三个 skill 中提取，作为唯一权威来源。被 inbox 等 skill 引用，避免 3 份重复维护。"
-metadata:
-  scope: 全局
-  supersedes: message-digest §用户画像 + info-radar §用户画像 + opportunity-scout §用户画像
+version: 1.2.0
+metadata: 
+scope: 全局
+supersedes: message-digest §用户画像 + info-radar §用户画像 + opportunity-scout §用户画像
 ---
 
 # User Profile — 统一用户画像
@@ -92,37 +93,28 @@ metadata:
 
 ---
 
-## 技术环境
+## 技术环境 (双端隔离配置)
 
-- **知识管理**：Obsidian（Vault）
+### 🪟 Windows 桌面端 (主生产力)
+- **知识管理**：Obsidian（`D:\Cloud\Vault\`）
 - **文献管理**：Zotero
-- **CAD**：SolidWorks
+- **CAD**：SolidWorks / Creo
 - **Adobe**：Premiere / AE
 - **WSL Ubuntu**：`D:\Development\Virtualization\`
-- **飞书**：已配置 bot + gateway + WebSocket 推送
-- **微信**：PC 4.1.10.53，数据在 `D:\Data\Collaboration\WeChat\`
-- **钉钉**：V3 数据，解密工具 DingtalkExporter 已跑通
-- **Cloudflare**：已配置 Pages + 自定义域名策略，用于 06-Website 工具站零成本部署
-- **AdSense**：中国账号 + 招商银行电汇收款，广告位懒加载 + CLS 防抖骨架，合规文件（ads.txt / privacy / terms）已就绪
+- **飞书/微信/钉钉**：数据在 `D:\Data\Collaboration\`
+- **Cloudflare**：已配置 Pages + 自定义域名策略用于 06-Website
+- **D 盘顶层结构**：
+  `Archive/` (大档案), `Cloud/` (主仓库), `Data/` (缓存/配置), `Development/`, `Games/`, `Inbox/`, `Media/`, `Projects/`, `Software/` (软件安装强制在此)。
 
-### D 盘顶层结构（9 目录，极端结构化）
-```
-D:\
-├── Archive/       # 历史大档案
-├── Cloud/         # 知识/项目/媒体/课程主仓库
-├── Data/          # 可清理缓存 + 应用数据
-├── Development/   # 开发环境（WSL/Home/dotfiles）
-├── Games/         # 游戏
-├── Inbox/         # 待处理输入
-├── Media/         # 音乐/图片/视频/输出
-├── Projects/      # 核心项目
-├── Software/      # 已装软件
-```
+### 🍎 Mac 笔记本端 (移动/轻量/原生AI)
+- **系统用户**：`ciel`
+- **知识管理**：Obsidian (`/Users/ciel/Documents/Loom/`)
+- **AI 编排**：Claude / Gemini (`~/.claudian` 配置文件)
+- **特殊规则**：不可运行 Windows 专属的 `.exe` 或依赖 `D:\` 盘硬编码的脚本，必须做严格的环境探针。
 
-### 命名规范
+### 命名规范 (双端通用)
 - kebab-case 强制，禁下划线，禁中英混杂（权威规则见 `filesystem` skill §2）
 - 项目编号 `{NN-Name}/`，课程 `{YYYY学期-课程名}/`，事件 `{YYYYMMDD-事件名}/`
-- 软件拒绝装 C 盘，已装软件须在 `D:\Software\`
 
 ---
 
@@ -198,7 +190,7 @@ D:\
 互补文件（本 profile 不重复维护的内容）：
 - `Vault/meta/Persona.md` —— 内在画像（技能评分、情绪模式、核心价值观、弱点、长期愿景）
 - `Vault/projects/INDEX.md` —— 项目索引（权威项目列表）
-- `Loom/chat-logs/digested/*/preferences.json` —— 每日偏好原子条目
+- `Loom/raw/chat-logs/digested/*/preferences.json` —— 每日偏好原子条目
 
 ---
 

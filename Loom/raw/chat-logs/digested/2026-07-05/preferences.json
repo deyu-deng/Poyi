@@ -1,0 +1,44 @@
+[
+  {
+    "category": "命名规范",
+    "pattern": "根目录/框架层英文，叶子节点（课程名/项目名）中文，子目录英文",
+    "evidence": "D:\\Cloud\\Courses 重组方案中明确否定全中文子目录，选择 Slides/Textbook/Homework/Exams/Exercises/Notes/Syllabus/References",
+    "confidence": "高"
+  },
+  {
+    "category": "行动偏好",
+    "pattern": "先试试，觉得可以就干 → 要求Agent主动评估方案并直接执行，无需逐步确认",
+    "evidence": "\"明天我要看到结果\" → Agent当晚构建完整MVP；对quiz答题的\"可以试试\"态度",
+    "confidence": "高"
+  },
+  {
+    "category": "技术选型",
+    "pattern": "偏好硬件+软件混合方案，不满足于纯软件层面的限制",
+    "evidence": "\"感觉纯软件性质的可能不能完全模拟\" → 坚持Teensy+Interception硬件层方案",
+    "confidence": "高"
+  },
+  {
+    "category": "项目节奏",
+    "pattern": "周末/晚间是重大项目推进窗口，倾向24小时内出MVP",
+    "evidence": "电商内容生成器一夜构建完成；Agent数字分身架构在单次会话中从需求到方案到硬件清单",
+    "confidence": "中"
+  },
+  {
+    "category": "对抗性思维",
+    "pattern": "要求从第一性原则出发进行对抗性测试，不信任声明只信物理扫描",
+    "evidence": "\"请你从第一性原则出发对抗性测试一下这个系统是否真实有效\" → 全量物理扫描+逐条核验",
+    "confidence": "高"
+  },
+  {
+    "category": "知识管理",
+    "pattern": "Mind双区架构(Vault+Loom)是核心基础设施，持续投资改进管线",
+    "evidence": "从Wiki填充到aggregate_win.py改造到定时任务新增到路径修正，连续多日投入",
+    "confidence": "高"
+  },
+  {
+    "category": "变现导向",
+    "pattern": "构建工具后立即追问变现路径，务实商业思维",
+    "evidence": "\"那我怎么靠这个赚钱呢？\" → Agent给出三条从快到慢的路径",
+    "confidence": "高"
+  }
+]

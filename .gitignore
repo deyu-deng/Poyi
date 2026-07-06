@@ -25,5 +25,9 @@ Loom/_Inbox/
 .DS_Store
 Thumbs.db
 
-# 软链接
-"Blackmagic Design"
+# 平台与设备绑定配置 (不进行 Git 同步)
+.claudian
+.UTSystemConfig/
+.agents/
+start_mind.ps1
+

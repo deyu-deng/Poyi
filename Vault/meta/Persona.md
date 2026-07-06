@@ -10,7 +10,7 @@
 | 保研目标 | 专业前 20% |
 | 所在城市 | 杭州 |
 | 时区 | 中国（UTC+8） |
-| 笔记本 | macOS（首次 MacBook），用户名 `ciel` |
+| 跨端设备 | 🪟 Win 桌面为主生产力；🍎 macOS（首次 MacBook，用户 `ciel`）为轻量移动端 |
 | Apple ID | 中国大陆，3288979284@qq.com |
 | GitHub | `Deng-Deyu` |
 

@@ -1,16 +1,17 @@
 <!-- source: zju -->
 ---
 name: zju
-version: 1.1.0
+role: Manager
 description: "ZJU 校园事务自动化脚本集：自动签到、作业待办、智云课堂语音转 Markdown、图书馆查询。位于 D:\\Tools\\Scripts\\ZJU-live-better\\。"
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 67e28a0cadea4c0368daeffdef023791_3440815064d811f1aaba5254006c9bbf
-    ReservedCode1: rWbhxAgFuBmfYc1Vk32FLPs2xR2fHUrGL/iNo8No/mlM6nQSD7TI/BTmROel7QsmLI+0a2UdTx9ASYE1K9h8JfxkLNPPNOmDctLL3s6TsDpuhgh0RWG5YVS/vRf5Pgv4dlhetktIvGRWBQ5Dvp50xX+pu1Zk85DJG9VupP9rNW5LTQWktZhPy6uJbSo=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 67e28a0cadea4c0368daeffdef023791_3440815064d811f1aaba5254006c9bbf
-    ReservedCode2: rWbhxAgFuBmfYc1Vk32FLPs2xR2fHUrGL/iNo8No/mlM6nQSD7TI/BTmROel7QsmLI+0a2UdTx9ASYE1K9h8JfxkLNPPNOmDctLL3s6TsDpuhgh0RWG5YVS/vRf5Pgv4dlhetktIvGRWBQ5Dvp50xX+pu1Zk85DJG9VupP9rNW5LTQWktZhPy6uJbSo=
+version: 1.1.0
+AIGC: 
+Label: 1
+ContentProducer: 001191440300708461136T1XGW3
+ProduceID: 67e28a0cadea4c0368daeffdef023791_3440815064d811f1aaba5254006c9bbf
+ReservedCode1: rWbhxAgFuBmfYc1Vk32FLPs2xR2fHUrGL/iNo8No/mlM6nQSD7TI/BTmROel7QsmLI+0a2UdTx9ASYE1K9h8JfxkLNPPNOmDctLL3s6TsDpuhgh0RWG5YVS/vRf5Pgv4dlhetktIvGRWBQ5Dvp50xX+pu1Zk85DJG9VupP9rNW5LTQWktZhPy6uJbSo=
+ContentPropagator: 001191440300708461136T1XGW3
+PropagateID: 67e28a0cadea4c0368daeffdef023791_3440815064d811f1aaba5254006c9bbf
+ReservedCode2: rWbhxAgFuBmfYc1Vk32FLPs2xR2fHUrGL/iNo8No/mlM6nQSD7TI/BTmROel7QsmLI+0a2UdTx9ASYE1K9h8JfxkLNPPNOmDctLL3s6TsDpuhgh0RWG5YVS/vRf5Pgv4dlhetktIvGRWBQ5Dvp50xX+pu1Zk85DJG9VupP9rNW5LTQWktZhPy6uJbSo=
 ---
 
 # ZJU-live-better 技能文档

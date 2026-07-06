@@ -1,11 +1,12 @@
 ---
 name: papers
-version: 1.2.0
+role: Engineer
 description: "科研文件管理 Skill。统一 Research/ 下所有课题的文件结构、命名、引用规范。原 research-workflow + papers/projects/srtp.md 已整合。触发词：'文献'、'论文'、'SRTP'、'科研'、'写论文'、'投稿'。"
-metadata:
-  scope: D:\\Cloud\\Research\\, D:\\Mind\\Vault\\notes\\research\\
-  depends_on: filesystem
-  supersedes: research-workflow + srtp-research-rules
+version: 1.2.0
+metadata: 
+scope: D:\\Cloud\\Research\\, D:\\Mind\\Vault\\notes\\research\\
+depends_on: filesystem
+supersedes: research-workflow + srtp-research-rules
 ---
 
 # Research Orchestrator — 科研文件管理总入口

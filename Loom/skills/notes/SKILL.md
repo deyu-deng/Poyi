@@ -1,9 +1,10 @@
 ---
 name: notes
-version: 1.2.0
+role: Engineer
 description: "批量整理课程笔记：扫描目录 → 去重 → 风格审查 → 逐章重写/扩充 → 更新索引。Designed for the dual-track note workflow (STYLE.md + WORKFLOW.md)。触发词：'整理笔记'、'统一笔记风格'、'规范化笔记'。"
-metadata:
-  depends_on: filesystem
+version: 1.2.0
+metadata: 
+depends_on: filesystem
 ---
 
 # Note Normalizer
@@ -25,7 +26,7 @@ metadata:
 
 ### 阶段三：风格审查
 
-读取 `Skills/NoteCraft/STYLE.md` 和 `WORKFLOW.md` 获取当前风格规范。对每个文件检查：
+读取 `skills/notecraft/STYLE.md` 和 `WORKFLOW.md` 获取当前风格规范。对每个文件检查：
 
 | 检查项 | 合规标准 |
 |:---|:---|
@@ -96,5 +97,5 @@ Main Agent 加载本 skill 后，应：
 1. 先确认目标课程（如果用户未指定，从 `D:\Mind\Vault\notes\` 目录结构推断或询问）
 2. 按五阶段流程顺序执行
 3. 每阶段完成后向用户汇报进展
-4. 全部完成后用 `yyb-product` 声明所有更新过的文件
+4. 全部完成后向用户展示所有重写或更新过的笔记文件清单
 *（内容由AI生成，仅供参考）*

@@ -1,11 +1,12 @@
 <!-- source: profile -->
 ---
 name: profile
-version: 1.1.0
+role: Manager
 description: "统一的用户画像 skill。从 message-digest / info-radar / opportunity-scout 三个 skill 中提取，作为唯一权威来源。被 inbox 等 skill 引用，避免 3 份重复维护。"
-metadata:
-  scope: 全局
-  supersedes: message-digest §用户画像 + info-radar §用户画像 + opportunity-scout §用户画像
+version: 1.2.0
+metadata: 
+scope: 全局
+supersedes: message-digest §用户画像 + info-radar §用户画像 + opportunity-scout §用户画像
 ---
 
 # User Profile — 统一用户画像
@@ -17,16 +18,18 @@ metadata:
 
 ## 基本信息
 
-| 维度 | 详情 |
-|---|---|
-| 学校 | 浙江大学，2025 级本科生 |
-| 学院 | 能源工程学院 |
-| 班级 | 工试2527（大一），2201 班级群 |
-| 住宿 | 蓝田学园 4 舍 |
-| 籍贯 | 湖南 |
+| 维度      | 详情                  |
+| ------- | ------------------- |
+| 学校      | 浙江大学，2025 级本科生      |
+| 学院      | 能源工程学院              |
+| 班级      | 工试2527（大一），2201 班级群 |
+| 住宿      | 蓝田学园 4 舍            |
+| 设备 | Win 桌面：Marvis + Antigravity；Mac 笔记本（用户 ciel）：Claude/Gemini（详见 Persona.md） |
+| 籍贯      | 湖南郴州宜章             |
+| GPA      | 4.03/5.0             |
 | 微信 wxid | wxid_bipxx6h3hlvp22 |
-| 钉钉 UID | 5786844176 |
-| 用户名（群内） | 禮-、钦迟 等 |
+| 钉钉 UID  | 5786844176          |
+| 用户名（群内） | Nono等               |
 
 ---
 
@@ -62,6 +65,70 @@ metadata:
 
 ---
 
+## AI 工具与工作流
+
+| 工具 | 角色 | 说明 |
+|---|---|---|
+| Marvis | 办公主力 | 文件管理、系统配置、本地桌面操作 |
+| Antigravity | 编程主力 | IDE + 代码开发 |
+| Hermes | 调研/编排/记忆 | 已停用，历史数据已归档 |
+
+- 桌面 AI 三件套：Marvis + Antigravity + Hermes（Hermes 已退役）
+- 自维护 23 个 skill，位于 `D:\Mind\Loom\skills\`
+- AI 交互风格：偏好"最小可行版本"先行、逐步迭代；跳过 AI 的多问题轰炸
+- Antigravity 模型策略：日常用 Gemini 3.1 Pro (High)，复杂项目（Aura 架构/竞品分析/系统迁移）切换 Claude Sonnet 4.6 Thinking
+- 代码开发工作流：AI 生成 implementation_plan.md → task.md → 逐步执行 → 编译验证（`hvigor assembleApp` 零错误硬要求）
+
+---
+
+## 项目
+
+| 项目（Vault 官方名） | 说明 | Hermes 曾用名 |
+|---|---|---|---|
+| Vaelis | 原名 PlobiOS，全栈多智能体平台，官网 plobikit.com | Plobi |
+| FormulaStudentChassis | 启真车队车架设计 | Electric_Trolley |
+| College2026Spring | 2026 春季学期课程 | — |
+| SRTP | 电动装载机方向（Research/01-SRTP） | SRTP |
+
+> 权威项目索引见 `Vault/projects/INDEX.md`
+
+---
+
+## 技术环境 (双端隔离配置)
+
+### 🪟 Windows 桌面端 (主生产力)
+- **知识管理**：Obsidian（`D:\Cloud\Vault\`）
+- **文献管理**：Zotero
+- **CAD**：SolidWorks / Creo
+- **Adobe**：Premiere / AE
+- **WSL Ubuntu**：`D:\Development\Virtualization\`
+- **飞书/微信/钉钉**：数据在 `D:\Data\Collaboration\`
+- **Cloudflare**：已配置 Pages + 自定义域名策略用于 06-Website
+- **D 盘顶层结构**：
+  `Archive/` (大档案), `Cloud/` (主仓库), `Data/` (缓存/配置), `Development/`, `Games/`, `Inbox/`, `Media/`, `Projects/`, `Software/` (软件安装强制在此)。
+
+### 🍎 Mac 笔记本端 (移动/轻量/原生AI)
+- **系统用户**：`ciel`
+- **知识管理**：Obsidian (`/Users/ciel/Documents/Loom/`)
+- **AI 编排**：Claude / Gemini (`~/.claudian` 配置文件)
+- **特殊规则**：不可运行 Windows 专属的 `.exe` 或依赖 `D:\` 盘硬编码的脚本，必须做严格的环境探针。
+
+### 命名规范 (双端通用)
+- kebab-case 强制，禁下划线，禁中英混杂（权威规则见 `filesystem` skill §2）
+- 项目编号 `{NN-Name}/`，课程 `{YYYY学期-课程名}/`，事件 `{YYYYMMDD-事件名}/`
+
+---
+
+## 工作偏好
+
+- **preview-before-commit**：任何文件操作必须先列清单
+- **保守清理**：磁盘/文件清理选最安全方案，宁可少清不冒数据风险
+- **直接行动**：给出方案后直接开工，不需要二次确认
+- **命名强迫**：见上方命名规范
+- 网络限制：不在浙大校园网，`*.zju.edu.cn` 需 VPN
+
+---
+
 ## 重要公众号订阅
 
 | 公众号 | 用途 |
@@ -75,18 +142,6 @@ metadata:
 | 浙大体育与艺术 | 体艺活动 |
 | 浙江大学医院 | 校医院通知 |
 | 浙大竺院人 | 竺可桢学院 |
-
----
-
-## 已报名活动（用于追踪变动通知）
-
-| 活动 | 来源群 | 状态 |
-|---|---|---|
-| 入党积极分子（春夏批次） | `工试2527入党积极分子` | 进行中，曾子路辅导员 |
-| 晨兴启明支教 | `26春【晨兴启明】志愿者` | 进行中，对接梨林水运庄小学 |
-| 启真车队暑期社会实践 | `2026启真车队暑期社会实践` | 立项已提交 |
-| 启真车队（底盘车架组） | `底盘车架`、`启真车队 2026赛季大群` | 26赛季备赛中 |
-| 史纲课程 | `史纲第二小组` | 第2小组 |
 
 ---
 
@@ -108,18 +163,40 @@ metadata:
 
 ---
 
-## 更新规则
+## 更新机制
 
-- 修改任何字段前，**必须先加载本 skill**
-- 修改后，inbox 三模块自动生效（无需手动同步）
-- 新增组织/角色/群聊时，在对应表格追加
-- 退役活动（如已结束的支教）从「已报名活动」移到「历史档案」
+### 触发条件
+用户说「更新 profile」或「更新画像」时触发。
+
+### 执行流程
+1. Agent 逐节询问用户：「基本信息」「组织与角色」「辅导员」「兴趣领域」「公众号订阅」是否有变更
+2. 用户确认变更内容后，Agent 修改对应章节
+3. 修改完成后更新 frontmatter `version`（递增 patch 号），并在本文件末尾追加 changelog 条目（日期 + 变更摘要）
+4. 若涉及群聊 username 变更，需同步告知用户更新 inbox/scripts 中对应字典
+
+### 特别说明
+- **「已报名活动」已迁移到 `inbox/data/activity_state.md`**，profile 不再维护该数据。活动状态变更请更新 inbox 侧文件。
+- **兴趣领域和公众号订阅属于操作偏好层**（非用户画像核心数据），但因其被 inbox/radar 等模块引用，仍在 profile 中维护。
 
 ---
 
 ## 引用方式
 
 被以下 skill 引用：
-- `inbox/modules/digest.md` —— 微信/钉钉扫描 + 待办追踪
+- `inbox/modules/digest.md` —— 微信/钉钉扫描 + 待办追踪（已报名活动改读 `inbox/data/activity_state.md`）
 - `inbox/modules/radar.md` —— 校外热点搜索
-- `inbox/modules/scout.md` —— 校内机会挖掘
+- `inbox/modules/scout.md` —— 校内机会挖掘（已报名活动改读 `inbox/data/activity_state.md`）
+- `AGENTS.md` —— 入口文件，从中提取用户称呼和核心身份摘要
+
+互补文件（本 profile 不重复维护的内容）：
+- `Vault/meta/Persona.md` —— 内在画像（技能评分、情绪模式、核心价值观、弱点、长期愿景）
+- `Vault/projects/INDEX.md` —— 项目索引（权威项目列表）
+- `Loom/raw/chat-logs/digested/*/preferences.json` —— 每日偏好原子条目
+
+---
+
+## Changelog
+
+| 日期 | 版本 | 变更 |
+|---|---|---|
+| 2026-06-30 | 1.2.0 | 从 Hermes Win 端历史对话消化：补全籍贯（郴州宜章）和 GPA；新增「AI 工具与工作流」「项目」「技术环境」「工作偏好」四章；项目名对齐 Vault/projects/INDEX.md（FormulaStudentChassis / PlobiOS）；新增 Persona.md / preferences.json 互补文件引用 |

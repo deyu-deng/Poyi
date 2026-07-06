@@ -1,6 +1,9 @@
 ---
+name: query
+role: Librarian
+description: "No description provided."
 type: meta
-title: "query — Wiki 查询引擎"
+title: query — Wiki 查询引擎
 created: 2026-06-27
 status: active
 ---

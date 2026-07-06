@@ -1,12 +1,13 @@
 <!-- source: papers -->
 ---
 name: papers
-version: 1.1.0
-description: "科研文件管理 Skill。统一 Research/ 下所有课题的文件结构、命名、引用规范。原 research-workflow + srtp-research-rules 已整合。触发词：'文献'、'论文'、'SRTP'、'科研'、'写论文'、'投稿'。"
-metadata:
-  scope: D:\\Cloud\\Research\\, D:\\Mind\\Vault\\Research\\
-  depends_on: filesystem
-  supersedes: research-workflow + srtp-research-rules
+role: Engineer
+description: "科研文件管理 Skill。统一 Research/ 下所有课题的文件结构、命名、引用规范。原 research-workflow + papers/projects/srtp.md (见附录 projects/srtp.md) 已整合。触发词：'文献'、'论文'、'SRTP'、'科研'、'写论文'、'投稿'。"
+version: 1.2.0
+metadata: 
+scope: D:\\Cloud\\Research\\, D:\\Mind\\Vault\\notes\\research\\
+depends_on: filesystem
+supersedes: research-workflow + srtp-research-rules
 ---
 
 # Research Orchestrator — 科研文件管理总入口
@@ -24,7 +25,7 @@ metadata:
 |---|---|---|---|
 | Zotero | `D:\Data\Zotero\storage\` | 采集端 | 原始 PDF 附件、自动 bib 导出 |
 | Research | `D:\Cloud\Research\` | 存储端 | PDF 原件、bib、汇总表、专利、数据 |
-| Vault | `D:\Cloud\Vault\Research\` | 加工端 | Markdown 阅读笔记、项目总览 |
+| Vault | `D:\Mind\Vault\notes\research\` | 加工端 | Markdown 阅读笔记、项目总览 |
 
 **数据流向**：
 
@@ -33,7 +34,7 @@ metadata:
            ↓
      Research（存储：PDF + bib + 表格）
            ↓
-     Vault（加工：笔记 + 索引）
+     Vault/notes/research（加工：笔记 + 索引）
 ```
 
 三者物理分离但通过 Citekey 统一标识，不可混放——笔记不放 Research，PDF 不放 Vault。
@@ -53,6 +54,10 @@ metadata:
 ---
 
 ## 通用规则摘要（详见 schemas/）
+
+### PDF 读取强制约束
+
+**Agent 处理文献/论文时必须调用 `read_file` 读取 PDF 实际内容，严禁仅凭文件名、路径或元数据判断。** 违例场景：只扫文件名声称"已找到 X 篇论文"而不读取正文；仅凭 bib 条目做摘要；用 `search_file` 替代 `read_file` 处理 PDF。
 
 ### 课题根目录命名
 
@@ -83,8 +88,11 @@ Research/
 
 ### 命名规范（通用）
 
-- **文件夹**：单英文单词，首字母大写，禁止下划线、连字符、中文、缩写
-- **文件**：中文描述性名称，清晰体现内容与用途
+> **权威规则**：filesystem skill §2，Research 目录内适用 kebab-case。
+> papers 的目录名和文件名以 filesystem 为准，不再独立定义命名规则。
+
+- **目录名**：kebab-case，≤2 词（如 `01-srtp`、`lit-review`）
+- **文件名**：中文描述性名称，清晰体现内容与用途
 - **日期前缀**：需要时间标识时 `YYYY-MM-DD_` 格式
 - **禁止**：空格、`-` 与 `_` 混用、无意义缩写、中英杂糅、双后缀（如 `.pdf.pdf`）
 - **第三方文献**：学术 PDF 文件名含下划线视为合规（Zotero / Google Scholar 惯例）
@@ -111,7 +119,7 @@ Research/
 papers/
 ├── SKILL.md                  ← 本文件（总入口 + 路由）
 ├── projects/
-│   ├── srtp.md               ← SRTP 专项规则（替代原 srtp-research-rules）
+│   ├── srtp.md               ← SRTP 专项规则（替代原 papers/projects/srtp.md (见附录 projects/srtp.md)）
 │   └── thesis.md             ← 毕业论文占位（待启用）
 ├── schemas/
 │   ├── folder-structure.md   ← 6 模块 Lit/Notes/Code/Data/Docs/Drafts 规范

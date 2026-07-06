@@ -1,6 +1,9 @@
 ---
+name: canvas
+role: Librarian
+description: "No description provided."
 type: executor
-title: "canvas — Loom 知识图谱可视化引擎"
+title: canvas — Loom 知识图谱可视化引擎
 version: 1.0.0
 created: 2026-06-30
 status: active

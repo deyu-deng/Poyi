@@ -18,7 +18,7 @@ Agent 自动产出：23 个技能、消化后的对话、元信息。
 
 - `Loom/skills/INDEX.md` — 技能全文索引
 - `Loom/meta/propagation-map.md` — 知识传播矩阵
-- `Loom/chat-logs/digested/` — 已消化对话摘要
+- `Loom/raw/chat-logs/digested/` — 已消化对话摘要
 
 ## Agent 入口
 
