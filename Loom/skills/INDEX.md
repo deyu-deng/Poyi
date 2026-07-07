@@ -147,12 +147,12 @@ skills:
     depends_on: [filesystem]
     location: Loom/skills/english/SKILL.md
     knowledge_domains:
-      - /Users/ciel/Documents/Vault/notes/人工智能 AI/
-      - /Users/ciel/Documents/Vault/notes/数学 Math/
-      - /Users/ciel/Documents/Vault/notes/物理 Physics/
-      - /Users/ciel/Documents/Vault/notes/计算机 Computer/
-      - /Users/ciel/Documents/Vault/notes/工程 Engineer/
-      - /Users/ciel/Documents/Vault/notes/语言 Language/
+      - /Users/ciel/Mind/Vault/notes/人工智能 AI/
+      - /Users/ciel/Mind/Vault/notes/数学 Math/
+      - /Users/ciel/Mind/Vault/notes/物理 Physics/
+      - /Users/ciel/Mind/Vault/notes/计算机 Computer/
+      - /Users/ciel/Mind/Vault/notes/工程 Engineer/
+      - /Users/ciel/Mind/Vault/notes/语言 Language/
     trace_dir: Loom/wiki/english-data/
     created: 2026-06-26
     status: active

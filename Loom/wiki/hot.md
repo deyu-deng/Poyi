@@ -15,7 +15,7 @@ updated: 2026-06-27
 - review 支持四种模式：标准复习、刷题、费曼输出、概念图
 - 大学物理 mastery.json 已初始化（8 章，全部未测）
 - 所有复习产物写入 Loom/wiki/review/<学科>/，Vault 零污染
-- english skill 全部 Vault 引用已改为绝对路径 /Users/ciel/Documents/Vault/
+- english skill 全部 Vault 引用已改为绝对路径 /Users/ciel/Mind/Vault/
 
 ## Recent Changes
 - Created: [[review/SKILL]]，Loom/wiki/review/physics/mastery.json

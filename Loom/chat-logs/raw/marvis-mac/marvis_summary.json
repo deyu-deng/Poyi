@@ -1,0 +1,132 @@
+{
+  "total_conversations": 6,
+  "conversations": [
+    {
+      "conversation_id": "conv_19eddad1348_7973aebd2509",
+      "title": "Mac",
+      "status": "completed",
+      "message_count": 299,
+      "total_tokens": 4431223,
+      "created_at": "2026-06-19T10:19:27.944796",
+      "updated_at": "2026-06-27T18:11:55.169193",
+      "file": "conv_19eddad1348_797-Mac.json"
+    },
+    {
+      "conversation_id": "conv_19eddddb9c4_34319520d16d",
+      "title": "Mind",
+      "status": "completed",
+      "message_count": 1365,
+      "total_tokens": 29543227,
+      "created_at": "2026-06-19T11:12:36.292448",
+      "updated_at": "2026-07-01T13:44:07.367191",
+      "file": "conv_19eddddb9c4_343-Mind.json"
+    },
+    {
+      "conversation_id": "conv_19edddde197_4698e1e28d51",
+      "title": "App",
+      "status": "completed",
+      "message_count": 114,
+      "total_tokens": 789955,
+      "created_at": "2026-06-19T11:12:46.487783",
+      "updated_at": "2026-06-25T09:20:35.221197",
+      "file": "conv_19edddde197_469-App.json"
+    },
+    {
+      "conversation_id": "conv_19edde268d0_e7f214afdf4b",
+      "title": "Research",
+      "status": "completed",
+      "message_count": 62,
+      "total_tokens": 906774,
+      "created_at": "2026-06-19T11:17:43.248813",
+      "updated_at": "2026-06-21T10:11:24.715271",
+      "file": "conv_19edde268d0_e7f-Research.json"
+    },
+    {
+      "conversation_id": "conv_19ee95f9f65_5be3ce401c3f",
+      "title": "Robot",
+      "status": "completed",
+      "message_count": 111,
+      "total_tokens": 1943059,
+      "created_at": "2026-06-21T16:50:18.597670",
+      "updated_at": "2026-06-22T09:37:44.037515",
+      "file": "conv_19ee95f9f65_5be-Robot.json"
+    },
+    {
+      "conversation_id": "conv_19f0dbcbf89_7c69af622bd2",
+      "title": "Note",
+      "status": "completed",
+      "message_count": 224,
+      "total_tokens": 6030771,
+      "created_at": "2026-06-28T18:18:21.453157",
+      "updated_at": "2026-06-29T23:13:43.008270",
+      "file": "conv_19f0dbcbf89_7c6-Note.json"
+    }
+  ],
+  "global_token_summary": {
+    "main-auto": {
+      "input_tokens": 27157861,
+      "output_tokens": 250293,
+      "thinking_tokens": 85586,
+      "cached_tokens": 25428736,
+      "total_tokens": 27408154,
+      "calls": 578
+    },
+    "deepseek-v4-pro-external": {
+      "input_tokens": 4148467,
+      "output_tokens": 191751,
+      "thinking_tokens": 106609,
+      "cached_tokens": 1626112,
+      "total_tokens": 4340218,
+      "calls": 325
+    },
+    "hy3-preview-agent-real": {
+      "input_tokens": 148605,
+      "output_tokens": 2074,
+      "thinking_tokens": 0,
+      "cached_tokens": 13696,
+      "total_tokens": 150679,
+      "calls": 19
+    },
+    "file-auto": {
+      "input_tokens": 10859506,
+      "output_tokens": 167944,
+      "thinking_tokens": 35336,
+      "cached_tokens": 10072528,
+      "total_tokens": 11027450,
+      "calls": 279
+    },
+    "computer-auto": {
+      "input_tokens": 234511,
+      "output_tokens": 6622,
+      "thinking_tokens": 3187,
+      "cached_tokens": 220928,
+      "total_tokens": 241133,
+      "calls": 11
+    },
+    "venus-vision-llm": {
+      "input_tokens": 3409,
+      "output_tokens": 3653,
+      "thinking_tokens": 0,
+      "cached_tokens": 13,
+      "total_tokens": 7062,
+      "calls": 6
+    },
+    "app-auto": {
+      "input_tokens": 461774,
+      "output_tokens": 4846,
+      "thinking_tokens": 3006,
+      "cached_tokens": 446257,
+      "total_tokens": 466620,
+      "calls": 31
+    },
+    "search-auto": {
+      "input_tokens": 1385,
+      "output_tokens": 2308,
+      "thinking_tokens": 0,
+      "cached_tokens": 0,
+      "total_tokens": 3693,
+      "calls": 1
+    }
+  },
+  "grand_total_tokens": 43645009
+}

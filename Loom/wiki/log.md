@@ -7,6 +7,7 @@ updated: 2026-06-27
 ### 2026-06-27
 - INDEX v3.2：新增 review 技能（自测驱动 + 间隔重复复习），english skill Vault 路径修正
 - hot.md 同步刷新
+- **大搬家**：Vault 和 Loom 从 `/Users/ciel/Documents/` 迁至 `/Users/ciel/Mind/`，3 个文件路径引用已更新
 
 # Operation Log — 操作日志
 
