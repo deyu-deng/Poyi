@@ -1,0 +1,45 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_c69dc26e-0b6a-4545-9556-b68103571baa_round_1",
+  "title": "Claude Design是什么原理   The current local",
+  "model": "Gemini",
+  "started": "2026-06-15T14:59:03Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<USER_REQUEST>\nClaude Design是什么原理\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-15T22:59:03+08:00.\n</ADDITIONAL_METADATA>",
+      "time": "2026-06-15T14:59:03Z"
+    },
+    {
+      "role": "assistant",
+      "content": "(planning)",
+      "thinking": "**Clarifying \"Claude Design\"**\n\nI'm now focusing on clarifying the user's question. It seems they're asking about the principle behind \"Claude Design.\" I need to determine if they're referring to \"Cla",
+      "tool_calls": [
+        {
+          "name": "search_web",
+          "args": {
+            "query": "\"Claude Artifacts 原理 渲染\"",
+            "toolAction": "\"Searching for Claude Artifacts rendering principle\"",
+            "toolSummary": "\"Search Claude Artifacts principle\""
+          }
+        }
+      ],
+      "time": "2026-06-15T14:59:03Z"
+    },
+    {
+      "role": "tool",
+      "tool_name": "search_web",
+      "content": "Created At: 2026-06-15T14:59:05Z\nCompleted At: 2026-06-15T14:59:11Z\nThe search for \"Claude Artifacts 原理 渲染\" returned the following summary:\nClaude Artifacts 是 Anthropic 为 Claude 引入的一项旨在改变 AI 交互范式的核心功能[1][2]。其核心逻辑是将 AI 生成的“结构化内容”与“对话流”进行解耦，通过独立的渲染空间实现所见即所得的交互体验[3][4][2]。\n\n以下是关于其原理与渲染机制的深度解析：\n\n### 1. 核心交互原理：从“聊天”到“工作空间”\n*   **解耦设计**：传统的 AI 交互通常是将所有回复（代码、文档、解释）混杂在聊天记录中，这导致上下文难以管理[4][5]。Artifacts 通过引入一个**专用侧边窗口**，将长篇代码、网页原型、图表等“重要且自成一体”的内容剥离出来，使其独立于对话之外[6][7][8]。\n*   **触发机制**：Claude 模型内部有一套判定逻辑，当生成的代码、文档或交互组件规模较大（通常超过 15 行）或具有高度复用价值时，会自动将其封装为 Artifact[6][7]。\n\n### 2. 渲染机制：沙盒隔离与实时运行\nArtifacts 的渲染技术栈基于成熟的现代 Web 开发体系，但为了安全性和性能，采用了特定的隔离方案[9][10]：\n\n*   **技术栈**：\n    *   **前端框架**：使用 React 构建交互界面[9]。\n    *   **构建与开发环境**：底层使用了 Next.js 提供性能与开发效率支撑，并配合 Tailwind CSS 进行样式快速定义[9]。\n    *   **图表渲染**：支持 Mermaid 等库，用于动态生成流程图和架构图[11][8]。\n*   **安全沙盒（Sandbox）**：\n    *   这是 Artifacts 的核心安全机制[9]。由于 AI 生成的代码可能存在不可预见的风险，Anthropic 并没有使用传统的复杂虚拟化沙盒，而是利用 **iFrame 沙盒（iFrame sandboxing）** 并配合**全站进程隔离**[10]。\n    *   通过实施**严格的内容安全策略（CSP）**，限制代码对网络和本地敏感数\n<truncated 2939 bytes>\nSU4EHA-BtZOC_t6WwfgjTHh3HbM6dMOvZ7DZ902f9uwXqmLlXqENWbM28cBgy0zWfncMTL6ImJB0QITbA8OqwaN1FsrHBikvIGyfu0fU0=)\n[7] [claude.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGtfw9vLNs69hdYwsBXfOiNgsJG09Z1Cvf5GGcRkFTThzjnigHwCXDqfMcnHCjTbl5RCA_qfFztpWKLg06LBLXJlo6FmYUbjHuS8ADpe4RQrvNCaUB540XZysl2ws0dffxMkOwKXXRwejXA7M_ejAAj0yEJOCejKSxnet-Woa5nRwisxFJJPl81_Iowe-k=)\n[8] [lse.ac.uk](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH8Zna1wRjrOiNtRkLWz8JduafOirquZdLO2V3m2nAJW5jgXwCRc5c4EWLNUS81hz6A2rX3UMbceFDSM5MhF-i_0BglfOpwd8r6OPQ8eAlPJYxIR-mJqLUxluBoH0BXv7U05W5mPUJ4NhD6k7SUT_-m21jNv6nwtE4mhOgSfi--CZ_-DzvbxoClEVHjo8DWsPJhqtmn0Tctado3t30NZccL1AupQyafBtNFt4Rhez0NEX8WcT99W_T3qpKRXlqElsxH7jDH)\n[9] [woshipm.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEp2SW6_dfUkrrSXqBrH4FUyD2fcZ2wDDpCO4KC8Exhcx8qL1bPYqyxeABYwOeB7yoxia12YqejXDjM1wegmptn4nbRaOAOWFKXXsgCGkoysFqWDhi158zss3RDGUA=)\n[10] [aitntnews.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFzg28RyRpiiDx4OzvmQ3O73yjJv3etXYlHJ3NxYTECI3sIwNxwicc4maVPGD76Jb39N0yawRH9nHJrwh_dg4Ch5hON0fM4dpIQkI2OIrxW3EbOBdEDu-zPCp-Sx1pZBblzLpNv-7pW)\n[11] [medium.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEBCyinH6GBLEAcstwp9MZzvI6YtvXsPC21LEIP2ElW-sq9VWgWIOOvTxtCVT99qWvJyldwzk91xAwkZ--GLySxWbgkl7L6F5_bxCyxcYR30A0DgatnD2r18wYVFYM3yXhqryDFyvWYeH-fLTj8ufIquTEkhMuCs2qMrjDPL3BKLq_fE2ZZIIb4QWTVqwNdz6oLrCp_SZdFqPCpVrOTmPqf8l4Ic7cfAMZBGPLSx77YXV-oiXA7S5A=)\n[12] [chaitin.cn](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExFUixKjvpkncjy_vMqyW2HehEMByC1zaYXobC1sNb5dPHiLBd8pc-7LNc5n0BON_gm24ywtjXVJ_NFcNCHPQdrCjEMoZhZcfe5GyN0jRa0EdbajfGdliiRa4SQ11zf3flP5pnkG7MLAk=)\n[13] [reddit.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFDyjW0IpikHniaLrKt_hGFaqEc8eVbyp8dhW8BeK29sPG9txXvW0ojIFKf5Zn8JgstE4aoi11VBgMCUMrlJw39NCI_GW9r7IpZbhZK4NT9IBq3HO0I8n8jz4RH8j1LcVkUaGjicjUqQYjA-Kvryw0Pu8zFTGRHwv-Ff_D7eBs1GNxb7lH5pDHKaAcw4pLdkW8XWa725HHFxaN2Mv2c1kqz)",
+      "time": "2026-06-15T14:59:05Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Claude Artifacts（即 Claude Design/代码预览功能）的核心原理可以拆解为以下四个部分：\n\n### 1. 结构化标记识别（提取）\n* **原理**：系统提示词（System Prompts）强制要求 Claude 在输出完整代码、交互组件或图表时，必须用特定的 XML 标签（如 `<antThinking>` 或 `<artifact>`）包裹。\n* **效果**：前端解析器在流式输出时拦截这些标签，将代码从普通的聊天文本流中抽离，并在侧边栏独立展示。\n\n### 2. 前端沙盒隔离（安全）\n* **原理**：AI 生成的 HTML/JS 代码可能包含恶意脚本。为了保障安全，前端使用 HTML5 的 **`iframe` 沙盒属性**（`sandbox=\"allow-scripts\"`）进行强隔离。\n* **效果**：隔离运行环境，阻止生成的代码访问用户的 Cookie、LocalStorage 或父窗口的 DOM，防止跨站脚本攻击（XSS）。\n\n### 3. 动态转译与挂载（渲染）\n* **原理**：\n  * **HTML/CSS/JS**：直接将代码作为 `srcdoc` 写入 `iframe` 进行渲染。\n  * **React / Tailwind**：前端预装了 React 运行时、Tailwind CSS CDN 以及 Lucide 图标库。当 Claude 输出 React 组件时，前端使用浏览器端的 Babel 编译器（如 `babel-standalone`）动态将 JSX/TSX 转换为原生 JS 并挂载到 `iframe` 容器中。\n  * **图表**：集成了 Mermaid.js 或 Recharts 等库，对图表定义数据进行可视化渲染。\n\n### 4. 状态增量迭代（热更新）\n* **原理**：当你在对话中要求修改设计时，Claude 不会重新生成所有解释，而是直接输出更新后的 `<artifact>` 块。前端检测到版本变化后，会触发 `iframe` 的局部热重载（Hot Reload），保持当前预览的状态并应用最新修改。",
+      "time": "2026-06-15T14:59:11Z"
+    }
+  ],
+  "stats": {
+    "message_count": 4,
+    "tool_call_count": 2
+  }
+}

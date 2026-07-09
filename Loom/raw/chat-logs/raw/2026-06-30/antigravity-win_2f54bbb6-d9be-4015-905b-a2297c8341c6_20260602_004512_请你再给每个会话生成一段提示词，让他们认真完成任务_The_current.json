@@ -1,0 +1,23 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_2f54bbb6-d9be-4015-905b-a2297c8341c6_round_5",
+  "title": "请你再给每个会话生成一段提示词，让他们认真完成任务   The current",
+  "model": "Gemini",
+  "started": "2026-06-02T00:45:12Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<USER_REQUEST>\n请你再给每个会话生成一段提示词，让他们认真完成任务\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-02T08:45:12+08:00.\n</ADDITIONAL_METADATA>",
+      "time": "2026-06-02T00:45:12Z"
+    },
+    {
+      "role": "assistant",
+      "content": "针对我们审计出的严重缺陷，我为这 5 个工具开发窗口/会话的智能体定制了**“召回重做与深度优化”的严厉督战提示词**。\n\n这些提示词将驱使它们不再编写任何 Mock 假代码，彻底解决跨平台兼容、主线程阻塞及被动唤醒的痛点：\n\n---\n\n### 1. 给 `ClaudeCodeAdapter.ts` 开发会话的提示词\n```markdown\n# 【紧急重构指令：干掉 Mock，彻底实现 MCP 工具层逻辑】\n\n## ⚠️ 严厉审计反馈\n当前你的代码中，所有的核心 MCP 工具（`prism_read_context`、`prism_write_decision`、`prism_update_task`）全部是 **Mock 假实现**，这在生产环境属于严重缺陷。请立即予以真实重构！\n\n## 🛠️ 任务要求\n1. **彻底实现 `prism_read_context`**：\n   - 移除静态 Mock。使用 `fs.promises` 读取项目根目录下 `Helm/docs/` 或 `docs/` 下的实际 Helm 总结文件（如 `CONTEXT.md`、`DECISION.md`），聚合后返回真实的内容。\n2. **彻底实现 `prism_write_decision`**：\n   - 接收参数后，在 `${projectRoot}/docs/adr/` 目录下真实写入 physical `.md` 格式的 ADR 文件，确保文件内容符合 ADR 标准模板。\n3. **彻底实现 `prism_update_task`**：\n   - 提取主进程保存的 `projectRoot`，真实调用 `atomicUpdateTask` 工具函数去原子化更新 `TASK.md`，不再允许挂空挡。\n4. **添加主动聚焦**：\n   - 在 WebSocket 广播 `intent` 时，检测是否能自动激活或拉起 VSCode 应用，确保意图能被及时消费。\n```\n\n---\n\n### 2. 给 `ClaudeTerminalAdapter.ts` 开发会话的提示词\n```markdown\n# 【紧急重构指令：打破 Windows 锁死，解决孤儿进程问题】\n\n## ⚠️ 严厉审计反馈\n当前你的 `dispatchIntent` 使用了锁死 Windows 平台的 `cmd.exe` 指令，且后台拉起的 `claude` 终端为脱钩状态（`detached: true` & `unref`），这导致跨平台失效且在应用关闭时产生大量后台孤儿孤立进程。\n\n## 🛠️ 任务要求\n1. **实现完美的跨平台拉起**：\n   -\n<truncated 1912 bytes>\n件监控。\n```\n\n---\n\n### 4. 给 `cursor.ts` 开发会话的提示词\n```markdown\n# 【通道提效与主动唤醒指令：升级原生 MCP 并建立会话清理】\n\n## ⚠️ 严厉审计反馈\n当前适配器没有任何物理唤醒能力，仅仅依靠文件读写等被动机制；且生成的大量临时 Session 文件夹缺乏垃圾回收，长久运行会使工作区臃肿不堪。\n\n## 🛠️ 任务要求\n1. **实现主动 IDE 拉起与聚焦**：\n   - 在 `openSession` 或 `dispatchIntent` 时，通过调用 `execAsync` 静默拉起 Cursor 并聚焦到该会话的 input.md：\n     ```bash\n     cursor --goto \"${path.join(chatDir, 'input.md')}\"\n     ```\n2. **高频低延时监控**：\n   - 将 `chokidar` 的监控阈值 `stabilityThreshold` 调优为更灵敏的机制，或者使用 Node 原生的文件事件订阅，降低 chokidar 对变化的感知延迟（从 300ms 降至 50ms 以内）。\n3. **实现垃圾清理（GC）**：\n   - 增加生命周期管理函数。在会话结束或 Prism 判定任务完成时，彻底删除 `.cursor/chat/{sessionId}` 临时目录。\n```\n\n---\n\n### 5. 给 `windsurf.ts` 开发会话 the 提示词\n```markdown\n# 【通道提效与原生集成指令：全局配置动态装载与会话聚焦】\n\n## ⚠️ 严厉审计反馈\n当前适配器同样处于被动“文件吃灰”状态，缺乏物理拉起，且无会话结束后的文件清理逻辑。\n\n## 🛠️ 任务要求\n1. **物理拉起与聚焦**：\n   - 在接收到新意图时，自动运行命令拉起 Windsurf 并聚焦到对应的输入文件，强行唤醒 Cascade Agent 的注意力：\n     ```bash\n     windsurf --goto \"${path.join(sessionDir, 'input.md')}\"\n     ```\n2. **全局 `mcp_config.json` 动态挂载**：\n   - 彻底实现动态改写 `%USERPROFILE%\\.codeium\\windsurf\\mcp_config.json` 的逻辑，用原生 MCP 流代替文件轮询。\n3. **会话生命周期回收**：\n   - 必须实现 Session 结束时的文件夹 GC 机制，删除过期或废弃的临时 `.windsurf/sessions/{sessionId}` 文件夹。\n```",
+      "time": "2026-06-02T00:45:12Z"
+    }
+  ],
+  "stats": {
+    "message_count": 2,
+    "tool_call_count": 0
+  }
+}

@@ -1,10 +1,11 @@
 <!-- source: filesystem -->
 ---
 name: filesystem
-version: 3.0.0
+role: Engineer
 description: "跨平台文件系统规则：约束 Agent 在所有文件操作中的路径、命名、目录结构行为。平台检测 + 决策树 + 自查机制。触发词：'放哪里'、'命名'、'建项目'、'装依赖'、'文件结构'、'系统盘满了'。"
-metadata:
-  layer: foundation
+version: 3.1.0
+metadata: 
+layer: foundation
 ---
 
 
@@ -383,7 +384,6 @@ filesystem/
     ├── self-update.md                     ← 自更新机制
     ├── workflow.md                        ← 5 步工作流（scan → ask → propose → preview → wait）
     ├── naming-workflow.md                 ← skill 命名流程 + 用户否决过的名字库
-    ├── sync-strategy.md                   ← 私有库 vs 运行时库同步策略
     ├── cleanup-recipes.md                 ← 14 个可复用 recipe
     ├── scan-rules.md                      ← Python iterdir 缓存 + bash 子 shell 陷阱
     ├── c-drive-audit.md                   ← 系统盘特化审计（"假病毒"识别 + 隐藏空间挖掘）
@@ -394,6 +394,15 @@ filesystem/
 ---
 
 ## 9. changelog
+
+### 2026-06-30 v3.2.0
+
+- **新增 Development 子目录分类**：`references/platforms/windows.md (见附录 references/platforms/windows.md)` 增加 Runtimes/SDKs/AI/Libraries/Tools 五类及判定标准（跨项目共享 → Development，绑定项目 → 跟项目）
+
+### 2026-06-30 v3.1.0
+
+- **新增 `references/platforms/windows.md (见附录 references/platforms/windows.md)` §Agent 产出文件禁令**：Agent 产出严禁写入 C 盘
+- **更新 `references/platforms/windows.md (见附录 references/platforms/windows.md)` 路径速查**：新增 npm 全局路径 `D:\Development\Runtimes\npm-global\`
 
 ### 2026-06-27 v3.0.0
 
@@ -630,7 +639,7 @@ Agent 首次执行时 `ls ~/`，与实际对比：
 
 ---
 
-## 已知 Bug：Hermes cwd 缓存旧用户名
+## 已知 Bug：Agent cwd 缓存旧用户名
 
 重命名 macOS 账户后 Hermes 可能卡在旧 cwd。两个文件含旧路径：
 1. `~/.hermes/state.db` — SQLite，`sessions.cwd` + `messages.content/tool_calls`
@@ -693,13 +702,27 @@ Windows 使用盘符（C: / D: / ...）区分物理/逻辑分区：
 |---|---|---|---|
 | `Cloud/` | 核心资产（云同步） | 学习/开发/设计心血 | 软件缓存 |
 | `Data/` | 软件运行时数据 | 软件配置/缓存/数据库 | 项目文件 |
-| `Development/` | 开发环境 | Runtime/SDK/AI 引擎 | 项目代码 |
+| `Development/` | 开发环境（详见下方子目录分类） | Runtime/SDK/AI 引擎/库 | 项目代码 |
 | `Games/` | 游戏客户端 | 游戏安装 | — |
 | `Inbox/` | **临时中转站**（已扁平化） | 下载/接收/网盘临时。所有文件散落根，0 子目录 | 长期保留 |
 | `Software/` | **已装软件（注册表依赖）** | 重型安装版软件 | — |
 | `Tools/` | 便携工具 + 脚本 | 无注册表依赖的便携软件 | — |
 | `Users/` | D 盘用户目录副本 | 用途待澄清 | — |
 | `tmp/` | 临时文件 | preview 等 | 长期保留 |
+
+---
+
+## Development 子目录分类
+
+**判断标准**：跨项目共享、不绑定单一仓库 → Development；绑定某个具体项目 → 跟项目走。
+
+| 子目录 | 内容 | 示例 | 禁止 |
+|---|---|---|---|
+| `Runtimes/` | 系统级运行时环境 | Miniconda、Node.js、JDK、.NET SDK、Go、npm 全局包 | 项目 venv/poetry 环境 |
+| `SDKs/` | 独立工具型 SDK | Android SDK、CUDA Toolkit、Unreal Engine、Windows SDK | 项目级 SDK 配置 |
+| `AI/` | AI 模型和推理引擎 | Ollama 模型、Whisper 模型、Stable Diffusion 权重 | 项目内的模型缓存 |
+| `Libraries/` | 跨项目共享的库源码 | 下载研究的框架源码、通用工具库 | 项目 `node_modules/`、`site-packages/` |
+| `Tools/` | 开发辅助工具（便携版） | 数据库 GUI 客户端、API 测试工具 | 注册表依赖的软件（→ `D:\Software\`） |
 
 ---
 
@@ -720,6 +743,13 @@ Windows 使用盘符（C: / D: / ...）区分物理/逻辑分区：
 | 钉钉本地数据库 | `D:\Data\Collaboration\DingTalk\` |
 | Ollama 模型 | `D:\Development\AI\OllamaModels\` |
 | Python 环境 | `D:\Development\Runtimes\Miniconda\` |
+| npm 全局路径 | `D:\Development\Runtimes\npm-global\` |
+
+---
+
+## Agent 产出文件禁令
+
+**Agent 生成的任何文件（文档、代码、截图、日志、导出 JSON 等）严禁写入 C 盘任意位置。** 所有产出强制走 Marvis 工作目录（`workspace\conv_*\output\`）或用户显式指定的 D 盘路径。
 
 ---
 

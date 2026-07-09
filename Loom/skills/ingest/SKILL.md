@@ -1,6 +1,9 @@
 ---
+name: ingest
+role: Librarian
+description: "No description provided."
 type: meta
-title: "ingest — 源文件吞入"
+title: ingest — 源文件吞入
 created: 2026-06-27
 status: active
 ---

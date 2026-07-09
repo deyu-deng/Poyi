@@ -135,11 +135,6 @@
 
 **修正**：起新名（`Cloud/Library/` 而不是 `Cloud/Software/`）。
 
-### 陷阱 E：用云盘同步目录本身做命名源
-
-`~/.hermes/skills/` 是 Hermes 加载的副本——但 Agent 经常**误以为这是主目录**，在那里修改后**没人同步**到 `D:\Cloud\Vault\Skills\`。
-
-**修正**：始终在 `D:\Cloud\Vault\Skills\` 操作；`~/.hermes/skills/` 是只读副本，发现不一致就删副本（详见 `sync-strategy.md`）。
 
 ## 批量替换的陷阱
 

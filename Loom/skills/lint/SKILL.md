@@ -1,6 +1,9 @@
 ---
+name: lint
+role: Librarian
+description: "No description provided."
 type: meta
-title: "lint — Wiki 健康检查"
+title: lint — Wiki 健康检查
 created: 2026-06-27
 status: active
 ---

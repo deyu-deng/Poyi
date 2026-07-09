@@ -1,42 +1,80 @@
 # Projects · 索引
 
-> 当前活跃项目目录。每个项目一个二级文件夹，含 `plan.md`（项目计划）和 `notes.md`（进展流水）。
+当前活跃项目目录。每个项目一个二级文件夹，含 plan.md（项目计划）和 progress.md（进度代办）。
 
 ---
 
-## 📋 项目清单
+## 项目清单
 
-### 🎓 SRTP
+### Prism
+**AI Agent 工作流管理系统（Electron 桌面应用 + Helm 规则引擎）**
+- Cloud：`D:\Cloud\Projects\01-Prism`（有 Git）
+- 技术栈：TypeScript / Electron / Vite / React
+- 状态：explore 阶段，Helm 核心规则已建立，桌面 App 骨架完成
+- 详见：[plan.md](prism/plan.md) · [progress.md](prism/progress.md)
+
+### Aura 气韵
+**HarmonyOS NEXT 情绪追踪应用（Plobi 产品线之一）**
+- Cloud：`D:\Cloud\Projects\02-Aura`
+- 技术栈：HarmonyOS / ArkTS
+- 状态：完成度 95%+，软著材料已归档，待应用市场上架
+- 详见：[plan.md](aura/plan.md) · [progress.md](aura/progress.md)
+
+### 底盘车架组
+**启真车队（Horizon Fleet）底盘车架组**
+- Cloud：`D:\Cloud\Projects\03-Electric_Trolley`（电池箱推车 CAD）
+- 技术栈：Creo Parametric
+- 状态：推车装配体迭代至第 9 版，其他子系统待展开
+- 详见：[plan.md](chassis/plan.md) · [progress.md](chassis/progress.md)
+
+### Vaelis
+**Plobi 全栈多智能体总控平台（原名 PlobiOS）**
+- Cloud：`D:\Cloud\Projects\04-Vaelis`
+- 技术栈：Tauri 2 + React + FastAPI + LangGraph + MCP
+- 状态：Phase 1-4 完成（23 Feature），Phase 5 被熔断器阻塞
+- 详见：[plan.md](vaelis/plan.md) · [progress.md](vaelis/progress.md)
+
+### 实验项目合集
+**Plobi 生态实验/工具合集（多子项目）**
+- Cloud：`D:\Cloud\Projects\05-Plobi_Animation`
+- 技术栈：Python / Next.js / Flutter / 微信小程序 / 原生 Web
+- 状态：多项目共存，含冗余副本，待整理决策
+- 详见：[plan.md](lab/plan.md) · [progress.md](lab/progress.md)
+
+### WebTools Hub
+**开发者/设计师在线工具箱（plobikit.com）**
+- Cloud：`D:\Cloud\Projects\06-Website`
+- 技术栈：Vanilla HTML/CSS/JS + Cloudflare Pages
+- 状态：17 个工具 + 2 个 Guides 已上线，中英双语 PWA
+- 详见：[plan.md](website/plan.md) · [progress.md](website/progress.md)
+
+---
+
+> 注：`D:\Cloud\Projects\07-prism`（空壳）和 `D:\Cloud\Projects\Sandbox`（素材池）不在此登记。
+
+## 独立项目（无 Cloud 目录）
+
+### SRTP
 **电动装载机多源能量-热系统协同管理与控制策略研究**
 - 导师：刘震涛老师
-- 时间：2025.04 - 2026.03
-- 我的角色：负责人
-- 子目录：
-  - `Papers/` — 80+ 论文笔记
-  - `Patent/` — 专利汇总
-- 详见：`Projects/SRTP/plan.md`
-
-### 🚀 PlobiOS
-**Plobi 品牌：Aura → Core → 商业化**
-- 路线图：Aura（鸿蒙应用，当前）→ Core MVP（大二）→ 付费用户验证（大三）
-- 详见：`Projects/PlobiOS/plan.md`
-
-### 📚 College2026Spring
-**2026 春季学期课程**
-- 含学期目标、课程脉络、考前规划
-- 详见：`Projects/College2026Spring/plan.md`
-
-### 🏎️ FormulaStudentChassis
-**启真车队（Horizon Fleet）底盘车架组**
-- 子系统：Frame / Suspension / Steering / Manufacturing
-- 详见：`Projects/FormulaStudentChassis/plan.md`（待创建）
+- 时间：2025.04 - 2026.03（已到期，确认状态中）
+- 角色：负责人
+- 详见：[plan.md](srtp/plan.md) · [progress.md](srtp/progress.md)
 
 ---
 
-## 🔄 项目生命周期
+## 学期规划
+
+学期规划已移至 [meta/semester-spring-2026.md](../meta/semester-spring-2026.md)。
+
+---
+
+## 生命周期
 
 ```
-活跃 → Archive/
+活跃 → 持续更新 plan.md + progress.md
   ↓
-完成 / 暂停超过 1 学期 → Archive/<原项目名>/
+暂停 > 1 学期 → 标注状态，保留目录
+  ↓
+完成 / 废弃 → Archive/<原项目名>/
 ```

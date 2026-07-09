@@ -1,0 +1,18 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_f568fbe7-7a7c-43b8-9c09-1a117ac3a0fa_round_28",
+  "title": "你看这个图为什么没有数据   The current local time i",
+  "model": "Gemini",
+  "started": "2026-06-15T15:04:29Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<USER_REQUEST>\n你看这个图为什么没有数据\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-15T23:04:29+08:00.\n</ADDITIONAL_METADATA>",
+      "time": "2026-06-15T15:04:29Z"
+    }
+  ],
+  "stats": {
+    "message_count": 1,
+    "tool_call_count": 0
+  }
+}

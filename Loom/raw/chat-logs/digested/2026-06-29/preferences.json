@@ -1,0 +1,59 @@
+{
+  "date": "2026-06-29",
+  "preferences": [
+    {
+      "session": "conv_19e9569ea68_16447552210a",
+      "title": "Computer 软件安装偏好",
+      "content": "所有软件安装到 D:\\Software 下专门文件夹，开发环境和运行时放 D:\\Development。严禁装 C 盘。",
+      "category": "workflow"
+    },
+    {
+      "session": "conv_19eff39c2f6_9fd672100826",
+      "title": "LLM Wiki 目录美学",
+      "content": "文件目录偏好英文命名，仅具体项目/课程名用中文。顶层目录不超过 4-5 个，避免视觉臃肿。",
+      "category": "naming"
+    },
+    {
+      "session": "conv_19e9ac77ae5_8c2ee1e98c32",
+      "title": "Course Agent 工作习惯",
+      "content": "Agent 必须阅读 PDF 文件内容而非跳过；教材和参考资料从 Course 目录对应课程目录里找，不要全局搜索。",
+      "category": "workflow"
+    },
+    {
+      "session": "conv_19e90d66741_21247b412ca1",
+      "title": "Note 资料查找路径",
+      "content": "提醒 Agent：教材和其他参考资料去 Course 目录里的对应课程目录里面找就行了，不要漫无目的地搜索。",
+      "category": "workflow"
+    },
+    {
+      "session": "conv_19e90d042ba_e987edf47690",
+      "title": "Dissection 文件位置偏好",
+      "content": "不喜欢 Agent 产出文件存在 C 盘，所有产出应放在合理的工作目录下。",
+      "category": "workflow"
+    },
+    {
+      "session": "conv_19eff39c2f6_9fd672100826",
+      "title": "LLM Wiki 理想工作流",
+      "content": "理想状态：把各种形式的信息拖入一个框（raw/），AI 自动整理分类到对应位置。无摩擦的信息摄入体验。",
+      "category": "workflow"
+    },
+    {
+      "session": "conv_19efeec88cd_08270fd68b46",
+      "title": "Agent 通讯偏好",
+      "content": "喜欢数字分身打电话通知的设定。虽承认发消息效率更高，但觉得打电话「很好玩」。",
+      "category": "style"
+    },
+    {
+      "session": "conv_19e9569ea68_16447552210a",
+      "title": "Computer 开发环境管理",
+      "content": "开发环境统一放在 Development 文件夹，不要到处安装依赖。Agent 应遵守此规则而非随手 pip install。",
+      "category": "workflow"
+    },
+    {
+      "session": "conv_19e95dd9f72_d144baf424e5",
+      "title": "Online Teaching 称呼偏好",
+      "content": "AI 称用户为「德彧」。",
+      "category": "naming"
+    }
+  ]
+}

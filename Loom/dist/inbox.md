@@ -1,12 +1,13 @@
 <!-- source: inbox -->
 ---
 name: inbox
-version: 1.4.0
+role: Manager
 description: "消息中枢：聚合消息扫描、热点雷达、机会挖掘三个子模块。加载本 skill 后，Agent 按用户意图路由到对应子模块。触发词：'待办'、'热点'、'机会'、'今日要做'、'今天有什么活动'。"
-metadata:
-  scope: D:\\Mind\\Loom\\skills\\inbox\\
-  depends_on: profile
-  supersedes: message-digest + info-radar + opportunity-scout
+version: 1.4.0
+metadata: 
+scope: D:\\Mind\\Loom\\skills\\inbox\\
+depends_on: profile
+supersedes: message-digest + info-radar + opportunity-scout
 ---
 
 # Daily Info — 每日信息中枢
@@ -66,60 +67,20 @@ metadata:
 
 ---
 
-## 共享依赖
+## 共享依赖与自动化运行时 (True Automation)
 
 所有子模块共享：
-- **用户画像** → 加载 `profile` skill
-- **路径规范** → 加载 `filesystem` skill
-- **微信/钉钉工具** → `wechat-cli` + `dingtalk-exporter`（**2026-06-18 验证路径见下「关键路径声明」**）
-- **inbox 自身 cron 输出路径** → `$TEMP`（**2026-06-15 修正**：见下）
+- **核心大脑** → 归属 `Manager` 主 Agent 托管
+- **用户画像** → 自动挂载 `profile` skill 数据
+- **路径规范** → 自动挂载 `filesystem` 强校验
 
----
+> **重构声明 (2026-07-02)**：
+> 原有的外部脆弱 Bash/Cron 依赖（以及对应的 `wechat-cli` 各种路径坑、MSYS `$TEMP` 解析错误等）已**被彻底废弃**。
+> 目前系统升级为“真·事件驱动的高自动化原生运行时”。所有定时推送与轮询任务，由以下方式接管：
+> 1. **主 Agent 原生 Schedule 工具**：通过直接使用系统原生 `@schedule` 功能下达周期性推送（07:30 radar, 12:00 scout, 20:00 digest）。
+> 2. **Mind Watchdog 守护进程**：由 `Loom/scripts/mind_watchdog.py` 实时监听 `Vault/projects/*/progress.md` 翻转事件，实现 `activity_state.md` 的零延迟自动化同步。
 
-## ⚠️ 关键路径声明（2026-06-18 实测版）
-
-旧版 SKILL / module 文档里散落的路径有几处过期，下面是当前真值，下次写 scan 脚本前先查这里，不要再翻历史 changelog。
-
-| 项目 | 真值 | 旧文档里的错值 |
-|---|---|---|
-| Obsidian vault 根目录 | `D:\Cloud\Vault\` | `D:\Cloud\ObsidianVault\`（不存在） |
-| 微信 Python venv 版本 | `D:\Software\Marvis\MarvisAgent\1.0.1100.219\runtime\python311\python.exe` | `1.0.1100.193`（不存在） |
-| wechat-cli 调用方式 | `PYBIN -m wechat_cli ...` + `PYTHONPATH=$SRC`（SRC 是 `AppData\Local\Temp\wechat-cli-extract\wechat-cli-main`） | `Scripts\wechat-cli.exe`（不存在该 exe） |
-| wechat-cli 必需 pip 依赖 | `click` + `pycryptodome` + `zstandard`（缺一即 `ModuleNotFoundError`） | （旧文档未声明） |
-| vault 下 DDL 子目录 | **不存在**——digest 的 Obsidian DDL 通道默认关闭 | 旧文档假设 `DDL/` 存在 |
-| vault 下 Calendar 子目录 | **不存在**——digest 的 ICS 通道默认关闭 | 旧文档假设 `Calendar\*.ics` 存在 |
-
-**通用规则**：每条「关键路径声明」都带验证日期。下次 cron 跑前如果发现路径变了，**先更新本节**再继续——而不是去改散落的 module 文档。
-
----
-
-## ⚠️ 关键 bug 修复历史：cron 路径
-
-### 问题（2026-06-15）
-
-inbox 的 cron 脚本 `scripts/digest_scan.py` 和 reference 文档里有 5 处用 `/c/tmp/` 或 `C:/tmp/` 作为临时输出路径。**在 Hermes cron 模式下，MSYS bash 把 `/c/tmp/` 解析为 `D:\c\tmp\`**（当前工作目录在 D 盘），导致：
-
-- `D:\c\` 整个目录被自动创建
-- cron 输出文件错误地写入 `D:\c\tmp\`
-- 每次 cron 都产生脏数据
-
-### 修复
-
-**所有路径改用 `$TEMP` 环境变量**（Windows 标准，指向 `C:\Users\xgbc\AppData\Local\Temp\`）：
-
-| 原路径 | 修复后 |
-|---|---|
-| `/c/tmp/digest_scan.py` | `$TEMP/digest_scan.py` |
-| `C:/tmp/digest_raw.json` | `$TEMP/digest_raw.json` |
-| `C:/tmp/scout_scan.py` | `$TEMP/scout_scan.py` |
-
-### 已修改的文件（2026-06-15）
-
-- `scripts/digest_scan.py` docstring
-- `references/cron-delivery-pitfalls.md (见附录 references/cron-delivery-pitfalls.md)`（2 处）
-- `references/wechat-cli-pitfalls.md (见附录 references/wechat-cli-pitfalls.md)`（1 处）
-
-**下次重写 cron 脚本时**：**永远用 `$TEMP`**，不要写死 `C:/tmp/` 或 `/c/tmp/`——MSYS 路径在不同 cwd 下解析结果不同。
+从此告别写死临时目录、外部 CLI 版本冲突的旧时代。
 
 ---
 
@@ -132,11 +93,11 @@ inbox/
 │   ├── digest.md      ← 原 message-digest 完整内容（带公众号扫描）
 │   ├── radar.md       ← 原 info-radar 完整内容
 │   └── scout.md       ← 原 opportunity-scout 完整内容
+├── data/
+│   └── activity_state.md       ← 已报名活动状态（从 profile 迁移，digest/scout 读取）
 ├── references/
 │   ├── wechat-cli-pitfalls.md  ← wechat-cli 实战踩坑（多 DB 分片、emoji 转义、启动方式、JSON 容错、**$TEMP 路径修正**）
 │   └── cron-delivery-pitfalls.md  ← cron 模式限制（**$TEMP 路径修正**）
-└── shared/
-    └── README.md      ← 子模块间共享配置（已迁移到 profile）
 ```
 
 ---
@@ -161,7 +122,7 @@ inbox/
 - **新坑 #2**：Marvis Python venv 已升级到 `1.0.1100.219`，旧版 `1.0.1100.193` 路径不存在。详见 `references/wechat-cli-pitfalls.md (见附录 references/wechat-cli-pitfalls.md) §12`。
 - **新坑 #3**：wechat-cli 源码不在 `Scripts\wechat-cli.exe`——它在 `AppData\Local\Temp\wechat-cli-extract\wechat-cli-main\` 下，**且 venv 里没有装** `click` / `pycryptodome` / `zstandard` 三件依赖，首次跑必须先 `pip install`。详见 `references/wechat-cli-pitfalls.md (见附录 references/wechat-cli-pitfalls.md) §12`。
 - **新坑 #4**：公众号 `--limit 200` 在 7 天窗口下经常返回 0 条（公众号发文频率低，N=200 仍只覆盖 1-2 篇文章）。**digest 扫描公众号必须 `--limit 300+`**；公众号 `[链接]` 占位符截断 URL 与 scout 一样无解，简报里点明让用户自查原文。详见 `references/wechat-cli-pitfalls.md (见附录 references/wechat-cli-pitfalls.md) §9`（已扩 digest 视角）。
-- **新坑 #5**：`executive_code` 在 cron 模式下被 BLOCKED（已有 §10.1），本次踩到新现象——`hermes_tools.terminal()` 在 cron 模式下**可以**用于跑 subprocess，但**返回字符串长度被截断到 50KB**，长 scan 输出要用 `write_file` 落盘 + `read_file` 分页读。已在 cron-delivery-pitfalls.md §B.5（待补）。
+- **新坑 #5**：`executive_code` 在 cron 模式下被 BLOCKED（已有 §10.1），本次踩到新现象——`hermes_tools.terminal()` 在 cron 模式下**可以**用于跑 subprocess，但**返回字符串长度被截断到 50KB**，长 scan 输出要用 `write_file` 落盘 + `read_file` 分页读。已在 cron-delivery-pitfalls.md §B.5（待补）。 [Hermes-era]
 - **脚本冗余清理**：保留 `scripts/digest_scan.py` 作为权威模板；本次新增的 `scripts/digest_run_2026-06-18.py` 和 `scripts/digest_run_2026-06-18_7d.py` 是带日期的临时跑批副本，下次 digest 跑前**优先复用 `digest_scan.py`**，不要复制 06-18 的副本（路径硬编码了 1.0.1100.193）。
 
 ### 2026-06-15 v1.4.0
@@ -172,9 +133,9 @@ inbox/
 
 ### 2026-06-14 cron 实战要点
 
-scout / digest 跑在 cron 模式时不要用 `execute_code`（被 BLOCKED），改用 `terminal` 调 `C:/tmp/*.py`；不要 `hermes send` 到 cron 自动投递的目标 channel，把简报内容直接写在 final response 里。详见 `references/wechat-cli-pitfalls.md (见附录 references/wechat-cli-pitfalls.md)` §10。
+scout / digest 跑在 cron 模式时不要用 `execute_code`（被 BLOCKED），改用 `terminal` 调 `C:/tmp/*.py`；不要 `hermes send` 到 cron 自动投递的目标 channel，把简报内容直接写在 final response 里。详见 `references/wechat-cli-pitfalls.md (见附录 references/wechat-cli-pitfalls.md)` §10。 [Hermes-era]
 
-- **1.3.0** 2026-06-14 scout cron 实战沉淀两条新坑：(1) 公众号消息的 `[链接]` 占位符——本地数据库不存真实 URL，需用 `web_search "site:libweb.zju.edu.cn ...` 反查（scout 报告必须给可点链接）；(2) cron job 模式 3 个隐性限制——`execute_code` 被 BLOCKED（改用 `terminal` 调 Python 脚本）、`hermes send` 自动跳过与 cron 投递目标相同的 channel（直接把内容写在 final response）、`subprocess.run` 在 MSYS Python 下 `cwd` 相对路径会触发 `[WinError 267]`。详见 `references/wechat-cli-pitfalls.md (见附录 references/wechat-cli-pitfalls.md)` §9 / §10。
+- **1.3.0** 2026-06-14 scout cron 实战沉淀两条新坑：(1) 公众号消息的 `[链接]` 占位符——本地数据库不存真实 URL，需用 `web_search "site:libweb.zju.edu.cn ...` 反查（scout 报告必须给可点链接）；(2) cron job 模式 3 个隐性限制——`execute_code` 被 BLOCKED（改用 `terminal` 调 Python 脚本）、`hermes send` 自动跳过与 cron 投递目标相同的 channel（直接把内容写在 final response）、`subprocess.run` 在 MSYS Python 下 `cwd` 相对路径会触发 `[WinError 267]`。详见 `references/wechat-cli-pitfalls.md (见附录 references/wechat-cli-pitfalls.md)` §9 / §10。 [Hermes-era]
 - **1.2.0** ⚠️ **关键坑更新**：wechat-cli `history` 单次调用只看一个 message_*.db 分片，`--limit 60` 在活跃群会截断丢失近期通知（2026-06-13 20:00 cron 翻车现场：漏掉「未来学习中心人脸门禁 24:00 截止」4 小时前才反查发现）。新增规则：`--limit 200` 是默认起点；每次拉完必须对照 sessions 列表的 `last_message.time` 校验是否被截断；`search` 命令不可靠（落旧分片），改用 history + Python 关键词过滤。详见 `references/wechat-cli-pitfalls.md (见附录 references/wechat-cli-pitfalls.md)` §2 / §3 / §8。
 - **1.1.0** 公众号从"排除"改为"必扫"（实战发现浙大微学工等带直接行动项）；紧急判定扩展为"今天 ≤ 24h 倒计时也算紧急"；新增 references/wechat-cli-pitfalls.md (见附录 references/wechat-cli-pitfalls.md) 沉淀 6 条踩坑。
 
@@ -199,7 +160,7 @@ scout / digest 跑在 cron 模式时不要用 `execute_code`（被 BLOCKED），
 
 - wechat-cli 已配置微信数据库密钥（`C:\Users\xgbc\.wechat-cli\`）
 - 微信数据库路径：`D:\Data\Collaboration\WeChat\xwechat_files\wxid_bipxx6h3hlvp22_c19c\db_storage`
-- wechat-cli 路径：`D:\Software\Marvis\MarvisAgent\1.0.1100.193\runtime\python311\Scripts\wechat-cli.exe`
+- wechat-cli 路径：`D:\Software\Marvis\MarvisAgent\1.0.1100.219\runtime\python311\Scripts\wechat-cli.exe`
 - 钉钉数据库路径：`D:\Data\Cache\DingTalk\e34da8455d4779ae5786_v3\DBFiles\dingtalk.db`（V3 加密）
 - dingtalk-exporter 路径：`D:\Tools\dingtalk-exporter\`
 
@@ -621,292 +582,6 @@ web_search "浙大 暑期实践 2026 志愿者 招募"
 - 来源标注：微信群/钉钉/校内网站
 
 ---
-## 附录: references/cron-delivery-pitfalls.md
-
-# Cron 模式推送与交付坑（2026-06-15 digest 实测 · 2026-06-16 scout 扩展）
-
-> **本文件聚焦 cron 模式下「简报怎么送到用户手里」+ 「次级工具调用为什么失败」**。
-> wechat-cli 自身的字段解析坑已沉淀在 `wechat-cli-pitfalls.md`；scout 子模块专属坑在 `scout-pitfalls.md`；**MSYS 路径陷阱（跨 skill 通用）见 §F**。
-
----
-
-## A. 飞书 / 微信 / Telegram 推送目标自动识别
-
-**核心结论**：cron job 的 final response 会被系统自动投递到该 job 配置的 delivery target。**不要在 cron 里调 `hermes send` 投递到同一目标——会跳过。**
-
-### A.1 症状
-
-```bash
-echo "test" | hermes send -t feishu
-# 输出：
-# Skipped send_message to feishu:oc_e3f931c56f52d91357a831885ada8491.
-# This cron job will already auto-deliver its final response to that same
-# target. Put the intended user-facing content in your final response
-# instead, or use a different target if you want an additional message.
-```
-
-### A.2 根因
-
-- 每个 cron job 在 `~/.hermes/cron/<jobname>.yaml`（或 jobs 表）里配置一个 `delivery.target`。
-- 任务结束 → final response 被投递引擎自动 push 到 delivery target。
-- `hermes send` 调 gateway 时会先查 job 元数据：若 `cmd target == delivery target`，跳过（避免同一条消息发两遍）。
-- **用户口里说"推飞书 home channel" ≠ 配置里真有 home channel**——本次实测 `hermes send --list` 只有 Feishu DM（`oc_e3f...8491`），没有任何群聊 home channel。
-
-### A.3 修正模式
-
-| 用户意图 | 正确做法 |
-|---|---|
-| 把简报推到飞书 / 微信 / Telegram | **简报正文直接写在 final response 里**，让 cron 引擎自动投递 |
-| 同一内容备份一份到不同平台 | 用 `--to <另一平台>`（如 `wechat:filehelper`），让目标 ≠ delivery target |
-| 用户指定了"home channel"但配置里只有 DM | fallback：DM 也是用户本人，自动投递就是推到用户；简报里说"已通过飞书 DM 推送"即可，不要硬找群 channel |
-| 想新增飞书群聊 home channel | 必须跑 `hermes gateway setup feishu` 完整流程（见 `hermes-gateway-setup` skill），改 `channel_directory.json` 不会被 lark-oapi 接受 |
-
-### A.4 排查命令清单
-
-```bash
-# 看当前 cron 支持的所有目标
-hermes send --list
-
-# 看完整 channel_directory（含 DM/群/thread）
-cat ~/.hermes/channel_directory.json
-
-# 看具体 cron job 的 delivery 配置
-cat ~/.hermes/cron/*.yaml
-hermes status
-```
-
-### A.5 实测案例（2026-06-15 20:00 digest）
-
-- 用户原话："20:00 整理成简报推给飞书 home channel"
-- 实际配置：只有 Feishu DM（无 home channel）
-- 正确动作：简报内容直接作为 final response → 系统投递到 DM → 用户收到
-- 错误动作：`hermes send -t feishu "..."` → 跳过 + 报错
-
----
-
-## B. execute_code 在 cron 模式下被 BLOCKED
-
-### B.1 症状
-
-```python
-# 想在 execute_code 里跑循环 + subprocess 批量拉消息
-from hermes_tools import terminal
-for grp in GROUPS:
-    terminal(f'...PYBIN... -m wechat_cli history {grp} ...')
-# 报：
-# BLOCKED: execute_code runs arbitrary local Python (including subprocess
-# calls that bypass shell-string approval checks). Cron jobs run without
-# a user present to approve it. Use normal tools instead, or set
-# approvals.cron_mode: approve only if this cron profile is intentionally
-# trusted.
-```
-
-### B.2 根因
-
-- `execute_code` 的设计前提是「用户在场 → 可以批准高风险操作」。
-- cron 无人值守 → 安全策略直接拒绝 subprocess、network、file-write 之外的任意代码执行。
-- 这不是 bug，是设计。`approvals.cron_mode: approve` 可以解锁，但默认锁。
-
-### B.3 修正模式
-
-| 场景 | 正确做法 |
-|---|---|
-| 写一次性扫描 / 过滤 / 报告生成脚本 | 用 `write_file` 写到 `$TEMP/digest_scan.py`，再用 `terminal` 调 `PYBIN` 跑 |
-| 想边跑边改逻辑 | 写到文件后 `terminal(background=true, notify_on_complete=true)` 跑，结果回来读 stdout |
-| 单纯想解析已读到的 JSON | 用 `read_file` 读 dump 文件，不要嵌 execute_code |
-| 极简数据处理（≤3 个工具调用 + 简单 Python 字符串处理） | execute_code 可以跑（无 subprocess / 无 network），但批量循环必须走文件 |
-
-### B.4 与 wechat-cli-pitfalls §10.1 的关系
-
-`wechat-cli-pitfalls.md §10.1` 已经记录过一次。本节是 2026-06-15 digest 又一次撞坑，**确认是稳定限制而非偶发**，所以单独再沉淀一次，便于以后 cron 写 scan 脚本时直接抄答案。
-
----
-
-## C. cron 模式下 `subprocess.run` `cmd[0]` 路径形式（wechat-cli-pitfalls §10.4 的延伸）
-
-虽然路径坑主体在 §10.4，但 cron 模式下经常跨多个脚本复用 `PYBIN`，建议把所有 cron scan 脚本开头的 `PYBIN =` 都统一写成：
-
-```python
-# ✅ cron scan 脚本统一用这个形式（Windows 前斜杠盘符 + Python 字符串）
-PYBIN = "D:/Software/Marvis/MarvisAgent/1.0.1100.193/runtime/python311/python.exe"
-SITE  = "D:/Software/Marvis/MarvisAgent/1.0.1100.193/runtime/python311/Lib/site-packages"
-
-cmd = [PYBIN, "-m", "wechat_cli", "history", grp_name, "--start-time", start, "--limit", "500"]
-env = os.environ.copy()
-env["PYTHONPATH"] = SITE
-proc = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=120, encoding="utf-8", errors="ignore")
-```
-
-**为什么用 `D:/` 而不是 `D:\` 也不是 `/d/`**：
-
-| 形式 | 适用 | 在 `subprocess.run(cmd=[...])` 里 |
-|---|---|---|
-| `D:/Software/...` | Python 列表元素 + Windows CreateProcess | ✅ 两种都通吃 |
-| `r"D:\Software\..."` | Python 列表元素 + Windows CreateProcess | ✅ CreateProcess 接受；但作者可能误以为只能用 `\\` 反而绕弯 |
-| `"/d/Software/..."` | bash shell 调用（MSYS 自动翻译） | ❌ CreateProcess 不会翻译 → `[WinError 2]` |
-| `"/c/tmp/..."` | bash shell 临时文件路径 | ❌ Cron 跨盘污染 D:\c\（见 §F.1） |
-
-**结论**：`PYBIN` 在 cron scan 脚本里**统一 `D:/` 形式**——既不被 MSYS 误翻译，Python 字符串也不需要 `\\` 双反斜杠转义。`digest_scan.py` 和 `scout_scan.py` 都用这个形式。
-
-不要写：
-- ❌ `PYBIN = "/d/Software/..."`（MSYS 翻译只在 shell 层生效，subprocess 列表不翻译）
-- ❌ `cwd=` 相对路径或 `/d/...`（cwd 跨 MSYS/Windows 解析容易 267 错误）
-- ❌ heredoc 字符串里的脚本路径用 `/c/tmp/x.py`（→ §F.1 跨盘污染）
-
-**调用方式模板**（2026-06-16 scout 实测验证可用）：
-
-```bash
-# cd 到脚本所在目录 + 绝对路径调用
-cd "C:/Users/xgbc/AppData/Local/Temp" && \
-  "D:/Software/Marvis/MarvisAgent/1.0.1100.193/runtime/python311/python.exe" \
-  "C:/Users/xgbc/AppData/Local/Temp/scout_scan.py"
-```
-
-注意：
-1. `cd` 到 TEMP 后脚本里 `os.environ['TEMP']` 才能解析到正确位置（虽然脚本里也用绝对路径，但输出 JSON 默认在 TEMP 根）
-2. **不要**用 `cd "$TEMP" && python ...`——`$TEMP` 在 MSYS bash 里解析为 `/tmp`（即 `C:/tmp`），与用户实际 TEMP `C:/Users/xgbc/AppData/Local/Temp` 不一致
-3. 第一次写时可能犯 `cd "$TEMP" && "D:/Users/..."` 拼错路径——结果就是 `can't open file: No such file or directory`，根因是路径写错（不是 PYBIN 问题）
-
----
-
-## D. digest cron 推送流程（2026-06-15 实测版）
-
-基于 A/B/C 三节的踩坑总结，digest cron 的标准流程应该是：
-
-1. **加载 inbox + profile skill**（profile 提供群 username 速查）
-2. **terminal 跑 `digest_scan.py`**（写入 `$TEMP/digest_raw.json` 或 `%TEMP%\digest_raw.json`）
-   - 脚本开头用 §C 的 `PYBIN = "D:/..."` 形式
-   - `--limit 200` 起步；按 §2 校验 `messages[-1].time` vs `sessions.last_message.time`
-   - 截断的群另起 `digest_repull/<safe_name>_3d.json` 复检
-3. **terminal 跑过滤脚本**（grep / Python one-liner 提取明天 DDL）
-   - 不要在 execute_code 里跑 —— 见 §B
-4. **整理简报正文，写到 final response** —— 见 §A.3
-   - **不要**额外 `hermes send -t <delivery target>`
-   - 如果用户说"推 home channel"但配置只有 DM：fallback DM，**简报里如实说明"已通过飞书 DM 推送"**，不要假装有群 channel
-5. **简报结尾加扫描元数据**（截断判断、复检时间、不可用通道）—— 让次日 cron 能对比
-
----
-
-## D2. scout cron 推送流程（2026-06-16 实测版）
-
-scout 与 digest 的差异：(1) 关键词是"机会"语义（比赛/招募/讲座/奖学金），(2) 必须按用户学年过滤（profile「学校/班级」→ 排除 N/A 项），(3) 空结果/极少命中时**不能静默给空报告**（见 `scout-pitfalls.md §2`）。基于此，scout cron 流程是：
-
-1. **加载 inbox + profile skill**——profile 的「学校/班级」字段（如 `工试2527` 推 `2025 级 → 大一`）是 scout 第一过滤项
-2. **terminal 跑 `scout_scan.py`**（写入 `$TEMP/scout_raw.json`）—— 脚本在 `inbox/scripts/scout_scan.py`，**与 digest_scan.py 共享相同的 30 通道清单**（13 群 + 17 公众号）
-   - PYBIN 用 `D:/Software/.../python.exe`（**D:/ 前斜杠盘符**，见 §C + `wechat-cli-pitfalls §10.4`）
-   - 脚本内已硬编码 `SCOUT_KEYWORDS`（6 大类）和 `ALREADY_REGISTERED_KEYWORDS`（profile 已报名活动关键词）
-   - 输出含 `by_category` 分类计数 + `excluded_already_registered` 排除数
-   - 调用前 `cd` 到 `$TEMP` 实际目录（不要用 `$TEMP` 环境变量在 MSYS 里），见 §C 调用模板
-3. **terminal 跑简报生成脚本**（如 `parse_scout.py` 按类别打印）—— 同样**不要走 execute_code**（见 §B）
-4. **按 scout-pitfalls §1 的学年过滤**再做一次人工/脚本过滤
-   - **为什么不在 scout_scan.py 里硬编码学年**？学年字段会随用户升级，词表写在脚本里反而是负债。学年映射放在 profile「学校/班级」表，简报生成阶段做过滤。
-5. **简报正文直接写在 final response**（§A.3）—— 末尾必带「显式排除」节 + 扫描元数据；命中极少时开头点明原因
-   - 推送通道：飞书 DM（配置中无 home channel 时，fallback DM，简报里如实写"已通过飞书 DM 推送"）
-   - 公众号 `[链接]` 占位符命中按 `scout-pitfalls §3` 模板处理，不要编造 URL
-   - 简报纪律：`# 机会雷达 · {日期}` 标题 + 6 类分组（比赛/科研/奖学金/讲座/实践/实习，最多 8 条），不凑数
-
-**与 digest 的关键差异表**：
-
-| 维度 | digest | scout |
-|---|---|---|
-| 关键词语义 | 紧急/时间锚点（DDL/缴费/谈话） | 机会/可报名（招募/讲座/奖学金） |
-| 第一过滤项 | 时间紧迫度 | 用户学年（profile 字段） |
-| 已报名活动处理 | 「已报名追踪」小节（保留追踪变动） | 直接排除（避免与 digest 重复） |
-| 空结果处理 | 仍要列明日 DDL 概要（哪怕 0 条） | **绝不给空报告**——要点明原因（窗口无新通知 / 期末季非招新季 / 学年不匹配） |
-| 脚本 | `scripts/digest_scan.py` | `scripts/scout_scan.py` |
-| 简报结尾 | DDL 列表 + 扫描元数据 | 「显式排除」节 + 扫描元数据 |
-
----
-
-## F. MSYS 路径陷阱（**跨 skill 通用规则**，2026-06-15 升华为通用规则）
-
-> ⚠️ **本节是所有 skill 都必须遵守的通用规则，不只是 inbox**。filesystem、zju、其他 cron 输出脚本也适用。
-
-### F.1 现象（2026-06-15 实测）
-
-```bash
-# inbox/scripts/digest_scan.py docstring 原写：
-"$PYBIN" /c/tmp/digest_scan.py
-
-# 当 cron 在 D:\ 工作目录跑：
-$ hermes cron run digest
-# → /c/tmp/digest_scan.py 被 MSYS bash 翻译为 D:\c\tmp\digest_scan.py
-# → 自动创建 D:\c\ 目录 + D:\c\tmp\ 子目录
-# → 污染 D 盘根目录
-```
-
-后来在 D:\ 看到一个 `D:\c\tmp\digest_2026-06-16.md`——这就是 inbox cron 输出的"误投"。
-
-### F.2 根因
-
-- MSYS bash（Git Bash 那一套）会把 `/c/`、`/d/` 当成"盘符 + 路径"的别名
-- `/c/tmp/x` = `<当前工作盘>:\\c\\tmp\\x`
-- 当 cron 工作目录是 `C:\` 时，`/c/tmp/x` = `C:\c\tmp\x`（用户预期位置）
-- 当 cron 工作目录是 `D:\` 时，`/c/tmp/x` = `D:\c\tmp\x`（**污染**！）
-- 你**不知道 cron 当前在哪个盘跑**——所以 `/c/` `/d/` 都是危险路径
-
-### F.3 通用规则（**所有 skill 写路径时**）
-
-| 场景 | ✅ 正确 | ❌ 错误 |
-|---|---|---|
-| 临时文件 | `$TEMP/x.py` `%TEMP%\\x.py` `os.environ['TEMP']` | `/c/tmp/x.py` `/d/tmp/x.py` |
-| 脚本解释器 | `"D:/Software/Marvis/.../python.exe"` | `"/d/Software/Marvis/..."` |
-| 工作目录 | `cwd=r"D:\\Cloud\\..."` | `cwd="/d/Cloud/..."` |
-| Windows API 调用 | `D:/...` 正斜杠（CreateProcess 接受） | `D:\\...` 反斜杠（要写 `\\\\`） |
-| `hermes_tools.terminal()` 调用 | `"$PYBIN $TEMP/scan.py"` | `"$PYBIN /c/tmp/scan.py"` |
-| `subprocess.run(cmd=[...])` | `cmd[0] = "D:/.../python.exe"` | `cmd[0] = "/d/.../python.exe"` |
-
-**记忆口诀**：
-- **绝对路径用 Windows 风格**（`C:\\` `D:\\` 或 `$TEMP` `%TEMP%`）
-- **永远不要在 Python 列表/shell heredoc 字符串里用 MSYS 路径**（`/c/` `/d/`）
-- **`$TEMP` 是 Windows 标准环境变量**，`/c/tmp/` 是 MSYS 别名——**只信任前者**
-
-### F.4 跨 skill 影响
-
-| Skill | 是否受影响 | 修复位置 |
-|---|---|---|
-| inbox cron 输出 | ✅ 已修（v1.3.2 changelog + 本节 §F） | `inbox/scripts/digest_scan.py` + `inbox/scripts/scout_scan.py`（2026-06-16 新增） |
-| filesystem generate-map.py | ❌ 不受影响（只用 `D:\` 绝对路径） | 不需要改 |
-| zju 自动签到 | ⚠️ 检查中（脚本内有 `/d/Tools/Scripts/` 路径） | 待审计 |
-| 其他 future skill | ⚠️ 新建时遵守本节 | 写 skill 时把本节抄过去 |
-
-### F.5 修复检测（写 skill / 脚本时自检清单）
-
-写任何涉及 `terminal()` / `subprocess.run()` / `write_file(绝对路径)` 的代码前，**grep 这 3 个危险模式**：
-
-```bash
-grep -nE '/[cd]/[a-z]|/tmp/|"C:\\\\\\\\|"D:\\\\\\\\' my_script.py
-# 命中任何一行 = 有问题
-```
-
-或者用 filesystem skill 的 generate-map.py 风格的硬规则："**脚本里出现 `/c/` `/d/` `/tmp/` 一律视为 bug**"。
-
-### F.6 真实事故案例（2026-06-15）
-
-| 时间 | 现象 | 原因 |
-|---|---|---|
-| 20:11 | D:\c\ 目录被创建，含 digest_2026-06-16.md | inbox cron 把 `/c/tmp/` 解析为 `D:\c\tmp\` |
-| 20:11 → 22:38 | D:\c\ 持续存在，被用户发现 | 没人清理 |
-| 22:38 | 用户问"D 盘为什么有 1temp" | inode 检测到目录 |
-| 23:xx | 修复：所有 `/c/tmp/` 引用改为 `$TEMP/` | inbox v1.3.2 + 本节 §F |
-
-**教训**：**一次坑坑两次**——cron-delivery-pitfalls.md §B.3 写了修复但**没解释为什么**，filesystem skill 也不知道这规则。升华为 §F 后，下次任何 skill 作者写路径时必须先看这节。
-
----
-
-## E. 变更日志
-
-- **2026-06-16 v1.2**（scout 扩展）：
-  - 新增 §D2「scout cron 推送流程」—— 把 2026-06-16 scout cron 实测沉淀为可复用流程，包含与 digest 的差异表。
-  - 新增 `scripts/scout_scan.py`——30 通道扫描 + 6 类关键词过滤 + 已报名活动排除。PYBIN 形式与 `digest_scan.py` 保持一致。
-  - §C 代码示例从 `r"D:\"` 改为 `D:/` 前斜杠盘符，并加为什么/什么时候的对比表——避免下一个写脚本的人误以为只能用 `\\` 形式。
-  - §C 新增「调用方式模板」+ 两条易错点（`$TEMP` 在 MSYS 解析为 `/tmp`、`cd` 后路径拼错）—— 2026-06-16 scout 第一次调用时栽过。
-  - §F.4 跨 skill 影响表新增 `inbox/scripts/scout_scan.py`。
-- **2026-06-15 v1.1**：新增 §F「MSYS 路径陷阱」，把分散在 §B.3 和 changelog 的路径坑**升华为通用规则**（覆盖 inbox + filesystem + zju + 未来 skill）。原 §B.3 表格保留"为什么用 $TEMP"的具体例子，§F 是抽象规则。引用：filesystem skill 应在 §0 陷阱或 references 加引用本节。
-- **2026-06-15 v1.0**：创建本文件，沉淀 §A 飞书自动投递跳过、§B execute_code cron BLOCKED、§C subprocess.run 路径统一规范、§D digest cron 标准流程。
-
-
----
 ## 附录: references/wechat-cli-pitfalls.md
 
 # wechat-cli 实战踩坑
@@ -920,8 +595,9 @@ grep -nE '/[cd]/[a-z]|/tmp/|"C:\\\\\\\\|"D:\\\\\\\\' my_script.py
 正确姿势：
 
 ```bash
-PYBIN="/d/Software/Marvis/MarvisAgent/<version>/runtime/python311/python.exe"
-SITE="/d/Software/Marvis/MarvisAgent/<version>/runtime/python311/Lib/site-packages"
+# PYBIN 自动检测：优先读 MARVIS_PYBIN 环境变量，fallback 见脚本内 _detect_pybin()
+PYBIN="{PYBIN_AUTO}"    # 占位符 — 实际值由脚本或环境变量确定
+SITE="{PYBIN_AUTO}/../Lib/site-packages"
 PYTHONPATH="$SITE" "$PYBIN" -m wechat_cli <subcommand> [args...]
 ```
 
@@ -985,9 +661,10 @@ wechat-cli 路径：D:\Software\Marvis\MarvisAgent\1.0.1100.193\runtime\python31
 **调用模板**（2026-06-18 digest 实测验证可用）：
 
 ```bash
-PYBIN="D:/Software/Marvis/MarvisAgent/1.0.1100.219/runtime/python311/python.exe"
+# PYBIN 自动检测：优先读 MARVIS_PYBIN 环境变量，fallback 见脚本内 _detect_pybin()
+PYBIN="{PYBIN_AUTO}"
 SRC="C:/Users/xgbc/AppData/Local/Temp/wechat-cli-extract/wechat-cli-main"
-# PYTHONPATH 必须是 SRC（不是 SITE）—— 见 §1 的正确姿势，2026-06-18 验证
+# PYTHONPATH 必须是 SRC（不是 SITE）— 见 §1 的正确姿势，2026-06-18 验证
 PYTHONPATH="$SRC" "$PYBIN" -m wechat_cli sessions --limit 30
 PYTHONPATH="$SRC" "$PYBIN" -m wechat_cli history "群名" --start-time "2026-06-15" --limit 300
 ```
@@ -1195,6 +872,7 @@ cron 跑 inbox 三模块时会撞到 3 个平时交互模式没有的限制：
 - 修正：**写脚本到 `$TEMP/scout_scan.py`，用 `terminal` 调 `$PYBIN` 跑**。不要在 execute_code 里塞循环 + subprocess 批量拉消息。
 
 **10.2 `hermes send` 跳过自动投递目标**
+> ⚠️ 本节基于 Hermes cron 机制编写，Marvis 环境下需重新验证。
 - 症状：`hermes send --to feishu ...` 返回 `Skipped send_message to feishu:xxx. This cron job will already auto-deliver its final response to that same target.`
 - 根因：cron 任务的最终响应会自动投递到 job 配置的 delivery target；`hermes send` 识别到目标重复就跳过，避免发两次。
 - 修正：**直接把简报内容写在 final response 里**，不要额外 `hermes send`。如果确实要发到另一个 channel（比如微信文件传输助手备份），就用 `--to wechat:filehelper` 这种不同目标。
@@ -1218,3 +896,292 @@ cron 跑 inbox 三模块时会撞到 3 个平时交互模式没有的限制：
   2. **或者显式传 `executable`**：`subprocess.run(cmd, executable=PYBIN, ...)`，但这种更繁琐。
 - 对比 §1 里 `PYBIN = "/d/Software/..."`：那是给 **bash shell** 用的，shell 自动翻译；写 Python 脚本里就要切换到 `D:/...`。
 - **验证**：本次修复后，23 个群全部 0 错误、3 个群命中 scout 关键词。
+
+---
+## 附录: references/cron-delivery-pitfalls.md
+
+# Cron 模式推送与交付坑（2026-06-15 digest 实测 · 2026-06-16 scout 扩展）
+
+> ⚠️ 本文基于 Hermes cron 环境编写，Marvis 环境下需重新验证。
+
+> **本文件聚焦 cron 模式下「简报怎么送到用户手里」+ 「次级工具调用为什么失败」**。
+> wechat-cli 自身的字段解析坑已沉淀在 `wechat-cli-pitfalls.md`；scout 子模块专属坑在 `scout-pitfalls.md`；**MSYS 路径陷阱（跨 skill 通用）见 §F**。
+
+---
+
+## A. 飞书 / 微信 / Telegram 推送目标自动识别
+
+**核心结论**：cron job 的 final response 会被系统自动投递到该 job 配置的 delivery target。**不要在 cron 里调 `hermes send` 投递到同一目标——会跳过。**
+
+### A.1 症状
+
+```bash
+echo "test" | hermes send -t feishu
+# 输出：
+# Skipped send_message to feishu:oc_e3f931c56f52d91357a831885ada8491.
+# This cron job will already auto-deliver its final response to that same
+# target. Put the intended user-facing content in your final response
+# instead, or use a different target if you want an additional message.
+```
+
+### A.2 根因
+
+- 每个 cron job 在 `~/.hermes/cron/<jobname>.yaml`（或 jobs 表）里配置一个 `delivery.target`。
+- 任务结束 → final response 被投递引擎自动 push 到 delivery target。
+- `hermes send` 调 gateway 时会先查 job 元数据：若 `cmd target == delivery target`，跳过（避免同一条消息发两遍）。
+- **用户口里说"推飞书 home channel" ≠ 配置里真有 home channel**——本次实测 `hermes send --list` 只有 Feishu DM（`oc_e3f...8491`），没有任何群聊 home channel。
+
+### A.3 修正模式
+
+| 用户意图 | 正确做法 |
+|---|---|
+| 把简报推到飞书 / 微信 / Telegram | **简报正文直接写在 final response 里**，让 cron 引擎自动投递 |
+| 同一内容备份一份到不同平台 | 用 `--to <另一平台>`（如 `wechat:filehelper`），让目标 ≠ delivery target |
+| 用户指定了"home channel"但配置里只有 DM | fallback：DM 也是用户本人，自动投递就是推到用户；简报里说"已通过飞书 DM 推送"即可，不要硬找群 channel |
+| 想新增飞书群聊 home channel | 必须跑 `hermes gateway setup feishu` 完整流程（见 `hermes-gateway-setup` skill），改 `channel_directory.json` 不会被 lark-oapi 接受 |
+
+### A.4 排查命令清单
+
+```bash
+# 看当前 cron 支持的所有目标
+hermes send --list
+
+# 看完整 channel_directory（含 DM/群/thread）
+cat ~/.hermes/channel_directory.json
+
+# 看具体 cron job 的 delivery 配置
+cat ~/.hermes/cron/*.yaml
+hermes status
+```
+
+### A.5 实测案例（2026-06-15 20:00 digest）
+
+- 用户原话："20:00 整理成简报推给飞书 home channel"
+- 实际配置：只有 Feishu DM（无 home channel）
+- 正确动作：简报内容直接作为 final response → 系统投递到 DM → 用户收到
+- 错误动作：`hermes send -t feishu "..."` → 跳过 + 报错
+
+---
+
+## B. execute_code 在 cron 模式下被 BLOCKED
+
+### B.1 症状
+
+```python
+# 想在 execute_code 里跑循环 + subprocess 批量拉消息
+from hermes_tools import terminal
+for grp in GROUPS:
+    terminal(f'...PYBIN... -m wechat_cli history {grp} ...')
+# 报：
+# BLOCKED: execute_code runs arbitrary local Python (including subprocess
+# calls that bypass shell-string approval checks). Cron jobs run without
+# a user present to approve it. Use normal tools instead, or set
+# approvals.cron_mode: approve only if this cron profile is intentionally
+# trusted.
+```
+
+### B.2 根因
+
+- `execute_code` 的设计前提是「用户在场 → 可以批准高风险操作」。
+- cron 无人值守 → 安全策略直接拒绝 subprocess、network、file-write 之外的任意代码执行。
+- 这不是 bug，是设计。`approvals.cron_mode: approve` 可以解锁，但默认锁。
+
+### B.3 修正模式
+
+| 场景 | 正确做法 |
+|---|---|
+| 写一次性扫描 / 过滤 / 报告生成脚本 | 用 `write_file` 写到 `$TEMP/digest_scan.py`，再用 `terminal` 调 `PYBIN` 跑 |
+| 想边跑边改逻辑 | 写到文件后 `terminal(background=true, notify_on_complete=true)` 跑，结果回来读 stdout |
+| 单纯想解析已读到的 JSON | 用 `read_file` 读 dump 文件，不要嵌 execute_code |
+| 极简数据处理（≤3 个工具调用 + 简单 Python 字符串处理） | execute_code 可以跑（无 subprocess / 无 network），但批量循环必须走文件 |
+
+### B.4 与 wechat-cli-pitfalls §10.1 的关系
+
+`wechat-cli-pitfalls.md §10.1` 已经记录过一次。本节是 2026-06-15 digest 又一次撞坑，**确认是稳定限制而非偶发**，所以单独再沉淀一次，便于以后 cron 写 scan 脚本时直接抄答案。
+
+---
+
+## C. cron 模式下 `subprocess.run` `cmd[0]` 路径形式（wechat-cli-pitfalls §10.4 的延伸）
+
+虽然路径坑主体在 §10.4，但 cron 模式下经常跨多个脚本复用 `PYBIN`，建议把所有 cron scan 脚本开头的 `PYBIN =` 都统一写成：
+
+```python
+# ✅ cron scan 脚本统一用这个形式（Windows 前斜杠盘符 + Python 字符串）
+# PYBIN 自动检测：优先读 MARVIS_PYBIN 环境变量，fallback 见脚本内 _detect_pybin()
+PYBIN = "{PYBIN_AUTO}"  # 占位符 — 实际值由脚本或环境变量确定
+SITE  = "{PYBIN_AUTO}/../Lib/site-packages"
+
+cmd = [PYBIN, "-m", "wechat_cli", "history", grp_name, "--start-time", start, "--limit", "500"]
+env = os.environ.copy()
+env["PYTHONPATH"] = SITE
+proc = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=120, encoding="utf-8", errors="ignore")
+```
+
+**为什么用 `D:/` 而不是 `D:\` 也不是 `/d/`**：
+
+| 形式 | 适用 | 在 `subprocess.run(cmd=[...])` 里 |
+|---|---|---|
+| `D:/Software/...` | Python 列表元素 + Windows CreateProcess | ✅ 两种都通吃 |
+| `r"D:\Software\..."` | Python 列表元素 + Windows CreateProcess | ✅ CreateProcess 接受；但作者可能误以为只能用 `\\` 反而绕弯 |
+| `"/d/Software/..."` | bash shell 调用（MSYS 自动翻译） | ❌ CreateProcess 不会翻译 → `[WinError 2]` |
+| `"/c/tmp/..."` | bash shell 临时文件路径 | ❌ Cron 跨盘污染 D:\c\（见 §F.1） |
+
+**结论**：`PYBIN` 在 cron scan 脚本里**统一 `D:/` 形式**——既不被 MSYS 误翻译，Python 字符串也不需要 `\\` 双反斜杠转义。`digest_scan.py` 和 `scout_scan.py` 都用这个形式。
+
+不要写：
+- ❌ `PYBIN = "/d/Software/..."`（MSYS 翻译只在 shell 层生效，subprocess 列表不翻译）
+- ❌ `cwd=` 相对路径或 `/d/...`（cwd 跨 MSYS/Windows 解析容易 267 错误）
+- ❌ heredoc 字符串里的脚本路径用 `/c/tmp/x.py`（→ §F.1 跨盘污染）
+
+**调用方式模板**（2026-06-16 scout 实测验证可用）：
+
+```bash
+# cd 到脚本所在目录 + 绝对路径调用；PYBIN 从环境变量或脚本内 _detect_pybin() 确定
+cd "C:/Users/xgbc/AppData/Local/Temp" && \
+  "{PYBIN_AUTO}" \
+  "C:/Users/xgbc/AppData/Local/Temp/scout_scan.py"
+```
+
+注意：
+1. `cd` 到 TEMP 后脚本里 `os.environ['TEMP']` 才能解析到正确位置（虽然脚本里也用绝对路径，但输出 JSON 默认在 TEMP 根）
+2. **不要**用 `cd "$TEMP" && python ...`——`$TEMP` 在 MSYS bash 里解析为 `/tmp`（即 `C:/tmp`），与用户实际 TEMP `C:/Users/xgbc/AppData/Local/Temp` 不一致
+3. 第一次写时可能犯 `cd "$TEMP" && "D:/Users/..."` 拼错路径——结果就是 `can't open file: No such file or directory`，根因是路径写错（不是 PYBIN 问题）
+
+---
+
+## D. digest cron 推送流程（2026-06-15 实测版）
+
+基于 A/B/C 三节的踩坑总结，digest cron 的标准流程应该是：
+
+1. **加载 inbox + profile skill**（profile 提供群 username 速查）
+2. **terminal 跑 `digest_scan.py`**（写入 `$TEMP/digest_raw.json` 或 `%TEMP%\digest_raw.json`）
+   - 脚本开头用 §C 的 `PYBIN = "D:/..."` 形式
+   - `--limit 200` 起步；按 §2 校验 `messages[-1].time` vs `sessions.last_message.time`
+   - 截断的群另起 `digest_repull/<safe_name>_3d.json` 复检
+3. **terminal 跑过滤脚本**（grep / Python one-liner 提取明天 DDL）
+   - 不要在 execute_code 里跑 —— 见 §B
+4. **整理简报正文，写到 final response** —— 见 §A.3
+   - **不要**额外 `hermes send -t <delivery target>`
+   - 如果用户说"推 home channel"但配置只有 DM：fallback DM，**简报里如实说明"已通过飞书 DM 推送"**，不要假装有群 channel
+5. **简报结尾加扫描元数据**（截断判断、复检时间、不可用通道）—— 让次日 cron 能对比
+
+---
+
+## D2. scout cron 推送流程（2026-06-16 实测版）
+
+scout 与 digest 的差异：(1) 关键词是"机会"语义（比赛/招募/讲座/奖学金），(2) 必须按用户学年过滤（profile「学校/班级」→ 排除 N/A 项），(3) 空结果/极少命中时**不能静默给空报告**（见 `scout-pitfalls.md §2`）。基于此，scout cron 流程是：
+
+1. **加载 inbox + profile skill**——profile 的「学校/班级」字段（如 `工试2527` 推 `2025 级 → 大一`）是 scout 第一过滤项
+2. **terminal 跑 `scout_scan.py`**（写入 `$TEMP/scout_raw.json`）—— 脚本在 `inbox/scripts/scout_scan.py`，**与 digest_scan.py 共享相同的 30 通道清单**（13 群 + 17 公众号）
+   - PYBIN 用 `D:/Software/.../python.exe`（**D:/ 前斜杠盘符**，见 §C + `wechat-cli-pitfalls §10.4`）
+   - 脚本内已硬编码 `SCOUT_KEYWORDS`（6 大类）和 `ALREADY_REGISTERED_KEYWORDS`（profile 已报名活动关键词）
+   - 输出含 `by_category` 分类计数 + `excluded_already_registered` 排除数
+   - 调用前 `cd` 到 `$TEMP` 实际目录（不要用 `$TEMP` 环境变量在 MSYS 里），见 §C 调用模板
+3. **terminal 跑简报生成脚本**（如 `parse_scout.py` 按类别打印）—— 同样**不要走 execute_code**（见 §B）
+4. **按 scout-pitfalls §1 的学年过滤**再做一次人工/脚本过滤
+   - **为什么不在 scout_scan.py 里硬编码学年**？学年字段会随用户升级，词表写在脚本里反而是负债。学年映射放在 profile「学校/班级」表，简报生成阶段做过滤。
+5. **简报正文直接写在 final response**（§A.3）—— 末尾必带「显式排除」节 + 扫描元数据；命中极少时开头点明原因
+   - 推送通道：飞书 DM（配置中无 home channel 时，fallback DM，简报里如实写"已通过飞书 DM 推送"）
+   - 公众号 `[链接]` 占位符命中按 `scout-pitfalls §3` 模板处理，不要编造 URL
+   - 简报纪律：`# 机会雷达 · {日期}` 标题 + 6 类分组（比赛/科研/奖学金/讲座/实践/实习，最多 8 条），不凑数
+
+**与 digest 的关键差异表**：
+
+| 维度 | digest | scout |
+|---|---|---|
+| 关键词语义 | 紧急/时间锚点（DDL/缴费/谈话） | 机会/可报名（招募/讲座/奖学金） |
+| 第一过滤项 | 时间紧迫度 | 用户学年（profile 字段） |
+| 已报名活动处理 | 「已报名追踪」小节（保留追踪变动） | 直接排除（避免与 digest 重复） |
+| 空结果处理 | 仍要列明日 DDL 概要（哪怕 0 条） | **绝不给空报告**——要点明原因（窗口无新通知 / 期末季非招新季 / 学年不匹配） |
+| 脚本 | `scripts/digest_scan.py` | `scripts/scout_scan.py` |
+| 简报结尾 | DDL 列表 + 扫描元数据 | 「显式排除」节 + 扫描元数据 |
+
+---
+
+## F. MSYS 路径陷阱（**跨 skill 通用规则**，2026-06-15 升华为通用规则）
+
+> ⚠️ **本节是所有 skill 都必须遵守的通用规则，不只是 inbox**。filesystem、zju、其他 cron 输出脚本也适用。
+
+### F.1 现象（2026-06-15 实测）
+
+```bash
+# inbox/scripts/digest_scan.py docstring 原写：
+"$PYBIN" /c/tmp/digest_scan.py
+
+# 当 cron 在 D:\ 工作目录跑：
+$ hermes cron run digest
+# → /c/tmp/digest_scan.py 被 MSYS bash 翻译为 D:\c\tmp\digest_scan.py
+# → 自动创建 D:\c\ 目录 + D:\c\tmp\ 子目录
+# → 污染 D 盘根目录
+```
+
+后来在 D:\ 看到一个 `D:\c\tmp\digest_2026-06-16.md`——这就是 inbox cron 输出的"误投"。
+
+### F.2 根因
+
+- MSYS bash（Git Bash 那一套）会把 `/c/`、`/d/` 当成"盘符 + 路径"的别名
+- `/c/tmp/x` = `<当前工作盘>:\\c\\tmp\\x`
+- 当 cron 工作目录是 `C:\` 时，`/c/tmp/x` = `C:\c\tmp\x`（用户预期位置）
+- 当 cron 工作目录是 `D:\` 时，`/c/tmp/x` = `D:\c\tmp\x`（**污染**！）
+- 你**不知道 cron 当前在哪个盘跑**——所以 `/c/` `/d/` 都是危险路径
+
+### F.3 通用规则（**所有 skill 写路径时**）
+
+| 场景 | ✅ 正确 | ❌ 错误 |
+|---|---|---|
+| 临时文件 | `$TEMP/x.py` `%TEMP%\\x.py` `os.environ['TEMP']` | `/c/tmp/x.py` `/d/tmp/x.py` |
+| 脚本解释器 | `"D:/Software/Marvis/.../python.exe"` | `"/d/Software/Marvis/..."` |
+| 工作目录 | `cwd=r"D:\\Cloud\\..."` | `cwd="/d/Cloud/..."` |
+| Windows API 调用 | `D:/...` 正斜杠（CreateProcess 接受） | `D:\\...` 反斜杠（要写 `\\\\`） |
+| `hermes_tools.terminal()` 调用 | `"$PYBIN $TEMP/scan.py"` | `"$PYBIN /c/tmp/scan.py"` |
+| `subprocess.run(cmd=[...])` | `cmd[0] = "D:/.../python.exe"` | `cmd[0] = "/d/.../python.exe"` |
+
+**记忆口诀**：
+- **绝对路径用 Windows 风格**（`C:\\` `D:\\` 或 `$TEMP` `%TEMP%`）
+- **永远不要在 Python 列表/shell heredoc 字符串里用 MSYS 路径**（`/c/` `/d/`）
+- **`$TEMP` 是 Windows 标准环境变量**，`/c/tmp/` 是 MSYS 别名——**只信任前者**
+
+### F.4 跨 skill 影响
+
+| Skill | 是否受影响 | 修复位置 |
+|---|---|---|
+| inbox cron 输出 | ✅ 已修（v1.3.2 changelog + 本节 §F） | `inbox/scripts/digest_scan.py` + `inbox/scripts/scout_scan.py`（2026-06-16 新增） |
+| filesystem generate-map.py | ❌ 不受影响（只用 `D:\` 绝对路径） | 不需要改 |
+| zju 自动签到 | ⚠️ 检查中（脚本内有 `/d/Tools/Scripts/` 路径） | 待审计 |
+| 其他 future skill | ⚠️ 新建时遵守本节 | 写 skill 时把本节抄过去 |
+
+### F.5 修复检测（写 skill / 脚本时自检清单）
+
+写任何涉及 `terminal()` / `subprocess.run()` / `write_file(绝对路径)` 的代码前，**grep 这 3 个危险模式**：
+
+```bash
+grep -nE '/[cd]/[a-z]|/tmp/|"C:\\\\\\\\|"D:\\\\\\\\' my_script.py
+# 命中任何一行 = 有问题
+```
+
+或者用 filesystem skill 的 generate-map.py 风格的硬规则："**脚本里出现 `/c/` `/d/` `/tmp/` 一律视为 bug**"。
+
+### F.6 真实事故案例（2026-06-15）
+
+| 时间 | 现象 | 原因 |
+|---|---|---|
+| 20:11 | D:\c\ 目录被创建，含 digest_2026-06-16.md | inbox cron 把 `/c/tmp/` 解析为 `D:\c\tmp\` |
+| 20:11 → 22:38 | D:\c\ 持续存在，被用户发现 | 没人清理 |
+| 22:38 | 用户问"D 盘为什么有 1temp" | inode 检测到目录 |
+| 23:xx | 修复：所有 `/c/tmp/` 引用改为 `$TEMP/` | inbox v1.3.2 + 本节 §F |
+
+**教训**：**一次坑坑两次**——cron-delivery-pitfalls.md §B.3 写了修复但**没解释为什么**，filesystem skill 也不知道这规则。升华为 §F 后，下次任何 skill 作者写路径时必须先看这节。
+
+---
+
+## E. 变更日志
+
+- **2026-06-16 v1.2**（scout 扩展）：
+  - 新增 §D2「scout cron 推送流程」—— 把 2026-06-16 scout cron 实测沉淀为可复用流程，包含与 digest 的差异表。
+  - 新增 `scripts/scout_scan.py`——30 通道扫描 + 6 类关键词过滤 + 已报名活动排除。PYBIN 形式与 `digest_scan.py` 保持一致。
+  - §C 代码示例从 `r"D:\"` 改为 `D:/` 前斜杠盘符，并加为什么/什么时候的对比表——避免下一个写脚本的人误以为只能用 `\\` 形式。
+  - §C 新增「调用方式模板」+ 两条易错点（`$TEMP` 在 MSYS 解析为 `/tmp`、`cd` 后路径拼错）—— 2026-06-16 scout 第一次调用时栽过。
+  - §F.4 跨 skill 影响表新增 `inbox/scripts/scout_scan.py`。
+- **2026-06-15 v1.1**：新增 §F「MSYS 路径陷阱」，把分散在 §B.3 和 changelog 的路径坑**升华为通用规则**（覆盖 inbox + filesystem + zju + 未来 skill）。原 §B.3 表格保留"为什么用 $TEMP"的具体例子，§F 是抽象规则。引用：filesystem skill 应在 §0 陷阱或 references 加引用本节。
+- **2026-06-15 v1.0**：创建本文件，沉淀 §A 飞书自动投递跳过、§B execute_code cron BLOCKED、§C subprocess.run 路径统一规范、§D digest cron 标准流程。
+

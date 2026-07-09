@@ -1,0 +1,18 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_7a20a8b8-4ead-46e0-8a27-54f3c8c9372d_round_78",
+  "title": "确认和按钮和鸿蒙系统的取消按钮冲突了。尽量使用官方SDK，和矢量图形   Th",
+  "model": "Gemini",
+  "started": "2026-06-20T05:35:47Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<USER_REQUEST>\n确认和按钮和鸿蒙系统的取消按钮冲突了。尽量使用官方SDK，和矢量图形\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-20T13:35:47+08:00.\n</ADDITIONAL_METADATA>",
+      "time": "2026-06-20T05:35:47Z"
+    }
+  ],
+  "stats": {
+    "message_count": 1,
+    "tool_call_count": 0
+  }
+}

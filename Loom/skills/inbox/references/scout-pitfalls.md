@@ -154,7 +154,7 @@ cd "C:/Users/xgbc/AppData/Local/Temp" && \
 - 简报里"扫描元数据"记录的 `out_path` 也会与实际不一致
 
 **修正**（已写入 `cron-delivery-pitfalls §C 调用模板`）：
-- 调用时**直接用绝对路径** `cd "C:/Users/xgbc/AppData/Local/Temp"` 或 `cd $HOME/AppData/Local/Temp`（hermes 跨平台）
+- 调用时**直接用绝对路径** `cd "C:/Users/xgbc/AppData/Local/Temp"` 或 `cd $HOME/AppData/Local/Temp`（跨平台）
 - 脚本内部 `os.environ.get("TEMP", r"C:\tmp")` 已有 fallback，正常用就行
 - **不要** `cd "$TEMP"`——这是 cron 跨盘污染的另一个变种
 

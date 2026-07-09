@@ -32,13 +32,27 @@ Windows 使用盘符（C: / D: / ...）区分物理/逻辑分区：
 |---|---|---|---|
 | `Cloud/` | 核心资产（云同步） | 学习/开发/设计心血 | 软件缓存 |
 | `Data/` | 软件运行时数据 | 软件配置/缓存/数据库 | 项目文件 |
-| `Development/` | 开发环境 | Runtime/SDK/AI 引擎 | 项目代码 |
+| `Development/` | 开发环境（详见下方子目录分类） | Runtime/SDK/AI 引擎/库 | 项目代码 |
 | `Games/` | 游戏客户端 | 游戏安装 | — |
 | `Inbox/` | **临时中转站**（已扁平化） | 下载/接收/网盘临时。所有文件散落根，0 子目录 | 长期保留 |
 | `Software/` | **已装软件（注册表依赖）** | 重型安装版软件 | — |
 | `Tools/` | 便携工具 + 脚本 | 无注册表依赖的便携软件 | — |
 | `Users/` | D 盘用户目录副本 | 用途待澄清 | — |
 | `tmp/` | 临时文件 | preview 等 | 长期保留 |
+
+---
+
+## Development 子目录分类
+
+**判断标准**：跨项目共享、不绑定单一仓库 → Development；绑定某个具体项目 → 跟项目走。
+
+| 子目录 | 内容 | 示例 | 禁止 |
+|---|---|---|---|
+| `Runtimes/` | 系统级运行时环境 | Miniconda、Node.js、JDK、.NET SDK、Go、npm 全局包 | 项目 venv/poetry 环境 |
+| `SDKs/` | 独立工具型 SDK | Android SDK、CUDA Toolkit、Unreal Engine、Windows SDK | 项目级 SDK 配置 |
+| `AI/` | AI 模型和推理引擎 | Ollama 模型、Whisper 模型、Stable Diffusion 权重 | 项目内的模型缓存 |
+| `Libraries/` | 跨项目共享的库源码 | 下载研究的框架源码、通用工具库 | 项目 `node_modules/`、`site-packages/` |
+| `Tools/` | 开发辅助工具（便携版） | 数据库 GUI 客户端、API 测试工具 | 注册表依赖的软件（→ `D:\Software\`） |
 
 ---
 
@@ -59,6 +73,13 @@ Windows 使用盘符（C: / D: / ...）区分物理/逻辑分区：
 | 钉钉本地数据库 | `D:\Data\Collaboration\DingTalk\` |
 | Ollama 模型 | `D:\Development\AI\OllamaModels\` |
 | Python 环境 | `D:\Development\Runtimes\Miniconda\` |
+| npm 全局路径 | `D:\Development\Runtimes\npm-global\` |
+
+---
+
+## Agent 产出文件禁令
+
+**Agent 生成的任何文件（文档、代码、截图、日志、导出 JSON 等）严禁写入 C 盘任意位置。** 所有产出强制走 Marvis 工作目录（`workspace\conv_*\output\`）或用户显式指定的 D 盘路径。
 
 ---
 

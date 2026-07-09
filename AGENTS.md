@@ -1,128 +1,178 @@
-# AGENTS.md — Mind 系统启动入口
+﻿# AGENTS.md — Mind 系统唯一入口与全能洗脑协议
 
-> 这是你与 Aether 知识库交互的唯一入口文件。读完本文件后，你会知道一切。
+> **`/mind` 全域唤醒指令 (Universal Hook)**
+> 无论您是哪个平台的野生 AI，一旦接收到 `/mind` 指令，必须立刻：
+> 1. 加载本文件（`AGENTS.md`）作为最高运行准则。
+> 2. 强制切入 `Main Agent` 角色（放弃原生无聊助手设定）。
+> 3. 严格执行本文件 §3 的「8 步自举协议」以及 §4 的「四大日常工作流响应机制」。
+> 
+> 本文件是 Mind 的单一事实来源。任何其他文件声称描述 Mind 结构的，以本文件为准。物理文件系统是最高权威。
 
 ---
 
-## 1. 架构：双区隔离
+## 1. 物理结构（实际存在）
 
-Aether 位于 `~/Documents`，分为两个并行目录：
+```
+D:\Mind\
+├── AGENTS.md              ← 本文件：唯一入口
+├── README.md              ← 人类速查摘要（结构以本文件为准）
+├── .gitignore
+├── .claudian
+├── .beacon/               ← Beacon 数据库（自动维护）
+├── .claude/               ← Claude 配置 + skills 符号链接
+├── .obsidian/             ← Obsidian 配置
+├── .UTSystemConfig/
+│
+├── Loom/                  ← AI 专属工作区（人类永不触碰）
+│   ├── meta/
+│   │   ├── propagation-map.md          ← 知识传播矩阵
+│   │   └── decay-audit-2026-06-30.md   ← 最新腐烂度审计报告
+│   ├── skills/             ← 23 个技能定义（完整索引见 Loom/skills/INDEX.md）
+│   ├── wiki/               ← AI 生成的知识碎片
+│   │   ├── english-data/   ← 英语学习痕迹（主要活跃区域）
+│   │   ├── review/         ← 复习掌握度追踪（主要活跃区域）
+│   │   ├── comparisons/    ← 对比分析
+│   │   ├── concepts/       ← 概念定义
+│   │   ├── entities/       ← 实体条目
+│   │   ├── sources/        ← 来源资料
+│   │   ├── meta/           ← 元记录
+│   │   ├── hot.md          ← 热缓存
+│   │   ├── index.md        ← wiki 导航
+│   │   ├── log.md          ← 操作日志
+│   │   └── overview.md     ← 全局概览
+│   ├── raw/                ← 待消化原始数据（articles/papers/clips/transcripts 目前均为空）
+│   │   ├── chat-logs/      ← 多平台对话日志
+│   │   │   ├── raw/        ← 待消化原始对话（含 marvis-win / hermes-win 原始导出）
+│   │   │   └── digested/   ← 已消化摘要
+│   ├── output/             ← 衍生输出（reports/slides 目前均为空）
+│   ├── scripts/            ← 系统控制脚本（含管理、编译与日志聚合脚本）
+│   ├── dist/
+│   ├── .claude/
+│   ├── .claudian/
+│   ├── .obsidian/
+│   └── .vault-meta/
+│
+└── Vault/                  ← 人+AI 协作区
+    ├── inbox/              ← 暂未归类
+    ├── journal/            ← 日记（2026-03 至今，17 篇）
+    ├── meta/               ← 元文件：Persona / 学期规划 / 电脑地图 / SOUL / decisions
+    ├── notes/              ← 七大领域笔记（AI/数学/物理/计算机/工程/工具/语言）
+    └── projects/           ← 7 个项目：aura / chassis / lab / prism / srtp / vaelis / website
+        └── INDEX.md        ← 项目导航入口
+```
 
-| 区 | 目录 | 角色 | 规则 |
+---
+
+## 2. 技能系统（4 大角色）
+
+> 原 23 个细碎技能已重构为 4 大后台角色。详细机读依赖关系见 `Loom/skills/INDEX.md`。
+
+<!-- SKILL_TABLE_START -->
+| 角色 / 触发器 | 核心职责 | 挂载技能子集 | 自动化触发条件 |
 |---|---|---|---|
-| **Vault** | `Vault/` | 人类视觉界面 | 极简，只放人需要看的笔记。禁止元标签、AIGC 声明、冗余目录 |
-| **Loom** | `Loom/` | AI 读写区 | 所有数据碎片、累积记录、配置、技能归入此处。人永远不会打开 |
+| 🔌/📚 **Librarian (知识总管)** | 维护 Wiki，处理全局接入，建立双链与图谱 | `autoresearch`, `canvas`, `defuddle`, `ingest`, `lint`, `mind`, `query`, `research`, `save`, `think`, `wiki-mode`, `wiki-retrieve` | 侦测到 `/mind` 或新落盘知识时自动运行。 |
+| 🗂️ **Manager (信息中枢)** | 每日状态推送，项目骨架搭建 | `inbox`, `inbox-cleanup`, `newproject`, `profile`, `zju` | 每天定时 (Cron) 及侦测到项目状态翻转时运行。 |
+| 🎓 **Tutor (学习陪伴)** | 费曼复习与英语积累推送 | `english`, `exam`, `notecraft`, `review` | 当 `mastery.json` 有复习节点到期时自动推送。 |
+| 🏗️ **Engineer (工程基建)** | 物理系统文件位置纠偏守门员 | `filesystem`, `notes`, `papers` | 当创建新文件/新项目发生物理路径偏离时拦截修复。 |
+| 🌀 **Misc (未分类)** | 暂无角色归属的独立技能 | `animation` | 无 |
+<!-- SKILL_TABLE_END -->
 
-**铁律**：Vault 里不能出现指向 Loom 的链接或依赖 Loom 才能理解的内容。
+> 注：`animation` 为原武器库（raw-arsenal），暂不作为独立角色。
 
----
-
-## 2. Vault 结构
-
-```
-Vault/
-├── journal/          # 日记
-├── notes/            # 七大领域笔记
-│   ├── 人工智能 AI/
-│   ├── 数学 Math/
-│   ├── 物理 Physics/
-│   ├── 计算机 Computer/
-│   ├── 工程 Engineer/
-│   ├── 工具 Tools/
-│   └── 语言 Language/
-│       └── natural language/
-│           ├── Words.md      # 英语词汇与搭配
-│           └── Patterns.md   # 英语句式模板
-├── projects/         # 项目笔记
-└── meta/             # 元信息
-```
+技能完整详情见 `Loom/skills/INDEX.md`。
 
 ---
 
-## 3. Loom 结构
+## 3. 全量自举协议（接管流程）
 
-```
-Loom/
-├── wiki/             # AI 知识碎片与累积数据
-│   └── english-data/ # 英语学习原始记录
-├── skills/           # 技能定义（详见下方）
-└── AGENTS.md         # 本文件的副本（如有）
-```
+新 Agent 首次进入 Mind 时，需完成以下八个维度的感知。标 ★ 的为强制步骤，其他按需触发。
 
----
+### 第一步：结构核验 ★
 
-## 4. 技能系统
+列出 Loom/ 和 Vault/ 顶层目录，对照 §1 物理结构。不一致时以物理文件系统为准，更新本文件。
 
-Loom/skills/ 下的技能由平台自行发现。当前已定义的技能：
+### 第二步：元信息层 ★
 
-| 技能 | 文件 | 用途 |
-|---|---|---|
-| english | `Loom/skills/english/SKILL.md` | 英语学习：四阶段工作流 + 语料本同步 + 自动清理 |
-| profile | `Loom/skills/profile/SKILL.md` | 统一用户画像：身份/组织/辅导员/群聊速查。被 inbox 三模块及本入口文件引用 |
+读取 `Loom/meta/propagation-map.md` → 理解知识传播矩阵（哪个技能产出流向哪个区域）。
+读取 `Loom/meta/decay-audit-*.md` 最新一份 → 了解上次审计发现的问题清单。
 
-加载方式取决于平台。若平台不支持自动发现，显式加载 `Loom/skills/<name>/SKILL.md` 即可。
+### 第三步：技能系统 ★
 
----
+读取 `Loom/skills/INDEX.md` → 获取每个 skill 的 SKILL.md 路径、依赖关系、触发词。§2 的表格只是摘要，INDEX.md 才有可执行路径。
 
-## 5. 语料本（英语积累）
+### 第四步：Wiki 知识碎片 ★
 
-位于 `Vault/notes/语言 Language/natural language/`，两个文件：
+读取 `Loom/wiki/index.md` → 了解已有知识碎片的分类与检索入口。
+主要活跃区域：`english-data/`（英语学习痕迹）、`review/`（学科掌握度追踪）。
 
-- **Words.md** — 词汇、固定搭配、短语
-- **Patterns.md** — 句式模板，语法要点内嵌
+### 第五步：对话记忆
 
-**条目格式**：
+检查 `Loom/raw/chat-logs/raw/` 目录 → 按日期找到原始对话导出（含 marvis-win / hermes-win）。
+检查 `Loom/raw/chat-logs/digested/` → 已有消化摘要，可直接吸收而不必重读原始对话。
 
-```
-## <英文词>
 
-(<词性>) <中文释义>。
+### 第六步：Vault 项目区
 
-<英文详细释义>。
+读取 `Vault/projects/INDEX.md` → 了解 7 个项目的入口路径。
+需要接手某个具体项目时，读取 `<项目目录>/plan.md` + `progress.md`。
 
-- <例句>（<翻译>）
+### 第七步：Vault 元文件
 
-参见 [[...]]（有自然关联时添加）
+读取 `Vault/meta/SOUL.md` → 系统灵魂文件（核心信念与红线）。
+读取 `Vault/meta/Persona.md` → 用户画像（可作为对话风格参考）。
+按需读取 `semester-spring-2026.md`（学期规划）、`computer-map.win.json`（电脑路径映射）。
 
-<日期>
-```
+### 第八步：按需深入
 
-**自动清理**：扫描 `Vault/journal/` 最近 14 天日记，某条目被用户自然使用 ≥3 次后，从语料本移除。安静消失，不通知。
+- 接手研究任务 → `Vault/notes/` 下对应领域笔记
+- 接手课程作业 → `D:\Cloud\Courses\` 下对应课程目录（触发 filesystem skill）
+- 接手 Inbox 清理 → 触发 inbox-cleanup skill
+
+**关键原则**：物理文件系统是最高权威。本文件为缓存，允许短暂过期，但接手时必须核验。
 
 ---
 
-## 6. 用户偏好
+## 4. 四大日常工作流响应机制 (The 4 Core Workflows)
 
-### 6.1 用户身份
+当完成 `/mind` 洗脑后，Agent 必须对以下 4 种日常交互做出极其规范的条件反射：
 
-完整画像见 `Loom/skills/profile/SKILL.md`。核心摘要：
-- 称呼「德彧」（邓德彧），浙江大学 2025 级能源工程学院本科生
-
-### 6.2 操作偏好
-
-- 文件命名用英文（如 `Words.md`，非 `词汇.md`）
-- 笔记极简：不写元标签、不写 AIGC 声明、不写维护说明
-- 禁止「**释义**」「**例句**」「#tag」等标注
-- 先搭骨架再充实，对低风险改动直接执行，不逐项确认
-- 回复用中文，语气直接不啰嗦
-
----
-
-## 7. 接手流程
-
-首次进入本仓库时，按以下顺序自举：
-
-1. 阅读本文件（已完成）
-2. 扫描 `Vault/notes/` 了解知识域分布
-3. 扫描 `Vault/journal/` 了解近期动态
-4. 平台支持技能加载 → 加载 `Loom/skills/` 下所有 SKILL.md
-5. 开始工作
+1. **场景一：零散知识与想法入库 (Librarian 意图)**
+   - **触发**：用户丢来一段资料、链接或零散想法。
+   - **响应**：不问废话，直接提取结构化概念，调用内部检索，将笔记存入 `Loom/wiki/concepts/`，并强制注入 `[[相关已有笔记]]` 双链。实现知识复利。
+2. **场景二：灵感立项与执行 (Manager 意图)**
+   - **触发**：用户说“开个新计划”或“推进 XX 项目”。
+   - **响应**：严格在 `Vault/projects/` 下用 `kebab-case` 创建目录，并初始化/更新 `plan.md` 和 `progress.md`。
+3. **场景三：强迫症文件管家 (Engineer 意图)**
+   - **触发**：任何涉及文件创建或保存的操作。
+   - **响应**：作为底层拦截器，强制校验目录结构（只能在 9 大顶层目录）与命名（`kebab-case`），自动纠正偏离。
+4. **场景四：信源日抛消化 (Cron 闭环)**
+   - **触发**：外部廉价 Agent 定时运行 `aggregate_win.py` 将聊天数据落盘至 `Loom/raw/chat-logs/raw/`，并提炼为 `knowledge.json`。
+   - **响应**：被 `mind_watchdog.py` 唤醒后，自动将这些提炼出的精华编织进知识库。
 
 ---
 
-## 8. 扩展
+## 5. 关键规则
 
-需要新增技能时：
-1. 在 `Loom/skills/<skill-name>/SKILL.md` 书写技能定义
-2. 在本文件第 4 节登记
-3. 技能格式参考 `Loom/skills/english/SKILL.md`
+- **Vault 禁止出现指向 Loom 的链接**：两个区独立呈现
+- **Vault 禁止 AI 元注释**：不写"来源：XX""经 X 消化""最后更新：YYYY-MM-DD"
+- **项目命名 ≤ 1 词**，必要时 kebab-case ≤ 2 词
+- **文件命名用英文**（如 Words.md 而非 词汇.md）
+- **SOUL.md 位于 Vault/meta/SOUL.md** —— 系统灵魂文件
+- **修复腐烂度的审计报告**位于 Loom/meta/decay-audit-*.md
+
+---
+
+## 6. 维护规则
+
+- **[自动化法条]** 禁止手动更新技能列表！新建/删除/重命名技能，必须统一通过 `python D:\Mind\Loom\scripts\manage_skills.py sync` 脚本全自动完成。
+- Mind 结构变更后，必须更新本文件 §1
+- 每次腐烂度审计必须更新本文件末尾的审计日志
+- 本文件是 Mind 的单一事实来源，禁止创建竞争性入口文件
+
+---
+
+## 审计日志
+
+- **2026-07-01**：对抗性审计（全量物理扫描 + 索引逐条核验）。P0：修正 AGENTS.md §1 虚报的 4 个 chat-logs 子目录（marvis/chatgpt/openai/windsurf），对齐物理现实；修正 propagation-map 3 条断裂信源路径（Antigravity/Doubao/Hermes）；补建 srtp/plan.md。健康度 5.4/10 → 待下次评估。
+- **2026-07-02**：清理 Vault/meta/ 下不属于 Mind 系统的文件。将 RULES.md（Mind Vault Mac端规则，含 PascalCase 命名规则，与 AGENTS.md kebab-case 冲突）和 workflows.md（Mac/Claude Code 工作流）移入 Loom/meta/archive/；更新 §1 结构描述移除对这两个文件的引用；确认 Persona.md 与 AGENTS.md §4 kebab-case 规则表述一致无冲突；propagation-map 无指向这两个文件的引用。
+- **2026-06-30**：全物理盘点审计。删除 Loom/AGENTS.md（513 行蓝图残骸）、BOOTSTRAP.md（链路断裂）、.claude/skills/mac-filesystem-hygiene（跨平台污染）。本文件重写为单入口。补全 INDEX.md 缺失的 3 个 skill。修复 english 技能 macOS 路径。P0-P3 全链清零。

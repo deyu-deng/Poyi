@@ -1,0 +1,65 @@
+{
+  "date": "2026-06-29",
+  "knowledge": [
+    {
+      "session": "conv_19eff39c2f6_9fd672100826",
+      "title": "LLM Wiki 知识库架构",
+      "content": "D:\\Mind 知识库结构：Loom（AI管理区：raw/wiki/output/skills/AGENTS.md）+ Vault（用户笔记区：decisions/workflows）。AGENTS.md 是新 Agent 入职手册，Loom 工作流为 raw（拖入框）→ AI 按 AGENTS.md 协议编译到 wiki/。",
+      "domain": "path"
+    },
+    {
+      "session": "conv_19eff39c2f6_9fd672100826",
+      "title": "LLM Wiki 参考项目",
+      "content": "Karpathy LLM Wiki gist（2026年4月，4400+ stars）和 claude-obsidian 项目（GitHub: AgriciDaniel/claude-obsidian，7200+ stars，MIT协议，v1.9.2）是知识库改造的核心参考。",
+      "domain": "tech"
+    },
+    {
+      "session": "conv_19eac613780_a27f1baf600f",
+      "title": "Research 文献管理",
+      "content": "文献汇总表路径：D:\\Cloud\\Research\\01-SRTP\\Literature_Review\\文献汇总表.xlsx，按中文论文/英文论文/中文专利三个 sheet 交叉拆分。Zotero 存储路径：C:\\Users\\xgbc\\Zotero\\storage。",
+      "domain": "path"
+    },
+    {
+      "session": "conv_19efeec88cd_08270fd68b46",
+      "title": "Agent HID 模拟技术栈",
+      "content": "数字分身 HID 模拟方案：Raspberry Pi Pico 2 + ClawTouch MCP 开源固件（2026年6月发布，MIT协议），操作系统识别为真键盘真鼠标。三层架构：知识层（本地RAG+行为习惯库）→ 调度层（Agent编排器）→ 执行层（Pico HID）。",
+      "domain": "tech"
+    },
+    {
+      "session": "conv_19e9569ea68_16447552210a",
+      "title": "Computer D 盘目录结构",
+      "content": "D:\\Cloud 顶层：Archive/Courses/Events/Media/Projects/Research/Software/Vault。D:\\Development 顶层：AI_Engines/Home/Runtimes/SDKs/Virtualization。D 盘根目录还有 Data/Games/Inbox/Tools。",
+      "domain": "path"
+    },
+    {
+      "session": "conv_19e9ac77ae5_8c2ee1e98c32",
+      "title": "Course 课程目录模式",
+      "content": "课程目录标准结构：{课程名}/Homework/Exam/Notes/Slides/。课件命名规范：章节序号 + 内容描述。考试归档：每场考试一份 PDF（原题+答案解析），按序号排列。",
+      "domain": "path"
+    },
+    {
+      "session": "conv_19ea778ded5_cb823d4b166f",
+      "title": "Network VPN 分流配置",
+      "content": "Clash Verge TUN 模式下需要直连的应用：微信、钉钉、浙大相关网站。使用 Process Name 匹配方式添加 bypass 规则（如 WeChat.exe、DingTalk.exe）。",
+      "domain": "config"
+    },
+    {
+      "session": "conv_19efeec88cd_08270fd68b46",
+      "title": "Agent npm 全局包管理",
+      "content": "npm 全局安装路径设置为 D:\\Software\\npm-global\\ 或 D:\\Development\\Runtimes\\npm-global。OpenClaw 等开发工具归入 Development\\Tools，不要放 Software。传统安装程序（.exe/.msi）放 Software，npm/pip 包管理器安装的放 Development。",
+      "domain": "config"
+    },
+    {
+      "session": "conv_19ee027e696_2317f2f521e0",
+      "title": "Software 软著申请知识",
+      "content": "软著申请提交源码后第一版发布前仍可修改代码，审核主要查形式要件（代码完整性、说明书一致性），不审查代码功能。AI 生成代码可以申请软著，关键在于代码中有人的创造性贡献。降低 AI 率方法：删除注释、使用 humanizer skill 做风格自然化。",
+      "domain": "domain_knowledge"
+    },
+    {
+      "session": "conv_19eac613780_a27f1baf600f",
+      "title": "Research Zotero 科研工作流",
+      "content": "Zotero 与 Research 文件夹联动的科研工作流方案已讨论：Zotero 管理文献元数据和 PDF 存储，Research 文件夹存放汇总表格和分析产出。计划用 Better BibTeX 插件导出 .bib 到 Literature_Review 目录，保持两端同步。",
+      "domain": "project"
+    }
+  ]
+}

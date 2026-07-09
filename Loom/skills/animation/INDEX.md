@@ -1,7 +1,7 @@
----
+﻿---
 INDEX_version: 0.1.0
 last_updated: 2026-06-19
-owner: Deng-Deyu
+owner: deyu-deng
 status: raw-arsenal
 source_repo: https://github.com/vibe-motion/skills
 source_stars: 721
@@ -64,7 +64,7 @@ python scripts/render_light_spotlight.py --label-text "test-spotlight" --output 
 
 → 生成 3.4KB 单文件 HTML 动画，浏览器打开能看到聚光灯扫字效果。验证日期 2026-06-19。
 
-**其余 11 个未跑**——它们的 SKILL.md 都硬编码 `/usr/local/bin/python3`、查 `~/.agents/skills/`/`~/.claude/skills/`/`~/.codex/skills/`（macOS/Linux 路径），跟 Windows + Hermes 环境不直接兼容。要用需改路径。
+**其余 11 个未跑**——它们的 SKILL.md 都硬编码 `/usr/local/bin/python3`、查 `~/.agents/skills/`/`~/.claude/skills/`/`~/.codex/skills/`（macOS/Linux 路径），跟 Windows + Agent 环境不直接兼容。要用需改路径。
 
 ---
 
@@ -81,7 +81,7 @@ python scripts/render_light_spotlight.py --label-text "test-spotlight" --output 
 - `remotion-vinyl-player/assets/VinylPlayer.tsx` 旋转 + marquee + 进度条模式 → 同上
 
 ### 候选 3：可执行工具 → 注册成新 skill
-- `light-spotlight-render/` 验证过的 HTML 动画生成器 → 转成 Hermes 库可执行 skill
+- `light-spotlight-render/` 验证过的 HTML 动画生成器 → 转成 Agent 库可执行 skill
   （注意命名硬约束：≤ 1 词，禁下划线）
 
 ### 候选 4：暂不转化

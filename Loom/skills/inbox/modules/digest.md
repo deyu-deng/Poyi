@@ -16,7 +16,7 @@
 
 - wechat-cli 已配置微信数据库密钥（`C:\Users\xgbc\.wechat-cli\`）
 - 微信数据库路径：`D:\Data\Collaboration\WeChat\xwechat_files\wxid_bipxx6h3hlvp22_c19c\db_storage`
-- wechat-cli 路径：`D:\Software\Marvis\MarvisAgent\1.0.1100.193\runtime\python311\Scripts\wechat-cli.exe`
+- wechat-cli 路径：`D:\Software\Marvis\MarvisAgent\1.0.1100.219\runtime\python311\Scripts\wechat-cli.exe`
 - 钉钉数据库路径：`D:\Data\Cache\DingTalk\e34da8455d4779ae5786_v3\DBFiles\dingtalk.db`（V3 加密）
 - dingtalk-exporter 路径：`D:\Tools\dingtalk-exporter\`
 

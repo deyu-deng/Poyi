@@ -1,0 +1,79 @@
+[
+  {
+    "domain": "Agent/数字分身",
+    "entry": "硬件级HID模拟方案调研：Teensy 4.0 + Interception驱动 + ClawTouch MCP → 绕过isTrusted/驱动栈指纹 → 目标：构建可键鼠操作的桌宠数字分身",
+    "key_facts": [
+      "ClawTouch MCP：Python MCP Server，通过Raspberry Pi Pico 2暴露真实USB HID作为MCP工具",
+      "pyinterception：Windows Interception驱动的Python封装，内核级输入模拟",
+      "Teensy 4.0 ~180元，USB HID键盘鼠标模拟，被Windows识别为真设备",
+      "USB切换开关 ~30元，解决真键盘与数字分身共用一台电脑的冲突",
+      "总硬件成本200出头，暑假学生预算可覆盖",
+      "纯软件模拟（SendInput/pynput/playwright）无法通过现代人机验证——isTrusted属性、行为分布统计特征检测"
+    ]
+  },
+  {
+    "domain": "电商/私域运营",
+    "entry": "构建了私域内容自动生成器 content_generator.py，20套行业模板（朋友圈×7/社群×7/私信×6），三步落地路径已执行第一步",
+    "key_facts": [
+      "选型：蓝海3「私域+公域全自动用户运营Agent」轻量切入，而非多平台电商运营",
+      "MVP：config.json → 模板加载 → ContentFiller填充引擎（70+变量上下文字典）→ 合规过滤 → 输出.md",
+      "模板文件：moments.md/community.md/private.md，位于 output/templates/",
+      "验证输出：氨基酸洁面乳_20260604.md，20篇零残留占位符",
+      "变现路径：代运营包月(800-2000元/月/客户) → 工具订阅SaaS(99元/月) → 自营电商品牌",
+      "路径：D:\\Mind\\Vault\\projects\\aura\\output\\"
+    ]
+  },
+  {
+    "domain": "Mind系统",
+    "entry": "全量对抗性审计完成：1096文件（Vault 195 + Loom 869 + 根32）vs AGENTS.md声明逐条核验",
+    "key_facts": [
+      "P0发现：SOUL.md仍存在（上次审计的修复未生效）；chat-logs下声称的4目录(marvis/chatgpt/openai/windsurf)物理不存在",
+      "P1发现：srtp项目缺plan.md；propagation-map中raw/2026-06-30(~600文件)实际路径为chat-logs/raw/2026-06-30/",
+      "P2发现：Wiki几乎为空（12文件，各domain/concept/entity/source均显示'暂无条目'）",
+      "23个技能目录物理存在，与INDEX.md一致",
+      "Loom存在损坏文件（截断的.json扩展名）"
+    ]
+  },
+  {
+    "domain": "课程管理",
+    "entry": "Courses目录模块化重组：26门课程599个有效文件，子目录从中文统一为英文模板",
+    "key_facts": [
+      "标准子目录：Slides/Textbook/Homework/Exams/Exercises/Notes/Syllabus/References",
+      "根文件夹英文（Courses/Events），课程名中文（因具体课程名是信息本身），子目录英文",
+      "11门课程（44%）无任何子目录，文件散放需重整",
+      "最规范：微积分(甲)II（六类齐全）、常微分方程（四类）",
+      "规范：机械制图与CAD（已有Book/Courseware/Homework）、中国近现代史纲要（已有英文子目录）方向正确"
+    ]
+  },
+  {
+    "domain": "Loom消化管线",
+    "entry": "aggregate_win.py v3.0→v4.0升级完成：正则匹配Phase2删除，改为信号文件+Marvis AI消化管线",
+    "key_facts": [
+      "新管线：cron导出raw JSON → aggregate_win.py Phase0+Phase1 → _pending_digestion.json信号文件 → Marvis定时任务(AI语义消化) → knowledge/preferences/decisions.json + 更新summary.md",
+      "两个新定时任务：09:15「Mind AI日清消化（上午）」、23:45「Mind AI日清消化（夜间）」",
+      "旧cron任务(09:00、23:30)仍在运行但执行v4脚本，产出summary.md统计+信号文件",
+      "v4保留Phase0(raw JSON导出)和Phase1(summary.md统计)，仅删除Phase2正则逻辑",
+      "raw/中06-12~06-24的7个日期从未被消化（原料被v3正则处理丢弃）",
+      "digested/正确路径：D:\\Mind\\Loom\\raw\\chat-logs\\digested\\（之前文档缺raw/层，已修正13文件19处）"
+    ]
+  },
+  {
+    "domain": "定时任务生态系统",
+    "entry": "今日运行中的定时任务体系密集：每日多轮信息扫描+机会挖掘+DDL追踪",
+    "key_facts": [
+      "info-radar（赛车/新能源/AI）、opportunity-scout（比赛/科研/奖学金/讲座）、message-digest（微信钉钉DDL提取）为核心三轮",
+      "ZJU自动签到守护进程在后台窗口运行",
+      "每日扫描产出通过Marvis推送给用户",
+      "message-digest今日最多轮次(7次)，扫描量最大(261msgs)"
+    ]
+  },
+  {
+    "domain": "HarmonyOS开发",
+    "entry": "鸿蒙项目：multi-device sync实现调研 + ArkTS API规范审查 + 广告集成研究",
+    "key_facts": [
+      "多端同步方案处于调研阶段",
+      "已有两份鸿蒙开发规范文档需与最新API对齐",
+      "个人网站广告位集成（涉及AdSense优化 + AI Agent搜索点击适配）"
+    ]
+  }
+]

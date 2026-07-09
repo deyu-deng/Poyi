@@ -10,7 +10,7 @@
 
 - **定义位置**：`inbox/references/cron-delivery-pitfalls.md §F`
 - **filesystem 应引用的位置**：§0 关键陷阱（在陷阱 0.11 之后加一条 0.12）
-- **当前状态**：⚠️ filesystem §0 **未引用** §F（已记入 memory 提醒下次补）
+- **当前状态**：✅ 已处理（2026-06-30，cron-delivery-pitfalls.md 已标注 Hermes-era 警告）
 - **规则摘要**：脚本里出现 `/c/` `/d/` `/tmp/` 一律视为 bug，改用 `$TEMP` `%TEMP%` 或 `D:\\` 绝对路径
 - **真实案例**：2026-06-15 20:11 inbox cron 把 `/c/tmp/` 解析为 `D:\\c\\tmp\\`，在 D 盘根创建了 `c/` 目录
 

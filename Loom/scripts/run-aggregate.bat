@@ -1,0 +1,8 @@
+@echo off
+:: -----------------------------------------------------
+:: Mind Chat Log Aggregator Batch Launcher
+:: -----------------------------------------------------
+echo Running Mind Chat Log Aggregator...
+python "%~dp0aggregate_win.py" %*
+echo Done.
+pause

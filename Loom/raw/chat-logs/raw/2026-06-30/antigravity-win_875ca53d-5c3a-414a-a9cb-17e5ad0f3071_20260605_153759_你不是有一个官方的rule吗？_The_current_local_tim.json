@@ -1,0 +1,23 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_875ca53d-5c3a-414a-a9cb-17e5ad0f3071_round_6",
+  "title": "你不是有一个官方的rule吗？   The current local tim",
+  "model": "Gemini",
+  "started": "2026-06-05T15:37:59Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<USER_REQUEST>\n你不是有一个官方的rule吗？\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-05T23:37:59+08:00.\n</ADDITIONAL_METADATA>",
+      "time": "2026-06-05T15:37:59Z"
+    },
+    {
+      "role": "assistant",
+      "content": "是的，我拥有官方的 **Antigravity Global Coding Constraints**（在系统提示词中定义为 `RULE[user_global]` 规则），这包括：\n1. **最小干预 (Minimal Intervention)**：不随意修改无关配置，不做多余的重构。\n2. **安全防护 (Platform & File Safety)**：遵守 Windows 环境路径规范，使用原生写文件工具防 UTF-16 BOM 报错。\n3. **前置确认 (Pre-Flight Verification)**：在提出或修改代码前，必须先输出一行具体的根本原因与修改文件行号的说明句。\n4. **语气简洁 (Communication & Tone)**：保持沟通低开销、专业、直接。\n\n**它们的区别与配合是**：\n- **官方的 `RULE[user_global]`**：用于约束**我（Antigravity 助手）的行为规范和修改代码时的操作安全**。\n- **项目中的 `CLAUDE.md`**：用于定义**该项目本身（Aura 情绪流体）的代码风格、UI 限制与业务层架构规范**。\n\n我会在严格遵守官方全球行为约束（`RULE[user_global]`）的前提下，去维护并落实该项目自身的代码规范（`CLAUDE.md`）。",
+      "time": "2026-06-05T15:38:00Z"
+    }
+  ],
+  "stats": {
+    "message_count": 2,
+    "tool_call_count": 0
+  }
+}

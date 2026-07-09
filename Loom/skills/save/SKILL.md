@@ -1,6 +1,9 @@
 ---
+name: save
+role: Librarian
+description: "No description provided."
 type: meta
-title: "save — 对话归档"
+title: save — 对话归档
 created: 2026-06-27
 status: active
 ---

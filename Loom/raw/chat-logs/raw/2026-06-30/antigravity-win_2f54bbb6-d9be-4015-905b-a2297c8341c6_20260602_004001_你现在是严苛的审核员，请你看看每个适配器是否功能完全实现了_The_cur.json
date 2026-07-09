@@ -1,0 +1,23 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_2f54bbb6-d9be-4015-905b-a2297c8341c6_round_4",
+  "title": "你现在是严苛的审核员，请你看看每个适配器是否功能完全实现了   The cur",
+  "model": "Gemini",
+  "started": "2026-06-02T00:40:01Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<USER_REQUEST>\n你现在是严苛的审核员，请你看看每个适配器是否功能完全实现了\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-02T08:40:01+08:00.\n</ADDITIONAL_METADATA>",
+      "time": "2026-06-02T00:40:01Z"
+    },
+    {
+      "role": "assistant",
+      "content": "作为一名**严苛的审核员**，我对这 5 个适配器的源码进行了深度审计。以下是我的审计报告。\n\n结论是：**没有任何一个适配器做到了 100% 的生产级完整实现**。它们普遍存在 **核心 MCP 工具被 Mock 挂空挡、跨平台兼容性破损、主线程同步 I/O 阻塞、缺乏主动唤醒机制** 等严重缺陷。\n\n以下是针对每个适配器的具体“罪状”与未完全实现的功能清单：\n\n---\n\n### 1. `ClaudeCodeAdapter.ts`（漏洞最多，核心功能挂空挡）\n* **【严重】核心 MCP 工具完全被 Mock（假实现）**：\n  * **`prism_read_context`**：直接返回了硬编码的静态文本 `Mock context summary`，根本没有去扫描 Helm 文档。\n  * **`prism_write_decision`**：仅仅返回一条 `Decision \"xxx\" recorded.` 的字符串，**根本没有写入任何 physical ADR 文件**，属于完全的空挂。\n  * **`prism_update_task`**：注释直接写着 `// projectRoot not available in MCP args by default; mocked for now`，直接返回假状态，**完全没有修改 TASK.md**。\n* **【缺陷】主动唤醒能力缺失**：\n  - `dispatchIntent` 只是向 WebSocket 客户端广播了消息，但如果用户没有手动在 VSCode 中启动对应的插件客户端，该意图将永远处于挂起状态，没有任何唤醒 IDE 的物理动作。\n\n---\n\n### 2. `ClaudeTerminalAdapter.ts`（平台锁死，进程失控）\n* **【严重】Windows 平台强绑定（跨平台失效）**：\n  - 在 `dispatchIntent` 方法中，唤醒命令使用了 `cmd.exe /c start \"\" powershell.exe ...`。这导致该适配器**只能在 Windows 系统上运行**。如果在 macOS 或 Linux 上启动该适配器，程序将直接抛出找不到 `cmd.exe` 的致命异常。\n* **【缺陷】进程解绑后生命周期失控（Orphan Process）**：\n  - 启动 powershell 终端时使用了 `detached: true` 并执行了 `.unref()`。这意味着 Prism 失去了对该子进程的所有权和控制。当用户在 Prism UI 中取消任务或关闭 Prism\n<truncated 1116 bytes>\n用了拼凑的命令行 `exec('antigravity chat \"收到新消息，请... \"')`，未对包含中文或特殊字符的消息进行 Shell 转义，极易引发命令行解析注入攻击或解析崩溃。\n\n---\n\n### 4. `cursor.ts` & `windsurf.ts`（被动挂载，缺乏物理唤醒）\n* **【缺陷】完全处于被动文件轮询（No Active Launch）**：\n  - 两个适配器的 `openSession` 和 `sendMessage` 都只是默默地往 `.cursor/chat/` 或 `.windsurf/sessions/` 目录下写入 `session.json` 和 `input.md`。\n  - **没有任何命令去拉起或聚焦 Cursor/Windsurf 编辑器**，也没有命令去自动在 IDE 内部打开这个 Session 会话。如果用户自己不打开 IDE 去触发，这些文件就只是在磁盘上“吃灰”。\n* **【缺陷】chokidar 稳定性阈值引起的延迟**：\n  - 监听配置中设置了 `stabilityThreshold: 300`（等待写入稳定 300ms）。这导致每次 AI 生成完输出后，Prism **最少要等待 300ms 以上** 才能感知到变化，交互体验不够流畅。\n* **【缺失】缺乏会话清理（Garbage Collection）**：\n  - 每次发送意图都会生成带有时间戳的物理文件夹，但代码中**完全没有提供 `closeSession` 或垃圾清理机制**，时间久了会在用户的 `.cursor/chat/` 目录下留下大量垃圾临时文件。\n\n---\n\n### 审核总结评分\n\n| 适配器名称 | 核心逻辑实现度 | 跨平台兼容性 | 物理唤醒能力 | 综合评估 |\n| :--- | :--- | :--- | :--- | :--- |\n| `ClaudeCodeAdapter` | **40%** (MCP 功能全假) | 优秀 | 差 (无物理唤醒) | 🔴 **不合格** |\n| `ClaudeTerminalAdapter`| **60%** (功能简陋) | 🔴 极差 (锁死 Win) | 良好 | 🟡 **有严重缺陷** |\n| `AntigravityAdapter` | **80%** (实现较深) | 良好 | 良好 | 🟢 **基本合格** (需做异步I/O优化) |\n| `cursor` | **70%** (被动轮询) | 优秀 | 🔴 极差 (无物理唤醒) | 🟡 **有待优化** |\n| `windsurf` | **70%** (被动轮询) | 优秀 | 🔴 极差 (无物理唤醒) | 🟡 **有待优化** |",
+      "time": "2026-06-02T00:40:01Z"
+    }
+  ],
+  "stats": {
+    "message_count": 2,
+    "tool_call_count": 0
+  }
+}

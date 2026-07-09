@@ -1,0 +1,201 @@
+{
+  "date": "2026-07-06",
+  "knowledge": [
+    {
+      "id": "k1",
+      "category": "项目路径",
+      "item": "Mind 系统根目录",
+      "value": "D:\\Mind",
+      "context": "数字分身与 AI 消化系统主目录"
+    },
+    {
+      "id": "k2",
+      "category": "项目路径",
+      "item": "Core 工作区",
+      "value": "D:\\Cloud",
+      "context": "核心工作区，含 Projects/Courses/Research/Vault 等"
+    },
+    {
+      "id": "k3",
+      "category": "项目路径",
+      "item": "Vault 知识库",
+      "value": "D:\\Cloud\\Vault",
+      "context": "Obsidian 知识库，含 Journal/Knowledge/Plan/Research/Skills/Workflow/Context/Media"
+    },
+    {
+      "id": "k4",
+      "category": "项目路径",
+      "item": "Aura 项目",
+      "value": "D:\\Cloud\\Projects\\02-Aura",
+      "context": "鸿蒙情绪记录应用，7564 行源码，com.plobi.aura，V1.0，正在准备软著"
+    },
+    {
+      "id": "k5",
+      "category": "项目路径",
+      "item": "AI 课程大作业",
+      "value": "D:\\Cloud\\Courses\\2026春夏-人工智能基础A\\Homework\\Course_Project",
+      "context": "光伏出力预测项目，5 种模型，21 维特征，截止 2026-06-18"
+    },
+    {
+      "id": "k6",
+      "category": "项目路径",
+      "item": "聊天日志原始数据",
+      "value": "D:\\Mind\\Loom\\raw\\chat-logs\\raw\\",
+      "context": "按日期分目录存放 JSON 会话文件"
+    },
+    {
+      "id": "k7",
+      "category": "项目路径",
+      "item": "聊天日志消化产物",
+      "value": "D:\\Mind\\Loom\\raw\\chat-logs\\digested\\",
+      "context": "按日期分目录存放 decisions/preferences/knowledge.json + summary.md"
+    },
+    {
+      "id": "k8",
+      "category": "项目路径",
+      "item": "LLM Wiki",
+      "value": "D:\\Mind\\Loom\\raw\\wiki\\llm-wiki.zh-CN.md",
+      "context": "Karpathy LLM Wiki 理念本地化，git 管理，八大章节"
+    },
+    {
+      "id": "k9",
+      "category": "开发环境",
+      "item": "Python (Miniconda)",
+      "value": "D:\\Development\\Runtimes\\Miniconda\\python.exe (3.13.13)",
+      "context": "基环境，pip 包在此。另有 hamburger(3.11.15) 和 solarcast(3.11.15) conda 环境"
+    },
+    {
+      "id": "k10",
+      "category": "开发环境",
+      "item": "Node.js",
+      "value": "v24.16.0",
+      "context": "系统已安装"
+    },
+    {
+      "id": "k11",
+      "category": "开发环境",
+      "item": "npm 全局路径",
+      "value": "npm 已迁至 D:\\Software\\npm-global\\（建议迁回 D:\\Development）",
+      "context": "全局包包括 OpenClaw 2026.6.10"
+    },
+    {
+      "id": "k12",
+      "category": "开发环境",
+      "item": "ClawTouch MCP",
+      "value": "v0.4.6 (pip)",
+      "context": "Raspberry Pi Pico 2 HID 键鼠模拟，MCP 协议接入"
+    },
+    {
+      "id": "k13",
+      "category": "硬件清单",
+      "item": "数字分身硬件",
+      "value": "Raspberry Pi Pico 2 (¥60) + USB 线",
+      "context": "替代 Teensy 4.0，烧录 ClawTouch 开源固件"
+    },
+    {
+      "id": "k14",
+      "category": "配置路径",
+      "item": "ZJU 签到脚本",
+      "value": "D:\\Tools\\Scripts\\ZJU-live-better\\courses.zju\\autosign.js",
+      "context": "Node.js 脚本，通过定时任务后台启动"
+    },
+    {
+      "id": "k15",
+      "category": "配置路径",
+      "item": "钉钉消息数据库",
+      "value": "D:\\Data\\Cache\\DingTalk\\",
+      "context": "加密 SQLite，通过 dingtalk-exporter 解密（UID=salt MD5+hex 方式）"
+    },
+    {
+      "id": "k16",
+      "category": "配置参数",
+      "item": "微信 CLI 工具",
+      "value": "wechat-cli",
+      "context": "命令行微信操作，sessions/history 子命令，用于消息扫描"
+    },
+    {
+      "id": "k17",
+      "category": "技术知识点",
+      "item": "USB HID 模拟原理",
+      "value": "Pico 2 注册为 USB HID 类设备 → 走 hidclass.sys/hidparse.sys 底层驱动栈 → isTrusted=true → 操作系统无法区分物理键盘和单片机",
+      "context": "人机验证通过的底层原理"
+    },
+    {
+      "id": "k18",
+      "category": "技术知识点",
+      "item": "设备指纹维度",
+      "value": "User Agent / 屏幕分辨率色深 / Canvas指纹 / WebGL指纹 / 时区语言 / Cookie localStorage / 字体列表 / 硬件并发数 / 内存 / 平台 / 触摸支持",
+      "context": "风控系统识别自动化脚本的手段"
+    },
+    {
+      "id": "k19",
+      "category": "技术知识点",
+      "item": "OpenClaw 架构",
+      "value": "Agent 开发框架，基于 MCP 协议，Skill 插件化，支持 LLM 提供商多选",
+      "context": "npm 全局安装，2026.6.10 版本"
+    },
+    {
+      "id": "k20",
+      "category": "日程/DDL",
+      "item": "人工智能大作业截止",
+      "value": "2026-06-18（夏六周）",
+      "context": "学在浙大提交，压缩包命名 [选题编号]-组长姓名-学号"
+    },
+    {
+      "id": "k21",
+      "category": "日程/DDL",
+      "item": "求是雏鹰计划第一批截止",
+      "value": "2026-06-17",
+      "context": "资助本科生境外交流，单个项目最高 2.5 万"
+    },
+    {
+      "id": "k22",
+      "category": "用户背景",
+      "item": "身份",
+      "value": "浙江大学2025级 能源工程学院 车辆工程 蓝田学园，GPA 4.03",
+      "context": "启真车队底盘组成员，入党积极分子，晨兴启明支教志愿者"
+    },
+    {
+      "id": "k23",
+      "category": "用户背景",
+      "item": "移动设备",
+      "value": "Windows 常开（寝室）+ 闲置 iPhone + 平板 + Mac + 鸿蒙手机",
+      "context": "多端协同场景"
+    },
+    {
+      "id": "k24",
+      "category": "Mind 系统",
+      "item": "日清信号机制",
+      "value": "_pending_digestion.json 包含 session_count/message_count/agents 字段",
+      "context": "位于 D:\\Mind\\Loom\\raw\\chat-logs\\digested\\{date}\\"
+    },
+    {
+      "id": "k25",
+      "category": "Mind 系统",
+      "item": "日清维度",
+      "value": "decisions（技术决策）/ preferences（风格偏好）/ knowledge（路径配置知识点）",
+      "context": "三大语义分析维度，输出 JSON + summary.md"
+    },
+    {
+      "id": "k26",
+      "category": "文献管理",
+      "item": "Research 目录结构",
+      "value": "D:\\Cloud\\Research\\01-SRTP\\Literature_Review\\ 含 Papers/Patent/publication.bib/文献整理.xlsx/文献汇总表.xlsx",
+      "context": "50 条文献，交叉分类三张工作表"
+    },
+    {
+      "id": "k27",
+      "category": "文件管理规则",
+      "item": "file-management-rules skill",
+      "value": "v1.2（生效中），v1.3 仅在 output 目录",
+      "context": "五层架构 + 五条红线 + 14 类写入决策树"
+    },
+    {
+      "id": "k28",
+      "category": "工作流",
+      "item": "Workflow 目录",
+      "value": "D:\\Cloud\\Vault\\Workflow",
+      "context": "新建，按场景命名 .md，如 文献管理.md、信息雷达.md、代码审查.md"
+    }
+  ]
+}

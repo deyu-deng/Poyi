@@ -1,0 +1,18 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_875ca53d-5c3a-414a-a9cb-17e5ad0f3071_round_15",
+  "title": "你再看一下，我们又进行了一些全量更新，请确保你阅读了整个项目书   The c",
+  "model": "Gemini",
+  "started": "2026-06-12T15:14:33Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<USER_REQUEST>\n你再看一下，我们又进行了一些全量更新，请确保你阅读了整个项目书\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-12T23:14:33+08:00.\n</ADDITIONAL_METADATA>",
+      "time": "2026-06-12T15:14:33Z"
+    }
+  ],
+  "stats": {
+    "message_count": 1,
+    "tool_call_count": 0
+  }
+}

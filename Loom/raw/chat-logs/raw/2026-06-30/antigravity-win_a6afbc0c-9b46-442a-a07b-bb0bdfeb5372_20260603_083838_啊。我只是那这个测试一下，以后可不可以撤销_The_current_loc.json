@@ -1,0 +1,23 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_a6afbc0c-9b46-442a-a07b-bb0bdfeb5372_round_10",
+  "title": "啊。我只是那这个测试一下，以后可不可以撤销   The current loc",
+  "model": "Gemini",
+  "started": "2026-06-03T08:38:38Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<USER_REQUEST>\n啊。我只是那这个测试一下，以后可不可以撤销\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-03T16:38:38+08:00.\n</ADDITIONAL_METADATA>",
+      "time": "2026-06-03T08:38:38Z"
+    },
+    {
+      "role": "assistant",
+      "content": "**完全可以随时撤销。**\n\n如果您以后不想展示广告了，只需执行以下操作：\n\n1. **修改代码**：\n   * 在 [index.html](file:///d:/Cloud/Projects/Sandbox/Code/Personal_Website/index.html) 中删除添加的 `<script async src=\"https://pagead2.googlesyndication.com...\"></script>` 脚本。\n   * 删除 [ads.txt](file:///d:/Cloud/Projects/Sandbox/Code/Personal_Website/public/ads.txt) 文件。\n2. **提交并推送**：将这些修改提交并 `git push` 到 GitHub 线上，广告就会立刻停止展示。\n3. **在 AdSense 后台删除**：在 Google AdSense 后台的 \"Sites\" 页面中，选择您的网站并点击 **\"Delete site\"（删除网站）** 即可。",
+      "time": "2026-06-03T08:38:38Z"
+    }
+  ],
+  "stats": {
+    "message_count": 2,
+    "tool_call_count": 0
+  }
+}

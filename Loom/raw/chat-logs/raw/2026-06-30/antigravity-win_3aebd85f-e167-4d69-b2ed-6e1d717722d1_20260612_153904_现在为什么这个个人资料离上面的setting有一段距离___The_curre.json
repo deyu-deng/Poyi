@@ -1,0 +1,18 @@
+{
+  "agent": "antigravity",
+  "session_id": "antigravity_3aebd85f-e167-4d69-b2ed-6e1d717722d1_round_9",
+  "title": "现在为什么这个个人资料离上面的setting有一段距离   The curre",
+  "model": "Gemini",
+  "started": "2026-06-12T15:39:04Z",
+  "messages": [
+    {
+      "role": "user",
+      "content": "<USER_REQUEST>\n现在为什么这个个人资料离上面的setting有一段距离\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-12T23:39:04+08:00.\n</ADDITIONAL_METADATA>",
+      "time": "2026-06-12T15:39:04Z"
+    }
+  ],
+  "stats": {
+    "message_count": 1,
+    "tool_call_count": 0
+  }
+}
