@@ -109,7 +109,7 @@ supersedes: message-digest §用户画像 + info-radar §用户画像 + opportun
 
 ### 🍎 Mac 笔记本端 (移动/轻量/原生AI)
 - **系统用户**：`ciel`
-- **知识管理**：Obsidian (`/Users/ciel/Documents/Loom/`)
+- **知识管理**：Obsidian (`/Users/ciel/Mind/Loom/`)
 - **AI 编排**：Claude / Gemini (`~/.claudian` 配置文件)
 - **特殊规则**：不可运行 Windows 专属的 `.exe` 或依赖 `D:\` 盘硬编码的脚本，必须做严格的环境探针。
 

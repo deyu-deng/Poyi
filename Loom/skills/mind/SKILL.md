@@ -248,7 +248,7 @@ Created: YYYY-MM-DD
 
 ```markdown
 ## Wiki Knowledge Base
-Path: ~/Documents/Loom/
+Path: /Users/ciel/Mind/Loom/
 
 When you need context not already in this project:
 1. Read wiki/hot.md first (recent context, ~500 words)

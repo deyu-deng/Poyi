@@ -464,7 +464,7 @@ AIGC:
 | 路径 | 用途 | Agent 使用策略 |
 |---|---|---|
 | `~/Desktop/` | 临时工作区（≤1 周） | 只读扫描，不清理。当前几乎为空 |
-| `~/Documents/` | Obsidian Vault/Document + 通用文档 | **核心工作区**，Agent 读写 |
+| `/Users/ciel/Mind` | Obsidian Vault/Document + 通用文档 | **核心工作区**，Agent 读写 |
 | `~/Downloads/` | 下载中心（替代旧 Inbox 概念） | 只读扫描，按需整理，不主动清理 |
 | `~/Movies/` | 最终视频资产 | 只读。含 Resolve Project Backups/ Videos/ bilibili/ |
 | `~/Music/` | 最终音频资产 | 只读。含 Audio Music Apps/ GarageBand/ Music/ |
@@ -541,12 +541,12 @@ AIGC:
 
 ---
 
-## Obsidian Vault 结构（`~/Documents/` 内部）
+## Obsidian Vault 结构（`/Users/ciel/Mind` 内部）
 
-`~/Documents/` 即 Document/Obsidian Vault，Git 版本控制：
+`/Users/ciel/Mind` 即 Document/Obsidian Vault，Git 版本控制：
 
 ```
-~/Documents/
+/Users/ciel/Mind
 ├── .git/                  # Git 仓库
 ├── .gitignore
 ├── .obsidian/             # Obsidian 配置（不手动编辑）
@@ -656,7 +656,7 @@ Agent 首次执行时 `ls ~/`，与实际对比：
 - `~/Inbox/` — 由 `~/Downloads/` 替代
 - `~/tmp/` — 使用系统 `/tmp/`
 - `~/Software/` — 使用 `/Applications/`
-- `~/Document/`（单数，根级）— **绝不创建**，`~/Documents/` 就是 Vault/Document
+- `~/Document/`（单数，根级）— **绝不创建**，`/Users/ciel/Mind` 就是 Vault/Document
 - 任何 Windows 专属子目录
 
 ---
@@ -809,7 +809,7 @@ Windows 下 `computer-map.json` 位置：`D:\Cloud\Vault\Context\computer-map.js
 | `D:\Cloud\` 为核心资产根 | 无 Cloud/，Projects/Research/ 提升到 ~/ 根 |
 | `D:\Software\` 已装软件 | `/Applications/` + `~/Data/<App>/` |
 | `D:\Inbox\` 临时中转 | `~/Downloads/` 替代 |
-| Vault 在 `D:\Mind\Vault\` | Vault 在 `~/Documents/` 内 |
+| Vault 在 `D:\Mind\Vault\` | Vault 在 `/Users/ciel/Mind` 内 |
 *（内容由AI生成，仅供参考）*
 
 

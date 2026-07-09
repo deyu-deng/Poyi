@@ -21,7 +21,7 @@ Wiki 复利。经常 save。
 按顺序检查：
 
 1. **用户显式覆盖。** 如果用户说"保存到这个项目的 wiki"/"保存到个人 vault"/指定路径，照做。
-2. **项目入口文件声明 `/save` 规则。** 如果 AGENTS.md 或项目入口声明了个人 vault 目标（如 `~/Documents/Loom/`），那就是目标根目录。追加新笔记到 `/log/ingest-log.md` 顶部。
+2. **项目入口文件声明 `/save` 规则。** 如果 AGENTS.md 或项目入口声明了个人 vault 目标（如 `/Users/ciel/Mind/Loom/`），那就是目标根目录。追加新笔记到 `/log/ingest-log.md` 顶部。
 3. **默认。** 当前项目自身的 `wiki/` 目录。
 
 ---

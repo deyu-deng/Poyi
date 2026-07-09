@@ -47,7 +47,7 @@ _Inbox/             # Agent 临时区，不入库
 
 ### vault 路径
 
-- **macOS（当前）**：`~/Documents/` = vault 根
+- **macOS（当前）**：`/Users/ciel/Mind` = vault 根
 - **Windows（镜像）**：`D:\Cloud\Vault`
 
 ### 同步策略（三路）

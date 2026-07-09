@@ -139,5 +139,5 @@ Windows 下 `computer-map.json` 位置：`D:\Cloud\Vault\Context\computer-map.js
 | `D:\Cloud\` 为核心资产根 | 无 Cloud/，Projects/Research/ 提升到 ~/ 根 |
 | `D:\Software\` 已装软件 | `/Applications/` + `~/Data/<App>/` |
 | `D:\Inbox\` 临时中转 | `~/Downloads/` 替代 |
-| Vault 在 `D:\Mind\Vault\` | Vault 在 `~/Documents/` 内 |
+| Vault 在 `D:\Mind\Vault\` | Vault 在 `/Users/ciel/Mind` 内 |
 *（内容由AI生成，仅供参考）*
