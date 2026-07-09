@@ -1,12 +1,14 @@
-﻿# Mind Vault · Meta 配置
+# Mind Vault · Meta 配置
 
-命名规则 + .gitignore + 多平台配置。笔记语言规范见 `Context/RULES.md`，用户画像见 `Context/Persona.md`。
+命名规则 + .gitignore + 多平台配置（平台中立内核）。用户画像见 `Vault/meta/Persona.md`；系统命名规范以 `AGENTS.md` §5 为唯一权威（本文件仅作镜像，不另立命名法）。原 `RULES.md` 已归档至 `Loom/meta/archive/RULES.md`。
 
 ---
 
-## 一、命名规则
+## 一、命名规则（镜像 AGENTS.md §5）
 
-### 二级目录（kebab-case，与 AGENTS.md 一致）
+> 权威来源 = `AGENTS.md` §5（kebab-case、禁 PascalCase、禁中英混杂、项目 ≤1 词、文件用英文）。本段仅镜像，修改命名规则只改 AGENTS。
+
+### 二级目录（kebab-case，与 AGENTS.md §5 一致）
 
 | 类型 | 规则 | 示例 |
 |------|------|------|
@@ -21,7 +23,7 @@
 
 ### 文件
 
-- 中文文件名允许（如 `线性代数学习笔记.md`），但**优先 PascalCase 英文**
+- 中文文件名允许（如 `线性代数学习笔记.md`），但**优先 kebab-case 英文**（与 AGENTS.md §5 一致）
 - **禁下划线 `_`** / 一个词优先 / 多词用 kebab-case / 禁中英混杂
 
 ### 不动的例外（学术 / 第三方惯例）
@@ -45,20 +47,22 @@ _Inbox/             # Agent 临时区，不入库
 
 ---
 
-## 三、多平台配置
+## 三、多平台配置（`<MIND_ROOT>` 约定）
 
 ### vault 路径
 
-- **macOS（当前）**：`/Users/ciel/Mind` = vault 根
-- **Windows（镜像）**：`D:\Cloud\Vault`
+- **macOS（当前设备）**：`/Users/ciel/Mind` = `<MIND_ROOT>`
+- **Windows（镜像）**：`D:\Mind` = `<MIND_ROOT>`（注：`D:\Cloud\Vault` 为 2026-06-25 拆分前旧路径，已作废）
 
 ### 同步策略（三路）
 
 - GitHub: `deyu-deng/Mind`（版本控制）—— push 需 `HTTPS_PROXY=http://127.0.0.1:1087`
-- WPS Cloud 2TB（日常备份）
+- WPS Cloud 2TB（日常备份，Windows 端为主）
 - 本地（macOS）
 
 ### 平台专属文件
 
-- `Context/computer-map.mac.json` — macOS 电脑/账户信息
-- `Context/computer-map.win.json` — Windows 电脑/账户信息
+- `Vault/meta/computer-map.mac.json` — macOS 电脑/账户信息（见覆盖层 `Meta.mac.md`）
+- `Vault/meta/computer-map.win.json` — Windows 电脑/账户信息（见覆盖层 `Meta.win.md`）
+
+> **设备覆盖层**：macOS 专属事实放 `Vault/meta/Meta.mac.md`，Windows 专属事实放 `Vault/meta/Meta.win.md`。各端 Agent 只改自己的覆盖层，不在本共享文件写对方设备信息，避免双设备同步冲突。
