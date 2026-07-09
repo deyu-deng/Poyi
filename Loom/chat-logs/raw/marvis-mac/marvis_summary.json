@@ -15,30 +15,30 @@
       "conversation_id": "conv_19eddddb9c4_34319520d16d",
       "title": "Mind",
       "status": "completed",
-      "message_count": 1365,
-      "total_tokens": 29543227,
+      "message_count": 1404,
+      "total_tokens": 30534452,
       "created_at": "2026-06-19T11:12:36.292448",
-      "updated_at": "2026-07-01T13:44:07.367191",
+      "updated_at": "2026-07-09T00:58:19.556326",
       "file": "conv_19eddddb9c4_343-Mind.json"
     },
     {
       "conversation_id": "conv_19edddde197_4698e1e28d51",
       "title": "App",
       "status": "completed",
-      "message_count": 114,
-      "total_tokens": 789955,
+      "message_count": 147,
+      "total_tokens": 1142912,
       "created_at": "2026-06-19T11:12:46.487783",
-      "updated_at": "2026-06-25T09:20:35.221197",
+      "updated_at": "2026-07-08T23:36:40.180635",
       "file": "conv_19edddde197_469-App.json"
     },
     {
       "conversation_id": "conv_19edde268d0_e7f214afdf4b",
       "title": "Research",
       "status": "completed",
-      "message_count": 62,
-      "total_tokens": 906774,
+      "message_count": 76,
+      "total_tokens": 1167718,
       "created_at": "2026-06-19T11:17:43.248813",
-      "updated_at": "2026-06-21T10:11:24.715271",
+      "updated_at": "2026-07-08T23:56:31.437419",
       "file": "conv_19edde268d0_e7f-Research.json"
     },
     {
@@ -64,20 +64,20 @@
   ],
   "global_token_summary": {
     "main-auto": {
-      "input_tokens": 27157861,
-      "output_tokens": 250293,
-      "thinking_tokens": 85586,
-      "cached_tokens": 25428736,
-      "total_tokens": 27408154,
-      "calls": 578
+      "input_tokens": 28406903,
+      "output_tokens": 257248,
+      "thinking_tokens": 88215,
+      "cached_tokens": 26473728,
+      "total_tokens": 28664151,
+      "calls": 610
     },
     "deepseek-v4-pro-external": {
-      "input_tokens": 4148467,
-      "output_tokens": 191751,
-      "thinking_tokens": 106609,
-      "cached_tokens": 1626112,
-      "total_tokens": 4340218,
-      "calls": 325
+      "input_tokens": 4374353,
+      "output_tokens": 207844,
+      "thinking_tokens": 117311,
+      "cached_tokens": 1736576,
+      "total_tokens": 4582197,
+      "calls": 353
     },
     "hy3-preview-agent-real": {
       "input_tokens": 148605,
@@ -112,12 +112,12 @@
       "calls": 6
     },
     "app-auto": {
-      "input_tokens": 461774,
-      "output_tokens": 4846,
-      "thinking_tokens": 3006,
-      "cached_tokens": 446257,
-      "total_tokens": 466620,
-      "calls": 31
+      "input_tokens": 567998,
+      "output_tokens": 5772,
+      "thinking_tokens": 3503,
+      "cached_tokens": 546103,
+      "total_tokens": 573770,
+      "calls": 39
     },
     "search-auto": {
       "input_tokens": 1385,
@@ -128,5 +128,5 @@
       "calls": 1
     }
   },
-  "grand_total_tokens": 43645009
+  "grand_total_tokens": 45250135
 }
