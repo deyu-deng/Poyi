@@ -31,3 +31,7 @@ Thumbs.db
 .agents/
 start_mind.ps1
 
+
+# Machine-local agent config (moved from Documents)
+.claude/
+.beacon/
