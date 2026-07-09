@@ -133,12 +133,12 @@ skills:
     depends_on: [filesystem]
     location: Loom/skills/english/SKILL.md
     knowledge_domains:
-      - D:\Mind\Vault\notes\人工智能 AI\
-      - D:\Mind\Vault\notes\数学 Math\
-      - D:\Mind\Vault\notes\物理 Physics\
-      - D:\Mind\Vault\notes\计算机 Computer\
-      - D:\Mind\Vault\notes\工程 Engineer\
-      - D:\Mind\Vault\notes\语言 Language\
+      - <MIND_ROOT>/Vault/notes/人工智能 AI
+      - <MIND_ROOT>/Vault/notes/数学 Math
+      - <MIND_ROOT>/Vault/notes/物理 Physics
+      - <MIND_ROOT>/Vault/notes/计算机 Computer
+      - <MIND_ROOT>/Vault/notes/工程 Engineer
+      - <MIND_ROOT>/Vault/notes/语言 Language
     trace_dir: Loom/wiki/english-data/
     created: 2026-06-26
     status: active
@@ -314,7 +314,7 @@ Main Agent (意图识别与分发)
 - 补全 3 个缺失 skill 到索引：**inbox-cleanup** / **notecraft** / **animation**
 - 表格视图：用户技能 12 → 13（animation 标为 raw-arsenal 不计数）
 - YAML 视图：新增 inbox-cleanup / notecraft / animation 三个条目
-- 修正：english YAML `knowledge_domains` 路径从 macOS 改为 Windows (`D:\Mind\Vault\notes\`)
+- 修正：english YAML `knowledge_domains` 路径改为平台中立（`<MIND_ROOT>/Vault/notes/`）
 - 修正：filesystem YAML 移除已删除的 `sync-strategy.md` 引用
 - 修正：正文 "16 个 skill" → "23 个 skill（含 1 个 raw-arsenal）"
 - Wiki 核心技能编号更新 11-20 → 14-23

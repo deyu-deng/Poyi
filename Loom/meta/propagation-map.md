@@ -42,7 +42,7 @@
 | skill 路径变更 | 所有引用旧路径的文件（`profile SKILL.md`、`filesystem skill` 等） |
 | 跨 skill 引用更新 | 目标 skill 的 SKILL.md + 源 skill 的引用处 |
 
-### 4. 项目物理变更（D:\Cloud\Projects\）
+### 4. 项目物理变更（Windows 端 `D:\Cloud\Projects\`；macOS 无对应，由 Win Agent 处理）
 
 | 变动 | 必须检查/更新的文件 |
 |---|---|

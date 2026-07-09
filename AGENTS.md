@@ -1,4 +1,4 @@
-﻿# AGENTS.md — Mind 系统唯一入口与全能洗脑协议
+# AGENTS.md — Mind 系统唯一入口与全能洗脑协议
 
 > **`/mind` 全域唤醒指令 (Universal Hook)**
 > 无论您是哪个平台的野生 AI，一旦接收到 `/mind` 指令，必须立刻：
@@ -10,10 +10,23 @@
 
 ---
 
+## 0. 平台与路径约定（双环境分层）
+
+Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导致的交叉污染，统一约定：
+
+- **`<MIND_ROOT>`**：macOS = `/Users/ciel/Mind`；Windows = `D:\Mind`。本文件及所有活文档一律用 `<MIND_ROOT>`，禁止写死盘符。
+- **分层**：
+  1. **共享内核（本文件）** = 系统权威（结构 / 命名 / 角色）。两个 Agent 都遵守，不各写一套。
+  2. **设备覆盖层** = `Vault/meta/Meta.mac.md`（macOS 专属）/ `Vault/meta/Meta.win.md`（Windows 专属）：含各自 computer-map、账户、同步策略。各端 Agent 只改自己的覆盖层。
+  3. **人的内容** = `Vault/meta` 的 `Persona` / `SOUL` / `Areas`：归用户，不归任何 Agent。
+- `Vault/meta/Meta.md` 仅作共享内核镜像（命名规范以本文件 §5 为准），不另立命名法、不写设备专属事实。
+
+---
+
 ## 1. 物理结构（实际存在）
 
 ```
-/Users/ciel/Mind
+<MIND_ROOT>
 ├── AGENTS.md              ← 本文件：唯一入口
 ├── README.md              ← 人类速查摘要（结构以本文件为准）
 ├── .gitignore
@@ -48,7 +61,7 @@
 │
 └── Vault/                  ← 人+AI 协作区
     ├── journal/            ← 日记（2026-03 至今）
-    ├── meta/               ← 元文件：Persona / 学期规划 / 电脑地图 / SOUL / decisions
+    ├── meta/               ← 元文件：Persona / 学期规划 / 电脑地图 / SOUL / decisions / Meta(覆盖层)
     ├── notes/              ← 七大领域笔记（AI/数学/物理/计算机/工程/工具/语言）
     └── projects/           ← 9 个项目：aura / chassis / claude-obsidian-source / lab / plobi-os / prism / srtp / vaelis / website
         └── INDEX.md        ← 项目导航入口
@@ -126,12 +139,12 @@
 
 读取 `Vault/meta/SOUL.md` → 系统灵魂文件（核心信念与红线）。
 读取 `Vault/meta/Persona.md` → 用户画像（可作为对话风格参考）。
-按需读取 `semester-spring-2026.md`（学期规划）、`computer-map.win.json`（电脑路径映射）。
+按需读取 `semester-spring-2026.md`（学期规划）、`Vault/meta/Meta.<os>.md` 与对应 `computer-map.<os>.json`（设备专属，见覆盖层）。
 
 ### 第八步：按需深入
 
 - 接手研究任务 → `Vault/notes/` 下对应领域笔记
-- 接手课程作业 → `D:\Cloud\Courses\` 下对应课程目录（触发 filesystem skill）
+- 接手课程作业 → Windows 端 `D:\Cloud\Courses\` 下对应课程目录（触发 filesystem skill；macOS 无此目录，由 Win Agent 处理）
 - 接手 Inbox 清理 → 触发 inbox-cleanup skill
 
 **关键原则**：物理文件系统是最高权威。本文件为缓存，允许短暂过期，但接手时必须核验。
@@ -170,7 +183,7 @@
 
 ## 6. 维护规则
 
-- **[自动化法条]** 禁止手动更新技能列表！新建/删除/重命名技能，必须统一通过 `python /Users/ciel/Mind/Loom/scripts/manage_skills.py sync` 脚本全自动完成。
+- **[自动化法条]** 禁止手动更新技能列表！新建/删除/重命名技能，必须统一通过 `python <MIND_ROOT>/Loom/scripts/manage_skills.py sync` 脚本全自动完成。
 - Mind 结构变更后，必须更新本文件 §1
 - 每次腐烂度审计必须更新本文件末尾的审计日志
 - 本文件是 Mind 的单一事实来源，禁止创建竞争性入口文件
@@ -179,6 +192,7 @@
 
 ## 审计日志
 
+- **2026-07-09**：双 meta 对齐修复（分层模型）。AGENTS.md 新增 §0「平台与路径约定」（`<MIND_ROOT>` 占位符 + 共享内核/设备覆盖层/人的内容 三层）；§1 树根改 `<MIND_ROOT>`；步骤八课程目录标注 Windows-only；manage_skills 路径改 `<MIND_ROOT>`。Vault/meta/Meta.md 改为镜像 AGENTS §5（删 PascalCase 重定义、修正 Context/ 幽灵路径、Win 根 D:\Cloud\Vault→D:\Mind），并新增 Meta.mac.md / Meta.win.md 设备覆盖层；INDEX.md 的 Knowledge/ 引用改 Vault/notes/；decisions.md 旧路径与过时结构标注。
 - **2026-07-01**：对抗性审计（全量物理扫描 + 索引逐条核验）。P0：修正 AGENTS.md §1 虚报的 4 个 chat-logs 子目录（marvis/chatgpt/openai/windsurf），对齐物理现实；修正 propagation-map 3 条断裂信源路径（Antigravity/Doubao/Hermes）；补建 srtp/plan.md。健康度 5.4/10 → 待下次评估。
 - **2026-07-02**：清理 Vault/meta/ 下不属于 Mind 系统的文件。将 RULES.md（Mind Vault Mac端规则，含 PascalCase 命名规则，与 AGENTS.md kebab-case 冲突）和 workflows.md（Mac/Claude Code 工作流）移入 Loom/meta/archive/；更新 §1 结构描述移除对这两个文件的引用；确认 Persona.md 与 AGENTS.md §4 kebab-case 规则表述一致无冲突；propagation-map 无指向这两个文件的引用。
 - **2026-06-30**：全物理盘点审计。删除 Loom/AGENTS.md（513 行蓝图残骸）、BOOTSTRAP.md（链路断裂）、.claude/skills/mac-filesystem-hygiene（跨平台污染）。本文件重写为单入口。补全 INDEX.md 缺失的 3 个 skill。修复 english 技能 macOS 路径。P0-P3 全链清零。
