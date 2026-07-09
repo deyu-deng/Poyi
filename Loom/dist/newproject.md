@@ -5,7 +5,7 @@ role: Manager
 description: "为新建项目自动生成标准目录结构。根据项目类型（engineering/research/coursework/content/experimental/document）选择对应模板，强制执行 filesystem §4 的标准子目录布局。触发词：'建项目'、'新建'、'开始做XX'。Sandbox/ 下的目录是用户主动维护的素材池，不主动清理。"
 version: 1.2.0
 metadata: 
-scope: D:\\Cloud\\Projects\\, D:\\Cloud\\Research\\, D:\\Cloud\\Courses\\, D:\\Cloud\\Media\\, D:\\Mind\\Vault\\
+scope: <MIND_ROOT>/Vault/projects/ ; Windows-only: D:\Cloud\Projects\, D:\Cloud\Research\, D:\Cloud\Courses\, D:\Cloud\Media\
 depends_on: filesystem
 ---
 
