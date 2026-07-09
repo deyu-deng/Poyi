@@ -2,12 +2,12 @@
 INDEX_version: 3.4.0
 last_updated: 2026-06-30
 owner: deyu-deng
-total_skills: 23
+total_skills: 25
 ---
 
 # Loom/skills/ 总索引
 
-> **23 个 skill（含 1 个 raw-arsenal），命名简洁（≤1 词），全部走 kebab-case。**
+> **25 个 skill（含 1 个 raw-arsenal），命名简洁（≤1 词），全部走 kebab-case。**
 
 ---
 

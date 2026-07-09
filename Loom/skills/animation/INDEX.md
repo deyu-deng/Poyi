@@ -58,7 +58,7 @@ ingestion_date: 2026-06-19
 **`light-spotlight-render/`** —— 完整跑通：
 
 ```bash
-cd D:\Mind\Loom\skills\animation\vibe-motion-arsenal\light-spotlight-render
+cd /Users/ciel/Mind/Loom/skills/animation/vibe-motion-arsenal/light-spotlight-render
 python scripts/render_light_spotlight.py --label-text "test-spotlight" --output test.html
 ```
 
@@ -74,7 +74,7 @@ python scripts/render_light_spotlight.py --label-text "test-spotlight" --output 
 
 ### 候选 1：方法论提炼 → 笔记
 - 读 `disney-animation-rule-skill/references/` 全部 3 个 md
-- 提炼出"代码驱动动画 · 检查清单" → `D:\Mind\Vault\工程 Engineer\` 或 `Context\` 下
+- 提炼出"代码驱动动画 · 检查清单" → `/Users/ciel/Mind/Vault/工程 Engineer/` 或 `Context/` 下
 
 ### 候选 2：模式代码片段 → 笔记 + 自有资产
 - `remotion-3d-ticker/assets/VerticalTicker.tsx` 92 行无限滚动模式 → 自己写一份独立的「HTML/CSS 无限滚动 demo」
@@ -91,9 +91,9 @@ python scripts/render_light_spotlight.py --label-text "test-spotlight" --output 
 
 ## 维护规则
 
-- **本文件夹是只读快照**——修改原作者文件前先在 `Context\` 下复制一份工作副本
+- **本文件夹是只读快照**——修改原作者文件前先在 `Context/` 下复制一份工作副本
 - 修改原作者文件 → 记录 `modified_files.md`，便于对照 diff
-- 真正消化后 → 移动到 `Context\` 或提炼到 `Knowledge\工程 Engineer\`，本目录保留作历史
+- 真正消化后 → 移动到 `Context/` 或提炼到 `Knowledge/工程 Engineer/`，本目录保留作历史
 
 ---
 

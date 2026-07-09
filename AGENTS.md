@@ -13,21 +13,18 @@
 ## 1. 物理结构（实际存在）
 
 ```
-D:\Mind\
+/Users/ciel/Mind
 ├── AGENTS.md              ← 本文件：唯一入口
 ├── README.md              ← 人类速查摘要（结构以本文件为准）
 ├── .gitignore
-├── .claudian
-├── .beacon/               ← Beacon 数据库（自动维护）
-├── .claude/               ← Claude 配置 + skills 符号链接
-├── .obsidian/             ← Obsidian 配置
-├── .UTSystemConfig/
-│
-├── Loom/                  ← AI 专属工作区（人类永不触碰）
+├── .obsidian/             ← Obsidian 配置（Mac vault 根 = /Users/ciel/Mind）
+├── Loom/                  ← AI 专属工作区（人类极少触碰）
 │   ├── meta/
-│   │   ├── propagation-map.md          ← 知识传播矩阵
-│   │   └── decay-audit-2026-06-30.md   ← 最新腐烂度审计报告
-│   ├── skills/             ← 23 个技能定义（完整索引见 Loom/skills/INDEX.md）
+│   │   ├── propagation-map.md          ← 知识传播矩阵（活文档）
+│   │   ├── marvis-cron-prompt.md       ← Watchdog 底层 Prompt（活文档）
+│   │   ├── contradiction-audit-2026-07-09.md  ← 当前矛盾对账（活文档）
+│   │   └── archive/                     ← 历史审计/修复报告（已过时，非事实来源）
+│   ├── skills/             ← 25 个技能定义（完整索引见 Loom/skills/INDEX.md）
 │   ├── wiki/               ← AI 生成的知识碎片
 │   │   ├── english-data/   ← 英语学习痕迹（主要活跃区域）
 │   │   ├── review/         ← 复习掌握度追踪（主要活跃区域）
@@ -36,36 +33,45 @@ D:\Mind\
 │   │   ├── entities/       ← 实体条目
 │   │   ├── sources/        ← 来源资料
 │   │   ├── meta/           ← 元记录
+│   │   ├── reports/        ← 衍生报告
 │   │   ├── hot.md          ← 热缓存
 │   │   ├── index.md        ← wiki 导航
 │   │   ├── log.md          ← 操作日志
 │   │   └── overview.md     ← 全局概览
-│   ├── raw/                ← 待消化原始数据（articles/papers/clips/transcripts 目前均为空）
-│   │   ├── chat-logs/      ← 多平台对话日志
-│   │   │   ├── exports/     ← 待消化原始对话（含 marvis-win / hermes-win 原始导出）
-│   │   │   └── digested/   ← 已消化摘要
-│   ├── output/             ← 衍生输出（reports/slides 目前均为空）
-│   ├── scripts/            ← 系统控制脚本（含管理、编译与日志聚合脚本）
-│   ├── dist/
-│   ├── .claude/
-│   ├── .claudian/
-│   ├── .obsidian/
-│   └── .vault-meta/
+│   ├── raw/                ← 待消化原始数据
+│   │   └── chat-logs/      ← 多平台对话日志
+│   │       ├── exports/    ← 原始导出（mac: cursor / antigravity / marvis / hermes）
+│   │       ├── scripts/    ← 导出/聚合脚本
+│   │       └── digested/   ← 已消化摘要
+│   ├── scripts/            ← 系统控制脚本（管理/编译/聚合）
+│   └── dist/               ← 编译后的单文件技能副本（由 skills/ 生成）
 │
 └── Vault/                  ← 人+AI 协作区
-    ├── inbox/              ← 暂未归类
-    ├── journal/            ← 日记（2026-03 至今，17 篇）
+    ├── journal/            ← 日记（2026-03 至今）
     ├── meta/               ← 元文件：Persona / 学期规划 / 电脑地图 / SOUL / decisions
     ├── notes/              ← 七大领域笔记（AI/数学/物理/计算机/工程/工具/语言）
-    └── projects/           ← 7 个项目：aura / chassis / lab / prism / srtp / vaelis / website
+    └── projects/           ← 9 个项目：aura / chassis / claude-obsidian-source / lab / plobi-os / prism / srtp / vaelis / website
         └── INDEX.md        ← 项目导航入口
 ```
+
+## 1.5 用户身份（权威摘要）
+
+> **完整事实档案见 `Loom/skills/profile/SKILL.md`（唯一权威来源）。本段仅为摘要；修改用户信息只改 profile，不要在此展开或重复维护。**
+
+- **姓名**：邓德彧（小龟 / 德彧）
+- **学校**：浙江大学，2025 级
+- **学院 / 专业**：能源工程学院 · 车辆工程（已分流）
+- **年级**：大一下册（暑假），即将升大二
+- **城市 / 时区**：杭州 / UTC+8
+- **设备**：Win 桌面（Marvis + Antigravity）为主生产力；Mac 笔记本（用户 `ciel`，本机）为轻量端
+- **Mac vault 根**：`/Users/ciel/Mind`（Obsidian 打开此根；内含 `Vault/` 人协作区与 `Loom/` AI 工作区）
+- **内在画像**（技能评分 / 情绪模式 / 价值观 / 弱点 / 愿景）：`Vault/meta/Persona.md`，只记录内在层，不重复上述事实
 
 ---
 
 ## 2. 技能系统（4 大角色）
 
-> 原 23 个细碎技能已重构为 4 大后台角色。详细机读依赖关系见 `Loom/skills/INDEX.md`。
+> 原 23 个细碎技能已重构为 4 大后台角色（现 25 个）。详细机读依赖关系见 `Loom/skills/INDEX.md`。
 
 <!-- SKILL_TABLE_START -->
 | 角色 / 触发器 | 核心职责 | 挂载技能子集 | 自动化触发条件 |
@@ -94,7 +100,7 @@ D:\Mind\
 ### 第二步：元信息层 ★
 
 读取 `Loom/meta/propagation-map.md` → 理解知识传播矩阵（哪个技能产出流向哪个区域）。
-读取 `Loom/meta/decay-audit-*.md` 最新一份 → 了解上次审计发现的问题清单。
+读取 `Loom/meta/archive/decay-audit-*.md` 最新一份 → 了解上次审计发现的问题清单。
 
 ### 第三步：技能系统 ★
 
@@ -158,13 +164,13 @@ D:\Mind\
 - **项目命名 ≤ 1 词**，必要时 kebab-case ≤ 2 词
 - **文件命名用英文**（如 Words.md 而非 词汇.md）
 - **SOUL.md 位于 Vault/meta/SOUL.md** —— 系统灵魂文件
-- **修复腐烂度的审计报告**位于 Loom/meta/decay-audit-*.md
+- **修复腐烂度的审计报告**位于 Loom/meta/archive/decay-audit-*.md
 
 ---
 
 ## 6. 维护规则
 
-- **[自动化法条]** 禁止手动更新技能列表！新建/删除/重命名技能，必须统一通过 `python D:\Mind\Loom\scripts\manage_skills.py sync` 脚本全自动完成。
+- **[自动化法条]** 禁止手动更新技能列表！新建/删除/重命名技能，必须统一通过 `python /Users/ciel/Mind/Loom/scripts/manage_skills.py sync` 脚本全自动完成。
 - Mind 结构变更后，必须更新本文件 §1
 - 每次腐烂度审计必须更新本文件末尾的审计日志
 - 本文件是 Mind 的单一事实来源，禁止创建竞争性入口文件

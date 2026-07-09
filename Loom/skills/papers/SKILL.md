@@ -4,7 +4,7 @@ role: Engineer
 description: "科研文件管理 Skill。统一 Research/ 下所有课题的文件结构、命名、引用规范。原 research-workflow + papers/projects/srtp.md 已整合。触发词：'文献'、'论文'、'SRTP'、'科研'、'写论文'、'投稿'。"
 version: 1.2.0
 metadata: 
-scope: D:\\Cloud\\Research\\, D:\\Mind\\Vault\\notes\\research\\
+scope: D://Cloud//Research//, D://Mind//Vault//notes//research//
 depends_on: filesystem
 supersedes: research-workflow + srtp-research-rules
 ---
@@ -22,9 +22,9 @@ supersedes: research-workflow + srtp-research-rules
 
 | 位置 | 路径 | 角色 | 存放内容 |
 |---|---|---|---|
-| Zotero | `D:\Data\Zotero\storage\` | 采集端 | 原始 PDF 附件、自动 bib 导出 |
-| Research | `D:\Cloud\Research\` | 存储端 | PDF 原件、bib、汇总表、专利、数据 |
-| Vault | `D:\Mind\Vault\notes\research\` | 加工端 | Markdown 阅读笔记、项目总览 |
+| Zotero | `D:/Data/Zotero/storage/` | 采集端 | 原始 PDF 附件、自动 bib 导出 |
+| Research | `D:/Cloud/Research/` | 存储端 | PDF 原件、bib、汇总表、专利、数据 |
+| Vault | `/Users/ciel/Mind/Vault/notes/research/` | 加工端 | Markdown 阅读笔记、项目总览 |
 
 **数据流向**：
 

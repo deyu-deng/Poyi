@@ -38,7 +38,7 @@ defuddle https://example.com/article
 
 ### 保存到 raw/
 ```bash
-defuddle https://example.com/article > D:\Mind\Loom\raw\articles\article-slug-$(Get-Date -Format 'yyyy-MM-dd').md
+defuddle https://example.com/article > /Users/ciel/Mind/Loom/raw/articles/article-slug-$(Get-Date -Format 'yyyy-MM-dd').md
 ```
 
 ### 加 frontmatter
@@ -78,5 +78,5 @@ fetched: YYYY-MM-DD
 ingest 技能在处理 URL 时会自动检查 defuddle 是否可用。无需在 ingest 前手动运行 defuddle。
 要手动清洗并保存后再 ingest：
 1. 运行上述保存命令
-2. 然后：`ingest D:\Mind\Loom\raw\articles\[slug].md`
+2. 然后：`ingest /Users/ciel/Mind/Loom/raw/articles/[slug].md`
 *（内容由AI生成，仅供参考）*

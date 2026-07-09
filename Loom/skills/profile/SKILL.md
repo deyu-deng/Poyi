@@ -21,7 +21,9 @@ supersedes: message-digest §用户画像 + info-radar §用户画像 + opportun
 | ------- | ------------------- |
 | 学校      | 浙江大学，2025 级本科生      |
 | 学院      | 能源工程学院              |
-| 班级      | 工试2527（大一），2201 班级群 |
+| 专业      | 车辆工程（已分流）          |
+| 年级      | 大一下册（暑假），即将升大二      |
+| 班级      | 工试2527，2201 班级群 |
 | 住宿      | 蓝田学园 4 舍            |
 | 设备 | Win 桌面：Marvis + Antigravity；Mac 笔记本（用户 ciel）：Claude/Gemini（详见 Persona.md） |
 | 籍贯      | 湖南郴州宜章             |
@@ -73,7 +75,7 @@ supersedes: message-digest §用户画像 + info-radar §用户画像 + opportun
 | Hermes | 调研/编排/记忆 | 已停用，历史数据已归档 |
 
 - 桌面 AI 三件套：Marvis + Antigravity + Hermes（Hermes 已退役）
-- 自维护 23 个 skill，位于 `D:\Mind\Loom\skills\`
+- 自维护 25 个 skill，位于 `/Users/ciel/Mind/Loom/skills/`
 - AI 交互风格：偏好"最小可行版本"先行、逐步迭代；跳过 AI 的多问题轰炸
 - Antigravity 模型策略：日常用 Gemini 3.1 Pro (High)，复杂项目（Aura 架构/竞品分析/系统迁移）切换 Claude Sonnet 4.6 Thinking
 - 代码开发工作流：AI 生成 implementation_plan.md → task.md → 逐步执行 → 编译验证（`hvigor assembleApp` 零错误硬要求）
@@ -108,7 +110,7 @@ supersedes: message-digest §用户画像 + info-radar §用户画像 + opportun
 
 ### 🍎 Mac 笔记本端 (移动/轻量/原生AI)
 - **系统用户**：`ciel`
-- **知识管理**：Obsidian (`/Users/ciel/Mind/Loom/`)
+- **知识管理**：Obsidian (`/Users/ciel/Mind`，vault 根；内含 `Vault/` 与 `Loom/`)
 - **AI 编排**：Claude / Gemini (`~/.claudian` 配置文件)
 - **特殊规则**：不可运行 Windows 专属的 `.exe` 或依赖 `D:\` 盘硬编码的脚本，必须做严格的环境探针。
 

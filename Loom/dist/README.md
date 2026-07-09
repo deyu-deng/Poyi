@@ -24,7 +24,7 @@
 运行编译脚本：
 
 ```bash
-cd D:\Mind\Loom
+cd /Users/ciel/Mind/Loom
 python scripts/compile.py
 ```
 

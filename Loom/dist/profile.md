@@ -74,7 +74,7 @@ supersedes: message-digest §用户画像 + info-radar §用户画像 + opportun
 | Hermes | 调研/编排/记忆 | 已停用，历史数据已归档 |
 
 - 桌面 AI 三件套：Marvis + Antigravity + Hermes（Hermes 已退役）
-- 自维护 23 个 skill，位于 `D:\Mind\Loom\skills\`
+- 自维护 25 个 skill，位于 `/Users/ciel/Mind/Loom/skills/`
 - AI 交互风格：偏好"最小可行版本"先行、逐步迭代；跳过 AI 的多问题轰炸
 - Antigravity 模型策略：日常用 Gemini 3.1 Pro (High)，复杂项目（Aura 架构/竞品分析/系统迁移）切换 Claude Sonnet 4.6 Thinking
 - 代码开发工作流：AI 生成 implementation_plan.md → task.md → 逐步执行 → 编译验证（`hvigor assembleApp` 零错误硬要求）
@@ -97,21 +97,21 @@ supersedes: message-digest §用户画像 + info-radar §用户画像 + opportun
 ## 技术环境 (双端隔离配置)
 
 ### 🪟 Windows 桌面端 (主生产力)
-- **知识管理**：Obsidian（`D:\Cloud\Vault\`）
+- **知识管理**：Obsidian（`D:/Cloud/Vault/`）
 - **文献管理**：Zotero
 - **CAD**：SolidWorks / Creo
 - **Adobe**：Premiere / AE
-- **WSL Ubuntu**：`D:\Development\Virtualization\`
-- **飞书/微信/钉钉**：数据在 `D:\Data\Collaboration\`
+- **WSL Ubuntu**：`D:/Development/Virtualization/`
+- **飞书/微信/钉钉**：数据在 `D:/Data/Collaboration/`
 - **Cloudflare**：已配置 Pages + 自定义域名策略用于 06-Website
 - **D 盘顶层结构**：
   `Archive/` (大档案), `Cloud/` (主仓库), `Data/` (缓存/配置), `Development/`, `Games/`, `Inbox/`, `Media/`, `Projects/`, `Software/` (软件安装强制在此)。
 
 ### 🍎 Mac 笔记本端 (移动/轻量/原生AI)
 - **系统用户**：`ciel`
-- **知识管理**：Obsidian (`/Users/ciel/Mind/Loom/`)
+- **知识管理**：Obsidian (`/Users/ciel/Mind`)
 - **AI 编排**：Claude / Gemini (`~/.claudian` 配置文件)
-- **特殊规则**：不可运行 Windows 专属的 `.exe` 或依赖 `D:\` 盘硬编码的脚本，必须做严格的环境探针。
+- **特殊规则**：不可运行 Windows 专属的 `.exe` 或依赖 `D:/` 盘硬编码的脚本，必须做严格的环境探针。
 
 ### 命名规范 (双端通用)
 - kebab-case 强制，禁下划线，禁中英混杂（权威规则见 `filesystem` skill §2）

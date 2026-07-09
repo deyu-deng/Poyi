@@ -23,10 +23,10 @@
 
 | 提取到的内容类型 | 目标核查文件 (优先读取这些文件) | 修改动作指导 |
 |---|---|---|
-| **用户长期习惯、偏好、长期目标、心态变化** | `D:\Mind\Vault\meta\Persona.md` | 在“个人画像”或“工作风格”部分追加/改写，用词要冷酷、简练。 |
-| **具体项目进度、停滞、思路变更、新方案拍板** | `D:\Mind\Vault\projects\<项目名>\plan.md`<br>`D:\Mind\Vault\projects\<项目名>\progress.md` | - `plan.md`：更新项目里程碑和总体方案。<br>- `progress.md`：把完成的标为 `[x]`，把阻塞/废弃的写明原因。 |
-| **开发指令规范、Prompt思路、AI工作规则变更** | `D:\Mind\Loom\skills\<对应skill>\SKILL.md` | 更新技能的 YAML 前言或 Markdown 主体中的规则描述。 |
-| **纯客观知识点、名词解释、课程课件信息归档** | `D:\Mind\Loom\wiki\...` 相应分类<br>`D:\Mind\Vault\notes\...` 对应学科 | 归入相应的 Wiki 目录或学科 Skeleton 笔记中。 |
+| **用户长期习惯、偏好、长期目标、心态变化** | `/Users/ciel/Mind/Vault/meta/Persona.md` | 在“个人画像”或“工作风格”部分追加/改写，用词要冷酷、简练。 |
+| **具体项目进度、停滞、思路变更、新方案拍板** | `/Users/ciel/Mind/Vault/projects/<项目名>/plan.md`<br>`/Users/ciel/Mind/Vault/projects/<项目名>/progress.md` | - `plan.md`：更新项目里程碑和总体方案。<br>- `progress.md`：把完成的标为 `[x]`，把阻塞/废弃的写明原因。 |
+| **开发指令规范、Prompt思路、AI工作规则变更** | `/Users/ciel/Mind/Loom/skills/<对应skill>/SKILL.md` | 更新技能的 YAML 前言或 Markdown 主体中的规则描述。 |
+| **纯客观知识点、名词解释、课程课件信息归档** | `/Users/ciel/Mind/Loom/wiki/...` 相应分类<br>`/Users/ciel/Mind/Vault/notes/...` 对应学科 | 归入相应的 Wiki 目录或学科 Skeleton 笔记中。 |
 
 ---
 
@@ -40,8 +40,8 @@
 
 ### Step 2: 锁定目标 (Targeting)
 列出你需要去核对并改写的所有文件路径。
-*   *例*：`D:\Mind\Vault\projects\aura\plan.md`
-*   *例*：`D:\Mind\Vault\meta\Persona.md`
+*   *例*：`/Users/ciel/Mind/Vault/projects/aura/plan.md`
+*   *例*：`/Users/ciel/Mind/Vault/meta/Persona.md`
 
 ### Step 3: 手术实施 (Execution)
 对 Step 2 中的每个目标文件，依次执行：

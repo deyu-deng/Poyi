@@ -6,16 +6,18 @@
 
 ## 一、命名规则
 
-### 二级目录（PascalCase）
+### 二级目录（kebab-case，与 AGENTS.md 一致）
 
 | 类型 | 规则 | 示例 |
 |------|------|------|
-| 单字 | 直接用英文单词 | `Math` `AI` `Physics` |
-| 多字 | PascalCase 拼接 | `VehicleEngineering` `FormulaStudentChassis` `AIConversations` |
-| 学科 | 英文单词 | `Math` `Physics` `AI` `Engineer` `Computer` `Language` `Tools` |
-| 项目 | 项目代号 | `SRTP` `PlobiOS` `College2026Spring` |
-| 领域 | 长期责任名 | `VehicleEngineering` `FormulaStudentChassis` `PersonalGrowth` |
-| 资源 | 资源类型 | `AIConversations` `ReadingNotes` `Clippings` |
+| 单字 | 直接用英文单词 | `math` `ai` `physics` |
+| 多字 | kebab-case 拼接 | `vehicle-engineering` `formula-student-chassis` `ai-conversations` |
+| 学科 | 英文单词 | `math` `physics` `ai` `engineer` `computer` `language` `tools` |
+| 项目 | 项目代号 | `srtp` `plobios` `college-2026-spring` |
+| 领域 | 长期责任名 | `vehicle-engineering` `formula-student-chassis` `personal-growth` |
+| 资源 | 资源类型 | `ai-conversations` `reading-notes` `clippings` |
+
+> 注：`Vault/notes/` 下既有「人工智能 AI」「数学 Math」等空格 + 中英混杂目录为历史遗留，暂不强制重命名以免破坏 Obsidian 链接；新增目录请统一 kebab-case。
 
 ### 文件
 
