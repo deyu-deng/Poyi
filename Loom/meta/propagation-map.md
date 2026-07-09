@@ -57,10 +57,10 @@
 
 | 信源 | 位置 | 状态 | 上次消化 |
 |---|---|---|---|
-| Antigravity IDE 对话 | `raw/chat-logs/raw/2026-06-30/` | **未消化** | - |
+| Antigravity IDE 对话 | `raw/chat-logs/exports/2026-06-30/` | **未消化** | - |
 | Marvis 日常聊天 | 本会话上下文 | 持续消化 | 2026-06-30 |
 | Doubao Windows | 待提取 | 未开始 | - |
-| Hermes 历史 | `raw/chat-logs/raw/2026-06-1x/` (hermes-win_*) | ✅ 已消化 | 2026-06-30 |
+| Hermes 历史 | `raw/chat-logs/exports/2026-06-1x/` (hermes-win_*) | ✅ 已消化 | 2026-06-30 |
 | Doubao Mac | 待提取 | 未开始 | - |
 
 ---

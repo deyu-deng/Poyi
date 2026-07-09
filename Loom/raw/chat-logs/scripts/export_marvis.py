@@ -19,7 +19,7 @@ from collections import defaultdict
 DB_PATH = os.path.expanduser(
     "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db"
 )
-OUTPUT_DIR = os.path.expanduser("/Users/ciel/Mind/Loom/chat-logs/raw/marvis-mac")
+OUTPUT_DIR = os.path.expanduser("/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac")
 
 
 def sanitize_filename(title):

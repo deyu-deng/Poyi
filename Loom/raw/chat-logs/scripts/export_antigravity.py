@@ -15,7 +15,7 @@ import traceback
 
 # ============ 配置 ============
 BRAIN_DIR = os.path.expanduser("/Users/ciel/.gemini/antigravity/brain")
-OUTPUT_DIR = os.path.expanduser("/Users/ciel/Mind/Loom/chat-logs/raw/antigravity-mac")
+OUTPUT_DIR = os.path.expanduser("/Users/ciel/Mind/Loom/raw/chat-logs/exports/antigravity-mac")
 
 
 def parse_jsonl(filepath):

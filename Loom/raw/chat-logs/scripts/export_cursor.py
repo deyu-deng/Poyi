@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 DB_PATH = os.path.expanduser(
     "/Users/ciel/Library/Application Support/Cursor/User/globalStorage/state.vscdb"
 )
-OUTPUT_DIR = os.path.expanduser("/Users/ciel/Mind/Loom/chat-logs/raw/cursor-mac")
+OUTPUT_DIR = os.path.expanduser("/Users/ciel/Mind/Loom/raw/chat-logs/exports/cursor-mac")
 
 
 def safe_value(v):

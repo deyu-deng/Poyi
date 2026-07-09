@@ -42,7 +42,7 @@ D:\Mind\
 │   │   └── overview.md     ← 全局概览
 │   ├── raw/                ← 待消化原始数据（articles/papers/clips/transcripts 目前均为空）
 │   │   ├── chat-logs/      ← 多平台对话日志
-│   │   │   ├── raw/        ← 待消化原始对话（含 marvis-win / hermes-win 原始导出）
+│   │   │   ├── exports/     ← 待消化原始对话（含 marvis-win / hermes-win 原始导出）
 │   │   │   └── digested/   ← 已消化摘要
 │   ├── output/             ← 衍生输出（reports/slides 目前均为空）
 │   ├── scripts/            ← 系统控制脚本（含管理、编译与日志聚合脚本）
@@ -107,7 +107,7 @@ D:\Mind\
 
 ### 第五步：对话记忆
 
-检查 `Loom/raw/chat-logs/raw/` 目录 → 按日期找到原始对话导出（含 marvis-win / hermes-win）。
+检查 `Loom/raw/chat-logs/exports/` 目录 → 按日期找到原始对话导出（含 marvis-win / hermes-win）。
 检查 `Loom/raw/chat-logs/digested/` → 已有消化摘要，可直接吸收而不必重读原始对话。
 
 
@@ -146,7 +146,7 @@ D:\Mind\
    - **触发**：任何涉及文件创建或保存的操作。
    - **响应**：作为底层拦截器，强制校验目录结构（只能在 9 大顶层目录）与命名（`kebab-case`），自动纠正偏离。
 4. **场景四：信源日抛消化 (Cron 闭环)**
-   - **触发**：外部廉价 Agent 定时运行 `aggregate_win.py` 将聊天数据落盘至 `Loom/raw/chat-logs/raw/`，并提炼为 `knowledge.json`。
+   - **触发**：外部廉价 Agent 定时运行 `aggregate_win.py` 将聊天数据落盘至 `Loom/raw/chat-logs/exports/`，并提炼为 `knowledge.json`。
    - **响应**：被 `mind_watchdog.py` 唤醒后，自动将这些提炼出的精华编织进知识库。
 
 ---

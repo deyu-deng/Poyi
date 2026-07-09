@@ -12,11 +12,12 @@ AIGC:
 ---
 title: index
 created: 2026-07-06 00:25:55
+updated: 2026-07-09 10:30:00
 ---
 
 # Wiki 索引
 
-## Concepts
+## Concepts（概念页）
 
 - [[Agent-数字分身]] — 硬件级HID模拟方案，构建可键鼠操作的桌宠数字分身
 - [[私域内容运营]] — Aura项目私域内容自动生成器与变现路径
@@ -25,6 +26,25 @@ created: 2026-07-06 00:25:55
 - [[Loom-消化管线]] — aggregate_win.py v4.0 AI消化管线
 - [[定时任务生态]] — 多轮信息扫描+机会挖掘+DDL追踪体系
 - [[HarmonyOS-开发]] — 鸿蒙多端同步与ArkTS API调研
+
+## Vault 笔记（七大领域）
+
+> 共 58 篇，按 `Vault/notes/<领域>/` 组织。
+- 数学 Math — 18 篇（微积分 ch01–12 骨架）
+- 人工智能 AI — 15 篇（AI ch01–13 骨架）
+- 物理 Physics — 9 篇（大学物理 ch01–08 骨架）
+- 语言 Language — 6 篇（含 natural language 语料本 Words / Patterns）
+- 工具 Tools — 7 篇
+- 计算机 Computer — 2 篇
+- 工程 Engineer — 1 篇
+
+## Projects（活跃项目）
+
+> 入口见 `Vault/projects/INDEX.md`。
+- SRTP — 电动装载机多源能量-热系统协同管理
+- PlobiOS — Aura→Core→商业化路线
+- College2026Spring — 2026 春课程
+- FormulaStudentChassis — 启真车队底盘组
 
 ## 入口
 
