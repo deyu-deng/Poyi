@@ -28,9 +28,9 @@ aggregate_win.py v3.0→v4.0升级完成：正则匹配Phase2删除，改为信�
 - 旧cron任务(09:00、23:30)仍在运行但执行v4脚本，产出summary.md统计+信号文件
 - v4保留Phase0(raw JSON导出)和Phase1(summary.md统计)，仅删除Phase2正则逻辑
 - raw/中06-12~06-24的7个日期从未被消化（原料被v3正则处理丢弃）
-- digested/正确路径：D:\Mind\Loom\raw\chat-logs\digested\（之前文档缺raw/层，已修正13文件19处）
+- digested/正确路径：<MIND_ROOT>/Loom/raw/chat-logs/digested/（之前文档缺raw/层，已修正13文件19处）
 
 ## 关联
 
-[[Mind-系统审计]] [[Agent-数字分身]] [[定时任务生态]]
+[[Mind-系统审计]] [[Agent-数字分身]] [[定时任务生态]] [[Marvis]]
 *（内容由AI生成，仅供参考）*

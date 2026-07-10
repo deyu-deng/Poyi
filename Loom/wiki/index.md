@@ -27,6 +27,14 @@ updated: 2026-07-09 10:30:00
 - [[定时任务生态]] — 多轮信息扫描+机会挖掘+DDL追踪体系
 - [[HarmonyOS-开发]] — 鸿蒙多端同步与ArkTS API调研
 
+## Compounds（复利层：对比 / 实体 / 来源）
+
+> 知识复利枢纽，让概念页跨层互链。详见各 INDEX。
+
+- [[comparisons/INDEX|Comparisons]] — 横向对比（HID 路线、变现路径…）
+- [[entities/INDEX|Entities]] — 人 / 项目 / 工具 / 组织（德彧、Marvis、Aura…）
+- [[sources/INDEX|Sources]] — 论文 / 教材 / 外部文档入口
+
 ## Vault 笔记（七大领域）
 
 > 共 58 篇，按 `Vault/notes/<领域>/` 组织。
