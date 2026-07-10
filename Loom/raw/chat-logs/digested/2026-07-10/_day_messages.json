@@ -1,0 +1,33 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19edde268d0_e7f214afdf4b",
+    "title": "Research",
+    "messages": [
+      {
+        "role": "user",
+        "content": "你是一个长期从事科研的专家，但是又了解我这个大一学生。现在你负责辅佐我完成我的SRTP的每一步，首先，这个提示词我们要优化一下，获取导师研究方向的情况，我们绕过学姐给导师发邮件，尽快确定研究方向并开始论文或者专利的撰写和实验。\n你怎么看，现在你先把提示词优化一下。感觉这样AI不会认真搜索，你直接把项目的原话放进去，不要自己改写。",
+        "time": "2026-07-10T09:23:07.189878",
+        "_tool_name": null
+      },
+      {
+        "role": "assistant",
+        "content": "两件事分开说：提示词优化，和整体策略建议。\n\n---\n\n## 优化后的两次提示词\n\n### 第一次：撞车检测\n\n```\nI am conducting a literature review. Below is the official project description from my supervisor. Please search for papers and patents that overlap with THIS EXACT SCOPE. Do not broaden or reinterpret the topic. Compare line by line.\n\nProject description:\n\n\"针对电动装载机在循环作业中能量与热管理强耦合、响应滞后的问题，开展多源能量-热系统协同控制研究。分析作业工况的能-热需求特性，设计并联多源能量架构与双回路热管理系统，建立耦合仿真模型。构建融合强化学习与模型预测控制的智能协同算法，实现工况预测、功率分配、热管理及制动能量回收的全局优化。通过快速原型开发、台架测试与实车改装，完成全链条技术验证。\"\n\nResearch objectives:\n（1）建立电动装载机多源能量-热系统耦合模型，揭示能-热分布与动态响应规律\n（2）开发RL-MPC协同控制算法，实现能量流与热流的联合优化\n（3）进行实车验证，其续航时间与作业效率满足项目指标要求\n\nFor each overlapping paper/patent found:\n1. Title, authors, year, venue\n2. Which specific part(s) of the project description does it overlap with?\n3. What part(s) does it NOT cover?\n4. Citation count\n\nOutput as a structured table. At the end, list the top 3 most overlapping papers ranked by overlap severity.\n```\n\n### 第二次：找位置\n\n```\nBased on the previous search results, identify specific research gaps. My project must produce novel contributions publishable as a paper or patent.\n\nThe full project scope is:\n[此处把上面的项目描述再贴一遍]\n\nRequirements:\n1. List 3 specific sub-problems within this scope that are LEAST covered by existing literature\n2. For each, explain why existing work falls short (cite specific papers from the previous search)\n3. For each, describe a concrete approach we could take that would be novel\n4. Rank them by: (a) novelty, (b) feasibility for a team with limited experimental resources, (c) fit with the supervisor's stated research goals\n\nKeep answers concise. Prioritize approaches that can be validated primarily through simulation (not requiring heavy real-vehicle testing).\n```\n\n---\n\n## 策略建议\n\n德彧，邮件这个事我得直说。\n\n你绕不绕学姐不是重点，重点是**你现在给导师发邮件，拿什么发**。如果邮件内容是\"老师我想开始做项目，该干什么\"，那和找师姐没区别——导师大概率还是把你推回给师姐。师姐本来就是导师的过滤器。\n\n正确的节奏是：**Aminer跑完 → 拿到第一轮分析结果 → 基于结果写出你对方向的初步判断 → 再发邮件**。这封邮件应该让导师看到你已经做了功课，而不是来伸手要任务的。\n\n具体应该是：\n1. 一句话自我介绍 + 确认选实干模式\n2. 两句话说你初步调研了文献，发现XX方向有竞争但YY方向是缺口\n3. 提一个具体的技术问题（比如\"耦合模型的边界条件怎么设\"），而不是泛问\"我该做什么\"\n\n这样的邮件导师会认真回。空手发邮件，他十秒钟看完转给师姐。",
+        "time": "2026-07-10T09:23:33.956301",
+        "_tool_name": null
+      },
+      {
+        "role": "user",
+        "content": "我们先等结果跑出来，然后我在自己搞清楚邮件里可能提到的概念。然后我们上官网了解一下老师研究方向，然后写比较适合的邮件内容。我同意你的看法。我先给你看看第一轮的结果",
+        "time": "2026-07-10T09:33:12.387068",
+        "_tool_name": null
+      },
+      {
+        "role": "assistant",
+        "content": "发来吧，我帮你读。",
+        "time": "2026-07-10T09:33:25.375981",
+        "_tool_name": null
+      }
+    ]
+  }
+]

@@ -13,6 +13,8 @@ import sys
 import base64
 import time
 import traceback
+import shutil
+import tempfile
 from datetime import datetime, timezone
 
 # ============ 配置 ============
@@ -58,14 +60,29 @@ def main():
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
+    # Cursor 运行时以 WAL 模式持有数据库，直接只读打开会因 -wal/-shm 不可访问而报
+    # "unable to open database file"。解决：先把主库及 sidecar 复制到临时文件再打开副本。
+    tmp_dir = tempfile.mkdtemp(prefix="cursor_export_")
+    tmp_db = os.path.join(tmp_dir, "state.vscdb")
+    copied = False
     try:
-        conn = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
-    except sqlite3.OperationalError:
-        try:
-            conn = sqlite3.connect(DB_PATH)
-        except sqlite3.OperationalError as e:
-            print(f"错误: 无法连接数据库 ({e})")
-            sys.exit(1)
+        for suffix in ("", "-wal", "-shm"):
+            src = DB_PATH + suffix
+            if os.path.exists(src):
+                shutil.copyfile(src, tmp_db + suffix)
+        copied = True
+    except OSError as e:
+        print(f"警告: 复制数据库失败 ({e})，回退直接打开")
+
+    try:
+        if copied:
+            conn = sqlite3.connect(tmp_db)
+        else:
+            conn = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True)
+    except sqlite3.OperationalError as e:
+        print(f"错误: 无法连接数据库 ({e})")
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+        sys.exit(1)
 
     cursor = conn.cursor()
 
@@ -124,6 +141,7 @@ def main():
         # 忽略其他 key（checkpointId, composerVirtualRowHeights 等）
 
     conn.close()
+    shutil.rmtree(tmp_dir, ignore_errors=True)
 
     print(f"  Composer 数据: {len(composer_data)} 个")
     total_b = sum(len(b) for b in bubble_data.values())

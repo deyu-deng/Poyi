@@ -1,0 +1,15 @@
+{
+  "date": "2026-06-19",
+  "knowledge": [
+    {
+      "session": "conv_19eddad1348_7973aebd2509",
+      "title": "Documents 知识库结构",
+      "content": "用户的 Documents 是 Obsidian+PARA 体系知识库：11 个顶层目录（_Inbox/Projects/Areas/Resources/Knowledge/Journal/Skills/Context/Archive/Templates/Media），含 SRTP、College2026Spring、FormulaStudentChassis、PlobiOS 等项目。"
+    },
+    {
+      "session": "conv_19eddad1348_7973aebd2509",
+      "title": "Knowledge 学科分布",
+      "content": "AI 13 章最完整（ch01-13 skeleton）；Math（微积分 skeleton+tactics、线代、ODE）、Physics（ch01-08）完整；Language/Tools 部分为空壳（后已填充）。"
+    }
+  ]
+}

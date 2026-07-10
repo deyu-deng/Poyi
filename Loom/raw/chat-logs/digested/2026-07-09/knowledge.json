@@ -1,0 +1,11 @@
+{
+  "date": "2026-07-09",
+  "knowledge": [
+    {
+      "session": "conv_19eddddb9c4_34319520d16d",
+      "title": "Git 经 xray 代理拉取 GitHub 的故障排查",
+      "content": "xray 在 1087 端口同时支持 HTTP/SOCKS5；git 走 HTTP 代理能完成 CONNECT 握手但 HTTP/2 传输中断（RPC failed, early EOF），强制 HTTP/1.1 直接卡死，shallow clone 也超时（均 600s 超时）。结论：xray 线路/规则与 GitHub 连接不稳定，非配置问题；建议换更稳节点或改用 SSH 方式绕过代理。",
+      "domain": "config"
+    }
+  ]
+}

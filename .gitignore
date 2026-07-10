@@ -21,6 +21,12 @@ Loom/_Inbox/
 *.log
 *.bak
 
+# Python 缓存
+__pycache__/
+
+# 导出/聚合运行日志（由 launchd 每日生成）
+Loom/raw/chat-logs/scripts/logs/
+
 # 系统文件
 .DS_Store
 Thumbs.db

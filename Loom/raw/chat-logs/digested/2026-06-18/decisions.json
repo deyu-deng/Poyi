@@ -1,0 +1,17 @@
+{
+  "date": "2026-06-18",
+  "decisions": [
+    {
+      "session": "antigravity-0-2026-06-18",
+      "title": "纯代码驱动 IP 动画制作全流程",
+      "content": "选定纯代码驱动 IP 形象动画四大主流工作流：① Rive（2D 矢量+状态机交互，最受推崇）；② Three.js / React Three Fiber（3D WebGL 沉浸式）；③ Spine（游戏级 2D 骨骼蒙皮）；④ Lottie+GSAP（线性矢量动效+滚动叙事）。按维度与交互深度选型。",
+      "context": "前端创意交互技术调研"
+    },
+    {
+      "session": "antigravity-1-2026-06-18",
+      "title": "如何获得最初的数字资产",
+      "content": "数字资产获取走双路线：AI 生成（Meshy / Rodin / Tripo / 3D AI Studio 聚合比对，2D 用 Midjourney→Vectorizer.ai 矢量化）与 市场购买（Sketchfab / Mixamo / Spline Library）。3D 初版需注意拓扑与导出到引擎的流程。",
+      "context": "资产生产管线调研"
+    }
+  ]
+}

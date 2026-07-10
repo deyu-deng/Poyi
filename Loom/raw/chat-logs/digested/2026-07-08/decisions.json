@@ -1,0 +1,23 @@
+{
+  "date": "2026-07-08",
+  "decisions": [
+    {
+      "session": "conv_19edde268d0_e7f214afdf4b",
+      "title": "SRTP 研究方向与导师信息确认",
+      "content": "课题为「电动装载机多源能量-热系统协同管理与控制策略研究」；导师刘震涛（能源工程学院，工号0002443，liuzt@zju.edu.cn）；团队3人，周期1年，成果要求论文+专利；技术路线为 RL-MPC 协同控制算法、并联多源能量架构+双回路热管理。",
+      "context": "用户询问课题方向，AI 复述并提取导师申报表关键信息。随后用户决定用 Aminer 做文献重叠度调研。"
+    },
+    {
+      "session": "conv_19edddde197_4698e1e28d51",
+      "title": "WorkBuddy 改为浏览器自行下载",
+      "content": "WorkBuddy 在 Mac App Store 标注「不兼容此设备」（仅 iOS 版），App Agent 无法安装；用户决定自行在浏览器下载。",
+      "context": "用户让 Marvis 下载 WorkBuddy，App Agent 打开 App Store 后发现仅 iOS 兼容、且缺少屏幕录制权限，最终用户自行浏览器下载。"
+    },
+    {
+      "session": "conv_19edde268d0_e7f214afdf4b",
+      "title": "Aminer 文献调研策略（两轮提示词）",
+      "content": "用 Aminer AI 搜索论文/专利做重叠度调研；设计两轮提示词：第一轮全局摸底（高相关论文、引用量、核心方法、头部学者/顶会、中文论文专利），第二轮深挖缺口（已解决子问题、开放子问题、RL-MPC 技术挑战、开源平台、可行贡献点）。因 Aminer 每天仅 2 次高级模型机会，提示词需精心设计。",
+      "context": "用户要求设计提示词用于 Aminer 调研与项目方向重叠的论文/专利。"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "date": "2026-07-10",
+  "preferences": [
+    {
+      "session": "conv_19edde268d0_e7f214afdf4b",
+      "title": "提示词要贴项目原话、不要 AI 改写",
+      "content": "用户明确要求把项目描述原话直接放进提示词，不要 AI 自行改写，理由是改写会让 AI 不认真做检索。后续生成检索/分析类提示词时应默认粘贴原文。",
+      "category": "prompt"
+    },
+    {
+      "session": "conv_19edde268d0_e7f214afdf4b",
+      "title": "倾向绕过学姐直接联系导师定方向",
+      "content": "用户倾向跳过师姐、直接给导师发邮件确定 SRTP 研究方向。但同时接受 AI 建议：先跑出检索结果、形成初步判断后再发邮件，而非空手联系。",
+      "category": "research"
+    }
+  ]
+}

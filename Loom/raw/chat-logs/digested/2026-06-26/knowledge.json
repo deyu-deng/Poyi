@@ -1,0 +1,15 @@
+{
+  "date": "2026-06-26",
+  "knowledge": [
+    {
+      "session": "conv_19eddddb9c4_34319520d16d",
+      "title": "claude-obsidian 参考项目",
+      "content": "参考项目 claude-obsidian（GitHub: AgriciDaniel，7200+ stars，MIT，v1.9.2）作为自有知识库改造对标；其 MIGRATION 概念了解后删除。"
+    },
+    {
+      "session": "conv_19eddddb9c4_34319520d16d",
+      "title": "ontological / MOC 概念",
+      "content": "引入 ontological（本体/分类学）与 MOC（地图笔记）思路组织知识；Vault 最丰富的是 note 与 journal，English 需有单一可读文件供查看。"
+    }
+  ]
+}

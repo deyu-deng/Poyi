@@ -1,0 +1,15 @@
+{
+  "date": "2026-06-22",
+  "knowledge": [
+    {
+      "session": "conv_19eddad1348_7973aebd2509",
+      "title": "Mac 快捷键",
+      "content": "讲解了 Mac 常用快捷键（截图/切换/空格预览等），帮用户克服记不住的问题。"
+    },
+    {
+      "session": "conv_19ee95f9f65_5be3ce401c3f",
+      "title": "算法与 AI 关系",
+      "content": "算法是 AI 的基础：AI = 数据 + 算法 + 算力；机器学习是算法范式的一次转换。推荐李宏毅 ML 课程打底。"
+    }
+  ]
+}

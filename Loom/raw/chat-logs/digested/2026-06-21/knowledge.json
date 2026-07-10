@@ -1,0 +1,20 @@
+{
+  "date": "2026-06-21",
+  "knowledge": [
+    {
+      "session": "conv_19ee95f9f65_5be3ce401c3f",
+      "title": "首形科技 Origin F1",
+      "content": "Origin F1：2026.6 预售、9 月首批交付，网传 30-60 万；200+ 微表情控制节点、预判式共情(提前840ms)、自监督照镜子学习；创始人胡宇航(哥大博士,U航)；蚂蚁/小米投资。算法岗硕士起、机械岗本科。"
+    },
+    {
+      "session": "conv_19ee95f9f65_5be3ce401c3f",
+      "title": "DeskBot 开源复用清单",
+      "content": "机械臂 MEArm(3D打印¥50)/uArm-Swift(5轴)；表情 RobotFace(Pygame状态机)；唤醒 Porcupine；识别 Vosk(离线中文)；视觉 YOLOv5-N+grasp_detection；手眼标定 OpenCV 官方脚本。"
+    },
+    {
+      "session": "conv_19ee95f9f65_5be3ce401c3f",
+      "title": "DeskBot 软件架构",
+      "content": "模块独立+编排器统一调度：语音(唤醒+VAD) / 视觉(YOLO+Depth) / 表情(矢量动画) / 任务编排器 / 舵机控制(PCA9685) / 手眼标定(OpenCV)。屏幕感知走 Mac 截屏 Agent；插嘴用规则+语义混合门控。"
+    }
+  ]
+}

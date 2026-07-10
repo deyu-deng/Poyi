@@ -1,0 +1,23 @@
+{
+  "date": "2026-06-21",
+  "decisions": [
+    {
+      "session": "conv_19ee95f9f65_5be3ce401c3f",
+      "title": "DeskBot 桌面 AI 机器人立项",
+      "content": "DeskBot 定位：一拳大小(~18cm)、方正派几何体+3.5寸屏幕脸(矢量动态表情)、5 舵机单臂+平行夹爪(实用型~200g)。大脑先跑 Mac（后续换树莓派4B），语音混合(本地唤醒+DeepSeek云端)，视觉 YOLOv8+Depth Anything 本地推理，递进路线先固定底座再升级移动。预算紧时 ¥134 起步(Mac替代树莓派+USB舵机板)。",
+      "context": "硬件/软件架构设计(brainstorming)"
+    },
+    {
+      "session": "conv_19ee95f9f65_5be3ce401c3f",
+      "title": "首形科技职业目标与四年路线",
+      "content": "以首形科技(AheadForm,杭州)为职业目标：机械工程师岗(本科+SolidWorks+3D打印)最现实；用户大一车辆工程已会 SolidWorks。规划大一暑做 DeskBot 机械结构→大二学 ROS/运动学+比赛→大二暑投实习→大三对齐 JD→大四校招/考研。硕士为算法岗硬门槛。",
+      "context": "职业规划"
+    },
+    {
+      "session": "conv_19edde268d0_e7f214afdf4b",
+      "title": "SRTP 启动三步法",
+      "content": "SRTP 启动：① 本周必做（回复师姐确认实干模式、问清平台/数据/台架、约导师）；② 与 AI 并行（文献调研、吃透物理模型、搭仿真骨架）；③ 全速（RL-MPC 实现、论文、专利）。AI 加速思考不加速理解。",
+      "context": "科研启动规划"
+    }
+  ]
+}

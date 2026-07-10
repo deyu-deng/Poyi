@@ -1,0 +1,20 @@
+{
+  "date": "2026-06-18",
+  "knowledge": [
+    {
+      "session": "antigravity-0-2026-06-18",
+      "title": "代码驱动动画技术栈对比",
+      "content": "Rive（状态机，.riv 极小）、GSAP（代码时序控制）、SVG/Canvas（矢量/高性能）、Lottie（AE 预渲染播放）、Spine（Three.js 骨骼）、R3F（useGLTF+useAnimations+useFrame）。组合策略：Rive/Spine 做角色，GSAP 做场景。"
+    },
+    {
+      "session": "antigravity-0-2026-06-18",
+      "title": "Rive 状态机工作流",
+      "content": "Figma/AI 设计 → Rive Editor 骨骼绑定+状态机(输入变量 isHover/scrollPercent/onClick) → 导出 .riv → Runtime 监听参数驱动。Blend Tree 实现头部随鼠标转。"
+    },
+    {
+      "session": "antigravity-1-2026-06-18",
+      "title": "AI 3D 建模工具选型(2026)",
+      "content": "Meshy（全能）、Rodin（生产就绪 PBR）、Tripo（拓扑整洁）、3D AI Studio（聚合比对）、TRELLIS2/腾讯混元3D（本地部署）、Spline/Polycam（轻量/扫描）。游戏选 Tripo/Meshy，角色选 Rodin。"
+    }
+  ]
+}

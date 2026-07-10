@@ -1,0 +1,11 @@
+{
+  "date": "2026-07-07",
+  "decisions": [
+    {
+      "session": "conv_19eddddb9c4_34319520d16d",
+      "title": "GitHub 用户名更名并更新 remote",
+      "content": "GitHub 用户名从 Deng-Deyu 更改为 deyu-deng，Aether 仓库 remote URL 更新为 https://github.com/deyu-deng/Aether.git。",
+      "context": "用户通知 GitHub 用户名变更，要求同步本地 git remote 并拉取远程最新代码。改完 remote 后 stash 了本地改动准备 pull，但随即遇到代理连接问题（见当日知识条目）。"
+    }
+  ]
+}

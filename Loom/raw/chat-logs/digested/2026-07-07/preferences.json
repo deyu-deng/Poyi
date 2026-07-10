@@ -1,0 +1,11 @@
+{
+  "date": "2026-07-07",
+  "preferences": [
+    {
+      "session": "conv_19eddddb9c4_34319520d16d",
+      "title": "原理型解释偏好",
+      "content": "遇到不懂的技术概念（如代理原理）会主动要求 AI 解释清楚机制，而不是只给命令。Agent 应把原理讲明白再动手。",
+      "category": "style"
+    }
+  ]
+}
