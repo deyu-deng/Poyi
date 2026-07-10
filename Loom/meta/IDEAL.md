@@ -64,8 +64,8 @@ Mind 不是一个文件仓库，而是一个**能自我维持的个人知识操�
 
 | 维度 | 现状 | 主要缺口 |
 |---|---|---|
-| 结构自洽 | ~7 | wiki 缺 3 目录；部分 notes 目录名违反 kebab-case（历史遗留，不动以保 Obsidian 链接） |
-| 内容密度 | ~6 | 复利层未建；概念页无互链 |
+| 结构自洽 | ~7 | wiki 三目录已建（comparisons/entities/sources + INDEX 枢纽）；部分 notes 目录名违反 kebab-case（历史遗留，不动以保 Obsidian 链接） |
+| 内容密度 | ~7 | 复利层已建（wiki 三枢纽 + 概念互链）；三目录已填真实实体/来源页（SRTP/Cursor/Antigravity/Aminer），可继续加真实条目 |
 | 管线运转 | ~8 | mac 端闭环已通：cursor 导出锁库已修；`aggregate_mac.py` 幂等聚合已建；launchd 每日 3:00 机械聚合已装并实测（自动追平 07-10）；WorkBuddy 每日 4:00 语义消化自动化已建；21 天全消化、lag=0。残留：语义消化依赖 WorkBuddy App 在 4:00 运行，否则滞后 ≤1 天；Win 脚本仍硬编码 `D:/`（非 mac 关键路径，待统一） |
 | 新鲜度 | ~5 | journal 曾断更 26 天（已补）；hot cache 手动刷 |
 | 可信度 | ~7 | 身份矛盾已修；D:\Mind 残留收尾中（Win 脚本待统一） |

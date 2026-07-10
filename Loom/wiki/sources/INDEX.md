@@ -16,6 +16,9 @@ tags: [wiki, sources, moc]
 - 鸿蒙 / ArkTS：见 [[HarmonyOS-开发]]
 - 微信 / 钉钉 DDL 提取：见 [[定时任务生态]]
 
+## 检索工具
+- [[Aminer]] — 文献/专利智能检索（SRTP 重叠度调研）
+
 ## 待补
 - 文献管理工具接入（Zotero？）
 - 网页剪藏入口

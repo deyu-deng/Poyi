@@ -13,11 +13,12 @@ tags: [wiki, entities, moc]
 
 ## AI 工具
 - [[Marvis]] — Windows 端主生产力 Agent（消化管线 + 定时任务）
-- Hermes / Antigravity / Cursor — 见 chat-logs 导出与各自上下文
+- [[Cursor]] / [[Antigravity]] / Hermes — 见 chat-logs 导出（Cursor、Antigravity 已有实体页）
 
 ## 项目
 - [[Aura]] — 私域内容自动生成与变现（见 [[私域内容运营]]）
-- Vaelis / PlobiOS / SRTP / 启真车队 / website / prism / lab — 见 `Vault/projects/` 与各概念页
+- [[SRTP]] — 电动装载机能量-热协同控制科研训练项目（资料见 `Vault/projects/srtp/`）
+- Vaelis / PlobiOS / 启真车队 / website / prism / lab / chassis — 见 `Vault/projects/` 与各概念页
 
 ## 组织
 - 浙江大学 — 课程（[[Courses-模块化管理]]）、SRTP 科研背景
