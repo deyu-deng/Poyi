@@ -2,6 +2,18 @@
 
 当前活跃项目目录。每个项目一个二级文件夹，含 plan.md（项目计划）和 progress.md（进度代办）。
 
+> 注：`mind` 为 Mind 系统自身的开发看板（本仓库 `/Users/ciel/Mind` 即 Mind）；其权威规格在 `Loom/meta/AGENTS.md` 与 `Loom/meta/IDEAL.md`，此处仅作进度追踪。
+
+---
+
+## 系统自身
+
+### Mind
+**个人知识操作系统（本仓库 `/Users/ciel/Mind` 即 Mind；此处仅作进度看板）**
+- 权威规格：[AGENTS.md](../../AGENTS.md)（唯一入口）· [IDEAL.md](../../Loom/meta/IDEAL.md)（完成标准）
+- 健康分卡：见 IDEAL.md「当前状态速览」
+- 详见：[plan.md](mind/plan.md) · [progress.md](mind/progress.md)
+
 ---
 
 ## 项目清单

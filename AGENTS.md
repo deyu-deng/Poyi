@@ -63,7 +63,7 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
     ├── journal/            ← 日记（2026-03 至今）
     ├── meta/               ← 元文件：Persona / 学期规划 / 电脑地图 / SOUL / decisions / Meta(覆盖层)
     ├── notes/              ← 七大领域笔记（AI/数学/物理/计算机/工程/工具/语言）
-    └── projects/           ← 9 个项目：aura / chassis / claude-obsidian-source / lab / plobi-os / prism / srtp / vaelis / website
+    └── projects/           ← 10 个项目（含 Mind 系统自身）：aura / chassis / claude-obsidian-source / lab / mind / plobi-os / prism / srtp / vaelis / website
         └── INDEX.md        ← 项目导航入口
 ```
 
@@ -196,3 +196,4 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
 - **2026-07-01**：对抗性审计（全量物理扫描 + 索引逐条核验）。P0：修正 AGENTS.md §1 虚报的 4 个 chat-logs 子目录（marvis/chatgpt/openai/windsurf），对齐物理现实；修正 propagation-map 3 条断裂信源路径（Antigravity/Doubao/Hermes）；补建 srtp/plan.md。健康度 5.4/10 → 待下次评估。
 - **2026-07-02**：清理 Vault/meta/ 下不属于 Mind 系统的文件。将 RULES.md（Mind Vault Mac端规则，含 PascalCase 命名规则，与 AGENTS.md kebab-case 冲突）和 workflows.md（Mac/Claude Code 工作流）移入 Loom/meta/archive/；更新 §1 结构描述移除对这两个文件的引用；确认 Persona.md 与 AGENTS.md §4 kebab-case 规则表述一致无冲突；propagation-map 无指向这两个文件的引用。
 - **2026-06-30**：全物理盘点审计。删除 Loom/AGENTS.md（513 行蓝图残骸）、BOOTSTRAP.md（链路断裂）、.claude/skills/mac-filesystem-hygiene（跨平台污染）。本文件重写为单入口。补全 INDEX.md 缺失的 3 个 skill。修复 english 技能 macOS 路径。P0-P3 全链清零。
+- **2026-07-12**：将 Mind 系统自身登记为 `Vault/projects/` 下的项目（用户决策：projects/ 应容纳所有推进中的项目以统一查看进度）。新增 `Vault/projects/mind/`（plan.md + progress.md）作为人类视角进度看板；权威规格仍在 `Loom/meta/AGENTS.md` + `IDEAL.md`。同步更新 §1 projects 列表（9→10，含 mind）与 `Vault/projects/INDEX.md` 新增「系统自身 / Mind」条目。
