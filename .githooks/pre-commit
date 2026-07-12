@@ -1,0 +1,22 @@
+#!/bin/sh
+# Mind pre-commit 一致性审计 (verifier)
+# 对应 claude-obsidian 的 verifier sub-agent / PostToolUse hook 能力。
+# Mind 此前在「神经系统」维度为真空白（审计 2026-06-30 标记 Hooks=无、Sub Agent=0）。
+#
+# 作用：提交前自动跑 Loom/scripts/verifier.py，阻断 BLOCKER 级不一致
+#      （规格声明 AGENTS.md / INDEX.md 与磁盘物理不符）。
+# 紧急跳过（不推荐）：git commit --no-verify
+
+ROOT=$(git rev-parse --show-toplevel)
+VERIFIER="$ROOT/Loom/scripts/verifier.py"
+
+if [ -f "$VERIFIER" ]; then
+  if ! python3 "$VERIFIER"; then
+    echo ""
+    echo "❌ pre-commit 校验未通过：存在 BLOCKER 级不一致，提交已阻断。"
+    echo "   请修复上方 🔴 条目后重新 git add + commit。"
+    echo "   紧急跳过（不推荐）: git commit --no-verify"
+    exit 1
+  fi
+fi
+exit 0
