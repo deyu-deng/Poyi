@@ -60,14 +60,15 @@ Mind 不是一个文件仓库，而是一个**能自我维持的个人知识操�
 
 ---
 
-## 当前状态速览（2026-07-10）
+## 当前状态速览（2026-07-12）
 
 | 维度 | 现状 | 主要缺口 |
 |---|---|---|
-| 结构自洽 | ~7 | wiki 三目录已建（comparisons/entities/sources + INDEX 枢纽）；部分 notes 目录名违反 kebab-case（历史遗留，不动以保 Obsidian 链接） |
+| 结构自洽 | ~8 | `verifier.py` 已接入 git pre-commit，自动守护「AGENTS §1 ↔ 磁盘」逐项目一致（原 §1 要求）；wiki 三目录已建 + INDEX 枢纽；部分 notes 目录名违反 kebab-case（历史遗留，不动以保 Obsidian 链接） |
 | 内容密度 | ~7 | 复利层已建（wiki 三枢纽 + 概念互链）；三目录已填真实实体/来源页（SRTP/Cursor/Antigravity/Aminer），可继续加真实条目 |
-| 管线运转 | ~8 | mac 端闭环已通：cursor 导出锁库已修；`aggregate_mac.py` 幂等聚合已建；launchd 每日 3:00 机械聚合已装并实测（自动追平 07-10）；WorkBuddy 每日 4:00 语义消化自动化已建；21 天全消化、lag=0。残留：语义消化依赖 WorkBuddy App 在 4:00 运行，否则滞后 ≤1 天；Win 脚本仍硬编码 `D:/`（非 mac 关键路径，待统一） |
+| 管线运转 | ~8 | mac 端闭环已通：cursor 导出锁库已修；`aggregate_mac.py` 幂等聚合已建；launchd 每日 3:00 机械聚合已装并实测；WorkBuddy 每日 4:00 语义消化自动化已建；21 天全消化、lag=0。残留：语义消化依赖 WorkBuddy App 在 4:00 运行，否则滞后 ≤1 天；Win 脚本仍硬编码 `D:/`（非 mac 关键路径，待统一） |
+| 神经系统（基础设施成熟度） | ~3 | 已补：`git pre-commit` + `verifier.py`（规格↔磁盘一致性审计，对应 claude-obsidian 的 verifier sub-agent / hooks）；系统脚本 15 个。仍缺：transport 抽象层、wiki-lock 多 writer 锁、hybrid retrieval（BM25+rerank）、Canvas 可视化、多 sub-agent（ingest/lint 独立 agent） |
 | 新鲜度 | ~5 | journal 曾断更 26 天（已补）；hot cache 手动刷 |
-| 可信度 | ~7 | 身份矛盾已修；D:\Mind 残留收尾中（Win 脚本待统一） |
+| 可信度 | ~8 | 身份矛盾已修；`verifier.py` 自动拦截「项目数/技能数多处声明不一致」；D:\Mind 残留收尾中（Win 脚本待统一） |
 
 > 详细证据与逐项进度见 `gap-analysis.md`。
