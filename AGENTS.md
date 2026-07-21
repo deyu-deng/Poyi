@@ -63,7 +63,7 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
     ├── journal/            ← 日记（2026-03 至今）
     ├── meta/               ← 元文件：Persona / 学期规划 / 电脑地图 / SOUL / decisions / Meta(覆盖层)
     ├── notes/              ← 七大领域笔记（AI/数学/物理/计算机/工程/工具/语言）
-    └── projects/           ← 10 个项目（含 Mind 系统自身）：aura / chassis / claude-obsidian-source / lab / mind / plobi-os / prism / srtp / vaelis / website
+    └── projects/           ← 8 个项目（含 Mind 系统自身）：Animation / Aura / Battery-Box-Cart / Kit / Mind / Prism / SRTP / Vaelis
         └── INDEX.md        ← 项目导航入口
 ```
 
@@ -174,10 +174,11 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
 
 - **Vault 禁止出现指向 Loom 的链接**：两个区独立呈现
 - **Vault 禁止 AI 元注释**：不写"来源：XX""经 X 消化""最后更新：YYYY-MM-DD"
-- **项目命名 ≤ 1 词**，必要时 kebab-case ≤ 2 词
+- **项目命名用自然英文**，多词以 `-` 连接（如 `Battery-Box-Cart`），大小写按项目名本身
 - **文件命名用英文**（如 Words.md 而非 词汇.md）
 - **SOUL.md 位于 Vault/meta/SOUL.md** —— 系统灵魂文件
 - **修复腐烂度的审计报告**位于 Loom/meta/archive/decay-audit-*.md
+- **技能修改优先于新建**：当需要扩展已有技能的功能时，优先在现有 SKILL.md 内增加章节，而非创建新的独立 skill。新建 skill 仅在该功能无法合理归属到任何已有 skill 时才允许。此规则旨在防止 skill 碎片化（参见审计日志 2026-07-19）
 
 ---
 
@@ -192,6 +193,7 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
 
 ## 审计日志
 
+- **2026-07-19**：技能碎片化教训。Agent 将项目文档格式规范错误地新建为独立 `project-docs` skill，而非合并进已有的 `newproject` skill。用户指出后纠正：合并进 `newproject` v2.0.0 §7-§8，删除 `project-docs/` 目录。据此在 §5 新增"技能修改优先于新建"规则。根因：Agent 倾向于新建而非修改已有文件，需显式约束。
 - **2026-07-09**：双 meta 对齐修复（分层模型）。AGENTS.md 新增 §0「平台与路径约定」（`<MIND_ROOT>` 占位符 + 共享内核/设备覆盖层/人的内容 三层）；§1 树根改 `<MIND_ROOT>`；步骤八课程目录标注 Windows-only；manage_skills 路径改 `<MIND_ROOT>`。Vault/meta/Meta.md 改为镜像 AGENTS §5（删 PascalCase 重定义、修正 Context/ 幽灵路径、Win 根 D:\Cloud\Vault→D:\Mind），并新增 Meta.mac.md / Meta.win.md 设备覆盖层；INDEX.md 的 Knowledge/ 引用改 Vault/notes/；decisions.md 旧路径与过时结构标注。
 - **2026-07-01**：对抗性审计（全量物理扫描 + 索引逐条核验）。P0：修正 AGENTS.md §1 虚报的 4 个 chat-logs 子目录（marvis/chatgpt/openai/windsurf），对齐物理现实；修正 propagation-map 3 条断裂信源路径（Antigravity/Doubao/Hermes）；补建 srtp/plan.md。健康度 5.4/10 → 待下次评估。
 - **2026-07-02**：清理 Vault/meta/ 下不属于 Mind 系统的文件。将 RULES.md（Mind Vault Mac端规则，含 PascalCase 命名规则，与 AGENTS.md kebab-case 冲突）和 workflows.md（Mac/Claude Code 工作流）移入 Loom/meta/archive/；更新 §1 结构描述移除对这两个文件的引用；确认 Persona.md 与 AGENTS.md §4 kebab-case 规则表述一致无冲突；propagation-map 无指向这两个文件的引用。

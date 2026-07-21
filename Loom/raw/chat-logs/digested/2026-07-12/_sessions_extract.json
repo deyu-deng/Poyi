@@ -1,0 +1,60 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddad1348_7973aebd2509",
+    "title": "Mac",
+    "model": "",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19eddad1348_797-Mac.json",
+    "n_messages": 8,
+    "n_user": 3,
+    "first_user_msg": "什么是SSH",
+    "user_samples": [
+      "什么是SSH",
+      "那这个Cursor里的connect via SSH是什么意思呢？怎么使用？",
+      "那我想连接另一台个人的windows电脑怎么操作呢？"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddddb9c4_34319520d16d",
+    "title": "Mind",
+    "model": "",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19eddddb9c4_343-Mind.json",
+    "n_messages": 47,
+    "n_user": 11,
+    "first_user_msg": "你说我们这个Mind系统这么久了，还没有发挥它的作用，反而花了我很多时间调教AI。到最后你们还不是学不会。",
+    "user_samples": [
+      "你说我们这个Mind系统这么久了，还没有发挥它的作用，反而花了我很多时间调教AI。到最后你们还不是学不会。",
+      "但是我每次想看一下我的用户画像的时候，我会发现里面有很多已经过时的信息或者不准确的信息。还有所有的笔记我每次都会遗漏知识点，要通过多轮对话才能写好。然后下一次还是犯错误。还有，我每次看项目的计划和进度，基本里面的内容全是错的，也不会更新。",
+      "我现在有几个问题\n 1.现在每天我们每天从什么地方获取信息。包括一些什么内容？\n 2.由于我们是mac和windows同时在使用，并计划是mac每天定时收集信息并推送到github上，然后win那边定时拉取远端任务并用LLM认真读取每一条信息，比对多方信息，反复推敲，确认信息有变动或者。更改Mind里面所有文档的所有相关文字和日期。这里现在能实现吗？我觉得肯定暂时实现不了，从每次你说更新好信息了，结果我还是看到一些地方有过时信息看得出来。 \n3.由于Mind不是每一个软件的原生功能，相关信息肯定不会每次都塞给各方Agent，加入每次都我手动强制要求AI回复太慢了，也会有太多噪声。你觉得应该怎么"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19ee95f9f65_5be3ce401c3f",
+    "title": "Vaelis",
+    "model": "",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19ee95f9f65_5be-Vaelis.json",
+    "n_messages": 2,
+    "n_user": 1,
+    "first_user_msg": "你觉得只要harness工具好，什么模型都可以发挥好吗？",
+    "user_samples": [
+      "你觉得只要harness工具好，什么模型都可以发挥好吗？"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f51b8bef7_acf993a6cb50",
+    "title": "Internship log",
+    "model": "",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f51b8bef7_acf-Internship-log.json",
+    "n_messages": 8,
+    "n_user": 3,
+    "first_user_msg": "七月五号，上午郑旭老师给我们上课，讲了一些本次短学期的安排作业要求和一些汽车相关知识，比如油车为什么难智能化，和手动挡挂挡的原理是什么？然后下午就是郑老师请了他一个在德国工作的同学回来给我们介绍了赛车文化，重点讲了纽北赛道。",
+    "user_samples": [
+      "七月五号，上午郑旭老师给我们上课，讲了一些本次短学期的安排作业要求和一些汽车相关知识，比如油车为什么难智能化，和手动挡挂挡的原理是什么？然后下午就是郑老师请了他一个在德国工作的同学回来给我们介绍了赛车文化，重点讲了纽北赛道。",
+      "你怎么知道是晴天？",
+      "请使用`humanizer`skill 而且你不要瞎编，我没说有配合结构图。重新写一份"
+    ]
+  }
+]

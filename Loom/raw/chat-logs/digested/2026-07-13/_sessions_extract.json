@@ -1,0 +1,59 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddddb9c4_34319520d16d",
+    "title": "Mind",
+    "model": "",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19eddddb9c4_343-Mind.json",
+    "n_messages": 37,
+    "n_user": 3,
+    "first_user_msg": "你直接去mind仓库里面更改。",
+    "user_samples": [
+      "你直接去mind仓库里面更改。",
+      "还是不行",
+      "还是失败了，请你排查问题。"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f51b8bef7_acf993a6cb50",
+    "title": "Internship log",
+    "model": "",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f51b8bef7_acf-Internship-log.json",
+    "n_messages": 2,
+    "n_user": 1,
+    "first_user_msg": "好的下一天，主要是下午参观了玉泉的实验室，具体叫什么我不记得了，还有车队车库。",
+    "user_samples": [
+      "好的下一天，主要是下午参观了玉泉的实验室，具体叫什么我不记得了，还有车队车库。"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f5733cf38_b6980a2e3110",
+    "title": "World Cup",
+    "model": "",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f5733cf38_b69-World-Cup.json",
+    "n_messages": 8,
+    "n_user": 2,
+    "first_user_msg": "世界杯什么情况了？",
+    "user_samples": [
+      "世界杯什么情况了？",
+      "OKOK"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f574b6279_af49566db076",
+    "title": "Model",
+    "model": "",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f574b6279_af4-Model.json",
+    "n_messages": 17,
+    "n_user": 5,
+    "first_user_msg": "Model",
+    "user_samples": [
+      "Model",
+      "你说什么叫端侧模型，模型的能力怎么样？",
+      "以后端侧模型能力能不能赶上云端大模型？"
+    ]
+  }
+]

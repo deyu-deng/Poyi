@@ -33,7 +33,7 @@ class BaseExporter(ABC):
 
     def __init__(self, looM_root: Path):
         self.looM_root = looM_root
-        self.raw_dir = looM_root / "chat-logs" / "raw"
+        self.raw_dir = looM_root / "raw" / "chat-logs" / "exports"
 
     @abstractmethod
     def check_available(self) -> bool:

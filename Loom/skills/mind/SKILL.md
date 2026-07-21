@@ -1,11 +1,14 @@
 ---
 name: mind
-role: Librarian
-description: "Mind 系统全局洗脑与接管协议入口。接收到 /mind 指令时触发此技能加载最高准则。"
-type: meta
-title: mind — Loom 知识引擎编排器
-created: 2026-06-27
-status: active
+version: 1.0.0
+description: "Mind 系统全局洗脑与接管协议入口。Agent 收到此技能后，必须读取 Mind/AGENTS.md 并切入知识库维护角色。触发词：/mind、Mind系统、知识库。"
+allowed-tools:
+  - Read
+  - Write
+  - Edit
+  - Grep
+  - Glob
+  - AskUserQuestion
 ---
 
 # mind: 全局唤醒与知识编排器

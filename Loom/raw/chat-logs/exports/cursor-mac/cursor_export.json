@@ -1,5 +1,5 @@
 {
-  "total_composers": 13,
+  "total_composers": 15,
   "total_bubbles": 212,
   "composers": [
     {
@@ -120,6 +120,350 @@
       "time_info": {
         "composer_created_at": 1782558510299,
         "composer_created_at_iso": "2026-06-27T11:08:30.299000+00:00"
+      }
+    },
+    {
+      "composer_id": "264bf3f0-3a8b-420f-9480-11f7644f2285",
+      "composer_data": {
+        "_v": 17,
+        "composerId": "264bf3f0-3a8b-420f-9480-11f7644f2285",
+        "richText": "{\"root\":{\"children\":[{\"children\":[],\"format\":\"\",\"indent\":0,\"type\":\"paragraph\",\"version\":1}],\"format\":\"\",\"indent\":0,\"type\":\"root\",\"version\":1}}",
+        "hasLoaded": true,
+        "text": "",
+        "fullConversationHeadersOnly": [],
+        "conversationMap": {},
+        "status": "none",
+        "context": {
+          "composers": [],
+          "selectedCommits": [],
+          "selectedPullRequests": [],
+          "selectedImages": [],
+          "selectedDocuments": [],
+          "selectedVideos": [],
+          "folderSelections": [],
+          "fileSelections": [],
+          "selections": [],
+          "terminalSelections": [],
+          "selectedDocs": [],
+          "externalLinks": [],
+          "cursorRules": [],
+          "cursorCommands": [],
+          "gitPRDiffSelections": [],
+          "subagentSelections": [],
+          "browserSelections": [],
+          "extraContext": [],
+          "mentions": {
+            "composers": {},
+            "selectedCommits": {},
+            "selectedPullRequests": {},
+            "gitDiff": [],
+            "gitDiffFromBranchToMain": [],
+            "selectedImages": {},
+            "selectedDocuments": {},
+            "selectedVideos": {},
+            "folderSelections": {},
+            "fileSelections": {},
+            "terminalFiles": {},
+            "selections": {},
+            "terminalSelections": {},
+            "selectedDocs": {},
+            "externalLinks": {},
+            "diffHistory": [],
+            "cursorRules": {},
+            "cursorCommands": {},
+            "uiElementSelections": [],
+            "consoleLogs": [],
+            "ideEditorsState": [],
+            "gitPRDiffSelections": {},
+            "subagentSelections": {},
+            "browserSelections": {}
+          }
+        },
+        "generatingBubbleIds": [],
+        "isReadingLongFile": false,
+        "codeBlockData": {},
+        "originalFileStates": {},
+        "newlyCreatedFiles": [],
+        "newlyCreatedFolders": [],
+        "createdAt": 1783994020471,
+        "hasChangedContext": false,
+        "activeTabsShouldBeReactive": true,
+        "capabilities": [
+          {
+            "type": 15,
+            "data": {
+              "bubbleDataMap": "{}"
+            }
+          },
+          {
+            "type": 19,
+            "data": {}
+          },
+          {
+            "type": 33,
+            "data": {}
+          },
+          {
+            "type": 32,
+            "data": {}
+          },
+          {
+            "type": 23,
+            "data": {}
+          },
+          {
+            "type": 16,
+            "data": {}
+          },
+          {
+            "type": 24,
+            "data": {}
+          },
+          {
+            "type": 21,
+            "data": {}
+          }
+        ],
+        "isFileListExpanded": false,
+        "canvasPillCollapsed": false,
+        "browserChipManuallyDisabled": false,
+        "browserChipManuallyEnabled": false,
+        "unifiedMode": "agent",
+        "activeCustomMode": null,
+        "pendingExitedCustomMode": null,
+        "forceMode": "edit",
+        "usageData": {},
+        "allAttachedFileCodeChunksUris": [],
+        "modelConfig": {
+          "modelName": "grok-4.5",
+          "maxMode": false,
+          "selectedModels": [
+            {
+              "modelId": "grok-4.5",
+              "parameters": [
+                {
+                  "id": "effort",
+                  "value": "high"
+                },
+                {
+                  "id": "fast",
+                  "value": "true"
+                }
+              ]
+            }
+          ]
+        },
+        "subComposerIds": [],
+        "subagentComposerIds": [],
+        "capabilityContexts": [],
+        "todos": [],
+        "isQueueExpanded": true,
+        "hasUnreadMessages": false,
+        "gitHubPromptDismissed": false,
+        "totalLinesAdded": 0,
+        "totalLinesRemoved": 0,
+        "addedFiles": 0,
+        "removedFiles": 0,
+        "isDraft": false,
+        "isCreatingWorktree": false,
+        "isApplyingWorktree": false,
+        "isUndoingWorktree": false,
+        "applied": false,
+        "pendingCreateWorktree": false,
+        "worktreeStartedReadOnly": false,
+        "isBestOfNSubcomposer": false,
+        "isBestOfNParent": false,
+        "isSpec": false,
+        "isProject": false,
+        "isSpecSubagentDone": false,
+        "isContinuationInProgress": false,
+        "stopHookLoopCount": 0,
+        "trackedGitRepos": [],
+        "speculativeSummarizationEncryptionKey": "IhZEX+CnOTY6LimHsQwJ2xWqM7a31/IJhYurSS5MEuc=",
+        "isNAL": true,
+        "planModeSuggestionUsed": false,
+        "debugModeSuggestionUsed": false,
+        "conversationState": "~",
+        "queueItems": [],
+        "blobEncryptionKey": "NhiTaMgh/WYPf1snIQ21sF45rOXuPVTcU/2sgrS2Sa4=",
+        "isAgentic": true
+      },
+      "bubbles": [],
+      "time_info": {
+        "composer_created_at": 1783994020471,
+        "composer_created_at_iso": "2026-07-14T01:53:40.471000+00:00"
+      }
+    },
+    {
+      "composer_id": "3bcca673-b631-4394-aae1-98df6eed153c",
+      "composer_data": {
+        "_v": 17,
+        "composerId": "3bcca673-b631-4394-aae1-98df6eed153c",
+        "richText": "{\"root\":{\"children\":[{\"children\":[],\"format\":\"\",\"indent\":0,\"type\":\"paragraph\",\"version\":1}],\"format\":\"\",\"indent\":0,\"type\":\"root\",\"version\":1}}",
+        "hasLoaded": true,
+        "text": "",
+        "fullConversationHeadersOnly": [],
+        "conversationMap": {},
+        "status": "none",
+        "context": {
+          "composers": [],
+          "selectedCommits": [],
+          "selectedPullRequests": [],
+          "selectedImages": [],
+          "selectedDocuments": [],
+          "selectedVideos": [],
+          "folderSelections": [],
+          "fileSelections": [],
+          "selections": [],
+          "terminalSelections": [],
+          "selectedDocs": [],
+          "externalLinks": [],
+          "cursorRules": [],
+          "cursorCommands": [],
+          "gitPRDiffSelections": [],
+          "subagentSelections": [],
+          "browserSelections": [],
+          "extraContext": [],
+          "mentions": {
+            "composers": {},
+            "selectedCommits": {},
+            "selectedPullRequests": {},
+            "gitDiff": [],
+            "gitDiffFromBranchToMain": [],
+            "selectedImages": {},
+            "selectedDocuments": {},
+            "selectedVideos": {},
+            "folderSelections": {},
+            "fileSelections": {},
+            "terminalFiles": {},
+            "selections": {},
+            "terminalSelections": {},
+            "selectedDocs": {},
+            "externalLinks": {},
+            "diffHistory": [],
+            "cursorRules": {},
+            "cursorCommands": {},
+            "uiElementSelections": [],
+            "consoleLogs": [],
+            "ideEditorsState": [],
+            "gitPRDiffSelections": {},
+            "subagentSelections": {},
+            "browserSelections": {}
+          }
+        },
+        "generatingBubbleIds": [],
+        "isReadingLongFile": false,
+        "codeBlockData": {},
+        "originalFileStates": {},
+        "newlyCreatedFiles": [],
+        "newlyCreatedFolders": [],
+        "createdAt": 1783954946601,
+        "hasChangedContext": false,
+        "activeTabsShouldBeReactive": true,
+        "capabilities": [
+          {
+            "type": 15,
+            "data": {
+              "bubbleDataMap": "{}"
+            }
+          },
+          {
+            "type": 19,
+            "data": {}
+          },
+          {
+            "type": 33,
+            "data": {}
+          },
+          {
+            "type": 32,
+            "data": {}
+          },
+          {
+            "type": 23,
+            "data": {}
+          },
+          {
+            "type": 16,
+            "data": {}
+          },
+          {
+            "type": 24,
+            "data": {}
+          },
+          {
+            "type": 21,
+            "data": {}
+          }
+        ],
+        "isFileListExpanded": false,
+        "canvasPillCollapsed": false,
+        "browserChipManuallyDisabled": false,
+        "browserChipManuallyEnabled": false,
+        "unifiedMode": "agent",
+        "activeCustomMode": null,
+        "pendingExitedCustomMode": null,
+        "forceMode": "edit",
+        "usageData": {},
+        "allAttachedFileCodeChunksUris": [],
+        "modelConfig": {
+          "modelName": "grok-4.5",
+          "maxMode": false,
+          "selectedModels": [
+            {
+              "modelId": "grok-4.5",
+              "parameters": [
+                {
+                  "id": "effort",
+                  "value": "high"
+                },
+                {
+                  "id": "fast",
+                  "value": "true"
+                }
+              ]
+            }
+          ]
+        },
+        "subComposerIds": [],
+        "subagentComposerIds": [],
+        "capabilityContexts": [],
+        "todos": [],
+        "isQueueExpanded": true,
+        "hasUnreadMessages": false,
+        "gitHubPromptDismissed": false,
+        "totalLinesAdded": 0,
+        "totalLinesRemoved": 0,
+        "addedFiles": 0,
+        "removedFiles": 0,
+        "isDraft": false,
+        "isCreatingWorktree": false,
+        "isApplyingWorktree": false,
+        "isUndoingWorktree": false,
+        "applied": false,
+        "pendingCreateWorktree": false,
+        "worktreeStartedReadOnly": false,
+        "isBestOfNSubcomposer": false,
+        "isBestOfNParent": false,
+        "isSpec": false,
+        "isProject": false,
+        "isSpecSubagentDone": false,
+        "isContinuationInProgress": false,
+        "stopHookLoopCount": 0,
+        "trackedGitRepos": [],
+        "speculativeSummarizationEncryptionKey": "mMLAiO8IcTtADrMExWtvpoD28jBWvcF5LpNkS8etXKE=",
+        "isNAL": true,
+        "planModeSuggestionUsed": false,
+        "debugModeSuggestionUsed": false,
+        "conversationState": "~",
+        "queueItems": [],
+        "blobEncryptionKey": "8spcG5upoi4jegoC9rx6lPBMwmakizu2cWNrrNEv53Y=",
+        "isAgentic": true
+      },
+      "bubbles": [],
+      "time_info": {
+        "composer_created_at": 1783954946601,
+        "composer_created_at_iso": "2026-07-13T15:02:26.601000+00:00"
       }
     },
     {

@@ -1,6 +1,6 @@
 ---
-INDEX_version: 3.4.0
-last_updated: 2026-06-30
+INDEX_version: 3.5.0
+last_updated: 2026-07-19
 owner: deyu-deng
 total_skills: 25
 ---
@@ -19,8 +19,8 @@ total_skills: 25
 | 角色 / 触发器 | 核心职责 | 挂载技能子集 | 自动化触发条件 |
 |---|---|---|---|
 | 🔌/📚 **Librarian (知识总管)** | 维护 Wiki，处理全局接入，建立双链与图谱 | `autoresearch`, `canvas`, `defuddle`, `ingest`, `lint`, `mind`, `query`, `research`, `save`, `think`, `wiki-mode`, `wiki-retrieve` | 侦测到 `/mind` 或新落盘知识时自动运行。 |
-| 🗂️ **Manager (信息中枢)** | 每日状态推送，项目骨架搭建 | `inbox`, `inbox-cleanup`, `newproject`, `profile`, `zju` | 每天定时 (Cron) 及侦测到项目状态翻转时运行。 |
-| 🎓 **Tutor (学习陪伴)** | 费曼复习与英语积累推送 | `english`, `exam`, `notecraft`, `review` | 当 `mastery.json` 有复习节点到期时自动推送。 |
+| 🗂️ **Manager (信息中枢)** | 每日状态推送，项目骨架搭建，文档规范执行 | `inbox`, `inbox-cleanup`, `newproject`, `profile`, `zju` | 每天定时 (Cron) 及侦测到项目状态翻转时运行。 |
+| 🎓 **Tutor (学习陪伴)** | 费曼复习与英语积累推送 | `english`, `exam`, `NoteCraft`, `review` | 当 `mastery.json` 有复习节点到期时自动推送。 |
 | 🏗️ **Engineer (工程基建)** | 物理系统文件位置纠偏守门员 | `filesystem`, `notes`, `papers` | 当创建新文件/新项目发生物理路径偏离时拦截修复。 |
 | 🌀 **Misc (未分类)** | 暂无角色归属的独立技能 | `animation` | 无 |
 <!-- SKILL_TABLE_END -->
@@ -99,6 +99,18 @@ skills:
     created: 2026-06-13
     status: active
 
+  - name: project-docs
+    old_names: []
+    type: spec
+    triggers: [项目文档, plan, progress, 写进度, 更新进度, 项目格式]
+    depends_on: [newproject]
+    location: Loom/skills/project-docs/SKILL.md
+    description: "项目文档三件套格式规范：plan.md（六区块）/ progress.md（Obsidian复选框+changelog标题）/ research.md（日期倒序+来源标注）。任何项目文档的创建和更新必须遵守本规范。"
+    created: 2026-07-19
+    status: deprecated
+    migrated_to: newproject §7-§8
+    deprecation_note: 2026-07-19 合并进 newproject v2.0.0，功能由 newproject §7（三件套格式）和 §8（handoff 模板）承接
+
   - name: notes
     old_names: [notes]
     type: executor
@@ -164,13 +176,13 @@ skills:
     created: 2026-06-28
     status: active
 
-  - name: notecraft
-    old_names: [NoteCraft]
+  - name: NoteCraft
+    old_names: [notecraft]
     type: spec
     triggers: [双轨笔记, /note-merge, 笔记工作流, 知识骨架, 解题技巧]
     depends_on: [filesystem]
-    location: Loom/skills/notecraft/README.md
-    sub_skill: Loom/skills/notecraft/skills/note-merge/SKILL.md
+    location: Loom/skills/NoteCraft/README.md
+    sub_skill: Loom/skills/NoteCraft/skills/note-merge/SKILL.md
     created: 2026-06-28
     status: active
 
@@ -183,6 +195,46 @@ skills:
     note: 12 个 vibe-motion 模块（30MB），待消化后转化，不作为可用 skill
     created: 2026-06-19
     status: raw-arsenal
+
+  - name: autoresearch
+    type: trigger
+    triggers: [auto, 自动研究]
+    depends_on: [mind, ingest]
+    location: Loom/skills/autoresearch/SKILL.md
+    created: 2026-06-27
+    status: active
+
+  - name: canvas
+    type: executor
+    triggers: [canvas, 画布]
+    depends_on: [mind]
+    location: Loom/skills/canvas/SKILL.md
+    created: 2026-06-27
+    status: active
+
+  - name: defuddle
+    type: utility
+    triggers: [defuddle, 清洗, 链接清洗]
+    depends_on: []
+    location: Loom/skills/defuddle/SKILL.md
+    created: 2026-06-27
+    status: active
+
+  - name: wiki-mode
+    type: mode
+    triggers: [wiki mode, wiki 模式]
+    depends_on: [mind]
+    location: Loom/skills/wiki-mode/SKILL.md
+    created: 2026-06-27
+    status: active
+
+  - name: wiki-retrieve
+    type: query
+    triggers: [wiki 检索, 知识检索]
+    depends_on: [mind]
+    location: Loom/skills/wiki-retrieve/SKILL.md
+    created: 2026-06-27
+    status: active
 
   - name: mind
     old_names: []
@@ -265,7 +317,7 @@ Main Agent (意图识别与分发)
   │
   ├── 🎓 Tutor (个性化间隔重复与吸收)
   │     ├─ 核心逻辑: review, english
-  │     └─ 挂载: notecraft, exam
+  │     └─ 挂载: NoteCraft, exam
   │
   └── 🏗️ Engineer (物理系统守门员)
         ├─ 核心逻辑: filesystem 强校验
@@ -308,6 +360,16 @@ Main Agent (意图识别与分发)
 ---
 
 ## 更新日志
+
+### 2026-07-19 (v3.5.0) — newproject v2.0.0 文档三件套
+
+- **newproject** 从 v1.2.0 升级到 v2.0.0，内置项目文档三件套格式规范（§7）
+- 新增 plan.md（六区块：目标/路线/里程碑/约束与风险）
+- 新增 progress.md（Obsidian 复选框 + changelog 标题风格，四状态分类）
+- 新增 research.md（日期倒序 + [AI调研]/[灵感] 来源标注）
+- 新增项目类型差异化规则（科研/工程/产品/创作/系统/实验）
+- 新增 §8 handoff 模板，用于文档填充任务转交
+- 格式源于 2026-07-19 会话中用户与 Agent 的共同设计
 
 ### 2026-06-30 (v3.4.0) — 全物理盘点补全
 

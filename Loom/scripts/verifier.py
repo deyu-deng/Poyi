@@ -114,6 +114,55 @@ def check_skills(agents_text: str | None) -> None:
         warn("AGENTS 未声明技能数，跳过技能一致性校验")
 
 
+def check_skill_count_vs_index() -> None:
+    """Loom/skills/ 实际目录数 ↔ Loom/skills/INDEX.md 声明的 total_skills
+
+    同时检查 INDEX.md 的 YAML 区是否注册了所有实际存在的 skill。
+    任一不一致均为 BLOCKER，防止 Agent 绕过注册流程偷偷新建 skill 目录。
+    """
+    skills_dir = REPO / "Loom" / "skills"
+    index_path = skills_dir / "INDEX.md"
+    index_text = read_text(index_path)
+    if not index_text:
+        err("Loom/skills/INDEX.md 缺失，无法校验技能注册")
+        return
+
+    # 实际存在的 skill 目录（含 SKILL.md）
+    actual = sorted([
+        d.name for d in skills_dir.iterdir()
+        if d.is_dir() and (d / "SKILL.md").exists()
+    ])
+
+    # INDEX.md 声明的总数
+    total_m = re.search(r"total_skills:\s*(\d+)", index_text)
+    declared_total = int(total_m.group(1)) if total_m else None
+
+    if declared_total is not None and declared_total != len(actual):
+        err(
+            f"Loom/skills/INDEX.md 声明 total_skills={declared_total}，"
+            f"但磁盘实际有 {len(actual)} 个 skill 目录：{actual}"
+        )
+
+    # INDEX.md YAML 区注册的 skill name 列表
+    registered = set()
+    for m in re.finditer(r"-\s+name:\s+(\S+)", index_text):
+        registered.add(m.group(1))
+
+    unregistered = set(actual) - registered
+    if unregistered:
+        err(
+            f"以下 skill 目录在磁盘存在但未在 INDEX.md YAML 区注册：{sorted(unregistered)}。"
+            f"请在 INDEX.md 补充 YAML 条目，或确认是否应合并到已有 skill（AGENTS.md §5 修改优先于新建）。"
+        )
+
+    # 如果 skill 总数增加了，额外提醒"修改优先于新建"规则
+    if declared_total is not None and len(actual) > declared_total:
+        warn(
+            f"skill 总数增加：{declared_total} → {len(actual)}。"
+            f"请确认这些新 skill 无法合并到已有 skill 中（参见 AGENTS.md §5 修改优先于新建、审计日志 2026-07-19）。"
+        )
+
+
 def check_wiki_subdirs(agents_text: str | None) -> None:
     """AGENTS §1 声明的 wiki 子目录 ↔ 磁盘"""
     if not agents_text:
@@ -157,6 +206,61 @@ def check_index_links() -> None:
                 warn(f"{rel} 引用 [[{target}]]，但仓库内无对应 .md（结构死链）")
 
 
+def check_srtp_literature_index() -> None:
+    """srtp 项目：Patent/ 或 Papers/ 新增文件时，Literature-Index.md 是否同步更新。
+
+    限定路径范围 Vault/projects/srtp/ 下。
+    通过 git diff --cached --name-status 检查 staged changes：
+      - 若 Patent/ 或 Papers/ 下有新增（A 状态）的 .md 文件
+      - 但 Docs/Literature-Index.md 不在 staged changes 中
+      → BLOCKER：新增文献但未更新 Literature-Index.md。
+    """
+    srtp_root = REPO / "Vault" / "projects" / "srtp"
+    if not srtp_root.is_dir():
+        return  # srtp 项目不存在，跳过
+
+    try:
+        output = subprocess.check_output(
+            ["git", "diff", "--cached", "--name-status", "--", "Vault/projects/srtp/"],
+            stderr=subprocess.DEVNULL,
+            cwd=str(REPO),
+        ).decode().strip()
+    except subprocess.CalledProcessError:
+        # git diff 失败（例如不在 git 仓库中），静默跳过
+        return
+
+    if not output:
+        return  # srtp 目录下无任何 staged 变更
+
+    new_patent_or_paper = False
+    literature_index_staged = False
+
+    for line in output.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        # 格式：<status>\t<path>
+        # 合并 / 复制等操作可能产生多字符状态（如 "MM"），取首字符判断
+        status, _, path = line.partition("\t")
+        status = status[0] if status else ""
+
+        if path.startswith("Vault/projects/srtp/Docs/Literature-Index.md"):
+            literature_index_staged = True
+
+        if status == "A" and (
+            path.startswith("Vault/projects/srtp/Patent/") or
+            path.startswith("Vault/projects/srtp/Papers/")
+        ):
+            new_patent_or_paper = True
+
+    if new_patent_or_paper and not literature_index_staged:
+        err(
+            "srtp 项目：Patent/ 或 Papers/ 目录下有新增文献，"
+            "但 Docs/Literature-Index.md 未同步更新。"
+            "请在 Literature-Index.md 中添加新条目后重新 git add。"
+        )
+
+
 def main() -> int:
     as_json = "--json" in sys.argv
     strict = "--strict" in sys.argv
@@ -164,8 +268,10 @@ def main() -> int:
     agents_text = read_text(REPO / "AGENTS.md")
     check_projects(agents_text)
     check_skills(agents_text)
+    check_skill_count_vs_index()
     check_wiki_subdirs(agents_text)
     check_index_links()
+    check_srtp_literature_index()
 
     if as_json:
         print(json.dumps({

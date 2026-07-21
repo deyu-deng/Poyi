@@ -17,7 +17,7 @@ tags: [wiki, sources, moc]
 - 微信 / 钉钉 DDL 提取：见 [[定时任务生态]]
 
 ## 检索工具
-- [[Aminer]] — 文献/专利智能检索（SRTP 重叠度调研）
+- [[Loom/wiki/sources/Aminer]] — 文献/专利智能检索（SRTP 重叠度调研）
 
 ## 待补
 - 文献管理工具接入（Zotero？）

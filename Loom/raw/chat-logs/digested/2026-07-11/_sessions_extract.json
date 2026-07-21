@@ -17,9 +17,9 @@
   {
     "agent": "marvis",
     "session_id": "conv_19edde268d0_e7f214afdf4b",
-    "title": "Research",
+    "title": "SRTP",
     "model": "",
-    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19edde268d0_e7f-Research.json",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19edde268d0_e7f-SRTP.json",
     "n_messages": 22,
     "n_user": 2,
     "first_user_msg": "/Users/ciel/Mind/Vault/projects/srtp你有没有发现这个目录下面很乱？",
@@ -76,9 +76,9 @@
   {
     "agent": "marvis",
     "session_id": "conv_19f51b8bef7_acf993a6cb50",
-    "title": "﻿请使用`humanizer`skill 这里面是不是有实习记录相关的要求。你全部列举出来",
+    "title": "Internship log",
     "model": "",
-    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f51b8bef7_acf-﻿请使用`humanizer`skill-这里面是不是有实习记录相关的要求。你全.json",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f51b8bef7_acf-Internship-log.json",
     "n_messages": 21,
     "n_user": 4,
     "first_user_msg": "﻿请使用`humanizer`skill 这里面是不是有实习记录相关的要求。你全部列举出来",

@@ -396,8 +396,10 @@ EOF
 filesystem §5.2（决策）
         ↓ 选择类型
 newproject（本文件）（执行）
-        ↓ mkdir
-具体模板 A-F（落地）
+        ↓ mkdir + README.md
+project-docs（填充文档）
+        ↓ plan.md + progress.md + research.md
 ```
 
 加载顺序：filesystem **必须先加载**，newproject 才能用。
+目录创建后，必须调用 `project-docs` skill 填充三件套文档初稿。

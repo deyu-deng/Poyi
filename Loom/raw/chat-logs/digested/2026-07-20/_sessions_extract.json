@@ -1,0 +1,47 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19edddde197_4698e1e28d51",
+    "title": "App",
+    "model": "",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19edddde197_469-App.json",
+    "n_messages": 61,
+    "n_user": 7,
+    "first_user_msg": "帮我下载腾讯会议",
+    "user_samples": [
+      "帮我下载腾讯会议",
+      "tabbit这个软件你去调查一下",
+      "开不开源"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19edde268d0_e7f214afdf4b",
+    "title": "SRTP",
+    "model": "",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19edde268d0_e7f-SRTP.json",
+    "n_messages": 12,
+    "n_user": 4,
+    "first_user_msg": "好了明天和刘老师线上会议我们要讲些什么？",
+    "user_samples": [
+      "好了明天和刘老师线上会议我们要讲些什么？",
+      "你是不是不记得上下文了",
+      "邓同学，很高兴看到你能够有这样的科研思路，我今天刚从北京回来，本周接下来还有两个接待任务，以及一次出差。能否我们周末找个时间先开个线上会议。我的电话13958197913，微信同号。\n-----原始邮件-----\n发件人: 邓德彧 <3250105066@zju.edu.cn>\n发送时间: 2026-07-11 22:45:39 (星期六)\n收件人: \"liuzt@zju.edu.cn\" <liuzt@zju.edu.cn>\n主题: SRTP项目阶段汇报与下一步实验规划请示_车辆工程邓德彧\n尊敬的刘老师：\n您好！我是车辆工程专业的大一学生邓德彧，目前正在推进您指导的SRTP项目《电动装载机多源"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f7e559c22_c80f18cc4a40",
+    "title": "你说怎么从事炒股和量化等方面的东西",
+    "model": "",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f7e559c22_c80-你说怎么从事炒股和量化等方面的东西.json",
+    "n_messages": 12,
+    "n_user": 6,
+    "first_user_msg": "你说怎么从事炒股和量化等方面的东西",
+    "user_samples": [
+      "你说怎么从事炒股和量化等方面的东西",
+      "这些东西是不是都是通过玩金融赚钱。是不是可以算钱生钱的营生",
+      "我是想尝试一下这个方面的赚钱手段。"
+    ]
+  }
+]

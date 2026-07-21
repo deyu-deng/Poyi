@@ -1,0 +1,58 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddddb9c4_34319520d16d",
+    "title": "Mind",
+    "model": "",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19eddddb9c4_343-Mind.json",
+    "n_messages": 4,
+    "n_user": 1,
+    "first_user_msg": "请使用`mind`skill 我去，好像真的可以了",
+    "user_samples": [
+      "请使用`mind`skill 我去，好像真的可以了"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f4c35e112_ca8fee06aae6",
+    "title": "Movies",
+    "model": "",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f4c35e112_ca8-Movies.json",
+    "n_messages": 12,
+    "n_user": 5,
+    "first_user_msg": "有一个关于一个画师的电视剧叫什么？",
+    "user_samples": [
+      "有一个关于一个画师的电视剧叫什么？",
+      "现代，刑侦相关的",
+      "是的，这一部剧有没有狂飙这么好看"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f51b8bef7_acf993a6cb50",
+    "title": "Internship log",
+    "model": "",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f51b8bef7_acf-Internship-log.json",
+    "n_messages": 24,
+    "n_user": 8,
+    "first_user_msg": "7.7参观了未来学习中心的一些地方，说实话印象不是很深刻，就是一些科创社团的交流工作的一个空间，设备很好，很有科技风味。未来学习中心还有我们启真车队请使用`1006`skill的办公区域。我就是启真车队底盘组这个学期的新成员。",
+    "user_samples": [
+      "7.7参观了未来学习中心的一些地方，说实话印象不是很深刻，就是一些科创社团的交流工作的一个空间，设备很好，很有科技风味。未来学习中心还有我们启真车队请使用`1006`skill的办公区域。我就是启真车队底盘组这个学期的新成员。",
+      "有一个问题，因为老师说有驾照的同学可以不用去。而且中间的时间也由于台风天受了一些影响。而且不是还要做思考题吗？还有要拍驾照的照片不是吗？我是要打印出来贴在实习记录本里吗？我们先对齐一些信息再说，你再看看之前的要求文件",
+      "我有驾照，老师说科目一的照片可以用驾照照片替代。老师没有具体交代，你觉得我们应该用什么形式上交驾照照片？\n台风天影响了十号的驾校训练，和十四号的整理资料互换了。但是其实对我没影响，因为我根本不用去驾校。所以我没去那几天应该怎么写。8号那一天我去了玉泉车队的车库协助了车架焊接的工作，9号我也去未来学习中心车队办公区完成了一些设计工作（但是这些只是车队的内部事务，不是实习内容，我打算直接说明我没有去驾校，在干车队的活，你觉得怎么样？）然后十四号和十五号和十号的内容我们就不写了，确实什么事都没干。\n就这样"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f5edf8e66_37521783c172",
+    "title": "/mind",
+    "model": "",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f5edf8e66_375--mind.json",
+    "n_messages": 18,
+    "n_user": 1,
+    "first_user_msg": "/mind",
+    "user_samples": [
+      "/mind"
+    ]
+  }
+]

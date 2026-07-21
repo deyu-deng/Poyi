@@ -1,54 +1,54 @@
 {
-  "total_conversations": 9,
+  "total_conversations": 14,
   "conversations": [
     {
       "conversation_id": "conv_19eddad1348_7973aebd2509",
       "title": "Mac",
       "status": "completed",
-      "message_count": 299,
-      "total_tokens": 4431223,
+      "message_count": 459,
+      "total_tokens": 7031027,
       "created_at": "2026-06-19T10:19:27.944796",
-      "updated_at": "2026-06-27T18:11:55.169193",
+      "updated_at": "2026-07-19T12:38:33.442683",
       "file": "conv_19eddad1348_797-Mac.json"
     },
     {
       "conversation_id": "conv_19eddddb9c4_34319520d16d",
       "title": "Mind",
       "status": "completed",
-      "message_count": 1472,
-      "total_tokens": 32435367,
+      "message_count": 1873,
+      "total_tokens": 43468035,
       "created_at": "2026-06-19T11:12:36.292448",
-      "updated_at": "2026-07-11T17:20:55.286250",
+      "updated_at": "2026-07-19T23:47:30.261417",
       "file": "conv_19eddddb9c4_343-Mind.json"
     },
     {
       "conversation_id": "conv_19edddde197_4698e1e28d51",
       "title": "App",
       "status": "completed",
-      "message_count": 152,
-      "total_tokens": 1233148,
+      "message_count": 213,
+      "total_tokens": 2541031,
       "created_at": "2026-06-19T11:12:46.487783",
-      "updated_at": "2026-07-09T09:24:06.394942",
+      "updated_at": "2026-07-20T19:18:50.144846",
       "file": "conv_19edddde197_469-App.json"
     },
     {
       "conversation_id": "conv_19edde268d0_e7f214afdf4b",
-      "title": "Research",
+      "title": "SRTP",
       "status": "completed",
-      "message_count": 117,
-      "total_tokens": 2107547,
+      "message_count": 526,
+      "total_tokens": 10860446,
       "created_at": "2026-06-19T11:17:43.248813",
-      "updated_at": "2026-07-11T17:23:46.931998",
-      "file": "conv_19edde268d0_e7f-Research.json"
+      "updated_at": "2026-07-20T09:59:48.866526",
+      "file": "conv_19edde268d0_e7f-SRTP.json"
     },
     {
       "conversation_id": "conv_19ee95f9f65_5be3ce401c3f",
       "title": "Vaelis",
       "status": "completed",
-      "message_count": 171,
-      "total_tokens": 3817910,
+      "message_count": 179,
+      "total_tokens": 4028548,
       "created_at": "2026-06-21T16:50:18.597670",
-      "updated_at": "2026-07-11T16:36:15.125022",
+      "updated_at": "2026-07-19T18:42:41.731898",
       "file": "conv_19ee95f9f65_5be-Vaelis.json"
     },
     {
@@ -65,89 +65,139 @@
       "conversation_id": "conv_19f4c35e112_ca8fee06aae6",
       "title": "Movies",
       "status": "completed",
-      "message_count": 48,
-      "total_tokens": 928208,
+      "message_count": 60,
+      "total_tokens": 1308743,
       "created_at": "2026-07-10T21:27:07.282422",
-      "updated_at": "2026-07-11T12:55:30.235645",
+      "updated_at": "2026-07-14T12:37:13.492662",
       "file": "conv_19f4c35e112_ca8-Movies.json"
     },
     {
       "conversation_id": "conv_19f50426483_c1e85f2d6995",
       "title": "Network",
       "status": "completed",
-      "message_count": 41,
-      "total_tokens": 481932,
+      "message_count": 43,
+      "total_tokens": 511890,
       "created_at": "2026-07-11T16:19:16.228816",
-      "updated_at": "2026-07-11T16:53:32.100788",
+      "updated_at": "2026-07-19T11:10:58.840620",
       "file": "conv_19f50426483_c1e-Network.json"
     },
     {
       "conversation_id": "conv_19f51b8bef7_acf993a6cb50",
-      "title": "﻿请使用`humanizer`skill 这里面是不是有实习记录相关的要求。你全部列举出来",
+      "title": "Internship log",
+      "status": "completed",
+      "message_count": 57,
+      "total_tokens": 1185947,
+      "created_at": "2026-07-11T23:08:09.849936",
+      "updated_at": "2026-07-19T10:41:49.806391",
+      "file": "conv_19f51b8bef7_acf-Internship-log.json"
+    },
+    {
+      "conversation_id": "conv_19f5733cf38_b6980a2e3110",
+      "title": "World Cup",
+      "status": "completed",
+      "message_count": 8,
+      "total_tokens": 87198,
+      "created_at": "2026-07-13T00:40:41.018789",
+      "updated_at": "2026-07-13T00:43:05.078425",
+      "file": "conv_19f5733cf38_b69-World-Cup.json"
+    },
+    {
+      "conversation_id": "conv_19f574b6279_af49566db076",
+      "title": "Model",
+      "status": "completed",
+      "message_count": 19,
+      "total_tokens": 209501,
+      "created_at": "2026-07-13T01:06:26.042526",
+      "updated_at": "2026-07-19T18:16:20.382552",
+      "file": "conv_19f574b6279_af4-Model.json"
+    },
+    {
+      "conversation_id": "conv_19f631e608f_24539e9ffa24",
+      "title": "Animation",
+      "status": "completed",
+      "message_count": 77,
+      "total_tokens": 1653661,
+      "created_at": "2026-07-15T08:12:43.023681",
+      "updated_at": "2026-07-19T18:09:42.927848",
+      "file": "conv_19f631e608f_245-Animation.json"
+    },
+    {
+      "conversation_id": "conv_19f782184ed_f6c5a7b9b75b",
+      "title": "Formula One",
       "status": "completed",
       "message_count": 21,
-      "total_tokens": 296489,
-      "created_at": "2026-07-11T23:08:09.849936",
-      "updated_at": "2026-07-11T23:51:12.868627",
-      "file": "conv_19f51b8bef7_acf-﻿请使用`humanizer`skill-这里面是不是有实习记录相关的要求。你全.json"
+      "total_tokens": 301044,
+      "created_at": "2026-07-19T10:08:10.477299",
+      "updated_at": "2026-07-19T23:53:56.653320",
+      "file": "conv_19f782184ed_f6c-Formula-One.json"
+    },
+    {
+      "conversation_id": "conv_19f7e559c22_c80f18cc4a40",
+      "title": "你说怎么从事炒股和量化等方面的东西",
+      "status": "completed",
+      "message_count": 12,
+      "total_tokens": 161953,
+      "created_at": "2026-07-20T15:02:47.586626",
+      "updated_at": "2026-07-20T17:27:08.275334",
+      "file": "conv_19f7e559c22_c80-你说怎么从事炒股和量化等方面的东西.json"
     }
   ],
   "global_token_summary": {
     "main-auto": {
-      "input_tokens": 33303887,
-      "output_tokens": 290303,
-      "thinking_tokens": 100567,
-      "cached_tokens": 30917888,
-      "total_tokens": 33594190,
-      "calls": 718
+      "input_tokens": 50958836,
+      "output_tokens": 454128,
+      "thinking_tokens": 157899,
+      "cached_tokens": 47115136,
+      "total_tokens": 51412964,
+      "calls": 1058
     },
     "deepseek-v4-pro-external": {
-      "input_tokens": 5362890,
-      "output_tokens": 262437,
-      "thinking_tokens": 150783,
-      "cached_tokens": 2240256,
-      "total_tokens": 5625327,
-      "calls": 449
+      "input_tokens": 9745448,
+      "output_tokens": 427107,
+      "thinking_tokens": 249037,
+      "cached_tokens": 4134002,
+      "total_tokens": 10172555,
+      "calls": 707
     },
     "hy3-preview-agent-real": {
-      "input_tokens": 148605,
-      "output_tokens": 2074,
+      "input_tokens": 211192,
+      "output_tokens": 2569,
       "thinking_tokens": 0,
-      "cached_tokens": 13696,
-      "total_tokens": 150679,
-      "calls": 19
+      "cached_tokens": 18304,
+      "total_tokens": 213761,
+      "calls": 25
     },
     "file-auto": {
-      "input_tokens": 11101265,
-      "output_tokens": 173385,
-      "thinking_tokens": 37142,
-      "cached_tokens": 10265552,
-      "total_tokens": 11274650,
-      "calls": 289
+      "input_tokens": 15771805,
+      "output_tokens": 258085,
+      "thinking_tokens": 64778,
+      "cached_tokens": 14340432,
+      "total_tokens": 16029890,
+      "calls": 400
     },
     "computer-auto": {
-      "input_tokens": 520604,
-      "output_tokens": 9811,
-      "thinking_tokens": 4701,
-      "cached_tokens": 497024,
-      "total_tokens": 530415,
-      "calls": 24
+      "input_tokens": 877412,
+      "output_tokens": 13665,
+      "thinking_tokens": 6321,
+      "cached_tokens": 845568,
+      "total_tokens": 891077,
+      "calls": 43
     },
     "venus-vision-llm": {
-      "input_tokens": 4387,
-      "output_tokens": 5484,
+      "input_tokens": 7185,
+      "output_tokens": 9168,
       "thinking_tokens": 0,
-      "cached_tokens": 16,
-      "total_tokens": 9871,
-      "calls": 8
+      "cached_tokens": 22,
+      "total_tokens": 16353,
+      "calls": 12
     },
     "app-auto": {
-      "input_tokens": 567998,
-      "output_tokens": 5772,
-      "thinking_tokens": 3503,
-      "cached_tokens": 546103,
-      "total_tokens": 573770,
-      "calls": 39
+      "input_tokens": 633325,
+      "output_tokens": 6177,
+      "thinking_tokens": 3748,
+      "cached_tokens": 608127,
+      "total_tokens": 639502,
+      "calls": 44
     },
     "search-auto": {
       "input_tokens": 1385,
@@ -158,5 +208,5 @@
       "calls": 1
     }
   },
-  "grand_total_tokens": 51762595
+  "grand_total_tokens": 79379795
 }
