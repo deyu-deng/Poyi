@@ -32,11 +32,18 @@ created: 2026-07-06 00:25:55
 - 双链：Quantitative-Trading ↔ 宁德时代全面分析-20260720
 - 触发背景：德彧（学生，几千元资金）计划学习炒股与量化，AI 时代策略代码可由 AI 生成，核心在于策略设计与风险控制
 
-## 2026-08-12 — 新项目立项：Forge（编程语言系统）
+## 2026-08-12 — 新项目立项：Stithy（编程语言系统）
 
-- 创建 Vault/projects/Forge/：plan.md（六阶段路线图）+ progress.md + research.md
+- 创建 Vault/projects/Stithy/：plan.md（六阶段路线图）+ progress.md + research.md
 - 定位：从零完全手写编译器 + VM + GC，AI 仅顾问不代写，长期项目
 - 技术方向：先字节码后 JIT；HM 类型推断起步；目标自举
+
+## 2026-08-12 — 命名定案：Forge → Stithy
+
+- 语言名与项目名统一为 Stithy（古英语"铁砧/铁匠铺"，/ˈstɪði/，与 Forge 同源）
+- 全库检索验证无编程语言占用；弃用 Whetstone / Tuyere
+- 项目目录 Forge → Stithy，plan.md / progress.md / research.md / INDEX.md / AGENTS.md 同步更新
+- 宏伟目标定案：性能对标 C/Rust、自举、零依赖手写（不用 LLVM 后端）
 
 ## 2026-07-06 00:25:55 — AI Ingest 首次运行
 

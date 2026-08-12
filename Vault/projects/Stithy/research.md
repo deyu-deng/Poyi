@@ -9,7 +9,7 @@ AIGC:
     ReservedCode2: P4arzE/JtqgYJN7rVldqgNPNzF9KRJPoOkrMZOmDEdm7lO+Qm0D4DJ234xPbwPuyPTZIkl0duWhMpBy+R4LvAx5KDlFUM2/N0SMk+yngQzLN/OG0I2GzG/ArNFpHNP72JU1ZzdTdaHtNpk39nOILDLy+Heylmv7cd5CUT7ItzGyBXCRYaBwDm1q3ddw=
 ---
 
-# Forge · 调研
+# Stithy · 调研
 
 > 技术调研与设计权衡记录，随项目推进更新。
 
@@ -23,6 +23,13 @@ AIGC:
 - **不过时**：系统设计权衡、调试根因、性能优化、并发选型、安全建模、协议设计
 - **易过时**：从规格到代码的翻译环节（AI 最擅长）
 - **结论**：项目重心放在"做决策、查根因、理解物理世界"，而非"写代码"
+
+## 命名调研（2026-08-12）
+目标：不重名 + 与 Forge 锻造主题同脉 + 配得上"性能不低于 C"的野心。
+- 已占用候选：Bloom / Ferrum / Sinter / Quench / Anvil / Temper / Wrought / Ingot / Etch / Vulcan / Hearth（均有语言或项目占用）
+- **选定：Stithy**（古英语"铁砧/铁匠铺"，/ˈstɪði/）—— 无任何编程语言占用，与 Forge 形成"场所 vs 动作"呼应
+- 弃用：Whetstone（有著名基准测试占用）、Tuyere（发音拗口）
+- 配套宏伟目标：性能对标 C/Rust、自举、零依赖手写（不用 LLVM）
 
 ## 待调研问题
 - [ ] Rust vs Zig 对编译器项目的适用性对比
