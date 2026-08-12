@@ -18,6 +18,8 @@ updated: 2026-08-12
 # 热门条目
 
 ## 最近动态（2026-08-12）
+算法知识入库：德彧学习 LeetCode 2958 时补上哈希表键值对基础与滑动窗口模板，新增概念页 [[Hash-Table-Key-Value]]（Python dict vs C++ unordered_map 对照）与 [[Sliding-Window]]（O(n) 双指针模板 + 2958 解法），互挂双链。
+
 新项目开坑：**Tomo** — 桌面级陪伴机器人（四年长期项目，对标首形科技 Origin 平民版）。已在 Vault/projects/Tomo 建档，版本路线 v1能动→v2能对话→v3有表情→v4有性格。用户为浙大车辆工程大一升大二，全栈能力培养 + 品牌构建目标。详见 [[Tomo]] 与 Vault/projects/Tomo/plan.md。
 
 ## 核心概念

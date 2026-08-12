@@ -18,6 +18,22 @@ created: 2026-07-06 00:25:55
 
 # Wiki 变更日志
 
+## 2026-08-12 — 算法知识入库：哈希表键值对 + 滑动窗口
+
+- 创建 Loom/wiki/concepts/Hash-Table-Key-Value.md：键值对核心概念（键=问题、值=答案，键唯一、值可变），Python dict 与 C++ unordered_map 语法对照表
+- 创建 Loom/wiki/concepts/Sliding-Window.md：双指针滑动窗口模板（O(n) 时间/O(窗口) 空间），含 LeetCode 2958 解法与 C++ 语法细节
+- 两篇互挂双链，并关联 [[Quantitative-Trading]] / [[Loom-消化管线]]
+- 更新 wiki/index.md（Concepts 区新增 2 条）与 wiki/hot.md（最近动态）
+- 背景：德彧刷 LeetCode 2958 时反馈看不懂语法，本次对话系统补讲了键值对与字典访问规则
+
+## 2026-08-12 — 新项目立项：Wealth-Lab（个人财商实验室）
+
+- 创建 Vault/projects/Wealth-Lab/：plan.md（五大模块 + 两年里程碑 + 回测引擎五阶段路线）+ progress.md + research.md（数据源/定投平台调研）
+- 更新 Vault/projects/INDEX.md：登记 Wealth-Lab 条目
+- 定位：两年期个人项目，不是"炒股项目"，而是把自己培养成懂钱的人——财务底盘/储蓄复利/投资实验舱/量化回测引擎/商业思维迁移
+- 核心约束：AI 仅顾问，策略逻辑与财务决策必须自己理解；回测引擎手写（AkShare 数据源）
+- 触发背景：德彧确认"开始动工"，从量化入门探讨升级为完整财商项目
+
 ## 2026-08-12 — 新项目立项：Tomo（桌面级陪伴机器人）
 
 - 创建 Vault/projects/Tomo/：plan.md（四年版本路线 v1能动→v2能对话→v3有表情→v4有性格）+ progress.md

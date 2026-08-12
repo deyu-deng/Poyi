@@ -69,13 +69,21 @@
 - 命名：Stithy（古英语"铁砧/铁匠铺"，与 Forge 同源，语言名与项目名统一）
 - 详见：[plan.md](Stithy/plan.md) · [progress.md](Stithy/progress.md) · [research.md](Stithy/research.md)
 
-### Tomo
+### Nymo
 **桌面级陪伴机器人（四年长期项目，对标首形科技 Origin 平民版）**
 - Cloud：暂无（macOS 本地推进）
 - 技术栈：SolidWorks / 3D打印 · STM32/Arduino · Linux/C++/ROS2 · Python/PyTorch · Blender/Zbrush
 - 状态：立项，四年版本路线已定（v1能动 → v2能对话 → v3有表情 → v4有性格）
 - 核心约束：AI 仅顾问，核心设计与代码完全手写；版本迭代优先
-- 详见：[plan.md](Tomo/plan.md) · [progress.md](Tomo/progress.md)
+- 详见：[plan.md](Nymo/plan.md) · [progress.md](Nymo/progress.md)
+
+### Wealth-Lab
+**个人财商实验室（两年长期项目：财商提升 + 钱生钱 + 商业思维迁移）**
+- Cloud：暂无（macOS 本地推进）
+- 技术栈：Python（量化回测手写引擎）/ pandas / AkShare
+- 状态：立项，五大模块路线已定（财务底盘/储蓄复利/投资实验舱/回测引擎/商业迁移）
+- 核心约束：AI 仅顾问，策略逻辑与财务决策必须自己理解；代码可借力 AI
+- 详见：[plan.md](Wealth-Lab/plan.md) · [progress.md](Wealth-Lab/progress.md) · [research.md](Wealth-Lab/research.md)
 
 ---
 
