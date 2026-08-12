@@ -68,6 +68,14 @@
 - 核心约束：AI 仅顾问，完全手写；目标自举
 - 详见：[plan.md](Forge/plan.md) · [progress.md](Forge/progress.md) · [research.md](Forge/research.md)
 
+### Tomo
+**桌面级陪伴机器人（四年长期项目，对标首形科技 Origin 平民版）**
+- Cloud：暂无（macOS 本地推进）
+- 技术栈：SolidWorks / 3D打印 · STM32/Arduino · Linux/C++/ROS2 · Python/PyTorch · Blender/Zbrush
+- 状态：立项，四年版本路线已定（v1能动 → v2能对话 → v3有表情 → v4有性格）
+- 核心约束：AI 仅顾问，核心设计与代码完全手写；版本迭代优先
+- 详见：[plan.md](Tomo/plan.md) · [progress.md](Tomo/progress.md)
+
 ---
 
 > 注：`D:\Cloud\Projects\05-Plobi_Animation`（原 lab/实验项目集）、`D:\Cloud\Projects\07-prism`（空壳）、`D:\Cloud\Projects\Sandbox`（素材池）不在此登记。

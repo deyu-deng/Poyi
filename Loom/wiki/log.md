@@ -18,6 +18,20 @@ created: 2026-07-06 00:25:55
 
 # Wiki 变更日志
 
+## 2026-08-12 — 新项目立项：Tomo（桌面级陪伴机器人）
+
+- 创建 Vault/projects/Tomo/：plan.md（四年版本路线 v1能动→v2能对话→v3有表情→v4有性格）+ progress.md
+- 更新 Vault/projects/INDEX.md：登记 Tomo 条目
+- 触发背景：德彧对标首形科技（AheadForm）Origin 系列，选定桌面级陪伴机器人为四年全栈能力培养项目，兼品牌构建目标
+- 技术栈：SolidWorks/3D打印 · STM32/Arduino · Linux/C++/ROS2 · Python/PyTorch · Blender/Zbrush
+
+## 2026-08-12 — 量化交易知识域开坑
+
+- 创建 [[Quantitative-Trading]]（concepts/）：量化原理、策略骨架、回测指标、模拟平台、学习路径
+- 创建 [[宁德时代全面分析-20260720]]（reports/）：宁德时代全面投研分析 + 新能源四龙头对比 + 相关性矩阵 + 涨停竞价筛选
+- 双链：Quantitative-Trading ↔ 宁德时代全面分析-20260720
+- 触发背景：德彧（学生，几千元资金）计划学习炒股与量化，AI 时代策略代码可由 AI 生成，核心在于策略设计与风险控制
+
 ## 2026-08-12 — 新项目立项：Forge（编程语言系统）
 
 - 创建 Vault/projects/Forge/：plan.md（六阶段路线图）+ progress.md + research.md
