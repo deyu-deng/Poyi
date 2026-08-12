@@ -1,9 +1,8 @@
 ---
 name: zju
 role: Manager
-description: "ZJU 校园事务自动化脚本集：自动签到、作业待办、智云课堂语音转 Markdown、图书馆查询。位于 D:\\Tools\\Scripts\\ZJU-live-better\\。"
+description: ZJU 校园事务自动化脚本集：自动签到、作业待办、智云课堂语音转 Markdown、图书馆查询。位于 D:\Tools\Scripts\ZJU-live-better\。
 version: 1.1.0
-AIGC: 
 Label: 1
 ContentProducer: 001191440300708461136T1XGW3
 ProduceID: 67e28a0cadea4c0368daeffdef023791_3440815064d811f1aaba5254006c9bbf
@@ -95,4 +94,3 @@ Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd 'D:\Tools\Scri
 2. 在新窗口中运行（守护进程），不阻塞主会话
 3. 如遇依赖缺失，先 `pnpm install` 再启动
 4. 停止方式：关闭对应 PowerShell 窗口
-*（内容由AI生成，仅供参考）*

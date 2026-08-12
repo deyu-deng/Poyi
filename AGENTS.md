@@ -63,7 +63,7 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
     ├── journal/            ← 日记（2026-03 至今）
     ├── meta/               ← 元文件：Persona / 学期规划 / 电脑地图 / SOUL / decisions / Meta(覆盖层)
     ├── notes/              ← 七大领域笔记（AI/数学/物理/计算机/工程/工具/语言）
-    └── projects/           ← 8 个项目（含 Mind 系统自身）：Animation / Aura / Battery-Box-Cart / Kit / Mind / Prism / SRTP / Vaelis
+    └── projects/           ← 9 个项目（含 Mind 系统自身）：Animation / Aura / Battery-Box-Cart / Forge / Kit / Mind / Prism / SRTP / Vaelis
         └── INDEX.md        ← 项目导航入口
 ```
 
@@ -195,8 +195,3 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
 
 - **2026-07-19**：技能碎片化教训。Agent 将项目文档格式规范错误地新建为独立 `project-docs` skill，而非合并进已有的 `newproject` skill。用户指出后纠正：合并进 `newproject` v2.0.0 §7-§8，删除 `project-docs/` 目录。据此在 §5 新增"技能修改优先于新建"规则。根因：Agent 倾向于新建而非修改已有文件，需显式约束。
 - **2026-07-09**：双 meta 对齐修复（分层模型）。AGENTS.md 新增 §0「平台与路径约定」（`<MIND_ROOT>` 占位符 + 共享内核/设备覆盖层/人的内容 三层）；§1 树根改 `<MIND_ROOT>`；步骤八课程目录标注 Windows-only；manage_skills 路径改 `<MIND_ROOT>`。Vault/meta/Meta.md 改为镜像 AGENTS §5（删 PascalCase 重定义、修正 Context/ 幽灵路径、Win 根 D:\Cloud\Vault→D:\Mind），并新增 Meta.mac.md / Meta.win.md 设备覆盖层；INDEX.md 的 Knowledge/ 引用改 Vault/notes/；decisions.md 旧路径与过时结构标注。
-- **2026-07-01**：对抗性审计（全量物理扫描 + 索引逐条核验）。P0：修正 AGENTS.md §1 虚报的 4 个 chat-logs 子目录（marvis/chatgpt/openai/windsurf），对齐物理现实；修正 propagation-map 3 条断裂信源路径（Antigravity/Doubao/Hermes）；补建 srtp/plan.md。健康度 5.4/10 → 待下次评估。
-- **2026-07-02**：清理 Vault/meta/ 下不属于 Mind 系统的文件。将 RULES.md（Mind Vault Mac端规则，含 PascalCase 命名规则，与 AGENTS.md kebab-case 冲突）和 workflows.md（Mac/Claude Code 工作流）移入 Loom/meta/archive/；更新 §1 结构描述移除对这两个文件的引用；确认 Persona.md 与 AGENTS.md §4 kebab-case 规则表述一致无冲突；propagation-map 无指向这两个文件的引用。
-- **2026-06-30**：全物理盘点审计。删除 Loom/AGENTS.md（513 行蓝图残骸）、BOOTSTRAP.md（链路断裂）、.claude/skills/mac-filesystem-hygiene（跨平台污染）。本文件重写为单入口。补全 INDEX.md 缺失的 3 个 skill。修复 english 技能 macOS 路径。P0-P3 全链清零。
-- **2026-07-12**：将 Mind 系统自身登记为 `Vault/projects/` 下的项目（用户决策：projects/ 应容纳所有推进中的项目以统一查看进度）。新增 `Vault/projects/mind/`（plan.md + progress.md）作为人类视角进度看板；权威规格仍在 `Loom/meta/AGENTS.md` + `IDEAL.md`。同步更新 §1 projects 列表（9→10，含 mind）与 `Vault/projects/INDEX.md` 新增「系统自身 / Mind」条目。
-- **2026-07-12**：补齐「神经系统」第一块——接入 git pre-commit verifier（对应 claude-obsidian 缺失的 hooks / verifier sub-agent）。新增 `Loom/scripts/verifier.py`（规格声明 vs 磁盘物理一致性审计：AGENTS §1 项目列表 ↔ Vault/projects、AGENTS 技能数 ↔ Loom/skills、wiki 子目录 ↔ 磁盘、INDEX wikilink 死链、空幽灵目录；退出码 0/1/2）；`.githooks/pre-commit` 提交前自动跑 verifier 阻断 BLOCKER 级不一致；`git config core.hooksPath .githooks`（受版本管理可 push）。端到端实测红路（注入假项目→阻断）+ 绿路（正常提交→放行）均通过。IDEAL 新增「神经系统」维度行（现状 ~3）。
