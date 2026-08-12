@@ -1,16 +1,16 @@
 {
   "author": "Deng Deyu",
   "author_icon": "",
-  "description": "个人思维与知识图谱构建",
-  "detail_describe": "构建和维护个人知识体系，记录概念关联和思维脉络",
-  "display_description": "构建和维护个人知识体系记录概念关联",
+  "description": "Mind 系统全局洗脑与接管协议入口，知识库编排器",
+  "detail_describe": "全局唤醒：读取 AGENTS.md 切入主控角色，按四大角色路由至 25 个 skill，维护持久化知识库与知识复利",
+  "display_description": "Mind 系统全局接管与知识库编排入口",
   "display_name": "mind",
   "download_count": 0,
   "download_url": "",
   "icon": "",
   "id": 1006,
   "is_downloaded": false,
-  "last_modified_time": "2026-06-28 09:55:51",
+  "last_modified_time": "2026-08-12 21:30:00",
   "md5": "",
   "name": "mind",
   "scope": [
@@ -18,9 +18,13 @@
   ],
   "type": "办公学习",
   "use_cases": [
+    "/mind 或提到 Mind系统/知识库",
+    "搭 wiki、初始化知识库、scaffold",
     "记录一个新的知识概念",
     "这个知识点和什么相关",
-    "帮我梳理知识脉络"
+    "帮我梳理知识脉络",
+    "开新计划或推进项目（路由 newproject）",
+    "处理收件箱（路由 inbox）"
   ],
-  "version": "1.0.0"
+  "version": "2.0.0"
 }

@@ -1,9 +1,4 @@
 ---
-type: concept
-title: "Sliding Window 滑动窗口"
-created: 2026-08-12
-updated: 2026-08-12
-tags: [concept, computer, algorithm, two-pointers, leetcode]
 ---
 
 # Sliding Window 滑动窗口

@@ -1,9 +1,4 @@
 ---
-type: concept
-title: "Hash Table Key-Value 键值对"
-created: 2026-08-12
-updated: 2026-08-12
-tags: [concept, computer, data-structure, hash-table, python, cpp]
 ---
 
 # Hash Table Key-Value 键值对
@@ -45,4 +40,3 @@ tags: [concept, computer, data-structure, hash-table, python, cpp]
 
 - [[Sliding-Window]] — 滑动窗口 + 哈希计数的经典搭配（LeetCode 2958）
 - [[Loom-消化管线]] — 系统中同样依赖哈希映射的聚合管线
-*（内容由AI生成，仅供参考）*

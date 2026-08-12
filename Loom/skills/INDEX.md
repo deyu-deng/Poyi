@@ -1,6 +1,6 @@
 ---
-INDEX_version: 3.5.0
-last_updated: 2026-07-19
+INDEX_version: 3.6.0
+last_updated: 2026-08-12
 owner: deyu-deng
 total_skills: 25
 ---
@@ -239,10 +239,10 @@ skills:
   - name: mind
     old_names: []
     type: orchestrator
-    triggers: [wiki, 知识库, scaffold, 搭 wiki, 初始化 wiki]
+    triggers: [/mind, Mind系统, 知识库, wiki, scaffold, 搭 wiki, 初始化 wiki, 梳理知识脉络]
     depends_on: []
     location: Loom/skills/mind/SKILL.md
-    routes_to: [ingest, query, lint, save, research, think]
+    routes_to: [ingest, query, lint, save, research, think, newproject, inbox, inbox-cleanup, profile, zju, english, review, exam, NoteCraft, filesystem, notes, papers]
     created: 2026-06-27
     status: active
 
