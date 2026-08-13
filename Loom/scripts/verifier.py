@@ -261,6 +261,139 @@ def check_srtp_literature_index() -> None:
         )
 
 
+def staged_changes() -> list[tuple[str, str]]:
+    """返回 staged 变更列表 [(status, path), ...]，status 为首字符归一。"""
+    try:
+        output = subprocess.check_output(
+            ["git", "diff", "--cached", "--name-status"],
+            stderr=subprocess.DEVNULL,
+            cwd=str(REPO),
+        ).decode("utf-8", errors="replace").strip()
+    except subprocess.CalledProcessError:
+        return []
+    if not output:
+        return []
+    result = []
+    for line in output.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        status, _, path = line.partition("\t")
+        result.append((status[0] if status else "", path))
+    return result
+
+
+def staged_added_paths() -> list[str]:
+    """仅返回 staged 中新增（A 状态）的路径。"""
+    return [p for s, p in staged_changes() if s == "A"]
+
+
+def check_hook_installed() -> None:
+    """core.hooksPath 是否配置且指向 .githooks（双机激活保障）。
+
+    .git/config 不随仓库走，Win 端 clone 后若未执行
+    `git config core.hooksPath .githooks`，pre-commit 会静默失效。
+    本检查把未配置升级为 BLOCKER，确保手动跑 verifier 或 CI 时能发现。
+    """
+    try:
+        out = subprocess.check_output(
+            ["git", "config", "--get", "core.hooksPath"],
+            stderr=subprocess.DEVNULL,
+            cwd=str(REPO),
+        ).decode().strip()
+    except subprocess.CalledProcessError:
+        out = ""
+    if out != ".githooks":
+        err(
+            "core.hooksPath 未配置为 .githooks（当前: %r）。"
+            "请在新设备 clone 后执行: git config core.hooksPath .githooks"
+            % (out or "<未设置>")
+        )
+
+
+FIXED_FILENAMES = {"AGENTS", "README", "INDEX", "SKILL", "LICENSE",
+                   "CHANGELOG", "TODO", "META"}
+
+
+def is_kebab_case(stem: str) -> bool:
+    """kebab-case 判定：小写字母/数字/连字符，无大写、无下划线、无空格、无中文。"""
+    if not stem or stem in FIXED_FILENAMES:
+        return True
+    return bool(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", stem))
+
+
+def check_kebab_case() -> None:
+    """staged 新增 .md 文件命名必须 kebab-case（AGENTS.md §5 机械约束）。
+
+    只检查新增文件，不动历史遗留；固定基础设施文件名（AGENTS/README/INDEX/SKILL 等）豁免。
+    """
+    for path in staged_added_paths():
+        if not path.endswith(".md"):
+            continue
+        name = Path(path).name
+        stem = name[:-3]
+        if is_kebab_case(stem):
+            continue
+        err(
+            f"新增文件命名违反 kebab-case（AGENTS.md §5）：{path}。"
+            f"禁止大写/下划线/空格/中文，应如 {stem.lower().replace('_', '-').replace(' ', '-')}.md"
+        )
+
+
+def check_ai_watermark() -> None:
+    """staged 新增/修改的 .md 文件禁止携带 AIGC 水印元数据与 AI 生成声明。
+
+    覆盖两类污染：
+      - frontmatter 中的 AIGC: 块（Label/ContentProducer/ProduceID/ReservedCode* 等）
+      - 正文中的"内容由AI生成"等显式声明（Vault 禁 AI 元注释）
+    """
+    for _, path in staged_changes():
+        if not path.endswith(".md"):
+            continue
+        p = REPO / path
+        if not p.is_file():
+            continue
+        text = read_text(p)
+        if not text:
+            continue
+        if re.search(r"^AIGC", text, flags=re.MULTILINE):
+            err(f"{path} frontmatter 含 AIGC 水印元数据，请清除后提交。")
+        if re.search(r"内容由AI生成|由AI生成，仅供参考", text):
+            err(f"{path} 正文含 AI 生成声明（Vault 禁 AI 元注释），请删除后提交。")
+
+
+SENSITIVE_PATTERNS = [
+    r"(^|/)\.[^/]*(env|ssh|aws|kube|pypirc|npmrc)",
+    r"(^|/)id_rsa([^/]*)?$",
+    r"(^|/)(\.env[^/]*|.*\.pem|.*\.p12|.*\.key|.*\.keystore)$",
+    r"(^|/)(.*token.*|.*secret.*|.*password.*|.*credential.*|.*apikey.*|.*api_key.*)$",
+]
+
+
+def check_sensitive_files() -> None:
+    """staged 新增文件禁止命中敏感模式（密钥/凭据/配置文件）。"""
+    for path in staged_added_paths():
+        low = path.lower()
+        if any(re.search(pat, low) for pat in SENSITIVE_PATTERNS):
+            err(f"staged 新增文件疑似敏感凭据，已阻断：{path}。"
+                f"确认需提交请改名或移入 .gitignore。")
+
+
+def check_large_files() -> None:
+    """staged 新增文件超过 10MB 给出 WARN（防历史污染）。"""
+    for path in staged_added_paths():
+        p = REPO / path
+        if not p.is_file():
+            continue
+        try:
+            size = p.stat().st_size
+        except OSError:
+            continue
+        if size > 10 * 1024 * 1024:
+            warn(f"新增文件过大（{size / 1024 / 1024:.1f}MB）：{path}。"
+                 f"确认需要请使用 Git LFS 或调整 .gitignore。")
+
+
 def main() -> int:
     as_json = "--json" in sys.argv
     strict = "--strict" in sys.argv
@@ -272,6 +405,11 @@ def main() -> int:
     check_wiki_subdirs(agents_text)
     check_index_links()
     check_srtp_literature_index()
+    check_hook_installed()
+    check_kebab_case()
+    check_ai_watermark()
+    check_sensitive_files()
+    check_large_files()
 
     if as_json:
         print(json.dumps({
