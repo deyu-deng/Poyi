@@ -27,6 +27,10 @@ __pycache__/
 # 导出/聚合运行日志（由 launchd 每日生成）
 Loom/raw/chat-logs/scripts/logs/
 
+# 幽灵目录防线：chat-logs 只允许存在于 Loom/raw/ 下（AGENTS.md §1）
+# 旧版 launchd 任务曾误写 Loom/chat-logs/，此规则防止其污染 git status
+Loom/chat-logs/
+
 # 系统文件
 .DS_Store
 Thumbs.db
