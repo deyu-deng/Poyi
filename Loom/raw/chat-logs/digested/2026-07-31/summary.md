@@ -9,7 +9,7 @@
 - **marvis**: 1 会话, 2 消息
 
 ## 会话明细
-- [marvis] 你说我们可以做一些计算机上的什么底层的贡献呢？凭我一个人和AI (2 msgs, 用户 1) — `conv_19fb2bda125_7cd4782908e7`
+- [marvis] Stithy (2 msgs, 用户 1) — `conv_19fb2bda125_7cd4782908e7`
   - 线索: 学真东西
 
 ---

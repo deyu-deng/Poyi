@@ -17,9 +17,9 @@
   {
     "agent": "marvis",
     "session_id": "conv_19f7e559c22_c80f18cc4a40",
-    "title": "你说怎么从事炒股和量化等方面的东西",
+    "title": "Wealth-Lab",
     "model": "",
-    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f7e559c22_c80-你说怎么从事炒股和量化等方面的东西.json",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f7e559c22_c80-Wealth-Lab.json",
     "n_messages": 26,
     "n_user": 1,
     "first_user_msg": "请使用`ths-advanced-analysis`skill帮我全面分析{{宁德时代}}，要分时数据、分钟K线（1分钟到60分钟都看）、五档盘口、大单流向、竞价异动、热点板块情况。再对比一下{{比亚迪}}、{{亿纬锂能}}、{{赣锋锂业}}这几只新能源龙头的近期走势。最后用筛选一下今天涨停且竞价换手率高的股票。这个是不是属于量化了",
@@ -30,9 +30,9 @@
   {
     "agent": "marvis",
     "session_id": "conv_19f82928172_59029264803c",
-    "title": "你帮我调查一下首航科技的最新招聘信息。",
+    "title": "Nymo",
     "model": "",
-    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f82928172_590-你帮我调查一下首航科技的最新招聘信息。.json",
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f82928172_590-Nymo.json",
     "n_messages": 42,
     "n_user": 10,
     "first_user_msg": "你帮我调查一下首航科技的最新招聘信息。",
