@@ -1,13 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 67e28a0cadea4c0368daeffdef023791_c218399c964911f1ac84525400f8a581
-    ReservedCode1: P4arzE/JtqgYJN7rVldqgNPNzF9KRJPoOkrMZOmDEdm7lO+Qm0D4DJ234xPbwPuyPTZIkl0duWhMpBy+R4LvAx5KDlFUM2/N0SMk+yngQzLN/OG0I2GzG/ArNFpHNP72JU1ZzdTdaHtNpk39nOILDLy+Heylmv7cd5CUT7ItzGyBXCRYaBwDm1q3ddw=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 67e28a0cadea4c0368daeffdef023791_c218399c964911f1ac84525400f8a581
-    ReservedCode2: P4arzE/JtqgYJN7rVldqgNPNzF9KRJPoOkrMZOmDEdm7lO+Qm0D4DJ234xPbwPuyPTZIkl0duWhMpBy+R4LvAx5KDlFUM2/N0SMk+yngQzLN/OG0I2GzG/ArNFpHNP72JU1ZzdTdaHtNpk39nOILDLy+Heylmv7cd5CUT7ItzGyBXCRYaBwDm1q3ddw=
----
 
 # Stithy · 调研
 
@@ -31,10 +21,55 @@ AIGC:
 - 弃用：Whetstone（有著名基准测试占用）、Tuyere（发音拗口）
 - 配套宏伟目标：性能对标 C/Rust、自举、零依赖手写（不用 LLVM）
 
+## 学习路线（2026-08-14）
+
+> 六阶段路线图对应的知识域拆解，含前置地基与主教材。当前基础：C 半遗忘、编程经验少，需先补第 0 层。
+
+### 阶段 → 知识域映射
+
+| 阶段 | 表面任务 | 实际逼你掌握的知识域 |
+|------|---------|---------------------|
+| ① 字节码 VM | 设计指令集、跑斐波那契 | 计算机体系结构（寄存器/栈/内存布局）、调用约定 |
+| ② 解析器 | 词法 + 递归下降 | 形式语言（正则、CFG）、数据结构（树） |
+| ③ 类型检查 + HM 推断 | lambda 类型推断 | 离散数学（逻辑、证明）、λ 演算、类型理论 |
+| ④ 代码生成 | AST → 字节码 | 编译原理核心、作用域/闭包/控制流翻译 |
+| ⑤ 垃圾回收器 | 百万对象正确回收 | 内存管理、指针/引用语义、算法设计 |
+| ⑥ JIT + 自举 | 编译器编译自己 | 底层机器码、寄存器分配、性能工程 |
+
+### 第 0 层：地基（开工前必补）
+| 知识 | 学什么 | 参考 |
+|------|--------|------|
+| C 语言 | 指针、内存模型、函数调用栈——VM 每一行都依赖这些概念 | K&R《C程序设计语言》或 CS50 |
+| 数据结构 | 栈、队列、树、哈希表（AST 和符号表全靠树和哈希） | 《算法》Sedgewick 或 LeetCode 入门 |
+| 计算机系统 | 内存地址、栈帧、字节序、CPU 指令执行 | CSAPP 前 6 章 |
+
+### 阶段 1-2：VM + 解析器
+- **形式语言**：正则 → 有限自动机；CFG → 递归下降
+- **主教材**：Crafting Interpreters（Nystrom，免费在线）——第一本主教材，比 SPJ 好入门一个量级；先写 tree-walk 解释器再上字节码
+- SPJ《The Implementation of Functional Programming Languages》留到阶段一后期按需查阅
+
+### 阶段 3：类型系统
+- **前置**：λ 演算基础、离散数学（命题/谓词逻辑、归纳证明）
+- **主教材**：Pierce《TAPL》从第 1 章系统读，第 22 章是 HM 推断核心
+
+### 阶段 4-5：代码生成 + GC
+- **代码生成**：闭包编译（flat/linked/display）、控制流翻译 —— Crafting Interpreters 后半本 + 《Engineering a Compiler》
+- **GC**：《The Garbage Collection Handbook》按需查；先 mark-sweep 和 Cheney 复制算法，再碰分代
+- **前置**：指针和内存直觉（第 0 层 C 为此铺路）
+
+### 阶段 6：JIT + 自举
+- **机器码**：x86-64 / ARM64 汇编基础（本机是 ARM64，别只看 x86 教程）
+- **寄存器分配**：《Engineering a Compiler》后半本
+- **自举复盘**：Go 1.5 自举记录、Rust 早期 ocaml→rust 编译器
+
+### 执行策略
+- **第一优先级**：把 Rust 学起来（若定 Rust）——所有权和借用检查是最强的"内存模型老师"，C 半遗忘可直接转 Rust 少走弯路
+- **并行策略**：Crafting Interpreters 写一遍 ≈ 完成阶段一的 70% 认知准备，别直接啃学术书
+- **时间预算**：第 0 层 + 阶段一二，认真投入 3-6 个月；不设定不切实际的预期
+
 ## 待调研问题
 - [ ] Rust vs Zig 对编译器项目的适用性对比
 - [ ] NaN-boxing vs tagged union 在现代 CPU 上的性能差异
 - [ ] flat closure vs linked closure vs display closure 选型
 - [ ] Copying GC 的 Cheney 算法在现代硬件上的表现
 - [ ] Go 1.5 自举过程中的关键决策复盘
-*（内容由AI生成，仅供参考）*
