@@ -26,6 +26,6 @@ Agent 自动产出：25 个技能、消化后的对话、元信息。
 
 ## 跨平台
 
-- Mac 端定时导出对话到 `Loom/raw/chat-logs/exports/`
-- Win 端定期消化 raw/ 并更新 propagation-map
+- Mac 端定时从本地源（Marvis/Antigravity/Cursor/WorkBuddy DB）抽取到 `Loom/raw/chat-logs/digested/`
+- Win 端定期消化 digested/ 并更新 propagation-map
 - Git 做版本历史，云盘做同步

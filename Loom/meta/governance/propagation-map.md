@@ -57,11 +57,13 @@
 
 | 信源 | 位置 | 状态 | 上次消化 |
 |---|---|---|---|
-| Antigravity IDE 对话 | `raw/chat-logs/exports/2026-06-30/` | **未消化** | - |
-| Marvis 日常聊天 | 本会话上下文 | 持续消化 | 2026-06-30 |
-| Doubao Windows | 待提取 | 未开始 | - |
-| Hermes 历史 | `raw/chat-logs/exports/2026-06-1x/` (hermes-win_*) | ✅ 已消化 | 2026-06-30 |
-| Doubao Mac | 待提取 | 未开始 | - |
+| Marvis 日常聊天 | Mac 本地 SQLite（`~/Library/Application Support/com.tencent.mac.marvis/.../data.db`） | 持续消化 | 持续 |
+| Antigravity Mac 对话 | Mac 本地 brain jsonl（`~/.gemini/antigravity/brain/*/.system_generated/logs/transcript_full.jsonl`） | 持续消化 | 持续 |
+| Cursor Mac 对话 | Mac 本地 state.vscdb（`~/Library/Application Support/Cursor/User/globalStorage/state.vscdb`） | 持续消化 | 持续 |
+| WorkBuddy Mac 会话 | Mac 本地 jsonl（`~/.workbuddy/projects/*/*.jsonl`） | 持续消化 | 持续 |
+| Antigravity Win 对话 | Win protobuf DB | Win 端处理 | - |
+| Hermes 历史（已弃用） | Win env-guarded；Mac 端不采集（远端已归档） | 已消化 | 2026-06-30 |
+| Doubao / Windsurf | 仅 Win 端采集（Mac 端 `check_available()` 返回 False） | 未开始 | - |
 
 ---
 

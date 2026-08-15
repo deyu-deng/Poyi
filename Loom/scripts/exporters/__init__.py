@@ -3,6 +3,11 @@
 Each exporter is a subclass of BaseExporter implementing:
 - check_available() -> bool
 - extract() -> List[Dict[str, Any]]
+
+Platform differences are hidden inside each exporter (the Mac/Win path & schema
+branches live there). create_all_exporters() instantiates every registered
+exporter; on a platform where a source is unavailable its check_available()
+returns False and the orchestrator skips it.
 """
 
 from pathlib import Path
@@ -13,6 +18,7 @@ from .antigravity import AntigravityExporter
 from .windsurf import WindsurfExporter
 from .doubao import DoubaoExporter
 from .cursor import CursorExporter
+from .workbuddy import WorkbuddyExporter
 
 __all__ = [
     "BaseExporter",
@@ -22,16 +28,18 @@ __all__ = [
     "WindsurfExporter",
     "DoubaoExporter",
     "CursorExporter",
+    "WorkbuddyExporter",
 ]
 
-# 导出器注册表：按 display_name 排序，方便遍历
+# 注册表：本地-only 的 Mac 源排在前面，Win-only 源靠后（仅影响遍历顺序，不影响结果）
 EXPORTER_REGISTRY = [
-    HermesExporter,
     MarvisExporter,
     AntigravityExporter,
+    CursorExporter,
+    WorkbuddyExporter,
+    HermesExporter,
     WindsurfExporter,
     DoubaoExporter,
-    CursorExporter,
 ]
 
 

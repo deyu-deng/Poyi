@@ -5,23 +5,83 @@
 - 每个 exporter 一个 .py 文件，放在 exporters/ 目录下
 - 类名 = {Name}Exporter，继承 BaseExporter
 - 实现 extract() → List[SessionDict]
-- 新增平台 = 新增一个文件，aggregate_win.py 会自动发现
+- 新增平台 = 新增一个文件，aggregate_mac.py / aggregate_win.py 会自动发现
+
+跨平台：BaseExporter 在 __init__ 里记录 self.is_mac，平台差异藏在各自 exporter 内部。
+无法在当前平台运行的源（如 Win 专属的 Doubao）check_available() 返回 False。
 """
 
+import sys
 from abc import ABC, abstractmethod
 from typing import List, Dict, Any, Optional
 from pathlib import Path
+from datetime import datetime
 
 
 class SessionDict:
-    """单次会话的标准结构"""
-    agent: str          # 平台名（hermes/antigravity/doubao/...）
-    session_id: str     # 唯一会话 ID
-    title: str          # 会话标题
-    model: str          # 使用的模型
-    source: str         # 数据来源描述
-    messages: List[Dict]  # [{"role":"user/assistant","content":"...","time":"ISO8601"},...]
-    stats: Dict         # {"message_count": N, "tool_call_count": M}
+    """单次会话的标准结构（规范 schema）。
+
+    字段均为可选；不同源的丰富度不同，但统一字段含义：
+    - agent:       平台名（marvis/antigravity/cursor/workbuddy/...）
+    - session_id:  唯一会话 ID
+    - title:       会话标题
+    - model:       str 或 List[str]（Marvis/WorkBuddy 为模型列表）
+    - source:      数据来源描述
+    - messages:    [{role, content, time, ...}]，time 为 ISO8601 字符串
+    - stats:       {message_count, tool_call_count, [models, total_tokens]}
+
+    message 级可选透传字段（Mac 本地源更全）：
+    - message_seq / event_seq_anchor / tool_call_id / response_id / tool_name
+    - reasoning_content（AI 思考过程，仅 WorkBuddy 提供）
+    """
+    agent: str
+    session_id: str
+    title: str
+    model: Any
+    source: str
+    messages: List[Dict]
+    stats: Dict
+
+
+def norm_date(ts) -> Optional[str]:
+    """把各种时间戳规整为 YYYY-MM-DD，失败返回 None。"""
+    if not ts:
+        return None
+    s = str(ts).replace("Z", "+00:00")
+    try:
+        return datetime.fromisoformat(s).strftime("%Y-%m-%d")
+    except Exception:
+        pass
+    try:
+        return datetime.strptime(s[:10], "%Y-%m-%d").strftime("%Y-%m-%d")
+    except Exception:
+        return None
+
+
+def _text(content, limit: Optional[int] = None) -> str:
+    """把可能是 list/dict 的 content 转成纯文本字符串。"""
+    if isinstance(content, str):
+        t = content
+    elif isinstance(content, list):
+        parts = []
+        for c in content:
+            if isinstance(c, dict):
+                parts.append(c.get("text") or c.get("content") or "")
+            else:
+                parts.append(str(c))
+        t = "\n".join(p for p in parts if p)
+    elif isinstance(content, dict):
+        t = content.get("text") or content.get("content") or json_dumps_safe(content)
+    else:
+        t = str(content)
+    if limit:
+        t = t[:limit]
+    return t
+
+
+def json_dumps_safe(content) -> str:
+    import json
+    return json.dumps(content, ensure_ascii=False)
 
 
 class BaseExporter(ABC):
@@ -33,6 +93,7 @@ class BaseExporter(ABC):
 
     def __init__(self, looM_root: Path):
         self.looM_root = looM_root
+        self.is_mac = sys.platform == "darwin"
         self.raw_dir = looM_root / "raw" / "chat-logs" / "exports"
 
     @abstractmethod

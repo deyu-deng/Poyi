@@ -16,13 +16,22 @@ class WindsurfExporter(BaseExporter):
 
     def __init__(self, looM_root: Path):
         super().__init__(looM_root)
-        self.appdata = Path(os.environ["APPDATA"])
+        appdata = os.environ.get("APPDATA")
+        if not appdata:
+            self._platform_ok = False
+            self.global_db = None
+            self.ws_glob = ""
+            return
+        self._platform_ok = True
+        self.appdata = Path(appdata)
         self.global_db = self.appdata / "Windsurf" / "User" / "globalStorage" / "state.vscdb"
         self.ws_glob = str(
             self.appdata / "Windsurf" / "User" / "workspaceStorage" / "*" / "state.vscdb"
         )
 
     def check_available(self) -> bool:
+        if not getattr(self, "_platform_ok", False):
+            return False
         return self.global_db.exists() or bool(glob.glob(self.ws_glob))
 
     def extract(self) -> List[Dict[str, Any]]:

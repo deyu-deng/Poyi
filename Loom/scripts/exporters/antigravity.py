@@ -2,11 +2,12 @@
 
 import re
 import json
+import glob
 import sqlite3
 from pathlib import Path
 from typing import List, Dict, Any
 
-from .base import BaseExporter
+from .base import BaseExporter, _text, norm_date
 
 # step_type 映射
 _STEP_TYPE_USER_INPUT = 14
@@ -79,14 +80,24 @@ class AntigravityExporter(BaseExporter):
 
     def __init__(self, looM_root: Path):
         super().__init__(looM_root)
-        self.conv_dir = Path.home() / ".gemini" / "antigravity" / "conversations"
+        if self.is_mac:
+            # Mac：Antigravity 在 ~/gemini/antigravity/brain/<id>/.system_generated/logs/ 下存 jsonl
+            self.brain_dir = Path.home() / ".gemini" / "antigravity" / "brain"
+            self.conv_dir = None
+        else:
+            self.conv_dir = Path.home() / ".gemini" / "antigravity" / "conversations"
+            self.brain_dir = None
 
     def check_available(self) -> bool:
+        if self.is_mac:
+            return self.brain_dir.exists()
         return self.conv_dir.exists()
 
     def extract(self) -> List[Dict[str, Any]]:
         if not self.check_available():
             return []
+        if self.is_mac:
+            return self._extract_mac()
 
         db_files = sorted(self.conv_dir.glob("*.db"))
         if not db_files:
@@ -154,6 +165,79 @@ class AntigravityExporter(BaseExporter):
             conn.close()
 
         return all_results
+
+    # ── Mac 分支：brain/*.jsonl transcript ─────────────────────
+    def _extract_mac(self) -> List[Dict[str, Any]]:
+        pattern = self.brain_dir / "*" / ".system_generated" / "logs" / "transcript_full.jsonl"
+        jsonl_files = sorted(glob.glob(str(pattern)))
+        if not jsonl_files:
+            alt = self.brain_dir / "*" / ".system_generated" / "logs" / "transcript.jsonl"
+            jsonl_files = sorted(glob.glob(str(alt)))
+        if not jsonl_files:
+            return []
+
+        all_entries = []
+        for fp in jsonl_files:
+            try:
+                with open(fp, "r", encoding="utf-8") as f:
+                    for line in f:
+                        line = line.strip()
+                        if not line:
+                            continue
+                        try:
+                            all_entries.append(json.loads(line))
+                        except json.JSONDecodeError:
+                            continue
+            except OSError:
+                continue
+
+        # 按 USER_INPUT 边界分组为对话（与旧 export_antigravity.py 一致）
+        conversations = []
+        current_turns = []
+        for entry in all_entries:
+            if entry.get("type") == "USER_INPUT" and current_turns:
+                conversations.append(current_turns)
+                current_turns = []
+            source = entry.get("source", "")
+            if source == "USER_EXPLICIT":
+                role = "user"
+            elif source == "MODEL":
+                role = "assistant"
+            else:
+                role = "system"
+            current_turns.append({"role": role, "entry": entry})
+        if current_turns:
+            conversations.append(current_turns)
+
+        results = []
+        for i, turns in enumerate(conversations):
+            msgs = []
+            for t in turns:
+                e = t["entry"]
+                msgs.append({
+                    "role": t["role"],
+                    "content": _text(e.get("content", "")),
+                    "time": e.get("created_at"),
+                })
+            if not msgs:
+                continue
+            user_msgs = [m for m in msgs if m["role"] == "user"]
+            title = (user_msgs[0]["content"][:60] if user_msgs else msgs[0]["content"][:60])
+            title = title.replace("\n", " ").strip() or "antigravity-session"
+            first_time = msgs[0]["time"]
+            sid = f"antigravity-{i}-{norm_date(first_time)}"
+            results.append({
+                "agent": "antigravity",
+                "session_id": sid,
+                "title": title,
+                "model": [],
+                "source": "antigravity-brain",
+                "messages": msgs,
+                "stats": {"message_count": len(msgs), "tool_call_count": 0},
+            })
+
+        print(f"  [Antigravity] {len(results)} 个对话 (Mac brain jsonl)")
+        return results
 
     def _process_steps(self, steps) -> tuple:
         messages = []

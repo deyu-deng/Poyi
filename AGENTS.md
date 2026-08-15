@@ -52,11 +52,16 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
 │   │   ├── log.md          ← 操作日志
 │   │   └── overview.md     ← 全局概览
 │   ├── raw/                ← 待消化原始数据
-│   │   └── chat-logs/      ← 多平台对话日志
-│   │       ├── exports/    ← 原始导出（mac: antigravity / cursor / marvis / workbuddy）
-│   │       ├── scripts/    ← 导出/聚合脚本
-│   │       └── digested/   ← 已消化摘要
-│   ├── scripts/            ← 系统控制脚本（管理/编译/聚合）
+│   │   └── chat-logs/
+│   │       └── digested/   ← 已消化摘要（per-day _day_messages / _pending / _data_fingerprint）
+│   ├── scripts/            ← 系统控制脚本（管理/编译/聚合/导出器）
+│   │   ├── exporters/      ← 跨平台导出器框架（Mac + Win）
+│   │   │   ├── base.py     ← BaseExporter + SessionDict + 共享 norm_date/_text
+│   │   │   ├── marvis.py antigravity.py cursor.py workbuddy.py  ← Mac 主源 + workbuddy Mac-only
+│   │   │   └── hermes.py doubao.py windsurf.py  ← Win 主源；Mac 端 check_available() 返回 False
+│   │   ├── aggregate_mac.py  ← Mac 端聚合器（consume exporters；digest_helper 已合入）
+│   │   ├── aggregate_win.py  ← Win 端聚合器
+│   │   └── collect_mac.sh    ← launchd 2h 定时入口
 │   └── dist/               ← 编译后的单文件技能副本（由 skills/ 生成）
 │
 └── Vault/                  ← 人+AI 协作区
