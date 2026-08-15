@@ -53,7 +53,7 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
 │   │   └── overview.md     ← 全局概览
 │   ├── raw/                ← 待消化原始数据
 │   │   └── chat-logs/      ← 多平台对话日志
-│   │       ├── exports/    ← 原始导出（mac: cursor / antigravity / marvis / hermes）
+│   │       ├── exports/    ← 原始导出（mac: antigravity / cursor / marvis / workbuddy）
 │   │       ├── scripts/    ← 导出/聚合脚本
 │   │       └── digested/   ← 已消化摘要
 │   ├── scripts/            ← 系统控制脚本（管理/编译/聚合）
@@ -66,21 +66,6 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
     └── projects/           ← 11 个项目（含 Mind 系统自身）：Animation / Aura / Battery-Box-Cart / Stithy / Kit / Mind / Prism / SRTP / Nymo / Vaelis / Wealth-Lab
         └── INDEX.md        ← 项目导航入口
 ```
-
-## 1.5 用户身份（权威摘要）
-
-> **完整事实档案见 `Loom/skills/profile/SKILL.md`（唯一权威来源）。本段仅为摘要；修改用户信息只改 profile，不要在此展开或重复维护。**
-
-- **姓名**：邓德彧（小龟 / 德彧）
-- **学校**：浙江大学，2025 级
-- **学院 / 专业**：能源工程学院 · 车辆工程（已分流）
-- **年级**：大一下册（暑假），即将升大二
-- **城市 / 时区**：杭州 / UTC+8
-- **设备**：Win 桌面（Marvis + Antigravity）为主生产力；Mac 笔记本（用户 `ciel`，本机）为轻量端
-- **Mac vault 根**：`/Users/ciel/Mind`（Obsidian 打开此根；内含 `Vault/` 人协作区与 `Loom/` AI 工作区）
-- **内在画像**（技能评分 / 情绪模式 / 价值观 / 弱点 / 愿景）：`Vault/meta/Persona.md`，只记录内在层，不重复上述事实
-
----
 
 ## 2. 技能系统（4 大角色）
 
@@ -126,13 +111,13 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
 
 ### 第五步：对话记忆
 
-检查 `Loom/raw/chat-logs/exports/` 目录 → 按日期找到原始对话导出（含 marvis-win / hermes-win）。
+检查 `Loom/raw/chat-logs/exports/` 目录 → 按日期找到原始对话导出（mac: antigravity / cursor / marvis / workbuddy）。
 检查 `Loom/raw/chat-logs/digested/` → 已有消化摘要，可直接吸收而不必重读原始对话。
 
 
 ### 第六步：Vault 项目区
 
-读取 `Vault/projects/INDEX.md` → 了解 7 个项目的入口路径。
+读取 `Vault/projects/INDEX.md` → 了解 11 个项目的入口路径。
 需要接手某个具体项目时，读取 `<项目目录>/plan.md` + `progress.md`。
 
 ### 第七步：Vault 元文件
@@ -160,10 +145,10 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
    - **响应**：不问废话，直接提取结构化概念，调用内部检索，将笔记存入 `Loom/wiki/concepts/`，并强制注入 `[[相关已有笔记]]` 双链。实现知识复利。
 2. **场景二：灵感立项与执行 (Manager 意图)**
    - **触发**：用户说“开个新计划”或“推进 XX 项目”。
-   - **响应**：严格在 `Vault/projects/` 下用 `kebab-case` 创建目录，并初始化/更新 `plan.md` 和 `progress.md`。
+   - **响应**：严格在 `Vault/projects/` 下创建目录（命名按 §5：自然英文，多词 `-` 连接，大小写按项目名本身），并初始化/更新 `plan.md` 和 `progress.md`。
 3. **场景三：强迫症文件管家 (Engineer 意图)**
    - **触发**：任何涉及文件创建或保存的操作。
-   - **响应**：作为底层拦截器，强制校验目录结构（只能在 9 大顶层目录）与命名（`kebab-case`），自动纠正偏离。
+   - **响应**：作为底层拦截器，强制校验目录结构（只能在 9 大顶层目录）与命名（自然英文，`kebab-case` 仅限 skill），自动纠正偏离。
 4. **场景四：信源日抛消化 (Cron 闭环)**
    - **触发**：外部廉价 Agent 定时运行 `aggregate_win.py` 将聊天数据落盘至 `Loom/raw/chat-logs/exports/`，并提炼为 `knowledge.json`。
    - **响应**：被 `mind_watchdog.py` 唤醒后，自动将这些提炼出的精华编织进知识库。
@@ -172,6 +157,7 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
 
 ## 5. 关键规则
 
+- **用户身份以 `Loom/skills/profile/SKILL.md` 为唯一权威**：AGENTS 不重复维护用户信息
 - **Vault 禁止出现指向 Loom 的链接**：两个区独立呈现
 - **Vault 禁止 AI 元注释**：不写"来源：XX""经 X 消化""最后更新：YYYY-MM-DD"
 - **项目命名用自然英文**，多词以 `-` 连接（如 `Battery-Box-Cart`），大小写按项目名本身
