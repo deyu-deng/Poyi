@@ -27,6 +27,17 @@ __pycache__/
 # 导出/聚合运行日志（由 launchd 每日生成）
 Loom/raw/chat-logs/scripts/logs/
 
+# chat-logs 产物分层（mac 端只 push 采集+聚合中间态，LLM 消化产物由 win 端写）
+# AGENTS §0 边界：mac = 采集/解析；win = LLM 消化
+Loom/raw/chat-logs/digested/*/decisions.json
+Loom/raw/chat-logs/digested/*/knowledge.json
+Loom/raw/chat-logs/digested/*/preferences.json
+Loom/raw/chat-logs/digested/*/summary.md
+
+# 临时展示文件（Phase A 字段恢复对照样例，本机查看不入仓）
+Loom/raw/chat-logs/sample_field_recovery.md
+Loom/raw/chat-logs/sample_*.md
+
 # 幽灵目录防线：chat-logs 只允许存在于 Loom/raw/ 下（AGENTS.md §1）
 # 旧版 launchd 任务曾误写 Loom/chat-logs/，此规则防止其污染 git status
 Loom/chat-logs/
