@@ -87,13 +87,12 @@ Research/
 
 ### 命名规范（通用）
 
-> **权威规则**：filesystem skill §2，Research 目录内适用 kebab-case。
-> papers 的目录名和文件名以 filesystem 为准，不再独立定义命名规则。
+> **权威规则**：filesystem skill §2，Research 目录内适用。papers 的目录名和文件名以 filesystem 为准，不再独立定义命名规则。
 
-- **目录名**：kebab-case，≤2 词（如 `01-srtp`、`lit-review`）
-- **文件名**：中文描述性名称，清晰体现内容与用途
-- **日期前缀**：需要时间标识时 `YYYY-MM-DD_` 格式
-- **禁止**：空格、`-` 与 `_` 混用、无意义缩写、中英杂糅、双后缀（如 `.pdf.pdf`）
+- **目录名**：少单词优先，多词 `-` 连接（如 `01-srtp`、`lit-review`）
+- **文件名**：中文描述性名称，清晰体现内容与用途（内容类允许中文，专有名词保留原文）
+- **日期前缀**：需要时间标识时 `YYYY-MM-DD-` 格式
+- **禁止**：无意义中英杂糅（`my-笔记` ❌；`HarmonyOS-开发` ✅）、双后缀（如 `.pdf.pdf`）；空格/`-`/`_` 混用仅限无逻辑组合
 - **第三方文献**：学术 PDF 文件名含下划线视为合规（Zotero / Google Scholar 惯例）
 
 详细规范见 `schemas/naming.md`。

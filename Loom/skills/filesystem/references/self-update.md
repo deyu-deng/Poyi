@@ -1,12 +1,4 @@
 ---
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 67e28a0cadea4c0368daeffdef023791_33264caf720e11f1897e5254002afed2
-    ReservedCode1: Bms4KyFBSf82Z8E3U0pnKxd3+1UI9jGya1/6HbtnsH1W+/j9yeEEfkFVIVHh8WP13UIcnXoa6nzQWxjy51dEoHnQjqkvniPEHvwrYNzGKq7OmWkf5OnEUjt/hs253PsxHcBughbGonzBNMTRq5uUTGqKFM6zR6Dw1cG5glrDfUejmgDRztN4O0apoxY=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 67e28a0cadea4c0368daeffdef023791_33264caf720e11f1897e5254002afed2
-    ReservedCode2: Bms4KyFBSf82Z8E3U0pnKxd3+1UI9jGya1/6HbtnsH1W+/j9yeEEfkFVIVHh8WP13UIcnXoa6nzQWxjy51dEoHnQjqkvniPEHvwrYNzGKq7OmWkf5OnEUjt/hs253PsxHcBughbGonzBNMTRq5uUTGqKFM6zR6Dw1cG5glrDfUejmgDRztN4O0apoxY=
 ---
 
 # 自更新机制
@@ -122,4 +114,4 @@ changelog:
 ---
 
 *创建于 2026-06-27，随 filesystem v3.0.0 发布*
-*（内容由AI生成，仅供参考）*
+

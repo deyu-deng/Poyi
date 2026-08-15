@@ -132,7 +132,7 @@ status: active
 |---|------|-----------|
 | 1 | OBSERVE (外) | 读完整对话。识别实际决策和综合，非逐字转写。 |
 | 2 | OBSERVE (内) | 我是否在 save-everything 模式？某些对话没有持久洞察；Skip 标准有它的理由。 |
-| 3 | LISTEN | 用户指定了目标或类型吗？他们的显式覆盖第一；默认第二。 |
+| 3 | LISTEN | 用户指定了目标或类型吗？他们的显式覆盖第一；默认第二。 |q
 | 4 | THINK | 选目标根目录（Step 0），再选笔记类型，再选文件夹。 |
 | 5 | CONNECT (横) | 这个内容是否已有 wiki 页面？更新 vs 新建是关键——重复污染 index。 |
 | 6 | CONNECT (系) | Index + log + hot cache + frontmatter relations 全部一起更新——原子性很重要。 |

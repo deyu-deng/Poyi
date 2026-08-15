@@ -323,19 +323,24 @@ def is_kebab_case(stem: str) -> bool:
 
 
 def check_kebab_case() -> None:
-    """staged 新增 .md 文件命名必须 kebab-case（AGENTS.md §5 机械约束）。
+    """staged 新增 .md 文件命名检查：kebab-case 仅约束 Loom/skills/ 下的 skill 文件。
 
+    kebab-case 是用户对 skill 命名的专属要求（AGENTS.md §5 + filesystem §2）；
+    其他位置的 .md 允许自然英文大写/空格/中文，不做 kebab 强制。
     只检查新增文件，不动历史遗留；固定基础设施文件名（AGENTS/README/INDEX/SKILL 等）豁免。
     """
+    SKILLS_PREFIX = "Loom/skills/"
     for path in staged_added_paths():
         if not path.endswith(".md"):
+            continue
+        if not path.startswith(SKILLS_PREFIX):
             continue
         name = Path(path).name
         stem = name[:-3]
         if is_kebab_case(stem):
             continue
         err(
-            f"新增文件命名违反 kebab-case（AGENTS.md §5）：{path}。"
+            f"新增 skill 文件命名违反 kebab-case（AGENTS.md §5，kebab 仅限 skills/）：{path}。"
             f"禁止大写/下划线/空格/中文，应如 {stem.lower().replace('_', '-').replace(' ', '-')}.md"
         )
 

@@ -205,7 +205,7 @@ Created: YYYY-MM-DD
 
 - 所有笔记使用 YAML frontmatter: type, status, created, updated, tags (最低要求)
 - Wikilinks 使用 [[Note Name]] 格式：文件名唯一，无需路径
-- 命名遵循 AGENTS.md §5：kebab-case，禁用 Title Case with spaces / 中英混杂
+- 命名遵循 AGENTS.md §5，细节见 filesystem §2（kebab 仅限 skill；内容类可中文，专有名词保留原文）
 - 源文件区（Loom/raw/ 或 .raw/）永不修改
 - wiki/index.md 是全局目录：每次 ingest 后更新
 - wiki/log.md 仅追加：永远不编辑历史条目
@@ -297,7 +297,7 @@ Token 预算：hot cache ~500，index ~1000，单页 100-300。
 - 声明式现在时：写知识，不写对话。"X 通过 Y 工作"，而非"用户问了 X，Loom 解释了 Y"。
 - 所有页面使用 YAML frontmatter（type, title, created, updated, tags 为最低要求）。
 - 使用 `[[Page Name]]` wikilinks：文件名唯一，不需要路径。
-- **文件命名遵循 AGENTS.md §5**：英文 kebab-case（如 `words.md`），禁用 Title Case with spaces / 中英混杂。
+- **文件命名遵循 AGENTS.md §5**，细节见 filesystem §2（标准文件英文，内容类可中文如 `words.md` / `HarmonyOS-开发.md`）。
 - `Loom/raw/` 源文件只读，永不修改。`.raw/.manifest.json` 由 ingest 维护（通用模板场景）。
 - wiki/log.md 新条目追加在文件顶部。
 - wiki/index.md 每次变更后更新。

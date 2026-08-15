@@ -1,12 +1,4 @@
 ---
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 67e28a0cadea4c0368daeffdef023791_32b90165720e11f1897e5254002afed2
-    ReservedCode1: VLA2uAfz9o8gO2cOKfw0ao07X5WnAwfnMxeuB9sjyO7jpahSt0E9EFRlG6Xi3uRNJz/2ICTfUmIbJd/wv3BgIs6S9ycOtI1wYZnZb1OxAo5K61tswtYRmLP0xOwpg0Oey638Ocig6dO33cEjcChSozMP3wmR1AD/fEUV4++6luq2lvQbWWwonhY/QS4=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 67e28a0cadea4c0368daeffdef023791_32b90165720e11f1897e5254002afed2
-    ReservedCode2: VLA2uAfz9o8gO2cOKfw0ao07X5WnAwfnMxeuB9sjyO7jpahSt0E9EFRlG6Xi3uRNJz/2ICTfUmIbJd/wv3BgIs6S9ycOtI1wYZnZb1OxAo5K61tswtYRmLP0xOwpg0Oey638Ocig6dO33cEjcChSozMP3wmR1AD/fEUV4++6luq2lvQbWWwonhY/QS4=
 ---
 
 # Windows 平台文件结构
@@ -140,4 +132,4 @@ Windows 下 `computer-map.json` 位置：`D:\Cloud\Vault\Context\computer-map.js
 | `D:\Software\` 已装软件 | `/Applications/` + `~/Data/<App>/` |
 | `D:\Inbox\` 临时中转 | `~/Downloads/` 替代 |
 | Vault 在 `D:\Mind\Vault\` | Vault 在 `/Users/ciel/Mind` 内 |
-*（内容由AI生成，仅供参考）*
+

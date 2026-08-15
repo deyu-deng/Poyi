@@ -21,7 +21,7 @@ SKILLS_DIR = LOOM_DIR / "skills"                     # /Users/ciel/Documents/Loo
 DIST_DIR = LOOM_DIR / "dist"                         # /Users/ciel/Documents/Loom/dist/
 
 # 不需要编译的 skill（animation 子系统独立、notecraft 独立）
-SKIP_SKILLS = {"animation", "notecraft"}
+SKIP_SKILLS = {"animation", "notecraft", "NoteCraft"}
 
 # 需要内联的子文件类型
 REF_PATTERNS = [

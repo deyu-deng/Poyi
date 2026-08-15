@@ -22,7 +22,9 @@ supersedes: message-digest §用户画像 + info-radar §用户画像 + opportun
 | ------- | ------------------- |
 | 学校      | 浙江大学，2025 级本科生      |
 | 学院      | 能源工程学院              |
-| 班级      | 工试2527（大一），2201 班级群 |
+| 专业      | 车辆工程（已分流）          |
+| 年级      | 大一下册（暑假），即将升大二      |
+| 班级      | 工试2527，2201 班级群 |
 | 住宿      | 蓝田学园 4 舍            |
 | 设备 | Win 桌面：Marvis + Antigravity；Mac 笔记本（用户 ciel）：Claude/Gemini（详见 Persona.md） |
 | 籍贯      | 湖南郴州宜章             |
@@ -97,24 +99,24 @@ supersedes: message-digest §用户画像 + info-radar §用户画像 + opportun
 ## 技术环境 (双端隔离配置)
 
 ### 🪟 Windows 桌面端 (主生产力)
-- **知识管理**：Obsidian（`D:/Cloud/Vault/`）
+- **知识管理**：Obsidian（`D:\Cloud\Vault\`）
 - **文献管理**：Zotero
 - **CAD**：SolidWorks / Creo
 - **Adobe**：Premiere / AE
-- **WSL Ubuntu**：`D:/Development/Virtualization/`
-- **飞书/微信/钉钉**：数据在 `D:/Data/Collaboration/`
+- **WSL Ubuntu**：`D:\Development\Virtualization\`
+- **飞书/微信/钉钉**：数据在 `D:\Data\Collaboration\`
 - **Cloudflare**：已配置 Pages + 自定义域名策略用于 06-Website
 - **D 盘顶层结构**：
   `Archive/` (大档案), `Cloud/` (主仓库), `Data/` (缓存/配置), `Development/`, `Games/`, `Inbox/`, `Media/`, `Projects/`, `Software/` (软件安装强制在此)。
 
 ### 🍎 Mac 笔记本端 (移动/轻量/原生AI)
 - **系统用户**：`ciel`
-- **知识管理**：Obsidian (`/Users/ciel/Mind`)
+- **知识管理**：Obsidian (`/Users/ciel/Mind`，vault 根；内含 `Vault/` 与 `Loom/`)
 - **AI 编排**：Claude / Gemini (`~/.claudian` 配置文件)
-- **特殊规则**：不可运行 Windows 专属的 `.exe` 或依赖 `D:/` 盘硬编码的脚本，必须做严格的环境探针。
+- **特殊规则**：不可运行 Windows 专属的 `.exe` 或依赖 `D:\` 盘硬编码的脚本，必须做严格的环境探针。
 
 ### 命名规范 (双端通用)
-- kebab-case 强制，禁下划线，禁中英混杂（权威规则见 `filesystem` skill §2）
+- 以 `filesystem` skill §2 为准（kebab 仅限 skill；标准文件英文；内容类可中文，专有名词保留原文）
 - 项目编号 `{NN-Name}/`，课程 `{YYYY学期-课程名}/`，事件 `{YYYYMMDD-事件名}/`
 
 ---

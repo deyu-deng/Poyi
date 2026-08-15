@@ -1,15 +1,7 @@
 ---
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 67e28a0cadea4c0368daeffdef023791_b658da8278e011f1b3d35254007bceed
-    ReservedCode1: o0m3TGZc1S0qMBL2iMgr8YdItcUi3vD2EBuf1ae7SjMivUxmVYZjGgRfoPZSEK7ARmolUhyUu/qYDRIZ1vbncfFzFYubQyUKZehJOaUM+EpfFhzwrbI7fMS2klXsO9avni35j0enr3otMBAZDyNUnOg7D57BsDNJR8Zoretfm5jNORNIZFi+XEo28l8=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 67e28a0cadea4c0368daeffdef023791_b658da8278e011f1b3d35254007bceed
-    ReservedCode2: o0m3TGZc1S0qMBL2iMgr8YdItcUi3vD2EBuf1ae7SjMivUxmVYZjGgRfoPZSEK7ARmolUhyUu/qYDRIZ1vbncfFzFYubQyUKZehJOaUM+EpfFhzwrbI7fMS2klXsO9avni35j0enr3otMBAZDyNUnOg7D57BsDNJR8Zoretfm5jNORNIZFi+XEo28l8=
+name: autoresearch
+role: Researcher
 ---
-
-
 
 # autoresearch: 自主研究循环
 
@@ -201,4 +193,3 @@ Open questions filed: N
 - 源偏好规则
 
 若约束与完整性冲突：遵守约束，在 Open Questions 中标注省略内容。
-*（内容由AI生成，仅供参考）*

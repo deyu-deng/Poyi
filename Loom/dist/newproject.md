@@ -16,11 +16,12 @@ depends_on: filesystem
 
 ---
 
-## 命名规则（与 filesystem §2 完全一致）
+## 命名规则（以 filesystem §2 为准，此处仅摘要点）
 
-- **禁下划线 `_`**、一个词优先、多词用 kebab-case、禁中英混杂
+- **少单词优先**，多词用 `-` 连接；项目名可自然大写（如 `Battery-Box-Cart`）
+- **kebab-case 仅限 skill 目录**，项目/文件不强制
 - 项目根：`Projects/{编号-名称}/`、`Research/{编号-主题}/` 等
-- 包名：kebab-case 小写（如 `prism-bridge`）
+- 包名：npm 工程根用 kebab-case 小写（如 `prism-bridge`）
 - 子目录：英文小写单词（`code`、`design`、`docs`、`homework`、`notes` 等）
 
 ---
@@ -350,7 +351,7 @@ EOF
 3. **永远问用户**：当类型模糊时，列出 6 种让用户选
 4. **永远记录动作**：mkdir 后在 Obsidian Daily Note 写一行
 5. **永远不嵌套项目**：Projects/Sandbox/A/B/C 这种结构禁止
-6. **永远用 kebab-case**：违反命名规则时拒绝执行
+6. **永远按 filesystem §2 命名**：违反命名规则时拒绝执行（kebab 仅限 skill，项目可自然大写）
 
 ---
 
@@ -397,8 +398,10 @@ EOF
 filesystem §5.2（决策）
         ↓ 选择类型
 newproject（本文件）（执行）
-        ↓ mkdir
-具体模板 A-F（落地）
+        ↓ mkdir + README.md
+project-docs（填充文档）
+        ↓ plan.md + progress.md + research.md
 ```
 
 加载顺序：filesystem **必须先加载**，newproject 才能用。
+目录创建后，必须调用 `project-docs` skill 填充三件套文档初稿。

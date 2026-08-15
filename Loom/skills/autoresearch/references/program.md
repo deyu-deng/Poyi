@@ -1,12 +1,4 @@
 ---
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 67e28a0cadea4c0368daeffdef023791_b73879cc78e011f1a7da5254006c9bbf
-    ReservedCode1: R+jhiolWHkAwOWEr02LPan2ORLCfJXMMU/PCUJxuuJI3SorZrQNu+ORCwdNdRaXkeV0CBlNAreIFQT9GpY9NgOpaxLX9tDzgjpNDsKRFgx9e65UZOXpoPouIlXJFli1moxi6eFuqBs3Td4CWXsFBcjVnT7KOVpKg3PYPp7qcgB5zqnU5XglekgReoeQ=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 67e28a0cadea4c0368daeffdef023791_b73879cc78e011f1a7da5254006c9bbf
-    ReservedCode2: R+jhiolWHkAwOWEr02LPan2ORLCfJXMMU/PCUJxuuJI3SorZrQNu+ORCwdNdRaXkeV0CBlNAreIFQT9GpY9NgOpaxLX9tDzgjpNDsKRFgx9e65UZOXpoPouIlXJFli1moxi6eFuqBs3Td4CWXsFBcjVnT7KOVpKg3PYPp7qcgB5zqnU5XglekgReoeQ=
 ---
 
 # Research Program
@@ -84,4 +76,4 @@ AI/技术研究：
 - 社交媒体帖子
 - 无日期的网页
 - 自身不引用断言的来源
-*（内容由AI生成，仅供参考）*
+

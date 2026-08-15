@@ -115,7 +115,7 @@ supersedes: message-digest §用户画像 + info-radar §用户画像 + opportun
 - **特殊规则**：不可运行 Windows 专属的 `.exe` 或依赖 `D:\` 盘硬编码的脚本，必须做严格的环境探针。
 
 ### 命名规范 (双端通用)
-- kebab-case 强制，禁下划线，禁中英混杂（权威规则见 `filesystem` skill §2）
+- 以 `filesystem` skill §2 为准（kebab 仅限 skill；标准文件英文；内容类可中文，专有名词保留原文）
 - 项目编号 `{NN-Name}/`，课程 `{YYYY学期-课程名}/`，事件 `{YYYYMMDD-事件名}/`
 
 ---

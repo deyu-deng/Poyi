@@ -88,13 +88,12 @@ Research/
 
 ### 命名规范（通用）
 
-> **权威规则**：filesystem skill §2，Research 目录内适用 kebab-case。
-> papers 的目录名和文件名以 filesystem 为准，不再独立定义命名规则。
+> **权威规则**：filesystem skill §2，Research 目录内适用。papers 的目录名和文件名以 filesystem 为准，不再独立定义命名规则。
 
-- **目录名**：kebab-case，≤2 词（如 `01-srtp`、`lit-review`）
-- **文件名**：中文描述性名称，清晰体现内容与用途
-- **日期前缀**：需要时间标识时 `YYYY-MM-DD_` 格式
-- **禁止**：空格、`-` 与 `_` 混用、无意义缩写、中英杂糅、双后缀（如 `.pdf.pdf`）
+- **目录名**：少单词优先，多词 `-` 连接（如 `01-srtp`、`lit-review`）
+- **文件名**：中文描述性名称，清晰体现内容与用途（内容类允许中文，专有名词保留原文）
+- **日期前缀**：需要时间标识时 `YYYY-MM-DD-` 格式
+- **禁止**：无意义中英杂糅（`my-笔记` ❌；`HarmonyOS-开发` ✅）、双后缀（如 `.pdf.pdf`）；空格/`-`/`_` 混用仅限无逻辑组合
 - **第三方文献**：学术 PDF 文件名含下划线视为合规（Zotero / Google Scholar 惯例）
 
 详细规范见 `schemas/naming.md (见附录 schemas/naming.md)`。
@@ -135,7 +134,7 @@ papers/
 # SRTP Project Config — 01-SRTP 专项规则
 
 > 课题「电动装载机多源能量-热系统协同管理与控制策略研究」
-> 适用：`D:/Cloud/Research/01-SRTP/` 及关联目录
+> 适用：`D:\Cloud\Research\01-SRTP\` 及关联目录
 
 ---
 
@@ -253,7 +252,7 @@ papers/
 ## 当前状态
 
 - ⏸ 占位，未启用
-- 📂 预期目录：`D:/Cloud/Research/02-Thesis/`
+- 📂 预期目录：`D:\Cloud\Research\02-Thesis/`
 - 🔗 与 SRTP 的关系：可继承 SRTP 的 schemas/folder-structure.md 和 schemas/citation-format.md
 
 ---
@@ -388,7 +387,7 @@ Vault/Research/{课题}/
 
 ## 文献 PDF 文件命名
 
-按惯例，文献 PDF 文件名**允许下划线**（与全局禁下划线规则冲突，但学术检索工具 Zotero / Google Scholar 识别下划线分隔的关键词）：
+按惯例，文献 PDF 文件名**允许下划线**（学术检索工具 Zotero / Google Scholar 识别下划线分隔的关键词，属于"第三方/领域惯例"豁免）：
 
 **推荐格式**：
 ```
@@ -445,11 +444,11 @@ status: unread | reading | read | cited
 
 | 禁止 | 反例 | 改法 |
 |---|---|---|
-| 空格 | `paper 1.pdf` | `paper-1.pdf` |
+| 无意义中英混杂 | `paper笔记.md` | `paper-notes.md` 或 `论文笔记.md`（专名+主体合理混合如 `HarmonyOS-开发.md` 允许） |
 | 双后缀 | `paper.pdf.pdf` | `paper.pdf` |
-| 中英混杂 | `paper笔记.md` | `paper-notes.md` 或 `论文笔记.md` |
-| 下划线（除文献 PDF） | `extract_outline.py` | `extract-outline.py` |
 | 无意义缩写 | `mgt.pdf` | `management.pdf` |
+
+> 下划线：文献 PDF、代码文件（snake_case）、置顶文件夹（`_` 前缀）均合法，不禁止。
 
 ---
 ## 附录: schemas/citation-format.md

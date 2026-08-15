@@ -79,4 +79,3 @@ ingest 技能在处理 URL 时会自动检查 defuddle 是否可用。无需在 
 要手动清洗并保存后再 ingest：
 1. 运行上述保存命令
 2. 然后：`ingest /Users/ciel/Mind/Loom/raw/articles/[slug].md`
-*（内容由AI生成，仅供参考）*

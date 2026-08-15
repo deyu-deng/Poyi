@@ -1,12 +1,4 @@
 ---
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 67e28a0cadea4c0368daeffdef023791_32547b07720e11f1986d525400d9a7a1
-    ReservedCode1: imixFZZU4mJ4Nzey/rlDzdFvWBg96G0hCRvmjqY5+xiyO1/a99fXQYrl3Xcy8X+svcmid4Tm6VDd6+8UJw5kYBJiuBgq31jDm9R7iLJjeh42LIiHKR8UnQryssBdiQ3D1B+Ws6XU9N9xhzdPNHCbOD9n2S3uSiyHZReJHTg+KAZhsmhvai71IhzasRc=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 67e28a0cadea4c0368daeffdef023791_32547b07720e11f1986d525400d9a7a1
-    ReservedCode2: imixFZZU4mJ4Nzey/rlDzdFvWBg96G0hCRvmjqY5+xiyO1/a99fXQYrl3Xcy8X+svcmid4Tm6VDd6+8UJw5kYBJiuBgq31jDm9R7iLJjeh42LIiHKR8UnQryssBdiQ3D1B+Ws6XU9N9xhzdPNHCbOD9n2S3uSiyHZReJHTg+KAZhsmhvai71IhzasRc=
 ---
 
 # macOS 平台文件结构
@@ -218,4 +210,4 @@ Agent 首次执行时 `ls ~/`，与实际对比：
 ---
 
 *基于 2026-06-27 实际扫描 + 2026-06-16 mac-filesystem-hygiene 设计去芜存菁*
-*（内容由AI生成，仅供参考）*
+

@@ -175,7 +175,8 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
 - **Vault 禁止出现指向 Loom 的链接**：两个区独立呈现
 - **Vault 禁止 AI 元注释**：不写"来源：XX""经 X 消化""最后更新：YYYY-MM-DD"
 - **项目命名用自然英文**，多词以 `-` 连接（如 `Battery-Box-Cart`），大小写按项目名本身
-- **文件命名用英文**（如 Words.md 而非 词汇.md）
+- **文件命名**：标准/基础设施文件用英文（`plan.md`、`INDEX.md`）；内容类文件（wiki/笔记/资料）允许中文，专有名词保留原文（如 `HarmonyOS-开发.md`）
+- **kebab-case（小写）仅约束 skill 命名**：`Loom/skills/` 下新增文件必须 kebab-case，其余位置不强制；代码文件可用下划线（snake_case），置顶文件夹可用 `_` 前缀
 - **SOUL.md 位于 Vault/meta/SOUL.md** —— 系统灵魂文件
 - **修复腐烂度的审计报告**位于 Loom/meta/archive/decay-audit-*.md
 - **技能修改优先于新建**：当需要扩展已有技能的功能时，优先在现有 SKILL.md 内增加章节，而非创建新的独立 skill。新建 skill 仅在该功能无法合理归属到任何已有 skill 时才允许。此规则旨在防止 skill 碎片化（参见审计日志 2026-07-19）
