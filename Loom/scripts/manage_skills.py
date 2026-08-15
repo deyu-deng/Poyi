@@ -1,9 +1,11 @@
 import os
 import re
 import sys
+import json
 import argparse
 import shutil
 from pathlib import Path
+from datetime import date, datetime
 
 # Force stdout/stderr to use UTF-8 to prevent GBK encoding errors on Windows
 if hasattr(sys.stdout, 'reconfigure'):
@@ -14,32 +16,33 @@ if hasattr(sys.stderr, 'reconfigure'):
 SKILLS_DIR = Path(r"D:\Mind\Loom\skills")
 AGENTS_MD = Path(r"D:\Mind\AGENTS.md")
 INDEX_MD = SKILLS_DIR / "INDEX.md"
+INDEX_VERSION = "4.0.0"
+TODAY = date.today().isoformat()
 
-# 默认遗留映射 (用于补全)
-LEGACY_ROLE_MAP = {
-    "Librarian": ["mind", "ingest", "query", "lint", "save", "research", "wiki-retrieve", "canvas", "wiki-mode", "think"],
-    "Manager": ["inbox", "inbox-cleanup", "newproject", "profile", "zju"],
-    "Tutor": ["review", "english", "exam", "notecraft"],
-    "Engineer": ["filesystem", "papers", "notes"]
-}
+# 官方 Agent Skills 开放标准 + Claude Code 扩展字段（Match skill-standard.md §2.1）
+ALLOWED_KEYS = [
+    "name", "description",          # 必填（开放标准）
+    "allowed-tools", "license", "metadata",  # 可选（开放标准：metadata=官方扩展机制）
+    "model", "context", "agent",    # 可选（Claude Code 子代理/模型覆盖）
+    "user-invocable", "disable-model-invocation",  # 可选（调用权限）
+    "hooks", "argument-hint",       # 可选（生命周期钩子 / 参数补全）
+]
 
-ROLE_META = {
-    "Librarian": ("🔌/📚 **Librarian (知识总管)**", "维护 Wiki，处理全局接入，建立双链与图谱", "侦测到 `/mind` 或新落盘知识时自动运行。"),
-    "Manager": ("🗂️ **Manager (信息中枢)**", "每日状态推送，项目骨架搭建", "每天定时 (Cron) 及侦测到项目状态翻转时运行。"),
-    "Tutor": ("🎓 **Tutor (学习陪伴)**", "费曼复习与英语积累推送", "当 `mastery.json` 有复习节点到期时自动推送。"),
-    "Engineer": ("🏗️ **Engineer (工程基建)**", "物理系统文件位置纠偏守门员", "当创建新文件/新项目发生物理路径偏离时拦截修复。"),
-    "None": ("🌀 **Misc (未分类)**", "暂无角色归属的独立技能", "无")
-}
+# 活跃发现需跳过的目录前缀（_archive 等）与显式跳过名
+SKIP_DIR_PREFIXES = ("_",)
+
 
 def parse_frontmatter(content):
     match = re.match(r"^---\n(.*?)\n---", content, re.DOTALL)
-    if not match: return {}, content
+    if not match:
+        return {}, content
     yaml_text = match.group(1)
     body = content[match.end():]
     data = {}
     for line in yaml_text.split("\n"):
         line = line.strip()
-        if not line or line.startswith("#"): continue
+        if not line or line.startswith("#"):
+            continue
         if ":" in line:
             parts = line.split(":", 1)
             key = parts[0].strip()
@@ -47,141 +50,353 @@ def parse_frontmatter(content):
             data[key] = val
     return data, body
 
+
+def parse_metadata(val):
+    """把 frontmatter 里的 metadata 单线 inline-JSON 解析成 dict（容错）。"""
+    if not val:
+        return {}
+    try:
+        return json.loads(val)
+    except Exception:
+        return {}
+
+
 def build_frontmatter(data):
     lines = ["---"]
-    # 保证固定顺序
-    for key in ["name", "role", "description"]:
+    for key in ALLOWED_KEYS:
         if key in data:
             if key == "description":
                 lines.append(f'{key}: "{data[key]}"')
             else:
                 lines.append(f"{key}: {data[key]}")
-    for k, v in data.items():
-        if k not in ["name", "role", "description"]:
-            lines.append(f"{k}: {v}")
     lines.append("---")
     return "\n".join(lines)
 
+
+def is_active_skill_dir(item: Path) -> bool:
+    return item.is_dir() and not item.name.startswith(SKIP_DIR_PREFIXES) and (item / "SKILL.md").exists()
+
+
 def update_skill_metadata():
-    print("[*] 正在扫描所有 Skill 并补全 YAML 元数据...")
-    for item in SKILLS_DIR.iterdir():
-        if item.is_dir() and (item / "SKILL.md").exists():
-            skill_name = item.name
-            skill_file = item / "SKILL.md"
-            with open(skill_file, "r", encoding="utf-8") as f:
-                content = f.read()
-            
-            data, body = parse_frontmatter(content)
-            changed = False
-            
-            if "name" not in data or data["name"] != skill_name:
-                data["name"] = skill_name
-                changed = True
-            
-            if "role" not in data:
-                # 尝试从映射推断
-                inferred_role = "None"
-                for role, skills in LEGACY_ROLE_MAP.items():
-                    if skill_name in skills:
-                        inferred_role = role
-                        break
-                data["role"] = inferred_role
-                changed = True
-            
-            if "description" not in data:
-                data["description"] = "No description provided."
-                changed = True
-                
-            if changed:
-                new_fm = build_frontmatter(data)
-                with open(skill_file, "w", encoding="utf-8") as f:
-                    f.write(new_fm + body)
-                print(f"  + 更新了 {skill_name}/SKILL.md 的元数据")
+    """扫描所有活跃 skill，强制对齐官方标准（仅保留 allowed 字段，name=目录名）。"""
+    print("[*] 正在扫描并校准所有 Skill 的 frontmatter ...")
+    for item in sorted(SKILLS_DIR.iterdir()):
+        if not is_active_skill_dir(item):
+            continue
+        skill_name = item.name
+        skill_file = item / "SKILL.md"
+        with open(skill_file, "r", encoding="utf-8") as f:
+            content = f.read()
+        data, body = parse_frontmatter(content)
+        clean = {k: data[k] for k in ALLOWED_KEYS if k in data}
+        clean["name"] = skill_name
+        if "description" not in clean or not clean["description"]:
+            clean["description"] = "No description provided."
+        new_fm = build_frontmatter(clean)
+        new_content = new_fm + "\n" + body.lstrip("\n")
+        if new_content != content:
+            with open(skill_file, "w", encoding="utf-8") as f:
+                f.write(new_content)
+            print(f"  ~ 校准了 {skill_name}/SKILL.md")
+
 
 def gather_skills():
-    skills_by_role = {role: [] for role in ROLE_META.keys()}
+    """返回扁平的 (name, description) 列表，无角色分组，从磁盘推导。"""
+    rows = []
     for item in sorted(SKILLS_DIR.iterdir()):
-        if item.is_dir() and (item / "SKILL.md").exists():
-            with open(item / "SKILL.md", "r", encoding="utf-8") as f:
-                data, _ = parse_frontmatter(f.read())
-                role = data.get("role", "None")
-                if role not in skills_by_role:
-                    role = "None"
-                skills_by_role[role].append(data.get("name", item.name))
-    return skills_by_role
+        if not is_active_skill_dir(item):
+            continue
+        with open(item / "SKILL.md", "r", encoding="utf-8") as f:
+            data, _ = parse_frontmatter(f.read())
+        name = data.get("name", item.name)
+        desc = data.get("description", "")
+        rows.append((name, desc))
+    return rows
 
-def render_table(skills_by_role):
+
+def render_table(rows):
     lines = [
-        "| 角色 / 触发器 | 核心职责 | 挂载技能子集 | 自动化触发条件 |",
-        "|---|---|---|---|"
+        "| 技能 | 描述（用途 + 触发） |",
+        "|---|---|"
     ]
-    for role, meta in ROLE_META.items():
-        skills = skills_by_role.get(role, [])
-        if not skills and role == "None": continue
-        skill_str = ", ".join([f"`{s}`" for s in skills]) if skills else "无"
-        lines.append(f"| {meta[0]} | {meta[1]} | {skill_str} | {meta[2]} |")
+    for name, desc in rows:
+        d = desc.replace("|", "\\|")
+        lines.append(f"| `{name}` | {d} |")
     return "\n".join(lines)
 
-def inject_markdown(filepath, new_table):
-    if not filepath.exists(): return
-    with open(filepath, "r", encoding="utf-8") as f:
-        content = f.read()
-    
-    # 用正查找替换 <!-- SKILL_TABLE_START --> 和 <!-- SKILL_TABLE_END --> 之间的内容
-    pattern = r"(<!-- SKILL_TABLE_START -->).*?(<!-- SKILL_TABLE_END -->)"
-    if re.search(pattern, content, re.DOTALL):
-        new_content = re.sub(pattern, f"\\1\n{new_table}\n\\2", content, flags=re.DOTALL)
-        with open(filepath, "w", encoding="utf-8") as f:
-            f.write(new_content)
-        print(f"[*] 已成功更新 {filepath.name} 中的技能表格")
-    else:
-        print(f"[!] {filepath.name} 中未找到 <!-- SKILL_TABLE_START --> 锚点，跳过更新。")
+
+def replace_anchor(content, anchor_start, anchor_end, new_text):
+    pat = re.compile(re.escape(anchor_start) + r".*?" + re.escape(anchor_end), re.DOTALL)
+    if pat.search(content):
+        return pat.sub(anchor_start + "\n" + new_text + "\n" + anchor_end, content)
+    return content
+
+
+def extract_old_meta(index_text):
+    """从旧 INDEX 的 YAML 视图中抢救 curated 的 triggers / depends_on（避免信息丢失）。"""
+    meta = {}
+    for m in re.finditer(r"name:\s*(\S+)", index_text):
+        nm = m.group(1)
+        seg_start = m.end()
+        nxt = re.search(r"name:\s*\S+", index_text[seg_start:])
+        seg_end = seg_start + (nxt.start() if nxt else (len(index_text) - seg_start))
+        seg = index_text[seg_start:seg_end]
+        trig = re.search(r"triggers:\s*\[([^\]]*)\]", seg)
+        dep = re.search(r"depends_on:\s*\[([^\]]*)\]", seg)
+        meta[nm] = {
+            "triggers": trig.group(1).strip() if trig else "",
+            "depends_on": dep.group(1).strip() if dep else "",
+        }
+    return meta
+
+
+def render_yaml(rows, old_meta):
+    lines = ["skills:"]
+    for name, desc in rows:
+        safe = desc.replace('"', '\\"')
+        loc = f"Loom/skills/{name}/SKILL.md"
+        lines.append(f"  - name: {name}")
+        lines.append(f'    description: "{safe}"')
+        lines.append(f"    location: {loc}")
+        lines.append(f"    status: active")
+        om = old_meta.get(name, {})
+        if om.get("triggers"):
+            lines.append(f"    triggers: [{om['triggers']}]")
+        if om.get("depends_on"):
+            lines.append(f"    depends_on: [{om['depends_on']}]")
+    return "\n".join(lines)
+
+
+def fix_index_header(content, total):
+    content = re.sub(r"(?m)^INDEX_version:.*$", f"INDEX_version: {INDEX_VERSION}", content)
+    content = re.sub(r"(?m)^last_updated:.*$", f"last_updated: {TODAY}", content)
+    content = re.sub(r"(?m)^total_skills:.*$", f"total_skills: {total}", content)
+    return content
+
 
 def sync_docs():
-    print("=== 开始同步文档 ===")
+    print("=== 开始同步文档（单一事实源 = 磁盘）===")
     update_skill_metadata()
-    skills_by_role = gather_skills()
-    table = render_table(skills_by_role)
-    inject_markdown(AGENTS_MD, table)
-    inject_markdown(INDEX_MD, table)
-    print("=== 同步完成 ===")
+    rows = gather_skills()
+    table = render_table(rows)
 
-def create_skill(name, role, desc):
+    # AGENTS.md：注入扁平表格
+    if AGENTS_MD.exists():
+        c = AGENTS_MD.read_text(encoding="utf-8")
+        c = replace_anchor(c, "<!-- SKILL_TABLE_START -->", "<!-- SKILL_TABLE_END -->", table)
+        AGENTS_MD.write_text(c, encoding="utf-8")
+        print(f"[*] 已更新 AGENTS.md 技能表格（{len(rows)} 个）")
+
+    # INDEX.md：重建表格 + YAML 视图 + 头部
+    idx = INDEX_MD.read_text(encoding="utf-8")
+    idx = replace_anchor(idx, "<!-- SKILL_TABLE_START -->", "<!-- SKILL_TABLE_END -->", table)
+    old_meta = extract_old_meta(idx)
+    new_yaml = render_yaml(rows, old_meta)
+    idx = re.sub(r"```yaml\n.*?\n```", f"```yaml\n{new_yaml}\n```", idx, flags=re.DOTALL)
+    idx = fix_index_header(idx, len(rows))
+    INDEX_MD.write_text(idx, encoding="utf-8")
+    print(f"=== 同步完成（共 {len(rows)} 个活跃技能）===")
+
+
+def delete_skill(name):
+    skill_dir = SKILLS_DIR / name
+    if not skill_dir.exists():
+        print(f"[!] 技能 {name} 不存在，无法删除。")
+        return
+    shutil.rmtree(skill_dir)
+    print(f"[*] 已删除目录 {name}/")
+    sync_docs()
+
+
+def create_skill(name, desc):
     skill_dir = SKILLS_DIR / name
     if skill_dir.exists():
-        print(f"错误: 技能 {name} 已存在")
+        print(f"[!] 技能 {name} 已存在。")
         return
-    
     skill_dir.mkdir(parents=True)
-    skill_file = skill_dir / "SKILL.md"
-    
-    data = {
-        "name": name,
-        "role": role,
-        "description": desc
-    }
-    
-    with open(skill_file, "w", encoding="utf-8") as f:
+    meta = {"version": "1.0.0", "owner": "deyu-deng",
+            "last_validated": TODAY, "deps": []}
+    data = {"name": name, "description": desc,
+            "metadata": json.dumps(meta, ensure_ascii=False)}
+    with open(skill_dir / "SKILL.md", "w", encoding="utf-8") as f:
         f.write(build_frontmatter(data) + f"\n\n# {name}\n\n此处编写该技能的具体逻辑...\n")
-        
     print(f"[*] 成功创建技能 {name}")
     sync_docs()
+
+
+def doctor():
+    """健康度扫描：eval 缺失 / metadata 缺失 / last_validated 过期 / description 缺触发词 / deps 悬空。"""
+    print("=== Skill doctor（健康度扫描）===")
+    all_names = {d.name for d in SKILLS_DIR.iterdir()
+                 if is_active_skill_dir(d)}
+    total = errs = warns = infos = 0
+    for item in sorted(SKILLS_DIR.iterdir()):
+        if not is_active_skill_dir(item):
+            continue
+        name = item.name
+        total += 1
+        with open(item / "SKILL.md", "r", encoding="utf-8") as f:
+            data, _ = parse_frontmatter(f.read())
+        desc = data.get("description", "")
+        issues = []
+
+        # 1. eval.md
+        if not (item / "eval.md").exists():
+            issues.append("ERROR 缺 eval.md")
+
+        # 2. metadata 完整性
+        meta = parse_metadata(data.get("metadata", ""))
+        if not meta:
+            issues.append("ERROR 缺 metadata")
+        else:
+            for fld in ("version", "owner", "last_validated"):
+                if not meta.get(fld):
+                    issues.append(f"ERROR metadata.{fld} 缺失")
+            lv = meta.get("last_validated", "")
+            try:
+                d = datetime.strptime(lv, "%Y-%m-%d").date()
+                if (date.today() - d).days > 90:
+                    issues.append(f"WARN last_validated 已过期({lv})")
+            except Exception:
+                if lv:
+                    issues.append("WARN last_validated 格式异常")
+
+        # 3. description 触发词（软提示，非阻断）
+        if not extract_triggers(desc):
+            issues.append("INFO description 无显式触发词")
+
+        # 4. deps 悬空
+        deps = meta.get("deps", []) if isinstance(meta.get("deps"), list) else []
+        for dep in deps:
+            if dep not in all_names:
+                issues.append(f"WARN deps 悬空: {dep}")
+
+        if issues:
+            lvl = ("ERROR" if any(i.startswith("ERROR") for i in issues) else
+                   "WARN" if any(i.startswith("WARN") for i in issues) else "INFO")
+            if lvl == "ERROR":
+                errs += 1
+            elif lvl == "WARN":
+                warns += 1
+            else:
+                infos += 1
+            print(f"  [{lvl}] {name}: " + " | ".join(issues))
+        else:
+            print(f"  [OK] {name}")
+
+    print(f"=== 完成：{total} 技能, {errs} ERROR, {warns} WARN, {infos} INFO ===")
+    print("提示：ERROR 必须修；WARN 建议修；INFO 为触发词风格提示（靠 token 重叠兜底）。")
+
+
+# ---------------------------------------------------------------------------
+# eval 回路：离线启发式校验「应触发 / 不应触发」用例
+# ---------------------------------------------------------------------------
+
+def parse_eval(text):
+    cases = {"should": [], "shouldnot": []}
+    cur = None
+    for line in text.splitlines():
+        s = line.strip()
+        if re.match(r"#+\s*should\s+not\s+trigger", s, re.I):
+            cur = "shouldnot"
+            continue
+        if re.match(r"#+\s*should\s+trigger", s, re.I):
+            cur = "should"
+            continue
+        if cur and (s.startswith("-") or s.startswith("*")):
+            cases[cur].append(s.lstrip("-*").strip())
+    return cases
+
+
+def extract_triggers(desc):
+    m = re.search(r"触发词\s*[:：]\s*([^\n]+)", desc)
+    if not m:
+        return []
+    seg = m.group(1).lstrip("：:")
+    parts = re.split(r"[、，,\s|/]", seg)
+    out = []
+    for p in parts:
+        p = p.strip().strip('"').strip("'").strip("「").strip("」").strip("（").strip("）").strip("。").strip(".")
+        if p:
+            out.append(p)
+    return out
+
+
+def _tokens(s):
+    return set(re.findall(r"[一-鿿]|[a-z0-9]+", s.lower()))
+
+
+def _overlap(a, b):
+    return len(_tokens(a) & _tokens(b)) >= 2
+
+
+def check_cases(cases, desc, trigs):
+    warns = []
+    dl = desc.lower()
+    for p in cases["should"]:
+        pl = p.lower()
+        hit = any(t.lower() in pl for t in trigs) if trigs else False
+        if not hit and not _overlap(pl, dl):
+            warns.append(f"should-trigger 可能不唤醒: {p[:38]}")
+    for p in cases["shouldnot"]:
+        pl = p.lower()
+        if trigs and any(t.lower() in pl for t in trigs):
+            warns.append(f"should-not-trigger 却含触发词，可能误触发: {p[:38]}")
+    return warns
+
+
+def eval_skills():
+    print("=== Skill eval 回路（离线启发式）===")
+    total = gaps = warns = 0
+    for item in sorted(SKILLS_DIR.iterdir()):
+        if not is_active_skill_dir(item):
+            continue
+        name = item.name
+        total += 1
+        ev = item / "eval.md"
+        if not ev.exists():
+            print(f"  [GAP] {name}: 缺少 eval.md")
+            gaps += 1
+            continue
+        with open(item / "SKILL.md", "r", encoding="utf-8") as f:
+            data, _ = parse_frontmatter(f.read())
+        desc = data.get("description", "")
+        trigs = extract_triggers(desc)
+        cases = parse_eval(ev.read_text(encoding="utf-8"))
+        w = check_cases(cases, desc, trigs)
+        warns += len(w)
+        print(f"  [OK] {name}: +{len(cases['should'])} -{len(cases['shouldnot'])} 警告:{len(w)}")
+        for ww in w:
+            print(f"        ! {ww}")
+    print(f"=== 完成：{total} 活跃技能, {gaps} 缺 eval.md, {warns} 离线警告 ===")
+    print("提示：eval.md 写法 -> '## Should trigger' / '## Should not trigger' 下每条一个 - 用例。")
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Mind Skills Manager")
     subparsers = parser.add_subparsers(dest="command")
-    
-    sync_parser = subparsers.add_parser("sync", help="Synchronize metadata to markdown docs")
-    
-    create_parser = subparsers.add_parser("create", help="Create a new skill")
-    create_parser.add_argument("name", help="Name of the skill")
-    create_parser.add_argument("--role", default="None", help="Role (Librarian, Manager, Tutor, Engineer)")
-    create_parser.add_argument("--desc", default="Auto-generated skill", help="Description")
-    
+
+    subparsers.add_parser("sync", help="从磁盘重建 INDEX.md / AGENTS.md（表格+YAML+头部）并校准 frontmatter")
+    subparsers.add_parser("eval", help="扫描各 skill 的 eval.md，离线校验触发/不触发用例")
+    subparsers.add_parser("doctor", help="扫描 skill 健康度（eval/metadata/last_validated/deps）")
+
+    del_parser = subparsers.add_parser("delete", help="删除一个技能（删目录 + 同步）")
+    del_parser.add_argument("name", help="技能名")
+
+    create_parser = subparsers.add_parser("create", help="新建技能")
+    create_parser.add_argument("name", help="技能名")
+    create_parser.add_argument("--desc", default="Auto-generated skill", help="描述")
+
     args = parser.parse_args()
     if args.command == "sync":
         sync_docs()
+    elif args.command == "eval":
+        eval_skills()
+    elif args.command == "doctor":
+        doctor()
+    elif args.command == "delete":
+        delete_skill(args.name)
     elif args.command == "create":
-        create_skill(args.name, args.role, args.desc)
+        create_skill(args.name, args.desc)
     else:
         parser.print_help()

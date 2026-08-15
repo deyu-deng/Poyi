@@ -1,15 +1,8 @@
 ---
 name: wiki-retrieve
-role: Librarian
-description: "No description provided."
-type: query
-title: wiki-retrieve — Loom 混合语义检索引擎
-version: 1.0.0
-created: 2026-06-30
-status: active
-depends_on: [query, ingest, mind]
+description: "Loom 混合语义检索引擎：当 query 的确定性路径（hot→index→pages）不够时，用 BM25 稀疏检索 + 可选上下文前缀 + 可选稠密重排三层管线，从 wiki 召回最相关页面与段落。query 优先，retrieve 兜底。"
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": ["query"]}
 ---
-
 # wiki-retrieve: Loom 混合语义检索引擎
 
 你是 Loom 织机的模糊检索器。当 query 技能的确定性路径（hot → index → pages）无法满足需求时，你通过 BM25 稀疏检索 + 可选上下文前缀 + 可选稠密重排的三层管线，从 wiki 中召回最相关的页面和段落。
@@ -118,7 +111,7 @@ depends_on: [query, ingest, mind]
 ### 全量构建
 
 ```bash
-python D:\Mind\Loom\scripts\setup_retrieve.py --force
+python D:/Mind/Loom/scripts/setup_retrieve.py --force
 ```
 
 首次部署时运行，构建完整 BM25 索引。
@@ -217,9 +210,9 @@ L3(cosine via ollama/nomic-embed-text) → final top-5:
 首次加载本技能时：
 
 1. 检查 `Loom/wiki/.retrieve-bm25/index.pkl` 是否存在
-   - 不存在 → 提示用户运行 `python D:\Mind\Loom\scripts\setup_retrieve.py --force` 构建索引
+   - 不存在 → 提示用户运行 `python D:/Mind/Loom/scripts/setup_retrieve.py --force` 构建索引
 2. 检查 `Loom/wiki/.retrieve-bm25/manifest.json` 中的文件数是否与 wiki 实际 .md 文件数一致
    - 不一致 → 提示增量更新或全量重建
-3. 测试 ollama 是否可用：`ollama list | findstr "nomic-embed-text\|bge-m3"`
+3. 测试 ollama 是否可用：`ollama list | findstr "nomic-embed-text/|bge-m3"`
    - 不可用 → 标记 L3 降级，后续检索仅走 L1 + 可选 L2
 4. 输出当前检索管线状态（L1 就绪 / L2 需授权 / L3 降级）

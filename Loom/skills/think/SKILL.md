@@ -1,13 +1,8 @@
 ---
 name: think
-role: Librarian
-description: "No description provided."
-type: meta
-title: think — 10 原则思考框架
-created: 2026-06-27
-status: active
+description: "10 原则思考框架（OBSERVE-外 / OBSERVE-内 / LISTEN / THINK / CONNECT-横 / CONNECT-系 / FEEL / ACCEPT / CREATE / GROW）：用于架构决策、复盘、模糊请求、多利益方权衡。元技能，告知其他技能如何思考。"
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": []}
 ---
-
 # think: 10 原则思考框架
 
 一次冥想，一种纪律，一张清单。当问题的非平凡程度值得用纪律化的思考来交换时，使用本技能：架构决策、事后复盘、模糊的用户请求、审查、多利益方权衡、"该发布了吗"的时刻、"我们漏了什么"的时刻。
@@ -192,6 +187,6 @@ status: active
 - **save**：GROW 后，保存值得不复推的洞察。会话笔记就是 GROW 产物。
 - **lint**：wiki 的定期审查本身就是系统级别的 GROW 步骤。
 - **query**：一个 LISTEN 放大器——在回答前帮助理解用户的真正问题。
-- **research**：一个 LISTEN 放大器——引入椅子自己不会发现的信号。
+- **autoresearch**：一个 LISTEN 放大器——引入椅子自己不会发现的信号。
 
 每个其他技能都有一个"如何思考"附录，将其具体工作映射到这 10 个阶段。阅读那些附录以获取技能特定的应用。

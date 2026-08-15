@@ -1,13 +1,9 @@
 <!-- source: exam -->
 ---
 name: exam
-role: Tutor
 description: "从微信公众号收集历年试卷，OCR 提取题目，AI 自行解答，生成统一排版的 LaTeX PDF 文档。触发词：'收集试卷'、'历年卷'、'OCR 试卷'。"
-version: 1.1.0
-metadata: 
-depends_on: filesystem
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": []}
 ---
-
 # 公众号历年试卷收集与排版 Skill
 
 ## 概述
@@ -57,7 +53,7 @@ site:mp.weixin.qq.com "公众号名称" 关键词
 派发 `file-agent`：
 - 搜索用户 Cloud/Courses 目录下的课程文件夹结构
 - 确认历年卷应存放的路径
-- 创建目标文件夹（如 `历年卷\`）
+- 创建目标文件夹（如 `历年卷/`）
 
 ### 第四步：整理分类截图
 
@@ -132,5 +128,5 @@ Task: 根据以下题目写出完整解答，生成 PDF
 - 前半部分：题目（题号 + 完整题目内容）
 - 后半部分：详细解答（步骤 + 最终答案）
 - 统一命名：`20XX-20XX学年_期中/期末.pdf`
-- 存放路径：`D:\Cloud\Courses\<课程文件夹>\历年卷\`
+- 存放路径：`D:/Cloud/Courses/<课程文件夹>/历年卷/`
 *（内容由AI生成，仅供参考）*

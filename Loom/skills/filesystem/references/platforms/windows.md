@@ -1,6 +1,3 @@
----
----
-
 # Windows 平台文件结构
 
 > 从原 filesystem SKILL.md v2.3.0 提取的 Windows 特定内容。
@@ -132,4 +129,4 @@ Windows 下 `computer-map.json` 位置：`D:\Cloud\Vault\Context\computer-map.js
 | `D:\Software\` 已装软件 | `/Applications/` + `~/Data/<App>/` |
 | `D:\Inbox\` 临时中转 | `~/Downloads/` 替代 |
 | Vault 在 `D:\Mind\Vault\` | Vault 在 `/Users/ciel/Mind` 内 |
-
+*（内容由AI生成，仅供参考）*

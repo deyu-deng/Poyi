@@ -17,10 +17,6 @@ class HermesExporter(BaseExporter):
         self.db_path = Path.home() / ".hermes" / "state.db"
 
     def check_available(self) -> bool:
-        # Hermes 已退役：Mac 端不再采集（原始数据已归档远端）。
-        # Win 端若仍装有本地 Hermes 可继续采集。
-        if self.is_mac:
-            return False
         return self.db_path.exists()
 
     def extract(self) -> List[Dict[str, Any]]:
@@ -72,7 +68,7 @@ class HermesExporter(BaseExporter):
                 })
 
             results.append(output)
-            print(f"  [Hermes] {(sess['title'] or '')[:40]}: {len(msgs)} msgs")
+            print(f"  [Hermes] {sess['title'][:40]}: {len(msgs)} msgs")
 
         conn.close()
         return results

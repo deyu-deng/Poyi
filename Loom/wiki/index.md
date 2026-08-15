@@ -26,13 +26,6 @@ updated: 2026-07-09 10:30:00
 - [[Loom-消化管线]] — aggregate_win.py v4.0 AI消化管线
 - [[定时任务生态]] — 多轮信息扫描+机会挖掘+DDL追踪体系
 - [[HarmonyOS-开发]] — 鸿蒙多端同步与ArkTS API调研
-- [[Quantitative-Trading]] — 量化交易入门：原理、学习路径、模拟平台、常见坑点
-- [[Hash-Table-Key-Value]] — 哈希表键值对：Python dict 与 C++ unordered_map 对照
-- [[Sliding-Window]] — 滑动窗口模板与 LeetCode 2958 解法
-
-## Reports（分析报告）
-
-- [[宁德时代全面分析-20260720]] — 新能源龙头投研分析：宁德/比亚迪/亿纬/赣锋对比+相关性
 
 ## Compounds（复利层：对比 / 实体 / 来源）
 

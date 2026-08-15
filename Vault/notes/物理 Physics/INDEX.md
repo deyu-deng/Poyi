@@ -4,7 +4,7 @@
 
 ---
 
-## 📚 学科目录（PascalCase）
+## 📚 学科目录
 
 ### 🧠 AI
 AI 与机器学习笔记、提示工程、代码骨架
@@ -38,19 +38,13 @@ AI 与机器学习笔记、提示工程、代码骨架
 
 ---
 
-## 📁 其他顶层目录
+## 📁 Vault 顶层目录（本索引所在位置：`Vault/notes/`）
 
 | 目录 | 内容 |
 |------|------|
-| `_Inbox/` | Agent 临时区（gitignored） |
-| `Journal/` | 日记（按自然日期命名） |
-| `Projects/` | 当前活跃项目（SRTP、PlobiOS、College、FormulaStudentChassis） |
-| `Areas/` | 长期持续关注（VehicleEngineering、FormulaStudentChassis、PersonalGrowth） |
-| `Resources/` | 借来的资料（AIConversations、ReadingNotes、Clippings） |
-| `Archive/` | 已结束的 Projects |
-| `Context/` | Agent 系统上下文（SOUL.md / RULES.md / Meta.md） |
-| `Skills/` | 个人 skill 库 |
-| `Media/` | 媒体资源（图片等） |
-| `Templates/` | Obsidian 模板目录 |
+| `journal/` | 日记（按自然日期命名） |
+| `meta/` | 元文件：Persona / SOUL / 学期规划 / 电脑地图 / decisions / Meta 覆盖层 |
+| `notes/` | 七大领域笔记（即本目录的父级：AI / Math / Physics / Tools / Engineer / Computer / Language） |
+| `projects/` | 当前活跃项目（Animation / Aura / Battery-Box-Cart / Kit / Mind / Prism / SRTP / Vaelis） |
 
-> 📖 完整 vault 结构 + Agent 写入规范见 `Context/RULES.md`
+> 📖 完整 vault 结构与 Agent 写入规范见 `AGENTS.md`（系统单一事实来源）。

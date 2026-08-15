@@ -1,13 +1,8 @@
 ---
 name: query
-role: Librarian
-description: "No description provided."
-type: meta
-title: query — Wiki 查询引擎
-created: 2026-06-27
-status: active
+description: "Wiki 查询引擎：策略性读取、精准回答、主动归档让知识复利。三层查询（Quick/Standard/Deep）按复杂度匹配深度；优先 hot.md→index→页面，附 wikilink 引用，好答案归档回 wiki。"
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": []}
 ---
-
 # query: Wiki 查询引擎
 
 Wiki 已经完成了综合分析工作。策略性读取，精准回答，并将好答案归档回去让知识复利。

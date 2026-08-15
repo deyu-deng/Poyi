@@ -1,15 +1,8 @@
 ---
 name: defuddle
-role: Librarian
 description: "网页清洗器：剥除广告/导航/页脚/社交按钮，输出纯净 Markdown，节省 40-60% token。基于 kepano/defuddle-cli。触发词：defuddle、清洗网页、剥广告、clean url"
-type: tool
-title: defuddle — Web Page Cleaner
-version: 1.0.0
-created: 2026-07-06
-status: active
-source: claude-obsidian (AgriciDaniel), upstream: kepano/defuddle
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": ["ingest"]}
 ---
-
 # defuddle: 网页清洗器
 
 Defuddle 提取网页正文内容，丢弃广告、Cookie 横幅、导航栏、相关文章、页脚、社交分享按钮。输出为纯净 Markdown。
@@ -79,3 +72,4 @@ ingest 技能在处理 URL 时会自动检查 defuddle 是否可用。无需在 
 要手动清洗并保存后再 ingest：
 1. 运行上述保存命令
 2. 然后：`ingest /Users/ciel/Mind/Loom/raw/articles/[slug].md`
+*（内容由AI生成，仅供参考）*

@@ -17,8 +17,8 @@ tags: [wiki, entities, moc]
 
 ## 项目
 - [[Aura]] — 私域内容自动生成与变现（见 [[私域内容运营]]）
-- [[SRTP]] — 电动装载机能量-热协同控制科研训练项目（资料见 `Vault/projects/srtp/`）
-- Vaelis / PlobiOS / 启真车队 / website / prism / lab / chassis — 见 `Vault/projects/` 与各概念页
+- [[SRTP]] — 电动装载机能量-热协同控制科研训练项目（资料见 `Vault/projects/SRTP/`）
+- Vaelis / PlobiOS / 启真车队 / website / Prism / lab / chassis — 见 `Vault/projects/` 与各概念页
 
 ## 组织
 - 浙江大学 — 课程（[[Courses-模块化管理]]）、SRTP 科研背景

@@ -1,40 +1,33 @@
 #!/usr/bin/env python3
 """
-Mac 版 chat-logs 聚合脚本 —— 统一框架驱动 + 信号分离 + 抽取合流。
+Mac 版 chat-logs 聚合脚本 —— 导出聚合 + 信号分离。
 
-设计（与 Windows aggregate_win.py 共享 exporters/ 框架）:
-- 数据源：exporters/ 下每个平台一个 .py（BaseExporter 接口），平台差异藏在文件内。
-  本地-only 源（marvis / antigravity / cursor / workbuddy）在 Mac 采集；
-  Win-only 源（doubao / windsurf / hermes）在 Mac 不可用、自动跳过。
-- 编排：load_all_sessions() 遍历导出器 → 去重 → bucket_by_date 分桶 → 指纹幂等。
-- 输出：digested/<YYYY-MM-DD>/
-    _day_messages.json      （真正的消化原料：当天每条消息 + 富字段透传）
-    _pending_digestion.json （AI 语义消化信号，mac→win）
-    _data_fingerprint.json  （幂等哈希，防漏消化）
-    summary.md             （本地结构概览，可弃副本）
+设计（与 Windows aggregate_win.py 对齐，但使用 mac 目录布局）:
+- 输入: Loom/raw/chat-logs/exports/{antigravity,marvis,cursor}-mac/*.json
+- 输出: Loom/raw/chat-logs/digested/<YYYY-MM-DD>/summary.md
+                            digested/<YYYY-MM-DD>/_pending_digestion.json   (AI 语义消化信号)
+                            digested/<YYYY-MM-DD>/_sessions_extract.json   (供语义消化读取的精简抽取)
 
-语义消化（decisions/knowledge/preferences.json + 语义摘要）由 AI 完成：
+每个导出格式解析为规范会话:
+  {agent, session_id, title, model, source, messages:[{role, content, time}], stats}
+消息按 time 分桶到日期。一个跨天会话会拆到多个日期。
+
+语义消化（decisions/knowledge/preferences.json + 语义摘要）由 AI 完成:
   - Windows 上由 Marvis 定时任务完成;
   - Mac 上由本仓库的 WorkBuddy 自动化 / agent 读取 _pending_digestion.json 后完成。
 
-幂等（漏消化修复）: 已消化日期仅在其『数据指纹』变化时才重聚合
-（数据指纹 = 当天各会话的消息数/用户数/首条用户消息的哈希）。
-无指纹的旧版已消化日首次运行仅补写指纹、不重消化。
-
-extract_day 逻辑原属 digest_helper.py，已并入本脚本（--day 单日重抽取代旧用法）。
-
+幂等: 若某日期已存在 decisions.json（已完成语义消化），跳过该日期。
 用法:
-  python3 aggregate_mac.py            # 用当前数据源聚合（导出器每次都读实时源）
-  python3 aggregate_mac.py --refresh  # 同默认（兼容 launchd 调用，导出器本就读实时源）
-  python3 aggregate_mac.py --force    # 强制重算全部（清旧产物并重标待消化）
-  python3 aggregate_mac.py 2026-07-09          # 单日重抽（取代 digest_helper.py <date>）
-  python3 aggregate_mac.py 2026-07-07 2026-07-08
+  python3 aggregate_mac.py            # 用现有 exports 聚合
+  python3 aggregate_mac.py --refresh  # 先运行三个导出脚本再聚合
+  python3 aggregate_mac.py --force    # 强制重算（仍保留已存在的 decisions.json 日期）
 """
 
 import json
-import re
+import os
 import sys
-import hashlib
+import subprocess
+import shutil
 from datetime import datetime
 from pathlib import Path
 from collections import defaultdict
@@ -46,43 +39,156 @@ if hasattr(sys.stderr, "reconfigure"):
 
 # ── 路径（脚本相对定位，不写死用户目录）──────────────────
 SCRIPT = Path(__file__).resolve()
-MIND_ROOT = SCRIPT.parents[2]                 # .../Loom/scripts -> Mind
+MIND_ROOT = SCRIPT.parents[2]            # .../Loom/scripts -> Mind
 CHAT = MIND_ROOT / "Loom" / "raw" / "chat-logs"
+EXPORTS = CHAT / "exports"
 DIGESTED = CHAT / "digested"
+EXPORT_SCRIPTS = CHAT / "scripts"
 
-# 确保 scripts 目录在 path 上，便于 import exporters 框架
-SCRIPTS_DIR = SCRIPT.parent
-if str(SCRIPTS_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS_DIR))
-
-from exporters.base import norm_date, _text    # noqa: E402
-from exporters import create_all_exporters     # noqa: E402
+TOOLS = ["antigravity", "marvis", "cursor"]
 
 
-# ── 数据源：统一框架 ────────────────────────────────────
+def norm_date(ts):
+    """把各种时间戳规整为 YYYY-MM-DD，失败返回 None。"""
+    if not ts:
+        return None
+    s = str(ts).replace("Z", "+00:00")
+    try:
+        return datetime.fromisoformat(s).strftime("%Y-%m-%d")
+    except Exception:
+        pass
+    try:
+        return datetime.strptime(s[:10], "%Y-%m-%d").strftime("%Y-%m-%d")
+    except Exception:
+        return None
+
+
+def _text(content, limit=None):
+    """把可能是 list/dict 的 content 转成纯文本字符串。"""
+    if isinstance(content, str):
+        t = content
+    elif isinstance(content, list):
+        parts = []
+        for c in content:
+            if isinstance(c, dict):
+                parts.append(c.get("text") or c.get("content") or "")
+            else:
+                parts.append(str(c))
+        t = "\n".join(p for p in parts if p)
+    elif isinstance(content, dict):
+        t = content.get("text") or content.get("content") or json.dumps(content, ensure_ascii=False)
+    else:
+        t = str(content)
+    if limit:
+        t = t[:limit]
+    return t
+
+
+# ── 各格式解析 → 规范会话 ────────────────────────────────
+
+def parse_antigravity(path: Path):
+    d = json.loads(path.read_text(encoding="utf-8"))
+    out = []
+    for i, conv in enumerate(d.get("conversations", [])):
+        msgs = []
+        for t in conv.get("turns", []):
+            e = t.get("entry", {})
+            ts = e.get("created_at")
+            role = t.get("role", "system")
+            content = _text(e.get("content", ""))
+            msgs.append({"role": role, "content": content, "time": ts})
+        if not msgs:
+            continue
+        user_msgs = [m for m in msgs if m["role"] == "user"]
+        title = (user_msgs[0]["content"][:60] if user_msgs else msgs[0]["content"][:60]).replace("\n", " ").strip() or "antigravity-session"
+        sid = (conv.get("metadata") or {}).get("conversation_id") or f"antigravity-{i}-{norm_date(msgs[0]['time'])}"
+        out.append({
+            "agent": "antigravity", "session_id": sid, "title": title,
+            "model": "", "source": str(path), "messages": msgs,
+            "stats": {"message_count": len(msgs), "tool_call_count": 0},
+        })
+    return out
+
+
+def parse_marvis(path: Path):
+    d = json.loads(path.read_text(encoding="utf-8"))
+    msgs = []
+    for m in d.get("messages", []):
+        role = m.get("role", "system")
+        content = _text(m.get("content", ""))
+        msgs.append({
+            "role": role, "content": content, "time": m.get("created_at"),
+            "_tool_name": m.get("tool_name"),
+        })
+    if not msgs:
+        return []
+    title = str(d.get("title") or (msgs[0]["content"][:60] if msgs else "untitled")).replace("\n", " ").strip() or "marvis-session"
+    sid = d.get("conversation_id") or path.stem
+    tc = sum(1 for m in msgs if m.get("_tool_name"))
+    return [{
+        "agent": "marvis", "session_id": sid, "title": title,
+        "model": "", "source": str(path), "messages": msgs,
+        "stats": {"message_count": len(msgs), "tool_call_count": tc},
+    }]
+
+
+def parse_cursor(path: Path):
+    d = json.loads(path.read_text(encoding="utf-8"))
+    out = []
+    for c in d.get("composers", []):
+        cid = c.get("composer_id", "unknown")
+        cd = c.get("composer_data", {}) or {}
+        title = cd.get("name") or cd.get("title") or "cursor-session"
+        if isinstance(title, dict):
+            title = title.get("text", "cursor-session")
+        comp_ts = (c.get("time_info") or {}).get("composer_created_at_iso")
+        msgs = []
+        for b in c.get("bubbles", []):
+            bd = b.get("data", {})
+            if not isinstance(bd, dict):
+                continue
+            ttype = str(bd.get("type") or bd.get("bubbleType") or "")
+            role = "assistant"
+            if "user" in ttype.lower():
+                role = "user"
+            content = _text(bd.get("text") or bd.get("richText") or bd.get("content") or "")
+            ts = bd.get("createdAt") or bd.get("timestamp") or bd.get("time") or comp_ts
+            if ts and isinstance(ts, (int, float)):
+                ts = datetime.fromtimestamp(ts / 1000.0, tz=__import__("datetime").timezone.utc).isoformat()
+            msgs.append({"role": role, "content": content, "time": ts})
+        if not msgs:
+            continue
+        out.append({
+            "agent": "cursor", "session_id": cid,
+            "title": str(title).replace("\n", " ").strip() or "cursor-session",
+            "model": "", "source": str(path), "messages": msgs,
+            "stats": {"message_count": len(msgs), "tool_call_count": 0},
+        })
+    return out
+
+
+PARSERS = {
+    "antigravity": parse_antigravity,
+    "marvis": parse_marvis,
+    "cursor": parse_cursor,
+}
+
 
 def load_all_sessions():
-    """遍历 exporters/ 下所有导出器，汇总全量会话（内存，不落中间 JSON）。"""
-    exps = create_all_exporters(MIND_ROOT / "Loom")
     sessions = []
-    for e in exps:
-        if not e.check_available():
+    for tool in TOOLS:
+        d = EXPORTS / f"{tool}-mac"
+        if not d.is_dir():
+            print(f"[{tool}] 导出目录缺失，跳过")
             continue
-        try:
-            sessions.extend(e.extract())
-        except Exception as ex:
-            print(f"  [{e.name}] extract 失败: {ex}")
+        for fp in sorted(d.glob("*.json")):
+            if fp.name in ("marvis_summary.json", "hermes_summary.json"):
+                continue
+            try:
+                sessions.extend(PARSERS[tool](fp))
+            except Exception as e:
+                print(f"[{tool}] 解析 {fp.name} 失败: {e}")
     return sessions
-
-
-def dedup_sessions(sessions):
-    """按 (agent, session_id) 保留消息数最多的那份（跨导出重叠）。"""
-    best = {}
-    for s in sessions:
-        k = (s["agent"], s["session_id"])
-        if k not in best or len(s["messages"]) > len(best[k]["messages"]):
-            best[k] = s
-    return list(best.values())
 
 
 def bucket_by_date(sessions):
@@ -93,6 +199,7 @@ def bucket_by_date(sessions):
         for m in s["messages"]:
             day = norm_date(m.get("time"))
             if not day:
+                # 没有时间戳的消息归入会话最早可用日期（或跳过）
                 continue
             rec = per_day[day]
             rec["n"] += 1
@@ -108,7 +215,7 @@ def bucket_by_date(sessions):
                 "session_id": s["session_id"],
                 "title": s["title"],
                 "model": s["model"],
-                "source": s.get("source"),
+                "source": s["source"],
                 "n_messages": rec["n"],
                 "n_user": rec["user"],
                 "first_user_msg": rec["first_user"] or "",
@@ -117,28 +224,7 @@ def bucket_by_date(sessions):
     return by_date
 
 
-def compute_day_fingerprint(records):
-    """对单日记录做稳定指纹，用于判断『数据是否变化』（修复漏消化）。"""
-    h = hashlib.sha256()
-    for r in sorted(records, key=lambda x: (x["agent"], x["session_id"])):
-        h.update(
-            f"{r['agent']}|{r['session_id']}|{r['n_messages']}|{r['n_user']}|"
-            f"{(r.get('first_user_msg') or '')[:200]}".encode("utf-8")
-        )
-    return h.hexdigest()
-
-
-def read_fingerprint(day_dir):
-    fp = day_dir / "_data_fingerprint.json"
-    if fp.exists():
-        try:
-            return json.loads(fp.read_text(encoding="utf-8")).get("fingerprint")
-        except Exception:
-            return None
-    return None
-
-
-def write_day(day, records, fingerprint=None):
+def write_day(day, records):
     day_dir = DIGESTED / day
     day_dir.mkdir(parents=True, exist_ok=True)
 
@@ -188,74 +274,45 @@ def write_day(day, records, fingerprint=None):
     (day_dir / "_pending_digestion.json").write_text(
         json.dumps(signal, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # 数据指纹（用于漏消化修复：数据未变才跳过）
-    if fingerprint is not None:
-        (day_dir / "_data_fingerprint.json").write_text(
-            json.dumps(
-                {"fingerprint": fingerprint, "updated_at": datetime.now().isoformat()},
-                ensure_ascii=False, indent=2,
-            ),
-            encoding="utf-8",
-        )
+    # _sessions_extract.json (供语义消化读取)
+    (day_dir / "_sessions_extract.json").write_text(
+        json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(f"[聚合] {day}: {total_sessions} 会话, {total_msgs} 消息, agents={agents}")
 
 
-def extract_day(day, sessions):
-    """抽取某天『当天真实消息』，供 AI 语义消化。
-
-    与原 digest_helper.extract_day 一致：透传 role/content/time 及
-    message_seq / event_seq_anchor / tool_call_id / response_id / tool_name /
-    reasoning_content（Hermes 退役后仅 WorkBuddy 提供 reasoning_content）。
-    """
-    out = []
-    for s in sessions:
-        msgs_on_day = [m for m in s["messages"] if norm_date(m.get("time")) == day]
-        if msgs_on_day:
-            enriched = []
-            for m in msgs_on_day:
-                enriched.append({
-                    "role": m.get("role"),
-                    "content": m.get("content"),
-                    "time": m.get("time"),
-                    "message_seq": m.get("message_seq"),
-                    "event_seq_anchor": m.get("event_seq_anchor"),
-                    "tool_call_id": m.get("tool_call_id"),
-                    "response_id": m.get("response_id"),
-                    "tool_name": m.get("tool_name"),
-                    "reasoning_content": m.get("reasoning_content"),
-                })
-            out.append({
-                "agent": s["agent"],
-                "session_id": s["session_id"],
-                "title": s["title"],
-                "model": s.get("model", []),
-                "messages": enriched,
-            })
-    return out
-
-
-def write_day_messages(day, sessions):
-    out = extract_day(day, sessions)
-    total = sum(len(x["messages"]) for x in out)
-    day_dir = DIGESTED / day
-    day_dir.mkdir(parents=True, exist_ok=True)
-    (day_dir / "_day_messages.json").write_text(
-        json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[抽取] {day}: {len(out)} 会话, {total} 条消息")
+def run_exports():
+    print("=== 运行导出脚本 ===")
+    for name in ("export_antigravity.py", "export_marvis.py", "export_cursor.py"):
+        sp = EXPORT_SCRIPTS / name
+        if not sp.exists():
+            print(f"  {name} 不存在，跳过")
+            continue
+        try:
+            subprocess.run([sys.executable, str(sp)], cwd=str(sp.parent),
+                           capture_output=True, text=True, timeout=300, encoding="utf-8", errors="ignore")
+            print(f"  [OK] {name}")
+        except subprocess.TimeoutExpired:
+            print(f"  [超时] {name}")
+        except Exception as e:
+            print(f"  [错误] {name}: {e}")
 
 
 def main():
-    args = sys.argv[1:]
-    refresh = "--refresh" in args
-    force = "--force" in args
-    day_args = [a for a in args if re.fullmatch(r"\d{4}-\d{2}-\d{2}", a)]
+    refresh = "--refresh" in sys.argv
+    force = "--force" in sys.argv
 
-    # refresh 仅作兼容：exporters 每次都读实时源，无需显式刷新
-    _ = refresh
+    if refresh:
+        run_exports()
 
     sessions = load_all_sessions()
-    sessions = dedup_sessions(sessions)
+    # 去重：marvis 可能有多份导出文件共享同一 conversation_id，按 (agent, session_id) 保留消息多的
+    best = {}
+    for s in sessions:
+        k = (s["agent"], s["session_id"])
+        if k not in best or len(s["messages"]) > len(best[k]["messages"]):
+            best[k] = s
+    sessions = list(best.values())
     if not sessions:
         print("未加载到任何会话数据。")
         return
@@ -265,64 +322,29 @@ def main():
         print("没有任何带时间戳的会话，无法分桶。")
         return
 
-    # 单日模式（取代 digest_helper.py <date> ...）
-    if day_args:
-        for day in day_args:
-            recs = by_date.get(day, [])
-            fp = compute_day_fingerprint(recs) if recs else None
-            write_day(day, recs, fingerprint=fp)
-            if recs:
-                write_day_messages(day, sessions)
-            else:
-                print(f"[跳过] {day}: 无该天数据")
-        print("完成（单日模式）。")
-        return
-
     print(f"\n=== 聚合 {len(by_date)} 个日期 ===")
     done = 0
     skipped = 0
-    reaggregated = 0
-    cleanup = ("decisions.json", "knowledge.json", "preferences.json",
-               "_day_messages.json", "summary.md", "_pending_digestion.json")
     for day in sorted(by_date.keys()):
         day_dir = DIGESTED / day
-        fp = compute_day_fingerprint(by_date[day])
-        stored_fp = read_fingerprint(day_dir)
-
-        if force:
-            for old in cleanup:
-                day_dir.joinpath(old).unlink(missing_ok=True)
-            write_day(day, by_date[day], fingerprint=fp)
-            write_day_messages(day, sessions)
-            done += 1
-            continue
-
-        if stored_fp is None:
-            write_day(day, by_date[day], fingerprint=fp)
-            write_day_messages(day, sessions)
-            done += 1
-            print(f"[聚合] {day}: 新日期，已标记待消化")
-            continue
-
-        if stored_fp == fp:
-            # 数据指纹未变 → 跳过，并清除残留待消化标记，避免对未变天重抽
-            jp = day_dir / "_pending_digestion.json"
-            if jp.exists():
-                jp.unlink()
+        if day_dir.joinpath("decisions.json").exists():
+            # 已完成语义消化 → 跳过（保留现有 summary.md 不覆盖）
             skipped += 1
-            print(f"[跳过] {day}: 数据未变")
+            # 顺手清理遗留的 pending 信号与 extract（已消化日期不需要）
+            for junk in ("_pending_digestion.json", "_sessions_extract.json"):
+                jp = day_dir / junk
+                if jp.exists():
+                    jp.unlink()
+            print(f"[跳过] {day}: 已语义消化")
             continue
-
-        # 指纹变化 → 数据已变更 → 重聚合
-        reaggregated += 1
-        for old in cleanup:
-            day_dir.joinpath(old).unlink(missing_ok=True)
-        write_day(day, by_date[day], fingerprint=fp)
-        write_day_messages(day, sessions)
+        if force and day_dir.joinpath("summary.md").exists():
+            # --force 重算：先清掉旧的自动产物，再重写
+            for junk in ("summary.md", "_pending_digestion.json", "_sessions_extract.json"):
+                day_dir.joinpath(junk).unlink(missing_ok=True)
+        write_day(day, by_date[day])
         done += 1
-        print(f"[重聚合] {day}: 数据已变更，重新标记待消化")
 
-    print(f"\n完成: 新建/更新 {done} 天, 跳过 {skipped} 天（已消化）, 重聚合 {reaggregated} 天（数据变更）。")
+    print(f"\n完成: 新建/更新 {done} 天, 跳过 {skipped} 天（已消化）。")
     print(f"Digested -> {DIGESTED}")
 
 

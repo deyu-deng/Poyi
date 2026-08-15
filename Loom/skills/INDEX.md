@@ -1,31 +1,48 @@
 ---
-INDEX_version: 3.6.0
-last_updated: 2026-08-12
+INDEX_version: 4.0.0
+last_updated: 2026-08-16
 owner: deyu-deng
-total_skills: 25
+total_skills: 22
 ---
 
 # Loom/skills/ 总索引
 
-> **25 个 skill（含 1 个 raw-arsenal），命名简洁（≤1 词），全部走 kebab-case。**
+> **22 个活跃 skill（animation raw-arsenal 已移入 `_archive/`，不再计入），命名简洁（≤1 词），全部走 kebab-case。本文件由 `manage_skills.py sync` 从磁盘重建，单一事实源 = 文件系统。**
 
 ---
 
-## 代理角色视图 (Agent Roles View)
+## 技能清单
 
-> **重构说明**：为了实现高自动化并降低认知负荷，原散落的 23 个 Skill 已收拢封装至 4 大后台自主 Sub-Agent。用户无需手动触发细分 Skill，只需与主 Agent 意图交互。
+> 全部技能按官方 Agent Skills 标准编写（name + description 必填，路由靠语义匹配，无角色分类）。
 
 <!-- SKILL_TABLE_START -->
-| 角色 / 触发器 | 核心职责 | 挂载技能子集 | 自动化触发条件 |
-|---|---|---|---|
-| 🔌/📚 **Librarian (知识总管)** | 维护 Wiki，处理全局接入，建立双链与图谱 | `autoresearch`, `canvas`, `defuddle`, `ingest`, `lint`, `mind`, `query`, `research`, `save`, `think`, `wiki-mode`, `wiki-retrieve` | 侦测到 `/mind` 或新落盘知识时自动运行。 |
-| 🗂️ **Manager (信息中枢)** | 每日状态推送，项目骨架搭建，文档规范执行 | `inbox`, `inbox-cleanup`, `newproject`, `profile`, `zju` | 每天定时 (Cron) 及侦测到项目状态翻转时运行。 |
-| 🎓 **Tutor (学习陪伴)** | 费曼复习与英语积累推送 | `english`, `exam`, `NoteCraft`, `review` | 当 `mastery.json` 有复习节点到期时自动推送。 |
-| 🏗️ **Engineer (工程基建)** | 物理系统文件位置纠偏守门员 | `filesystem`, `notes`, `papers` | 当创建新文件/新项目发生物理路径偏离时拦截修复。 |
-| 🌀 **Misc (未分类)** | 暂无角色归属的独立技能 | `animation` | 无 |
+| 技能 | 描述（用途 + 触发） |
+|---|---|
+| `autoresearch` | 自主研究循环：接收一个主题，执行迭代网页搜索与抓取，合成发现并全部归档到 wiki（concepts/entities/sources + 综合页 Research: Topic）。基于 Karpathy autoresearch，最大 3 轮，带 web 安全卫生与成本预算。 |
+| `canvas` | Loom 知识图谱可视化引擎：将 wiki 知识图谱转为 Obsidian Canvas（JSON Canvas 1.0 规范），按 type 颜色分组、自动网格布局生成 .canvas 文件。Canvas 是 wiki 的只读视觉投影，支持 /canvas、/canvas <topic>、/canvas full 及 add image/note/text 子命令。 |
+| `daily` | 消息中枢：聚合消息扫描、热点雷达、机会挖掘三个子模块。加载本 skill 后，Agent 按用户意图路由到对应子模块。触发词：'待办'、'热点'、'机会'、'今日要做'、'今天有什么活动'。 |
+| `defuddle` | 网页清洗器：剥除广告/导航/页脚/社交按钮，输出纯净 Markdown，节省 40-60% token。基于 kepano/defuddle-cli。触发词：defuddle、清洗网页、剥广告、clean url |
+| `english` | 英语学习增强器：用户问英语表达时，先检索 Vault 知识库锚点（AI/数学/物理/计算机/工程笔记）用已知概念类比解释，再记录学习痕迹到 Loom/wiki/english-data/，并同步语料本到 Vault。会话中自然穿插复用已学表达。 |
+| `exam` | 从微信公众号收集历年试卷，OCR 提取题目，AI 自行解答，生成统一排版的 LaTeX PDF 文档。触发词：'收集试卷'、'历年卷'、'OCR 试卷'。 |
+| `filesystem` | 跨平台文件系统规则：约束 Agent 在所有文件操作中的路径、命名、目录结构行为。平台检测 + 决策树 + 自查机制。触发词：'放哪里'、'命名'、'建项目'、'装依赖'、'文件结构'、'系统盘满了'。 |
+| `ingest` | 源文件吞入器：读取文件/URL/图片，清洗后写入 wiki 并交叉引用一切。单源通常触及 8-15 个页面（source/entity/concept），支持 Delta 去重、矛盾检测、批量吞入。所有写入用 Obsidian Flavored Markdown。触发词：ingest、吞入、处理文件/网页/PDF、归档进知识库、整理聊天记录进知识库。 |
+| `lint` | Wiki 健康检查：每 10-15 次 ingest 或每周运行，执行 10 项检查（孤立页、死链、过期主张、缺失页、frontmatter 缺口、命名违规、写作风格等）。输出 lint-report，自动修复前先询问；附 Dataview 仪表盘与 Canvas 地图。 |
+| `mind` | Mind 系统全局洗脑与接管协议入口。Agent 收到此技能后，必须读取 <MIND_ROOT>/AGENTS.md 并切入知识库维护角色。触发词：/mind、Mind系统、知识库。 |
+| `newproject` | 为新建项目自动生成标准目录结构。根据项目类型（engineering/research/coursework/content/experimental/document）选择对应模板，强制执行 filesystem §4 的标准子目录布局。触发词：'建项目'、'新建'、'开始做XX'。Sandbox/ 下的目录是用户主动维护的素材池，不主动清理。 |
+| `notes` | 批量整理课程笔记：扫描目录 → 去重 → 风格审查 → 逐章重写/扩充 → 更新索引。Designed for the dual-track note workflow (STYLE.md + WORKFLOW.md)。触发词：'整理笔记'、'统一笔记风格'、'规范化笔记'。 |
+| `papers` | 科研文件管理 Skill。统一 Research/ 下所有课题的文件结构、命名、引用规范。原 research-workflow + papers/projects/SRTP.md 已整合。触发词：'文献'、'论文'、'SRTP'、'科研'、'写论文'、'投稿'。 |
+| `profile` | 统一的用户画像 skill。daily 三模块（digest/radar/scout）共享的用户画像，作为唯一权威来源。被 daily 等 skill 引用，避免重复维护。 |
+| `query` | Wiki 查询引擎：策略性读取、精准回答、主动归档让知识复利。三层查询（Quick/Standard/Deep）按复杂度匹配深度；优先 hot.md→index→页面，附 wikilink 引用，好答案归档回 wiki。 |
+| `review` | 学科主动复习系统：基于骨架笔记自测驱动，加权随机选题（不会>模糊>未测>熟），记录掌握度到 mastery.json。支持刷题/费曼输出/概念图模式。产物全在 Loom 侧，不污染 Vault。 |
+| `save` | 对话归档到 Wiki：取刚讨论的内容归档为永久 wiki 页面（synthesis/concept/source/decision/session 五型）。Wiki 复利——经常 save。含目标根目录决策、frontmatter 模板、保存 vs 跳过标准。 |
+| `think` | 10 原则思考框架（OBSERVE-外 / OBSERVE-内 / LISTEN / THINK / CONNECT-横 / CONNECT-系 / FEEL / ACCEPT / CREATE / GROW）：用于架构决策、复盘、模糊请求、多利益方权衡。元技能，告知其他技能如何思考。 |
+| `triage` | 通用文件分拣引擎：将任意目录的散落文件按 filesystem 决策树与 profile 上下文自动归类到目标路径。当用户要求整理 Inbox / Downloads、分拣或归类文件，或提供目录路径时触发。 |
+| `wiki-mode` | Loom 方法论模式切换器：管理 wiki 底层目录拓扑，支持 generic/lyt/para/zettelkasten 四种组织方法论。切换模式只影响未来写入（不迁移已有文件），路由规则存于 Loom/.vault-meta/mode.json。 |
+| `wiki-retrieve` | Loom 混合语义检索引擎：当 query 的确定性路径（hot→index→pages）不够时，用 BM25 稀疏检索 + 可选上下文前缀 + 可选稠密重排三层管线，从 wiki 召回最相关页面与段落。query 优先，retrieve 兜底。 |
+| `zju` | ZJU 校园事务自动化脚本集：自动签到、作业待办、智云课堂语音转 Markdown、图书馆查询。位于 D://Tools//Scripts//ZJU-live-better//。 |
 <!-- SKILL_TABLE_END -->
 
-> 注：`animation` 为原武器库（raw-arsenal），暂不作为独立角色。
+> 注：`animation` 为原武器库（raw-arsenal），暂不计入活跃技能数。
 
 ---
 
@@ -33,296 +50,140 @@ total_skills: 25
 
 ```yaml
 skills:
-  - name: filesystem
-      old_names: [cloud-file-orchestrator, host-context]
-      type: spec
-      triggers: [放哪里, 命名, 目录结构, 找位置, 在哪, C盘, 清理]
-      depends_on: []
-      location: Loom/skills/filesystem/SKILL.md
-      data_file: Vault/meta/computer-map.win.json
-      scripts: [Loom/skills/filesystem/scripts/generate-map.py]
-      references:
-        - workflow.md                # 5 步工作流（合并 cleaning-checklist + scan-then-ask）
-        - naming-workflow.md         # skill 命名流程
-        - cleanup-recipes.md         # 14 个清理 recipe
-        - scan-rules.md              # Python iterdir + bash 子 shell 陷阱
-        - c-drive-audit.md           # C 盘特化（假病毒识别 + Desktop 隐藏空间）
-        - misc-conventions.md        # 命名/位置/Sandbox 杂项
-        - cross-references.md        # skill 间引用图
-      created: 2026-06-13
-      status: active
-
-  - name: newproject
-    old_names: [newproject]
-    type: executor
-    triggers: [建项目, 新建, 开始做XX]
-    depends_on: [filesystem]
-    location: Loom/skills/newproject/SKILL.md
-    created: 2026-06-13
-    status: active
-
-  - name: profile
-    old_names: [profile]
-    type: data
-    triggers: [修改用户信息, 加群, 改组织]
-    depends_on: []
-    location: Loom/skills/profile/SKILL.md
-    created: 2026-06-13
-    status: active
-
-  - name: inbox
-    old_names: [inbox]
-    type: hub
-    triggers: [待办, 热点, 机会, 今天要做什么]
-    depends_on: [profile]
-    location: Loom/skills/inbox/SKILL.md
-    modules:
-      - digest: Loom/skills/inbox/modules/digest.md
-      - radar: Loom/skills/inbox/modules/radar.md
-      - scout: Loom/skills/inbox/modules/scout.md
-    created: 2026-06-13
-    status: active
-
-  - name: papers
-    old_names: [papers]
-    type: spec
-    triggers: [文献, 论文, SRTP, 科研, 写论文]
-    depends_on: [filesystem]
-    location: Loom/skills/papers/SKILL.md
-    schemas:
-      - folder-structure: Loom/skills/papers/schemas/folder-structure.md
-      - citation-format: Loom/skills/papers/schemas/citation-format.md
-      - naming: Loom/skills/papers/schemas/naming.md
-    projects:
-      - srtp: Loom/skills/papers/projects/srtp.md
-      - thesis: Loom/skills/papers/projects/thesis.md
-    created: 2026-06-13
-    status: active
-
-  - name: project-docs
-    old_names: []
-    type: spec
-    triggers: [项目文档, plan, progress, 写进度, 更新进度, 项目格式]
-    depends_on: [newproject]
-    location: Loom/skills/project-docs/SKILL.md
-    description: "项目文档三件套格式规范：plan.md（六区块）/ progress.md（Obsidian复选框+changelog标题）/ research.md（日期倒序+来源标注）。任何项目文档的创建和更新必须遵守本规范。"
-    created: 2026-07-19
-    status: deprecated
-    migrated_to: newproject §7-§8
-    deprecation_note: 2026-07-19 合并进 newproject v2.0.0，功能由 newproject §7（三件套格式）和 §8（handoff 模板）承接
-
-  - name: notes
-    old_names: [notes]
-    type: executor
-    triggers: [整理笔记, 统一笔记风格, 规范化笔记]
-    depends_on: [filesystem]
-    location: Loom/skills/notes/SKILL.md
-    created: 2026-06-13
-    status: active
-
-  - name: exam
-    old_names: [exam]
-    type: executor
-    triggers: [收集试卷, 历年卷, OCR 试卷]
-    depends_on: [filesystem]
-    location: Loom/skills/exam/SKILL.md
-    created: 2026-06-13
-    status: active
-
-  - name: zju
-    old_names: [zju]
-    type: tool
-    triggers: [启动签到, 自动签到]
-    depends_on: []
-    location: Loom/skills/zju/SKILL.md
-    created: 2026-06-13
-    status: active
-
-  - name: english
-    old_names: []
-    type: executor
-    triggers: [英语表达, 翻译, 英语学习, 这个用英语怎么说, 英文怎么说]
-    depends_on: [filesystem]
-    location: Loom/skills/english/SKILL.md
-    knowledge_domains:
-      - <MIND_ROOT>/Vault/notes/人工智能 AI
-      - <MIND_ROOT>/Vault/notes/数学 Math
-      - <MIND_ROOT>/Vault/notes/物理 Physics
-      - <MIND_ROOT>/Vault/notes/计算机 Computer
-      - <MIND_ROOT>/Vault/notes/工程 Engineer
-      - <MIND_ROOT>/Vault/notes/语言 Language
-    trace_dir: Loom/wiki/english-data/
-    created: 2026-06-26
-    status: active
-
-  - name: review
-    old_names: []
-    type: executor
-    triggers: [复习, 自测, 刷题, 掌握度, 费曼, 抽题]
-    depends_on: [mind]
-    location: Loom/skills/review/SKILL.md
-    data_files:
-      - Loom/wiki/review/<subject>/mastery.json
-      - Loom/wiki/review/<subject>/session-log.md
-    created: 2026-06-27
-    status: active
-
-  - name: inbox-cleanup
-    old_names: [inbox-file-cleanup]
-    type: executor
-    triggers: [整理 Inbox, 清理 Inbox, 清空 Inbox, Inbox 清理]
-    depends_on: [filesystem]
-    location: Loom/skills/inbox-cleanup/SKILL.md
-    created: 2026-06-28
-    status: active
-
-  - name: NoteCraft
-    old_names: [notecraft]
-    type: spec
-    triggers: [双轨笔记, /note-merge, 笔记工作流, 知识骨架, 解题技巧]
-    depends_on: [filesystem]
-    location: Loom/skills/NoteCraft/README.md
-    sub_skill: Loom/skills/NoteCraft/skills/note-merge/SKILL.md
-    created: 2026-06-28
-    status: active
-
-  - name: animation
-    old_names: []
-    type: raw-arsenal
-    triggers: [动画, Remotion, Three.js, 代码驱动动画]
-    depends_on: []
-    location: Loom/skills/animation/INDEX.md
-    note: 12 个 vibe-motion 模块（30MB），待消化后转化，不作为可用 skill
-    created: 2026-06-19
-    status: raw-arsenal
-
   - name: autoresearch
-    type: trigger
+    description: "自主研究循环：接收一个主题，执行迭代网页搜索与抓取，合成发现并全部归档到 wiki（concepts/entities/sources + 综合页 Research: Topic）。基于 Karpathy autoresearch，最大 3 轮，带 web 安全卫生与成本预算。"
+    location: Loom/skills/autoresearch/SKILL.md
+    status: active
     triggers: [auto, 自动研究]
     depends_on: [mind, ingest]
-    location: Loom/skills/autoresearch/SKILL.md
-    created: 2026-06-27
-    status: active
-
   - name: canvas
-    type: executor
+    description: "Loom 知识图谱可视化引擎：将 wiki 知识图谱转为 Obsidian Canvas（JSON Canvas 1.0 规范），按 type 颜色分组、自动网格布局生成 .canvas 文件。Canvas 是 wiki 的只读视觉投影，支持 /canvas、/canvas <topic>、/canvas full 及 add image/note/text 子命令。"
+    location: Loom/skills/canvas/SKILL.md
+    status: active
     triggers: [canvas, 画布]
     depends_on: [mind]
-    location: Loom/skills/canvas/SKILL.md
-    created: 2026-06-27
+  - name: daily
+    description: "消息中枢：聚合消息扫描、热点雷达、机会挖掘三个子模块。加载本 skill 后，Agent 按用户意图路由到对应子模块。触发词：'待办'、'热点'、'机会'、'今日要做'、'今天有什么活动'。"
+    location: Loom/skills/daily/SKILL.md
     status: active
-
   - name: defuddle
-    type: utility
-    triggers: [defuddle, 清洗, 链接清洗]
-    depends_on: []
+    description: "网页清洗器：剥除广告/导航/页脚/社交按钮，输出纯净 Markdown，节省 40-60% token。基于 kepano/defuddle-cli。触发词：defuddle、清洗网页、剥广告、clean url"
     location: Loom/skills/defuddle/SKILL.md
-    created: 2026-06-27
     status: active
-
-  - name: wiki-mode
-    type: mode
-    triggers: [wiki mode, wiki 模式]
-    depends_on: [mind]
-    location: Loom/skills/wiki-mode/SKILL.md
-    created: 2026-06-27
+    triggers: [defuddle, 清洗, 链接清洗]
+  - name: english
+    description: "英语学习增强器：用户问英语表达时，先检索 Vault 知识库锚点（AI/数学/物理/计算机/工程笔记）用已知概念类比解释，再记录学习痕迹到 Loom/wiki/english-data/，并同步语料本到 Vault。会话中自然穿插复用已学表达。"
+    location: Loom/skills/english/SKILL.md
     status: active
-
-  - name: wiki-retrieve
-    type: query
-    triggers: [wiki 检索, 知识检索]
-    depends_on: [mind]
-    location: Loom/skills/wiki-retrieve/SKILL.md
-    created: 2026-06-27
+    triggers: [英语表达, 翻译, 英语学习, 这个用英语怎么说, 英文怎么说]
+    depends_on: [filesystem]
+  - name: exam
+    description: "从微信公众号收集历年试卷，OCR 提取题目，AI 自行解答，生成统一排版的 LaTeX PDF 文档。触发词：'收集试卷'、'历年卷'、'OCR 试卷'。"
+    location: Loom/skills/exam/SKILL.md
     status: active
-
-  - name: mind
-    old_names: []
-    type: orchestrator
-    triggers: [/mind, Mind系统, 知识库, wiki, scaffold, 搭 wiki, 初始化 wiki, 梳理知识脉络]
-    depends_on: []
-    location: Loom/skills/mind/SKILL.md
-    routes_to: [ingest, query, lint, save, research, think, newproject, inbox, inbox-cleanup, profile, zju, english, review, exam, NoteCraft, filesystem, notes, papers]
-    created: 2026-06-27
+    triggers: [收集试卷, 历年卷, OCR 试卷]
+    depends_on: [filesystem]
+  - name: filesystem
+    description: "跨平台文件系统规则：约束 Agent 在所有文件操作中的路径、命名、目录结构行为。平台检测 + 决策树 + 自查机制。触发词：'放哪里'、'命名'、'建项目'、'装依赖'、'文件结构'、'系统盘满了'。"
+    location: Loom/skills/filesystem/SKILL.md
     status: active
-
+    triggers: [放哪里, 命名, 目录结构, 找位置, 在哪, C盘, 清理]
   - name: ingest
-    old_names: []
-    type: executor
+    description: "源文件吞入器：读取文件/URL/图片，清洗后写入 wiki 并交叉引用一切。单源通常触及 8-15 个页面（source/entity/concept），支持 Delta 去重、矛盾检测、批量吞入。所有写入用 Obsidian Flavored Markdown。触发词：ingest、吞入、处理文件/网页/PDF、归档进知识库、整理聊天记录进知识库。"
+    location: Loom/skills/ingest/SKILL.md
+    status: active
     triggers: [ingest, 吞入, 处理这篇, 吞这个]
     depends_on: [mind]
-    location: Loom/skills/ingest/SKILL.md
-    created: 2026-06-27
-    status: active
-
-  - name: query
-    old_names: []
-    type: query
-    triggers: [wiki 查询, 搜索知识库, wiki 里有没有]
-    depends_on: [mind]
-    location: Loom/skills/query/SKILL.md
-    created: 2026-06-27
-    status: active
-
   - name: lint
-    old_names: []
-    type: maintenance
+    description: "Wiki 健康检查：每 10-15 次 ingest 或每周运行，执行 10 项检查（孤立页、死链、过期主张、缺失页、frontmatter 缺口、命名违规、写作风格等）。输出 lint-report，自动修复前先询问；附 Dataview 仪表盘与 Canvas 地图。"
+    location: Loom/skills/lint/SKILL.md
+    status: active
     triggers: [lint, 健康检查, 清理 wiki, wiki 质量]
     depends_on: [mind]
-    location: Loom/skills/lint/SKILL.md
-    created: 2026-06-27
+  - name: mind
+    description: "Mind 系统全局洗脑与接管协议入口。Agent 收到此技能后，必须读取 <MIND_ROOT>/AGENTS.md 并切入知识库维护角色。触发词：/mind、Mind系统、知识库。"
+    location: Loom/skills/mind/SKILL.md
     status: active
-
+    triggers: [wiki, 知识库, scaffold, 搭 wiki, 初始化 wiki]
+  - name: newproject
+    description: "为新建项目自动生成标准目录结构。根据项目类型（engineering/research/coursework/content/experimental/document）选择对应模板，强制执行 filesystem §4 的标准子目录布局。触发词：'建项目'、'新建'、'开始做XX'。Sandbox/ 下的目录是用户主动维护的素材池，不主动清理。"
+    location: Loom/skills/newproject/SKILL.md
+    status: active
+    triggers: [建项目, 新建, 开始做XX]
+    depends_on: [filesystem]
+  - name: notes
+    description: "批量整理课程笔记：扫描目录 → 去重 → 风格审查 → 逐章重写/扩充 → 更新索引。Designed for the dual-track note workflow (STYLE.md + WORKFLOW.md)。触发词：'整理笔记'、'统一笔记风格'、'规范化笔记'。"
+    location: Loom/skills/notes/SKILL.md
+    status: active
+    triggers: [整理笔记, 统一笔记风格, 规范化笔记]
+    depends_on: [filesystem]
+  - name: papers
+    description: "科研文件管理 Skill。统一 Research/ 下所有课题的文件结构、命名、引用规范。原 research-workflow + papers/projects/SRTP.md 已整合。触发词：'文献'、'论文'、'SRTP'、'科研'、'写论文'、'投稿'。"
+    location: Loom/skills/papers/SKILL.md
+    status: active
+    triggers: [文献, 论文, SRTP, 科研, 写论文]
+    depends_on: [filesystem]
+  - name: profile
+    description: "统一的用户画像 skill。daily 三模块（digest/radar/scout）共享的用户画像，作为唯一权威来源。被 daily 等 skill 引用，避免重复维护。"
+    location: Loom/skills/profile/SKILL.md
+    status: active
+    triggers: [修改用户信息, 加群, 改组织]
+  - name: query
+    description: "Wiki 查询引擎：策略性读取、精准回答、主动归档让知识复利。三层查询（Quick/Standard/Deep）按复杂度匹配深度；优先 hot.md→index→页面，附 wikilink 引用，好答案归档回 wiki。"
+    location: Loom/skills/query/SKILL.md
+    status: active
+    triggers: [wiki 查询, 搜索知识库, wiki 里有没有]
+    depends_on: [mind]
+  - name: review
+    description: "学科主动复习系统：基于骨架笔记自测驱动，加权随机选题（不会>模糊>未测>熟），记录掌握度到 mastery.json。支持刷题/费曼输出/概念图模式。产物全在 Loom 侧，不污染 Vault。"
+    location: Loom/skills/review/SKILL.md
+    status: active
+    triggers: [复习, 自测, 刷题, 掌握度, 费曼, 抽题]
+    depends_on: [mind]
   - name: save
-    old_names: []
-    type: archiver
+    description: "对话归档到 Wiki：取刚讨论的内容归档为永久 wiki 页面（synthesis/concept/source/decision/session 五型）。Wiki 复利——经常 save。含目标根目录决策、frontmatter 模板、保存 vs 跳过标准。"
+    location: Loom/skills/save/SKILL.md
+    status: active
     triggers: [保存, 归档, /save, 存档]
     depends_on: [mind]
-    location: Loom/skills/save/SKILL.md
-    created: 2026-06-27
-    status: active
-
-  - name: research
-    old_names: []
-    type: executor
-    triggers: [研究, auto research, 调研, 帮我研究]
-    depends_on: [mind, ingest]
-    location: Loom/skills/research/SKILL.md
-    created: 2026-06-27
-    status: active
-
   - name: think
-    old_names: []
-    type: meta
-    triggers: [/think, 深度思考, 帮我分析, 权衡]
-    depends_on: []
+    description: "10 原则思考框架（OBSERVE-外 / OBSERVE-内 / LISTEN / THINK / CONNECT-横 / CONNECT-系 / FEEL / ACCEPT / CREATE / GROW）：用于架构决策、复盘、模糊请求、多利益方权衡。元技能，告知其他技能如何思考。"
     location: Loom/skills/think/SKILL.md
-    created: 2026-06-27
     status: active
+    triggers: [/think, 深度思考, 帮我分析, 权衡]
+  - name: triage
+    description: "通用文件分拣引擎：将任意目录的散落文件按 filesystem 决策树与 profile 上下文自动归类到目标路径。当用户要求整理 Inbox / Downloads、分拣或归类文件，或提供目录路径时触发。"
+    location: Loom/skills/triage/SKILL.md
+    status: active
+  - name: wiki-mode
+    description: "Loom 方法论模式切换器：管理 wiki 底层目录拓扑，支持 generic/lyt/para/zettelkasten 四种组织方法论。切换模式只影响未来写入（不迁移已有文件），路由规则存于 Loom/.vault-meta/mode.json。"
+    location: Loom/skills/wiki-mode/SKILL.md
+    status: active
+    triggers: [wiki mode, wiki 模式]
+    depends_on: [mind]
+  - name: wiki-retrieve
+    description: "Loom 混合语义检索引擎：当 query 的确定性路径（hot→index→pages）不够时，用 BM25 稀疏检索 + 可选上下文前缀 + 可选稠密重排三层管线，从 wiki 召回最相关页面与段落。query 优先，retrieve 兜底。"
+    location: Loom/skills/wiki-retrieve/SKILL.md
+    status: active
+    triggers: [wiki 检索, 知识检索]
+    depends_on: [mind]
+  - name: zju
+    description: "ZJU 校园事务自动化脚本集：自动签到、作业待办、智云课堂语音转 Markdown、图书馆查询。位于 D://Tools//Scripts//ZJU-live-better//。"
+    location: Loom/skills/zju/SKILL.md
+    status: active
+    triggers: [启动签到, 自动签到]
 ```
 
 ---
 
-## Agent 编排依赖关系图
+## 编排依赖
 
-```text
-Main Agent (意图识别与分发)
-  ├── 📚 Librarian (异步构建知识网络)
-  │     ├─ 核心逻辑: mind 路由
-  │     └─ 挂载: ingest, query, lint, save, research, wiki-retrieve 等
-  │
-  ├── 🗂️ Manager (定时与事件驱动推送)
-  │     ├─ 核心逻辑: inbox 三模块 (digest/radar/scout)
-  │     └─ 挂载: profile, newproject, inbox-cleanup, zju
-  │
-  ├── 🎓 Tutor (个性化间隔重复与吸收)
-  │     ├─ 核心逻辑: review, english
-  │     └─ 挂载: NoteCraft, exam
-  │
-  └── 🏗️ Engineer (物理系统守门员)
-        ├─ 核心逻辑: filesystem 强校验
-        └─ 挂载: papers, notes
-```
+各 skill 的 `depends_on` 见下方 YAML 视图。主要编排关系：
+
+- **mind** 路由：ingest, query, lint, save, wiki-retrieve, canvas, wiki-mode, think, autoresearch, defuddle
+- **daily** 整合三模块（digest / radar / scout）：profile, newproject, zju, triage
+- **review / english** 关联：notes, exam
+- **filesystem** 强校验支撑：papers, notes
 
 ---
 
@@ -342,11 +203,13 @@ Main Agent (意图识别与分发)
 
 | 原名 | 迁移到 | 状态 |
 |---|---|---|
-| message-digest | inbox/modules/digest.md | 合并 |
-| info-radar | inbox/modules/radar.md | 合并 |
-| opportunity-scout | inbox/modules/scout.md | 合并 |
+| message-digest | daily/modules/digest.md | 合并 |
+| info-radar | daily/modules/radar.md | 合并 |
+| opportunity-scout | daily/modules/scout.md | 合并 |
+| inbox-cleanup | triage/references/inbox-rules.md | 合并 |
+| notecraft | notes/ (STYLE.md + WORKFLOW.md + README.md + skills/note-merge) | 合并 |
 | research-workflow | papers/SKILL.md | 合并 |
-| srtp-research-rules | papers/projects/srtp.md | 合并 |
+| SRTP-research-rules | papers/projects/SRTP.md | 合并 |
 | filesystem | filesystem/SKILL.md | 合并 |
 | filesystem | filesystem/SKILL.md | 合并 |
 | newproject | newproject/SKILL.md | 改名 |
@@ -430,7 +293,7 @@ Main Agent (意图识别与分发)
 
 - 创建本 INDEX.md
 - 合并 message-digest + info-radar + opportunity-scout → inbox + profile
-- 合并 research-workflow + srtp-research-rules → papers
+- 合并 research-workflow + SRTP-research-rules → papers
 - 新建 filesystem + newproject
 - 统一所有 skill 为目录形态
 - 重命名 exam（中文文件名 → 英文目录）

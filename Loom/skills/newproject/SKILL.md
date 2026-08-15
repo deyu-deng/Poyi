@@ -1,13 +1,8 @@
 ---
 name: newproject
-role: Manager
 description: "为新建项目自动生成标准目录结构。根据项目类型（engineering/research/coursework/content/experimental/document）选择对应模板，强制执行 filesystem §4 的标准子目录布局。触发词：'建项目'、'新建'、'开始做XX'。Sandbox/ 下的目录是用户主动维护的素材池，不主动清理。"
-version: 1.2.0
-metadata: 
-scope: <MIND_ROOT>/Vault/projects/ ; Windows-only: D:\Cloud\Projects\, D:\Cloud\Research\, D:\Cloud\Courses\, D:\Cloud\Media\
-depends_on: filesystem
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": ["filesystem"]}
 ---
-
 # Newproject — 6 种项目脚手架模板
 
 > **加载本 skill 后，必须先与 filesystem §5.2 决策树确认项目类型，再执行对应模板。**
@@ -15,13 +10,29 @@ depends_on: filesystem
 
 ---
 
-## 命名规则（以 filesystem §2 为准，此处仅摘要点）
+## 命名规则（与 filesystem §2 完全一致）
 
-- **少单词优先**，多词用 `-` 连接；项目名可自然大写（如 `Battery-Box-Cart`）
-- **kebab-case 仅限 skill 目录**，项目/文件不强制
+- **禁下划线 `_`**、一个词优先、多词用 kebab-case、禁中英混杂
 - 项目根：`Projects/{编号-名称}/`、`Research/{编号-主题}/` 等
-- 包名：npm 工程根用 kebab-case 小写（如 `prism-bridge`）
+- 包名：kebab-case 小写（如 `prism-bridge`）
 - 子目录：英文小写单词（`code`、`design`、`docs`、`homework`、`notes` 等）
+
+---
+
+## 双根两层模型（重要）
+
+新建一个"项目"在 Mind 里**同时落两个地方**（不是二选一，也不是矛盾）：
+
+| 层 | 路径（Windows） | 作用 | 内容 |
+|---|---|---|---|
+| **真实工作层** | `D:/Cloud/<type>/{编号-名称}/` | 实际产出文件 | 代码/素材/数据/文档（见模板 A–F） |
+| **Mind 规划层** | `D:/Mind/Vault/projects/{项目kebab名}/` | 规划与进度追踪 | `plan.md` + `progress.md`（AGENTS.md §4） |
+
+- `<MIND_ROOT>`：Windows = `D:/Mind`；macOS = `/Users/ciel/Mind`。本文凡写 `D:/Mind` 即 `<MIND_ROOT>`。
+- `D:/Cloud/...` 是**真文件**根；`D:/Mind/Vault/projects/...` 是 **Mind 规划脚手架**，只放规划文档，不放大文件。
+- 两层通过 `plan.md` 头部的"真实工作目录"字段互链（见 Step 6）。
+
+> 历史：`project-docs` skill 已于 2026-07-19 合并进本 skill（审计日志 2026-07-19）。三件套文档**由本 skill 内联生成**，不再调用外部 skill。
 
 ---
 
@@ -350,7 +361,7 @@ EOF
 3. **永远问用户**：当类型模糊时，列出 6 种让用户选
 4. **永远记录动作**：mkdir 后在 Obsidian Daily Note 写一行
 5. **永远不嵌套项目**：Projects/Sandbox/A/B/C 这种结构禁止
-6. **永远按 filesystem §2 命名**：违反命名规则时拒绝执行（kebab 仅限 skill，项目可自然大写）
+6. **永远用 kebab-case**：违反命名规则时拒绝执行
 
 ---
 
@@ -367,7 +378,7 @@ EOF
 
 ## Sandbox/ 的特殊规则（重要）
 
-`D:\Cloud\Projects\Sandbox\` 是用户的**主动维护素材池**，不是普通实验项目区。
+`D:/Cloud/Projects/Sandbox/` 是用户的**主动维护素材池**，不是普通实验项目区。
 
 **用户原话**（2026-06-13）：
 > "我就是喜欢这样，以后我的不同类型但又不属于某个特定的项目的东西我会往里面放。"
@@ -389,18 +400,77 @@ EOF
 
 ---
 
-## 与 filesystem 的衔接
+## 与 filesystem 的衔接（加载顺序）
 
 本 skill 是 filesystem §5.2 决策树的**执行层**：
 
 ```
-filesystem §5.2（决策）
-        ↓ 选择类型
-newproject（本文件）（执行）
-        ↓ mkdir + README.md
-project-docs（填充文档）
-        ↓ plan.md + progress.md + research.md
+filesystem §5.2（决策：选类型）
+        ↓
+newproject（本文件）（执行：建双根两层）
+        ↓ mkdir 真实工作层 + README.md（模板 A–F）
+        ↓ mkdir Mind 规划层 + plan.md + progress.md（Step 6）
 ```
 
 加载顺序：filesystem **必须先加载**，newproject 才能用。
-目录创建后，必须调用 `project-docs` skill 填充三件套文档初稿。
+**不再调用已废弃的 `project-docs` skill** —— 三件套由本 skill 在 Step 6 内联生成。
+
+---
+
+## Step 6: Mind 规划脚手架（双根第二层）
+
+对**长期项目**（`engineering` / `research` / `content` / `coursework`）在创建真实工作层后，**额外**于 `<MIND_ROOT>/Vault/projects/` 下建规划脚手架：
+
+```bash
+mkdir -p D:/Mind/Vault/projects/{项目kebab名}
+```
+
+- 目录名用 kebab-case 项目名（如 `prism-bridge`），**不加编号**；与 AGENTS.md §4 一致。
+- `experimental`（Sandbox）与 `document`（已落 Vault）**不建**此层。
+
+### plan.md 模板
+
+```bash
+cat > D:/Mind/Vault/projects/{项目kebab名}/plan.md << 'EOF'
+# {项目名} — Plan
+
+> 创建于 {YYYY-MM-DD} | 类型：{type} | 编号：{编号}
+> 真实工作目录：D:/Cloud/<type>/{编号-名称}/
+
+## 一句话目标
+{用户输入}
+
+## 范围
+- 做：
+- 不做：
+
+## 关键里程碑
+- [ ] M1：
+- [ ] M2：
+
+## 依赖 / 风险
+-
+
+## 参考
+- AGENTS.md §4（项目治理）
+EOF
+
+cat > D:/Mind/Vault/projects/{项目kebab名}/progress.md << 'EOF'
+# {项目名} — Progress
+
+> 最后更新：{YYYY-MM-DD}
+
+## 当前状态
+- 阶段：
+- 阻塞：
+
+## 日志
+### {YYYY-MM-DD}
+- 
+
+## 下一步
+- [ ] 
+EOF
+```
+
+> `research` 类项目可在规划层额外加 `research.md`（文献与方向追踪）；其余类型保持 `plan.md` + `progress.md` 两件套即可。

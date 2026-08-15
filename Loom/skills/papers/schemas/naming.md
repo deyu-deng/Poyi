@@ -49,7 +49,7 @@
 
 ## 文献 PDF 文件命名
 
-按惯例，文献 PDF 文件名**允许下划线**（学术检索工具 Zotero / Google Scholar 识别下划线分隔的关键词，属于"第三方/领域惯例"豁免）：
+按惯例，文献 PDF 文件名**允许下划线**（与全局禁下划线规则冲突，但学术检索工具 Zotero / Google Scholar 识别下划线分隔的关键词）：
 
 **推荐格式**：
 ```
@@ -106,8 +106,8 @@ status: unread | reading | read | cited
 
 | 禁止 | 反例 | 改法 |
 |---|---|---|
-| 无意义中英混杂 | `paper笔记.md` | `paper-notes.md` 或 `论文笔记.md`（专名+主体合理混合如 `HarmonyOS-开发.md` 允许） |
+| 空格 | `paper 1.pdf` | `paper-1.pdf` |
 | 双后缀 | `paper.pdf.pdf` | `paper.pdf` |
+| 中英混杂 | `paper笔记.md` | `paper-notes.md` 或 `论文笔记.md` |
+| 下划线（除文献 PDF） | `extract_outline.py` | `extract-outline.py` |
 | 无意义缩写 | `mgt.pdf` | `management.pdf` |
-
-> 下划线：文献 PDF、代码文件（snake_case）、置顶文件夹（`_` 前缀）均合法，不禁止。

@@ -1,15 +1,9 @@
 <!-- source: papers -->
 ---
 name: papers
-role: Engineer
-description: "科研文件管理 Skill。统一 Research/ 下所有课题的文件结构、命名、引用规范。原 research-workflow + papers/projects/srtp.md (见附录 projects/srtp.md) 已整合。触发词：'文献'、'论文'、'SRTP'、'科研'、'写论文'、'投稿'。"
-version: 1.2.0
-metadata: 
-scope: D://Cloud//Research//, D://Mind//Vault//notes//research//
-depends_on: filesystem
-supersedes: research-workflow + srtp-research-rules
+description: "科研文件管理 Skill。统一 Research/ 下所有课题的文件结构、命名、引用规范。原 research-workflow + papers/projects/SRTP.md (见附录 projects/SRTP.md) 已整合。触发词：'文献'、'论文'、'SRTP'、'科研'、'写论文'、'投稿'。"
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": ["filesystem"]}
 ---
-
 # Research Orchestrator — 科研文件管理总入口
 
 > **统一管理 Research/ 下所有课题的文件结构。**
@@ -47,7 +41,7 @@ supersedes: research-workflow + srtp-research-rules
 
 | 用户提到 | 加载 |
 |---|---|
-| "SRTP"、"01-SRTP"、"电动装载机" | `projects/srtp.md (见附录 projects/srtp.md)` |
+| "SRTP"、"01-SRTP"、"电动装载机" | `projects/SRTP.md (见附录 projects/SRTP.md)` |
 | "毕业论文"、"02-Thesis" | `projects/thesis.md (见附录 projects/thesis.md)`（占位，暂未启用） |
 | "新课题"、"XX-Topic" | 参考 `schemas/folder-structure.md (见附录 schemas/folder-structure.md)` 自动生成 |
 
@@ -88,12 +82,13 @@ Research/
 
 ### 命名规范（通用）
 
-> **权威规则**：filesystem skill §2，Research 目录内适用。papers 的目录名和文件名以 filesystem 为准，不再独立定义命名规则。
+> **权威规则**：filesystem skill §2，Research 目录内适用 kebab-case。
+> papers 的目录名和文件名以 filesystem 为准，不再独立定义命名规则。
 
-- **目录名**：少单词优先，多词 `-` 连接（如 `01-srtp`、`lit-review`）
-- **文件名**：中文描述性名称，清晰体现内容与用途（内容类允许中文，专有名词保留原文）
-- **日期前缀**：需要时间标识时 `YYYY-MM-DD-` 格式
-- **禁止**：无意义中英杂糅（`my-笔记` ❌；`HarmonyOS-开发` ✅）、双后缀（如 `.pdf.pdf`）；空格/`-`/`_` 混用仅限无逻辑组合
+- **目录名**：kebab-case，≤2 词（如 `01-SRTP`、`lit-review`）
+- **文件名**：中文描述性名称，清晰体现内容与用途
+- **日期前缀**：需要时间标识时 `YYYY-MM-DD_` 格式
+- **禁止**：空格、`-` 与 `_` 混用、无意义缩写、中英杂糅、双后缀（如 `.pdf.pdf`）
 - **第三方文献**：学术 PDF 文件名含下划线视为合规（Zotero / Google Scholar 惯例）
 
 详细规范见 `schemas/naming.md (见附录 schemas/naming.md)`。
@@ -118,7 +113,7 @@ Research/
 papers/
 ├── SKILL.md                  ← 本文件（总入口 + 路由）
 ├── projects/
-│   ├── srtp.md               ← SRTP 专项规则（替代原 papers/projects/srtp.md (见附录 projects/srtp.md)）
+│   ├── SRTP.md               ← SRTP 专项规则（替代原 papers/projects/SRTP.md (见附录 projects/SRTP.md)）
 │   └── thesis.md             ← 毕业论文占位（待启用）
 ├── schemas/
 │   ├── folder-structure.md   ← 6 模块 Lit/Notes/Code/Data/Docs/Drafts 规范
@@ -129,7 +124,7 @@ papers/
 ```
 
 ---
-## 附录: projects/srtp.md
+## 附录: projects/SRTP.md
 
 # SRTP Project Config — 01-SRTP 专项规则
 
@@ -351,7 +346,7 @@ Vault/Research/{课题}/
 **示例**：
 - ✅ `01-SRTP`
 - ✅ `02-Thesis`
-- ❌ `01-srtp`（应首字母大写，除非约定）
+- ❌ `01-SRTP`（应首字母大写，除非约定）
 - ❌ `01-s-r-t-p`（单词内不应拆字符）
 - ❌ `01_Project`（下划线）
 
@@ -359,7 +354,7 @@ Vault/Research/{课题}/
 
 ## 内部 6 模块命名
 
-固定使用以下单词（来自原 srtp-research-rules + filesystem）：
+固定使用以下单词（来自原 SRTP-research-rules + filesystem）：
 
 | 模块 | 单词 | 内容 |
 |---|---|---|
@@ -387,7 +382,7 @@ Vault/Research/{课题}/
 
 ## 文献 PDF 文件命名
 
-按惯例，文献 PDF 文件名**允许下划线**（学术检索工具 Zotero / Google Scholar 识别下划线分隔的关键词，属于"第三方/领域惯例"豁免）：
+按惯例，文献 PDF 文件名**允许下划线**（与全局禁下划线规则冲突，但学术检索工具 Zotero / Google Scholar 识别下划线分隔的关键词）：
 
 **推荐格式**：
 ```
@@ -444,11 +439,11 @@ status: unread | reading | read | cited
 
 | 禁止 | 反例 | 改法 |
 |---|---|---|
-| 无意义中英混杂 | `paper笔记.md` | `paper-notes.md` 或 `论文笔记.md`（专名+主体合理混合如 `HarmonyOS-开发.md` 允许） |
+| 空格 | `paper 1.pdf` | `paper-1.pdf` |
 | 双后缀 | `paper.pdf.pdf` | `paper.pdf` |
+| 中英混杂 | `paper笔记.md` | `paper-notes.md` 或 `论文笔记.md` |
+| 下划线（除文献 PDF） | `extract_outline.py` | `extract-outline.py` |
 | 无意义缩写 | `mgt.pdf` | `management.pdf` |
-
-> 下划线：文献 PDF、代码文件（snake_case）、置顶文件夹（`_` 前缀）均合法，不禁止。
 
 ---
 ## 附录: schemas/citation-format.md

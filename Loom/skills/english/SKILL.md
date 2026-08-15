@@ -1,19 +1,8 @@
 ---
 name: english
-role: Tutor
-description: "No description provided."
-AIGC: 
-Label: 1
-ContentProducer: 001191440300708461136T1XGW3
-ProduceID: 67e28a0cadea4c0368daeffdef023791_775b4912713411f1aabe5254007bceed
-ReservedCode1: e4a+sthwVQehPcX1Xp0ss3BLBHzO0Fh69gpuzZOf4UmfnDiQNsYTWkSjTG0BIFm9rvc/R20CRiGmFU2wipUcdJi/EyOsIBIVfO61XTUR3ll2R021Rfnm8l63NeDv9/MNzoAx9i0aNSVcMEbB7B0UgSzsXc6Z6Zp2Ip+hU56NR2yN5hg77m6mnHufewA=
-ContentPropagator: 001191440300708461136T1XGW3
-PropagateID: 67e28a0cadea4c0368daeffdef023791_775b4912713411f1aabe5254007bceed
-ReservedCode2: e4a+sthwVQehPcX1Xp0ss3BLBHzO0Fh69gpuzZOf4UmfnDiQNsYTWkSjTG0BIFm9rvc/R20CRiGmFU2wipUcdJi/EyOsIBIVfO61XTUR3ll2R021Rfnm8l63NeDv9/MNzoAx9i0aNSVcMEbB7B0UgSzsXc6Z6Zp2Ip+hU56NR2yN5hg77m6mnHufewA=
+description: "英语学习增强器：用户问英语表达时，先检索 Vault 知识库锚点（AI/数学/物理/计算机/工程笔记）用已知概念类比解释，再记录学习痕迹到 Loom/wiki/english-data/，并同步语料本到 Vault。会话中自然穿插复用已学表达。"
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": ["notes"]}
 ---
-
-
-
 # English Learning Augmenter
 
 当用户问英语问题时，**不能**直接给出英语答案——必须先检索知识库，用用户已有知识辅助理解，再记录学习痕迹。

@@ -1,14 +1,8 @@
 ---
 name: papers
-role: Engineer
-description: "科研文件管理 Skill。统一 Research/ 下所有课题的文件结构、命名、引用规范。原 research-workflow + papers/projects/srtp.md 已整合。触发词：'文献'、'论文'、'SRTP'、'科研'、'写论文'、'投稿'。"
-version: 1.2.0
-metadata: 
-scope: D://Cloud//Research//, D://Mind//Vault//notes//research//
-depends_on: filesystem
-supersedes: research-workflow + srtp-research-rules
+description: "科研文件管理 Skill。统一 Research/ 下所有课题的文件结构、命名、引用规范。原 research-workflow + papers/projects/SRTP.md 已整合。触发词：'文献'、'论文'、'SRTP'、'科研'、'写论文'、'投稿'。"
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": ["filesystem"]}
 ---
-
 # Research Orchestrator — 科研文件管理总入口
 
 > **统一管理 Research/ 下所有课题的文件结构。**
@@ -46,7 +40,7 @@ supersedes: research-workflow + srtp-research-rules
 
 | 用户提到 | 加载 |
 |---|---|
-| "SRTP"、"01-SRTP"、"电动装载机" | `projects/srtp.md` |
+| "SRTP"、"01-SRTP"、"电动装载机" | `projects/SRTP.md` |
 | "毕业论文"、"02-Thesis" | `projects/thesis.md`（占位，暂未启用） |
 | "新课题"、"XX-Topic" | 参考 `schemas/folder-structure.md` 自动生成 |
 
@@ -87,12 +81,13 @@ Research/
 
 ### 命名规范（通用）
 
-> **权威规则**：filesystem skill §2，Research 目录内适用。papers 的目录名和文件名以 filesystem 为准，不再独立定义命名规则。
+> **权威规则**：filesystem skill §2，Research 目录内适用 kebab-case。
+> papers 的目录名和文件名以 filesystem 为准，不再独立定义命名规则。
 
-- **目录名**：少单词优先，多词 `-` 连接（如 `01-srtp`、`lit-review`）
-- **文件名**：中文描述性名称，清晰体现内容与用途（内容类允许中文，专有名词保留原文）
-- **日期前缀**：需要时间标识时 `YYYY-MM-DD-` 格式
-- **禁止**：无意义中英杂糅（`my-笔记` ❌；`HarmonyOS-开发` ✅）、双后缀（如 `.pdf.pdf`）；空格/`-`/`_` 混用仅限无逻辑组合
+- **目录名**：kebab-case，≤2 词（如 `01-SRTP`、`lit-review`）
+- **文件名**：中文描述性名称，清晰体现内容与用途
+- **日期前缀**：需要时间标识时 `YYYY-MM-DD_` 格式
+- **禁止**：空格、`-` 与 `_` 混用、无意义缩写、中英杂糅、双后缀（如 `.pdf.pdf`）
 - **第三方文献**：学术 PDF 文件名含下划线视为合规（Zotero / Google Scholar 惯例）
 
 详细规范见 `schemas/naming.md`。
@@ -117,7 +112,7 @@ Research/
 papers/
 ├── SKILL.md                  ← 本文件（总入口 + 路由）
 ├── projects/
-│   ├── srtp.md               ← SRTP 专项规则（替代原 papers/projects/srtp.md）
+│   ├── SRTP.md               ← SRTP 专项规则（替代原 papers/projects/SRTP.md）
 │   └── thesis.md             ← 毕业论文占位（待启用）
 ├── schemas/
 │   ├── folder-structure.md   ← 6 模块 Lit/Notes/Code/Data/Docs/Drafts 规范

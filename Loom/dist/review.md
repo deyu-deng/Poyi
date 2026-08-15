@@ -1,20 +1,9 @@
 <!-- source: review -->
 ---
 name: review
-role: Tutor
-description: "No description provided."
-AIGC: 
-Label: 1
-ContentProducer: 001191440300708461136T1XGW3
-ProduceID: 67e28a0cadea4c0368daeffdef023791_5dfc1146723211f1986d525400d9a7a1
-ReservedCode1: nKVz2hgq9E2RMcXSog9X+m1CZi1MFaSPcDsqFs8Seimc1cPWj3NHyX0ca9e36mO7Hc5yiJBloEIzrXvaq8FhEraEigYV9Wve3VwyAG/yqhNupAlyma2oqCWiDUTfmto+YmmabrK59TmhYMHWHWRnnVgDolYMEXIhGHTzytyITHHMX0m/etZTq7COCrg=
-ContentPropagator: 001191440300708461136T1XGW3
-PropagateID: 67e28a0cadea4c0368daeffdef023791_5dfc1146723211f1986d525400d9a7a1
-ReservedCode2: nKVz2hgq9E2RMcXSog9X+m1CZi1MFaSPcDsqFs8Seimc1cPWj3NHyX0ca9e36mO7Hc5yiJBloEIzrXvaq8FhEraEigYV9Wve3VwyAG/yqhNupAlyma2oqCWiDUTfmto+YmmabrK59TmhYMHWHWRnnVgDolYMEXIhGHTzytyITHHMX0m/etZTq7COCrg=
+description: "学科主动复习系统：基于骨架笔记自测驱动，加权随机选题（不会>模糊>未测>熟），记录掌握度到 mastery.json。支持刷题/费曼输出/概念图模式。产物全在 Loom 侧，不污染 Vault。"
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": []}
 ---
-
-
-
 # review: 学科主动复习
 
 > 基于知识骨架的自测驱动复习系统。所有产物写入 Loom 侧，不污染 Vault。

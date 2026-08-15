@@ -28,21 +28,13 @@ class DoubaoExporter(BaseExporter):
 
     def __init__(self, looM_root: Path):
         super().__init__(looM_root)
-        localappdata = os.environ.get("LOCALAPPDATA")
-        if not localappdata:
-            self._platform_ok = False
-            self.ls_leveldb = None
-            return
-        self._platform_ok = True
-        self.localappdata = Path(localappdata)
+        self.localappdata = Path(os.environ["LOCALAPPDATA"])
         self.ls_leveldb = (
             self.localappdata / "Doubao" / "User Data" / "Default"
             / "Local Storage" / "leveldb"
         )
 
     def check_available(self) -> bool:
-        if not getattr(self, "_platform_ok", False):
-            return False
         if not self.ls_leveldb.exists():
             return False
         # 运行时也允许继续：extract() 内部会 kill 进程

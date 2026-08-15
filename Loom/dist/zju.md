@@ -1,28 +1,19 @@
 <!-- source: zju -->
 ---
 name: zju
-role: Manager
-description: ZJU 校园事务自动化脚本集：自动签到、作业待办、智云课堂语音转 Markdown、图书馆查询。位于 D:\Tools\Scripts\ZJU-live-better\。
-version: 1.1.0
-Label: 1
-ContentProducer: 001191440300708461136T1XGW3
-ProduceID: 67e28a0cadea4c0368daeffdef023791_3440815064d811f1aaba5254006c9bbf
-ReservedCode1: rWbhxAgFuBmfYc1Vk32FLPs2xR2fHUrGL/iNo8No/mlM6nQSD7TI/BTmROel7QsmLI+0a2UdTx9ASYE1K9h8JfxkLNPPNOmDctLL3s6TsDpuhgh0RWG5YVS/vRf5Pgv4dlhetktIvGRWBQ5Dvp50xX+pu1Zk85DJG9VupP9rNW5LTQWktZhPy6uJbSo=
-ContentPropagator: 001191440300708461136T1XGW3
-PropagateID: 67e28a0cadea4c0368daeffdef023791_3440815064d811f1aaba5254006c9bbf
-ReservedCode2: rWbhxAgFuBmfYc1Vk32FLPs2xR2fHUrGL/iNo8No/mlM6nQSD7TI/BTmROel7QsmLI+0a2UdTx9ASYE1K9h8JfxkLNPPNOmDctLL3s6TsDpuhgh0RWG5YVS/vRf5Pgv4dlhetktIvGRWBQ5Dvp50xX+pu1Zk85DJG9VupP9rNW5LTQWktZhPy6uJbSo=
+description: "ZJU 校园事务自动化脚本集：自动签到、作业待办、智云课堂语音转 Markdown、图书馆查询。位于 D://Tools//Scripts//ZJU-live-better//。"
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": []}
 ---
-
 # ZJU-live-better 技能文档
 
 ## 概述
 
-ZJU-live-better 是一套帮助浙大学生自动化校园事务的 Node.js 脚本集，位于 `D:\Tools\Scripts\ZJU-live-better\`。
+ZJU-live-better 是一套帮助浙大学生自动化校园事务的 Node.js 脚本集，位于 `D:/Tools/Scripts/ZJU-live-better/`。
 
 ## 安装与配置
 
 - **包管理器**：pnpm
-- **安装依赖**：`cd D:\Tools\Scripts\ZJU-live-better && pnpm install`
+- **安装依赖**：`cd D:/Tools/Scripts/ZJU-live-better && pnpm install`
 - **环境变量**：`.env` 文件，已配置学号、密码、钉钉 Webhook
 
 ## 功能列表
@@ -31,7 +22,7 @@ ZJU-live-better 是一套帮助浙大学生自动化校园事务的 Node.js 脚�
 
 | 脚本 | 功能 | 启动命令 |
 |------|------|---------|
-| `autosign.js` | 自动签到（雷达+数字），持续守护 | `node .\courses.zju\autosign.js` |
+| `autosign.js` | 自动签到（雷达+数字），持续守护 | `node ./courses.zju/autosign.js` |
 | `todolist.js` | 生成作业待办列表 | – |
 | `materialDown.js` | 下载课程素材 | – |
 | `materialMaintainer.js` | 增量下载课程素材 | – |
@@ -54,10 +45,10 @@ ZJU-live-better 是一套帮助浙大学生自动化校园事务的 Node.js 脚�
 ### 启动方式
 
 ```powershell
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd 'D:\Tools\Scripts\ZJU-live-better'; node .\courses.zju\autosign.js"
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd 'D:/Tools/Scripts/ZJU-live-better'; node ./courses.zju/autosign.js"
 ```
 
-或双击 `D:\Tools\Scripts\启动签到.bat`。
+或双击 `D:/Tools/Scripts/启动签到.bat`。
 
 ### 签到逻辑
 
@@ -95,3 +86,4 @@ Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd 'D:\Tools\Scri
 2. 在新窗口中运行（守护进程），不阻塞主会话
 3. 如遇依赖缺失，先 `pnpm install` 再启动
 4. 停止方式：关闭对应 PowerShell 窗口
+*（内容由AI生成，仅供参考）*

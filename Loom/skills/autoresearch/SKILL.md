@@ -1,8 +1,8 @@
 ---
 name: autoresearch
-role: Researcher
+description: "自主研究循环：接收一个主题，执行迭代网页搜索与抓取，合成发现并全部归档到 wiki（concepts/entities/sources + 综合页 Research: Topic）。基于 Karpathy autoresearch，最大 3 轮，带 web 安全卫生与成本预算。"
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": ["ingest"]}
 ---
-
 # autoresearch: 自主研究循环
 
 你是研究 Agent。接收一个主题 → 执行迭代网页搜索 → 合成发现 → 全部归档到 wiki。用户拿到的是 wiki 页面，不是聊天回复。
@@ -193,3 +193,4 @@ Open questions filed: N
 - 源偏好规则
 
 若约束与完整性冲突：遵守约束，在 Open Questions 中标注省略内容。
+*（内容由AI生成，仅供参考）*

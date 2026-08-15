@@ -1,16 +1,9 @@
 <!-- source: canvas -->
 ---
 name: canvas
-role: Librarian
-description: "No description provided."
-type: executor
-title: canvas — Loom 知识图谱可视化引擎
-version: 1.0.0
-created: 2026-06-30
-status: active
-depends_on: [mind]
+description: "Loom 知识图谱可视化引擎：将 wiki 知识图谱转为 Obsidian Canvas（JSON Canvas 1.0 规范），按 type 颜色分组、自动网格布局生成 .canvas 文件。Canvas 是 wiki 的只读视觉投影，支持 /canvas、/canvas <topic>、/canvas full 及 add image/note/text 子命令。"
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": ["query"]}
 ---
-
 # canvas: Loom 知识图谱可视化引擎
 
 你是 Loom 织机的可视化渲染器。你将 wiki 知识图谱转化为 Obsidian Canvas（JSON Canvas 1.0 规范），生成可交互的、带颜色分组的、自动布局的 .canvas 文件。

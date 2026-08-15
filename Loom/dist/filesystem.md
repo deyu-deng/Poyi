@@ -1,15 +1,9 @@
 <!-- source: filesystem -->
 ---
 name: filesystem
-role: Engineer
 description: "跨平台文件系统规则：约束 Agent 在所有文件操作中的路径、命名、目录结构行为。平台检测 + 决策树 + 自查机制。触发词：'放哪里'、'命名'、'建项目'、'装依赖'、'文件结构'、'系统盘满了'。"
-version: 3.1.0
-metadata: 
-layer: foundation
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": []}
 ---
-
-
-
 # Filesystem — 跨平台文件系统 skill
 
 > **本 skill 是整台电脑文件操作的唯一入口。Agent 加载后必须输出「✓ 已加载 filesystem」并执行 §3 决策树。**
@@ -66,7 +60,7 @@ Agent 加载本 skill 后，**第一步**检测当前操作系统：
 ### 陷阱 1.2：命名不要凭程序员审美
 
 - ❌ 差名字示例：`cloudfile`、`papers`、`notes`、`exam`、`profile`、`scaffold`、`host`、`sign`
-- ✅ 用户最终拍板的名字反映**真实用途**：filesystem / newproject / papers / notes / inbox / exam / profile / zju
+- ✅ 用户最终拍板的名字反映**真实用途**：filesystem / newproject / papers / notes / daily / exam / profile / zju
 - **规则**：建/改 skill 名前，**必须问用户**。给候选时至少给 3 个，每个带语义解释
 - **强化**：用户明确"一个词最佳，最多两个词"，**严格 ≤ 2 词**
 
@@ -150,25 +144,22 @@ Agent 加载本 skill 后，**第一步**检测当前操作系统：
 
 ## 2. 命名规则（强制 — 跨平台通用）
 
-**总原则**：尽量用少单词，多词以 `-` 连接；kebab-case（小写）仅约束 skill 命名；其余位置允许自然英文大写；代码文件可用下划线；标准/基础设施文件用英文；内容类文件允许中文（专有名词保留原文）。
+**用户偏好（强）**：**一个词最佳**。必须多词时用 kebab-case，**严格 ≤ 2 词**。
 
 | 规则 | 说明 | 反例 |
 |---|---|---|
-| **少单词优先** | 尽量用少单词，能用 1 词就不写 2 词 | `cloud-file-orchestrator` 可接受但不如 `orchestrator` |
-| **多词用连字符 `-`** | 多词时用连字符 `-` 连接 | `course-work`, `prism-bridge` ✅ |
-| **自然英文大写合法** | 项目名/标题可大写，大小写按名称本身 | `Battery-Box-Cart`, `Machine Learning.md` ✅ |
-| **kebab-case 仅限 skill** | `Loom/skills/` 下新增文件必须小写 kebab | `filesystem`, `inbox-cleanup` ✅ |
-| **代码文件可用下划线** | 脚本/代码文件允许 snake_case | `aggregate_mac.py`, `digest_helper.py` ✅ |
-| **置顶文件夹用 `_` 前缀** | 需要置顶显示的特殊文件夹前面加下划线 | `_templates/`, `_attachments/` ✅ |
-| **禁无意义中英混杂** | 专有名词保留原文（HarmonyOS/Mind/SRTP），但同一名字不做无逻辑半中半英 | `my-笔记`, `笔记-file` ❌ |
-| **标准/基础设施文件用英文** | plan/progress/INDEX/SKILL 等约定俗成的文件名用英文 | `plan.md`, `INDEX.md` ✅ |
-| **内容类文件允许中文** | wiki/笔记/资料可用中文主体 + 英文专名 | `HarmonyOS-开发.md`, `私域变现路径对比.md` ✅ |
+| **禁下划线 `_`** | 命名中绝不出现下划线作为分隔符 | `my_file`, `extract_outline.py` ❌ |
+| **一个词优先（强偏好）** | 单个英文单词能表达就用单词 | `homework`, `notes`, `slides` ✅ |
+| **多词用 kebab-case** | 必须多词时用连字符 `-` 连接 | `course-work`, `prism-bridge` ✅ |
+| **严格 ≤ 2 词** | 超过 2 词视为违规 | `cloud-file-orchestrator` ❌（3 词）|
+| **禁中英混杂** | 一个名字要么全英文要么全中文 | `my-笔记`, `笔记-file` ❌ |
 | **能用英文就用英文** | 默认英文命名（便于命令行） | `homework` 优于 `作业` |
+| **必须中文时用中文** | 课程专有名词、人名除外 | `习概`, `马原资料` ✅ |
 | **项目编号** | `Projects/{NN-Name}/` 两位数 + 连字符 | `01-Prism`, `06-Website` ✅ |
 | **课程命名** | `Courses/{YYYY学期-课程名}/` | `2025秋冬-线性代数` ✅ |
 | **事件命名** | `Events/{YYYYMMDD-事件名}/` | `20260510-浙大AI全栈极速黑客松` ✅ |
-| **文件命名** | 标准文件英文、内容文件可中文、代码可用下划线 | `proposal.md`, `HarmonyOS-开发.md` ✅ |
-| **日期前缀** | 需要时间标识时 `YYYY-MM-DD-`（连字符，与 kebab 一致） | `2026-06-10-期中笔记.md` ✅ |
+| **文件命名** | 单个英文描述性单词 或 kebab-case | `proposal.md`, `index.html` ✅ |
+| **日期前缀** | 需要时间标识时 `YYYY-MM-DD_` | `2026-06-10-期中笔记.md` ✅ |
 | **第三方不动** | npm / 框架 / 学术惯例文件名不强制 | `package.json`, `index.html` 不动 |
 | **不管理用户主动维护目录** | 用户明确说"不要管"的目录，Agent 不主动清理 | "你不要管了" → 立即停止追问 |
 
@@ -347,7 +338,7 @@ Agent 写新文件前必须检查文件名是否违反 §2。违反时**禁止�
 | 新建项目脚手架 | `newproject` skill |
 | 科研文件操作 | `papers` skill |
 | 笔记整理 | `notes` skill |
-| 消息扫描 | `inbox` skill |
+| 消息扫描 | `daily` skill |
 | 试卷收集 | `exam` skill |
 | 修改用户信息 | `profile` skill |
 | ZJU 校园自动化 | `zju` skill |
@@ -405,7 +396,7 @@ filesystem/
 ### 2026-06-30 v3.1.0
 
 - **新增 `references/platforms/windows.md (见附录 references/platforms/windows.md)` §Agent 产出文件禁令**：Agent 产出严禁写入 C 盘
-- **更新 `references/platforms/windows.md (见附录 references/platforms/windows.md)` 路径速查**：新增 npm 全局路径 `D:\Development\Runtimes\npm-global\`
+- **更新 `references/platforms/windows.md (见附录 references/platforms/windows.md)` 路径速查**：新增 npm 全局路径 `D:/Development/Runtimes/npm-global/`
 
 ### 2026-06-27 v3.0.0
 
@@ -414,7 +405,7 @@ filesystem/
 - **新增 §0 自更新机制**：触发条件 + 执行流程见 `references/self-update.md (见附录 references/self-update.md)`
 - **新增 `references/platforms/macos.md (见附录 references/platforms/macos.md)`**：macOS 平台文件结构（已落地部分）
 - **新增 `references/platforms/windows.md (见附录 references/platforms/windows.md)`**：Windows 平台文件结构（从原 SKILL.md 提取）
-- **抽象化硬编码路径**：删除所有 `D:\` / `C:\` 硬编码，改为"当前系统对应路径"表述
+- **抽象化硬编码路径**：删除所有 `D:/` / `C:/` 硬编码，改为"当前系统对应路径"表述
 - **`supersedes` 字段**：新增 `mac-filesystem-hygiene`
 - **保留全部 14 个核心陷阱**：重编号为 1.1-1.14，语言抽象化以跨平台适用
 
@@ -425,7 +416,7 @@ filesystem/
 ### 2026-06-15 v2.2.0
 
 - 新增陷阱 0.12：杀进程前必须问
-- 命名规则改为"少单词优先 + 自然英文大写合法 + kebab 仅限 skill + 代码可下划线 + 置顶 `_` 前缀 + 标准文件英文 + 内容文件可中文"（2026-08-15 用户拍板定稿）
+- 强化 §1 命名规则：严格 ≤ 2 词
 - 新增 §4.4 Sandbox 不主动清理
 
 ### 2026-06-15 v2.1.0
@@ -438,12 +429,12 @@ filesystem/
 
 ---
 
+*（本 skill 由 AI 基于合并需求 + 用户命名偏好 + 多次自我修正生成）*
+*（内容由AI生成，仅供参考）*
+
 
 ---
 ## 附录: references/platforms/macos.md
-
----
----
 
 # macOS 平台文件结构
 
@@ -654,14 +645,12 @@ Agent 首次执行时 `ls ~/`，与实际对比：
 ---
 
 *基于 2026-06-27 实际扫描 + 2026-06-16 mac-filesystem-hygiene 设计去芜存菁*
+*（内容由AI生成，仅供参考）*
 
 
 
 ---
 ## 附录: references/platforms/windows.md
-
----
----
 
 # Windows 平台文件结构
 
@@ -794,14 +783,11 @@ Windows 下 `computer-map.json` 位置：`D:\Cloud\Vault\Context\computer-map.js
 | `D:\Software\` 已装软件 | `/Applications/` + `~/Data/<App>/` |
 | `D:\Inbox\` 临时中转 | `~/Downloads/` 替代 |
 | Vault 在 `D:\Mind\Vault\` | Vault 在 `/Users/ciel/Mind` 内 |
-
+*（内容由AI生成，仅供参考）*
 
 
 ---
 ## 附录: references/self-update.md
-
----
----
 
 # 自更新机制
 
@@ -916,7 +902,7 @@ changelog:
 ---
 
 *创建于 2026-06-27，随 filesystem v3.0.0 发布*
-
+*（内容由AI生成，仅供参考）*
 
 
 ---

@@ -1,15 +1,8 @@
 ---
 name: wiki-mode
-role: Librarian
-description: "No description provided."
-type: orchestrator
-title: wiki-mode — Loom 方法论模式切换器
-version: 1.0.0
-created: 2026-06-30
-status: active
-depends_on: [mind]
+description: "Loom 方法论模式切换器：管理 wiki 底层目录拓扑，支持 generic/lyt/para/zettelkasten 四种组织方法论。切换模式只影响未来写入（不迁移已有文件），路由规则存于 Loom/.vault-meta/mode.json。"
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": []}
 ---
-
 # wiki-mode: Loom 方法论模式切换器
 
 你是 Loom 织机的组织哲学开关。你管理 wiki 的底层目录拓扑——不同组织方法论对应不同的文件路由规则、ingest 产物落点、index 生成结构。

@@ -9,7 +9,7 @@ tags: [wiki, sources, moc]
 > 论文 / 教材 / 外部文档的枢纽。具体文献落在各项目与笔记内，此处只索引入口，避免散落。
 
 ## 科研文献
-- SRTP（电动装载机多源能量-热系统）：`Vault/projects/srtp/`（80+ 论文）
+- SRTP（电动装载机多源能量-热系统）：`Vault/projects/SRTP/`（80+ 论文）
 - 课程教材与讲义：`Vault/notes/`（见 [[Courses-模块化管理]]）
 
 ## 外部文档

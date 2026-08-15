@@ -1,13 +1,8 @@
 ---
 name: save
-role: Librarian
-description: "No description provided."
-type: meta
-title: save — 对话归档
-created: 2026-06-27
-status: active
+description: "对话归档到 Wiki：取刚讨论的内容归档为永久 wiki 页面（synthesis/concept/source/decision/session 五型）。Wiki 复利——经常 save。含目标根目录决策、frontmatter 模板、保存 vs 跳过标准。"
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": []}
 ---
-
 # save: 对话归档到 Wiki
 
 好答案和洞察不应消失在聊天历史中。这个技能取刚刚讨论的内容，归档为永久 wiki 页面。
@@ -131,7 +126,7 @@ status: active
 |---|------|-----------|
 | 1 | OBSERVE (外) | 读完整对话。识别实际决策和综合，非逐字转写。 |
 | 2 | OBSERVE (内) | 我是否在 save-everything 模式？某些对话没有持久洞察；Skip 标准有它的理由。 |
-| 3 | LISTEN | 用户指定了目标或类型吗？他们的显式覆盖第一；默认第二。 |q
+| 3 | LISTEN | 用户指定了目标或类型吗？他们的显式覆盖第一；默认第二。 |
 | 4 | THINK | 选目标根目录（Step 0），再选笔记类型，再选文件夹。 |
 | 5 | CONNECT (横) | 这个内容是否已有 wiki 页面？更新 vs 新建是关键——重复污染 index。 |
 | 6 | CONNECT (系) | Index + log + hot cache + frontmatter relations 全部一起更新——原子性很重要。 |

@@ -1,16 +1,11 @@
 ---
 name: profile
-role: Manager
-description: "统一的用户画像 skill。从 message-digest / info-radar / opportunity-scout 三个 skill 中提取，作为唯一权威来源。被 inbox 等 skill 引用，避免 3 份重复维护。"
-version: 1.2.0
-metadata: 
-scope: 全局
-supersedes: message-digest §用户画像 + info-radar §用户画像 + opportunity-scout §用户画像
+description: "统一的用户画像 skill。daily 三模块（digest/radar/scout）共享的用户画像，作为唯一权威来源。被 daily 等 skill 引用，避免重复维护。"
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": []}
 ---
-
 # User Profile — 统一用户画像
 
-> **本 skill 是 inbox 三模块（digest/radar/scout）的共享用户画像。**
+> **本 skill 是 daily 三模块（digest/radar/scout）的共享用户画像。**
 > **修改用户信息时只改这里，3 个模块自动生效。**
 
 ---
@@ -98,12 +93,12 @@ supersedes: message-digest §用户画像 + info-radar §用户画像 + opportun
 ## 技术环境 (双端隔离配置)
 
 ### 🪟 Windows 桌面端 (主生产力)
-- **知识管理**：Obsidian（`D:\Cloud\Vault\`）
+- **知识管理**：Obsidian（`D:/Cloud/Vault/`）
 - **文献管理**：Zotero
 - **CAD**：SolidWorks / Creo
 - **Adobe**：Premiere / AE
-- **WSL Ubuntu**：`D:\Development\Virtualization\`
-- **飞书/微信/钉钉**：数据在 `D:\Data\Collaboration\`
+- **WSL Ubuntu**：`D:/Development/Virtualization/`
+- **飞书/微信/钉钉**：数据在 `D:/Data/Collaboration/`
 - **Cloudflare**：已配置 Pages + 自定义域名策略用于 06-Website
 - **D 盘顶层结构**：
   `Archive/` (大档案), `Cloud/` (主仓库), `Data/` (缓存/配置), `Development/`, `Games/`, `Inbox/`, `Media/`, `Projects/`, `Software/` (软件安装强制在此)。
@@ -112,10 +107,10 @@ supersedes: message-digest §用户画像 + info-radar §用户画像 + opportun
 - **系统用户**：`ciel`
 - **知识管理**：Obsidian (`/Users/ciel/Mind`，vault 根；内含 `Vault/` 与 `Loom/`)
 - **AI 编排**：Claude / Gemini (`~/.claudian` 配置文件)
-- **特殊规则**：不可运行 Windows 专属的 `.exe` 或依赖 `D:\` 盘硬编码的脚本，必须做严格的环境探针。
+- **特殊规则**：不可运行 Windows 专属的 `.exe` 或依赖 `D:/` 盘硬编码的脚本，必须做严格的环境探针。
 
 ### 命名规范 (双端通用)
-- 以 `filesystem` skill §2 为准（kebab 仅限 skill；标准文件英文；内容类可中文，专有名词保留原文）
+- kebab-case 强制，禁下划线，禁中英混杂（权威规则见 `filesystem` skill §2）
 - 项目编号 `{NN-Name}/`，课程 `{YYYY学期-课程名}/`，事件 `{YYYYMMDD-事件名}/`
 
 ---
@@ -173,20 +168,20 @@ supersedes: message-digest §用户画像 + info-radar §用户画像 + opportun
 1. Agent 逐节询问用户：「基本信息」「组织与角色」「辅导员」「兴趣领域」「公众号订阅」是否有变更
 2. 用户确认变更内容后，Agent 修改对应章节
 3. 修改完成后更新 frontmatter `version`（递增 patch 号），并在本文件末尾追加 changelog 条目（日期 + 变更摘要）
-4. 若涉及群聊 username 变更，需同步告知用户更新 inbox/scripts 中对应字典
+4. 若涉及群聊 username 变更，需同步告知用户更新 daily/scripts 中对应字典
 
 ### 特别说明
-- **「已报名活动」已迁移到 `inbox/data/activity_state.md`**，profile 不再维护该数据。活动状态变更请更新 inbox 侧文件。
-- **兴趣领域和公众号订阅属于操作偏好层**（非用户画像核心数据），但因其被 inbox/radar 等模块引用，仍在 profile 中维护。
+- **「已报名活动」已迁移到 `daily/data/activity_state.md`**，profile 不再维护该数据。活动状态变更请更新 daily 侧文件。
+- **兴趣领域和公众号订阅属于操作偏好层**（非用户画像核心数据），但因其被 daily/radar 等模块引用，仍在 profile 中维护。
 
 ---
 
 ## 引用方式
 
 被以下 skill 引用：
-- `inbox/modules/digest.md` —— 微信/钉钉扫描 + 待办追踪（已报名活动改读 `inbox/data/activity_state.md`）
-- `inbox/modules/radar.md` —— 校外热点搜索
-- `inbox/modules/scout.md` —— 校内机会挖掘（已报名活动改读 `inbox/data/activity_state.md`）
+- `daily/modules/digest.md` —— 微信/钉钉扫描 + 待办追踪（已报名活动改读 `daily/data/activity_state.md`）
+- `daily/modules/radar.md` —— 校外热点搜索
+- `daily/modules/scout.md` —— 校内机会挖掘（已报名活动改读 `daily/data/activity_state.md`）
 - `AGENTS.md` —— 入口文件，从中提取用户称呼和核心身份摘要
 
 互补文件（本 profile 不重复维护的内容）：
