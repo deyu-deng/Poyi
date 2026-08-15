@@ -1,0 +1,23 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddddb9c4_34319520d16d",
+    "title": "Mind",
+    "model": [
+      "deepseek-v4-pro-external",
+      "main-auto",
+      "file-auto",
+      "hy3-preview-agent-real",
+      "venus-vision-llm"
+    ],
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19eddddb9c4_343-Mind.json",
+    "n_messages": 70,
+    "n_user": 9,
+    "first_user_msg": "为什么有的文件夹就有图标",
+    "user_samples": [
+      "为什么有的文件夹就有图标",
+      "系统自带文件夹的能不能删除？",
+      "不是，我是想吧Mind文件夹单独领出来，不要放到系统的Ducument里了，专门新建一个Mind文件夹。你觉得呢？"
+    ]
+  }
+]

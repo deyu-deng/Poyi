@@ -1,0 +1,61 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19edde268d0_e7f214afdf4b",
+    "title": "SRTP",
+    "model": [
+      "main-auto",
+      "deepseek-v4-pro-external",
+      "venus-vision-llm",
+      "file-auto",
+      "hy3-preview-agent-real"
+    ],
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19edde268d0_e7f-SRTP.json",
+    "n_messages": 19,
+    "n_user": 6,
+    "first_user_msg": "你是一个长期从事科研的专家，但是又了解我这个大一学生。现在你负责辅佐我完成我的SRTP的每一步，首先，这个提示词我们要优化一下，获取导师研究方向的情况，我们绕过学姐给导师发邮件，尽快确定研究方向并开始论文或者专利的撰写和实验。\n你怎么看，现在你先把提示词优化一下。感觉这样AI不会认真搜索，你直接把项目的原话放进去，不要自己改写。",
+    "user_samples": [
+      "你是一个长期从事科研的专家，但是又了解我这个大一学生。现在你负责辅佐我完成我的SRTP的每一步，首先，这个提示词我们要优化一下，获取导师研究方向的情况，我们绕过学姐给导师发邮件，尽快确定研究方向并开始论文或者专利的撰写和实验。\n你怎么看，现在你先把提示词优化一下。感觉这样AI不会认真搜索，你直接把项目的原话放进去，不要自己改写。",
+      "我们先等结果跑出来，然后我在自己搞清楚邮件里可能提到的概念。然后我们上官网了解一下老师研究方向，然后写比较适合的邮件内容。我同意你的看法。我先给你看看第一轮的结果",
+      "你把我们的任务总结一下，尽量使用原文内容"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19ee95f9f65_5be3ce401c3f",
+    "title": "Vaelis",
+    "model": [
+      "main-auto",
+      "search-auto",
+      "venus-vision-llm",
+      "deepseek-v4-pro-external"
+    ],
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19ee95f9f65_5be-Vaelis.json",
+    "n_messages": 22,
+    "n_user": 5,
+    "first_user_msg": "你知道我的github用户名吗？",
+    "user_samples": [
+      "你知道我的github用户名吗？",
+      "deyu-deng",
+      "你去看一下我的一个项目Vaelis，看看能不能fork到本地来"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f4c35e112_ca8fee06aae6",
+    "title": "Movies",
+    "model": [
+      "main-auto",
+      "deepseek-v4-pro-external"
+    ],
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f4c35e112_ca8-Movies.json",
+    "n_messages": 12,
+    "n_user": 3,
+    "first_user_msg": "上次你给我推荐的匿杀一点都不好看",
+    "user_samples": [
+      "上次你给我推荐的匿杀一点都不好看",
+      "熊出没之过年可以在哪里看？",
+      "爱奇艺下架了"
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19edddde197_4698e1e28d51",
+    "title": "App",
+    "model": [
+      "main-auto",
+      "app-auto",
+      "file-auto",
+      "deepseek-v4-pro-external"
+    ],
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19edddde197_469-App.json",
+    "n_messages": 33,
+    "n_user": 5,
+    "first_user_msg": "帮我下载workbuddy",
+    "user_samples": [
+      "帮我下载workbuddy",
+      "好了",
+      "拉完了，我自己去浏览器下好了。你真的是拉完了"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddddb9c4_34319520d16d",
+    "title": "Mind",
+    "model": [
+      "deepseek-v4-pro-external",
+      "main-auto",
+      "file-auto",
+      "hy3-preview-agent-real",
+      "venus-vision-llm"
+    ],
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19eddddb9c4_343-Mind.json",
+    "n_messages": 10,
+    "n_user": 1,
+    "first_user_msg": "启动了，请你再试一次",
+    "user_samples": [
+      "启动了，请你再试一次"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19edde268d0_e7f214afdf4b",
+    "title": "SRTP",
+    "model": [
+      "main-auto",
+      "deepseek-v4-pro-external",
+      "venus-vision-llm",
+      "file-auto",
+      "hy3-preview-agent-real"
+    ],
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19edde268d0_e7f-SRTP.json",
+    "n_messages": 14,
+    "n_user": 5,
+    "first_user_msg": "我们的课题的研究方向是什么来着",
+    "user_samples": [
+      "我们的课题的研究方向是什么来着",
+      "老师写的表格内容是什么？",
+      "好的，很好。现在我们先要用Aminer调研一下有没有和我们项目方向重叠过多的研究论文和专利。请你设计提示词。"
+    ]
+  }
+]

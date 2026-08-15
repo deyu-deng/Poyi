@@ -3,7 +3,13 @@
     "agent": "marvis",
     "session_id": "conv_19eddddb9c4_34319520d16d",
     "title": "Mind",
-    "model": "",
+    "model": [
+      "deepseek-v4-pro-external",
+      "main-auto",
+      "file-auto",
+      "hy3-preview-agent-real",
+      "venus-vision-llm"
+    ],
     "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19eddddb9c4_343-Mind.json",
     "n_messages": 6,
     "n_user": 1,
@@ -16,7 +22,10 @@
     "agent": "marvis",
     "session_id": "conv_19f631e608f_24539e9ffa24",
     "title": "Animation",
-    "model": "",
+    "model": [
+      "deepseek-v4-pro-external",
+      "main-auto"
+    ],
     "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f631e608f_245-Animation.json",
     "n_messages": 30,
     "n_user": 1,

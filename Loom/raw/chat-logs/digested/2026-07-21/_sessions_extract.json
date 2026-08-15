@@ -3,7 +3,13 @@
     "agent": "marvis",
     "session_id": "conv_19eddddb9c4_34319520d16d",
     "title": "Mind",
-    "model": "",
+    "model": [
+      "deepseek-v4-pro-external",
+      "main-auto",
+      "file-auto",
+      "hy3-preview-agent-real",
+      "venus-vision-llm"
+    ],
     "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19eddddb9c4_343-Mind.json",
     "n_messages": 245,
     "n_user": 12,
@@ -18,7 +24,11 @@
     "agent": "marvis",
     "session_id": "conv_19f7e559c22_c80f18cc4a40",
     "title": "Wealth-Lab",
-    "model": "",
+    "model": [
+      "deepseek-v4-pro-external",
+      "main-auto",
+      "hy3-preview-agent-real"
+    ],
     "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f7e559c22_c80-Wealth-Lab.json",
     "n_messages": 26,
     "n_user": 1,
@@ -31,7 +41,12 @@
     "agent": "marvis",
     "session_id": "conv_19f82928172_59029264803c",
     "title": "Nymo",
-    "model": "",
+    "model": [
+      "deepseek-v4-pro-external",
+      "main-auto",
+      "file-auto",
+      "hy3-preview-agent-real"
+    ],
     "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f82928172_590-Nymo.json",
     "n_messages": 42,
     "n_user": 10,

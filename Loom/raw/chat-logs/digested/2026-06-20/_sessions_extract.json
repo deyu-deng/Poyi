@@ -1,0 +1,59 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddad1348_7973aebd2509",
+    "title": "Mac",
+    "model": [
+      "main-auto",
+      "deepseek-v4-pro-external",
+      "hy3-preview-agent-real",
+      "file-auto",
+      "computer-auto"
+    ],
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19eddad1348_797-Mac.json",
+    "n_messages": 2,
+    "n_user": 1,
+    "first_user_msg": "可以可以，没毛病。",
+    "user_samples": [
+      "可以可以，没毛病。"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19edde268d0_e7f214afdf4b",
+    "title": "SRTP",
+    "model": [
+      "main-auto",
+      "deepseek-v4-pro-external",
+      "venus-vision-llm",
+      "file-auto",
+      "hy3-preview-agent-real"
+    ],
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19edde268d0_e7f-SRTP.json",
+    "n_messages": 57,
+    "n_user": 7,
+    "first_user_msg": "我们的SRTP项目进行了一些方向修改，我们需要更新我们的笔记。以图片中的为准",
+    "user_samples": [
+      "我们的SRTP项目进行了一些方向修改，我们需要更新我们的笔记。以图片中的为准",
+      "有一个点要纠正你，就是我们团队就是两个人，导师没有招到足够的人手。只有我和另一个同学。",
+      "AI大作业我们已经做完了，做的是光伏出力预测系统。感觉没啥用，用的是LSTM和lightGBM两个模型对比验证。请你更新进去"
+    ]
+  },
+  {
+    "agent": "hermes",
+    "session_id": "20260619_085343_f87393",
+    "title": "vault",
+    "model": [
+      "MiniMax-M3"
+    ],
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/hermes-mac/20260619_085343_f873-vault.json",
+    "n_messages": 123,
+    "n_user": 6,
+    "first_user_msg": "继续",
+    "user_samples": [
+      "继续",
+      "继续",
+      "继续"
+    ]
+  }
+]

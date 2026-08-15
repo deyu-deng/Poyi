@@ -1,0 +1,36 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19edddde197_4698e1e28d51",
+    "title": "App",
+    "model": [
+      "main-auto",
+      "app-auto",
+      "file-auto",
+      "deepseek-v4-pro-external"
+    ],
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19edddde197_469-App.json",
+    "n_messages": 71,
+    "n_user": 2,
+    "first_user_msg": "卸载ipad版bilibili",
+    "user_samples": [
+      "卸载ipad版bilibili",
+      "继续"
+    ]
+  },
+  {
+    "agent": "hermes",
+    "session_id": "20260623_105650_778545",
+    "title": "LLM控制电脑的方案",
+    "model": [
+      "MiniMax-M3"
+    ],
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/hermes-mac/20260623_105650_7785-LLM控制电脑的方案.json",
+    "n_messages": 4,
+    "n_user": 1,
+    "first_user_msg": "我每次push完是不是另外一边还有手动pull一下",
+    "user_samples": [
+      "我每次push完是不是另外一边还有手动pull一下"
+    ]
+  }
+]

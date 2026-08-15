@@ -1,0 +1,60 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddddb9c4_34319520d16d",
+    "title": "Mind",
+    "model": [
+      "deepseek-v4-pro-external",
+      "main-auto",
+      "file-auto",
+      "hy3-preview-agent-real",
+      "venus-vision-llm"
+    ],
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19eddddb9c4_343-Mind.json",
+    "n_messages": 101,
+    "n_user": 9,
+    "first_user_msg": "那我们现在win那边需要做什么，给我可以直接发的提示词。",
+    "user_samples": [
+      "那我们现在win那边需要做什么，给我可以直接发的提示词。",
+      "对了，现在/mind skill的作用是什么呢？",
+      "为什么本地又有chat-logs文件夹了，不是放到raw里面了吗？请排查问题。并检查脚本是否还在正常运行，是否需要改进。"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f82928172_59029264803c",
+    "title": "Nymo",
+    "model": [
+      "deepseek-v4-pro-external",
+      "main-auto",
+      "file-auto",
+      "hy3-preview-agent-real"
+    ],
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19f82928172_590-Nymo.json",
+    "n_messages": 66,
+    "n_user": 10,
+    "first_user_msg": "差不多了，对了我刚好最近学了画PCB板，这个项目能用上吗？没有就可以安排进去",
+    "user_samples": [
+      "差不多了，对了我刚好最近学了画PCB板，这个项目能用上吗？没有就可以安排进去",
+      "还有我要求它有物理世界理解能力，有多种物理传感器，包括温度，触觉等。而且要有观察我在做什么然后主动问话的能力，尽量把一定的能力分担给本地模型。",
+      "你觉得应该把它设计成什么样子呢？"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19fb2bda125_7cd4782908e7",
+    "title": "Stithy",
+    "model": [
+      "deepseek-v4-pro-external",
+      "main-auto",
+      "hy3-preview-agent-real"
+    ],
+    "source": "/Users/ciel/Mind/Loom/raw/chat-logs/exports/marvis-mac/conv_19fb2bda125_7cd-Stithy.json",
+    "n_messages": 22,
+    "n_user": 1,
+    "first_user_msg": "可以写到research。md里面呀",
+    "user_samples": [
+      "可以写到research。md里面呀"
+    ]
+  }
+]
