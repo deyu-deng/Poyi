@@ -6,7 +6,6 @@ Mac 版 chat-logs 聚合脚本 —— 导出聚合 + 信号分离。
 - 输入: Loom/raw/chat-logs/exports/{antigravity,marvis,cursor,hermes}-mac/*.json
 - 输出: Loom/raw/chat-logs/digested/<YYYY-MM-DD>/summary.md
                             digested/<YYYY-MM-DD>/_pending_digestion.json   (AI 语义消化信号)
-                            digested/<YYYY-MM-DD>/_sessions_extract.json   (供语义消化读取的精简抽取)
 
 每个导出格式解析为规范会话:
   {agent, session_id, title, model, source, messages:[{role, content, time}], stats}
@@ -387,10 +386,6 @@ def write_day(day, records, fingerprint=None):
     (day_dir / "_pending_digestion.json").write_text(
         json.dumps(signal, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # _sessions_extract.json (供语义消化读取)
-    (day_dir / "_sessions_extract.json").write_text(
-        json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
-
     # 数据指纹（用于漏消化修复：数据未变才跳过）
     if fingerprint is not None:
         (day_dir / "_data_fingerprint.json").write_text(
@@ -458,7 +453,7 @@ def main():
             # --force：强制重算，清掉旧 AI 产物并重新标记待消化（用于全量重做 digest）
             for old in ("decisions.json", "knowledge.json", "preferences.json",
                         "_day_messages.json", "summary.md",
-                        "_pending_digestion.json", "_sessions_extract.json"):
+                        "_pending_digestion.json"):
                 day_dir.joinpath(old).unlink(missing_ok=True)
             write_day(day, by_date[day], fingerprint=fp)
             done += 1
@@ -473,7 +468,7 @@ def main():
                     json.dumps({"fingerprint": fp, "updated_at": datetime.now().isoformat(), "migrated": True},
                                ensure_ascii=False, indent=2), encoding="utf-8")
                 skipped += 1
-                for junk in ("_pending_digestion.json", "_sessions_extract.json"):
+                for junk in ("_pending_digestion.json",):
                     jp = day_dir / junk
                     if jp.exists():
                         jp.unlink()
@@ -482,7 +477,7 @@ def main():
             if stored_fp == fp:
                 # 已消化且数据指纹未变 → 跳过
                 skipped += 1
-                for junk in ("_pending_digestion.json", "_sessions_extract.json"):
+                for junk in ("_pending_digestion.json",):
                     jp = day_dir / junk
                     if jp.exists():
                         jp.unlink()
@@ -492,7 +487,7 @@ def main():
             reaggregated += 1
             for old in ("decisions.json", "knowledge.json", "preferences.json",
                         "_day_messages.json", "summary.md",
-                        "_pending_digestion.json", "_sessions_extract.json"):
+                        "_pending_digestion.json"):
                 day_dir.joinpath(old).unlink(missing_ok=True)
             print(f"[重聚合] {day}: 数据已变更，重新标记待消化")
 
