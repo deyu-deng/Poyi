@@ -3,7 +3,7 @@
 Mac 版 chat-logs 聚合脚本 —— 导出聚合 + 信号分离。
 
 设计（与 Windows aggregate_win.py 对齐，但使用 mac 目录布局）:
-- 输入: Loom/raw/chat-logs/exports/{antigravity,marvis,cursor}-mac/*.json
+- 输入: Loom/raw/chat-logs/exports/{antigravity,marvis,cursor,workbuddy}-mac/*.json
 - 输出: Loom/raw/chat-logs/digested/<YYYY-MM-DD>/summary.md
                             digested/<YYYY-MM-DD>/_pending_digestion.json   (AI 语义消化信号)
 
@@ -47,7 +47,7 @@ EXPORTS = CHAT / "exports"
 DIGESTED = CHAT / "digested"
 EXPORT_SCRIPTS = CHAT / "scripts"
 
-TOOLS = ["antigravity", "marvis", "cursor"]
+TOOLS = ["antigravity", "marvis", "cursor", "workbuddy"]
 
 
 def norm_date(ts):
@@ -193,10 +193,35 @@ def parse_cursor(path: Path):
     return out
 
 
+def parse_workbuddy(path: Path):
+    """WorkBuddy（本机 CLI 助手）解析。
+
+    导出脚本 export_workbuddy.py 已把 ~/.workbuddy/projects/*/*.jsonl
+    重建为规范会话 JSON（含 reasoning_content 消息级思考过程、模型列表），
+    这里只做校验加载。WorkBuddy 是 Hermes 退役后的本地-only 替代源，
+    且是唯一带 reasoning 事件的源。
+    """
+    d = json.loads(path.read_text(encoding="utf-8"))
+    msgs = d.get("messages", [])
+    if not msgs:
+        return []
+    return [{
+        "agent": "workbuddy",
+        "session_id": d.get("session_id") or path.stem,
+        "title": d.get("title") or (msgs[0]["content"][:60] if msgs else "untitled"),
+        "model": d.get("model") or ["unknown"],
+        "source": str(path),
+        "messages": msgs,
+        "stats": d.get("stats", {"message_count": len(msgs), "models": {},
+                                "total_tokens": 0, "tool_call_count": 0}),
+    }]
+
+
 PARSERS = {
     "antigravity": parse_antigravity,
     "marvis": parse_marvis,
     "cursor": parse_cursor,
+    "workbuddy": parse_workbuddy,
 }
 
 
@@ -208,7 +233,7 @@ def load_all_sessions():
             print(f"[{tool}] 导出目录缺失，跳过")
             continue
         for fp in sorted(d.glob("*.json")):
-            if fp.name in ("marvis_summary.json",):
+            if fp.name in ("marvis_summary.json", "workbuddy_summary.json"):
                 continue
             try:
                 sessions.extend(PARSERS[tool](fp))
@@ -340,7 +365,7 @@ def write_day(day, records, fingerprint=None):
 
 def run_exports():
     print("=== 运行导出脚本 ===")
-    for name in ("export_antigravity.py", "export_marvis.py", "export_cursor.py"):
+    for name in ("export_antigravity.py", "export_marvis.py", "export_cursor.py", "export_workbuddy.py"):
         sp = EXPORT_SCRIPTS / name
         if not sp.exists():
             print(f"  {name} 不存在，跳过")
