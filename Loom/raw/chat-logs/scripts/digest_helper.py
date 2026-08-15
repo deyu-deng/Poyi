@@ -6,10 +6,12 @@ digest_helper.py —— 语义消化辅助工具。
   digested/<YYYY-MM-DD>/_day_messages.json
 
 结构:
-  [ {agent, session_id, title, messages:[{role, content, time}]}, ... ]
+  [ {agent, session_id, title, model, messages:[{role, content, time,
+     message_seq, event_seq_anchor, tool_call_id, response_id, tool_name}]}, ... ]
 
 供 AI 读取后产出 decisions/knowledge/preferences.json + 语义 summary。
 复用 aggregate_mac 的解析与去重逻辑，保证与聚合口径一致。
+透传 Phase A 恢复的字段（seq/anchor/工具链/模型），让消化层可用。
 
 用法:
   python3 digest_helper.py 2026-07-09
@@ -43,11 +45,27 @@ def extract_day(day):
     for s in sessions:
         msgs_on_day = [m for m in s["messages"] if am.norm_date(m.get("time")) == day]
         if msgs_on_day:
+            # 透传消息层字段：role/content/time 之外，保留 seq/anchor/工具链（Phase A 字段恢复）
+            enriched = []
+            for m in msgs_on_day:
+                enriched.append({
+                    "role": m.get("role"),
+                    "content": m.get("content"),
+                    "time": m.get("time"),
+                    "message_seq": m.get("message_seq"),
+                    "event_seq_anchor": m.get("event_seq_anchor"),
+                    "tool_call_id": m.get("tool_call_id"),
+                    "response_id": m.get("response_id"),
+                    "tool_name": m.get("tool_name"),
+                    # Hermes 独有：消息级思考过程（Marvis 缺失，Phase B 关键增量）
+                    "reasoning_content": m.get("reasoning_content"),
+                })
             out.append({
                 "agent": s["agent"],
                 "session_id": s["session_id"],
                 "title": s["title"],
-                "messages": msgs_on_day,
+                "model": s.get("model", []),
+                "messages": enriched,
             })
     return out
 
