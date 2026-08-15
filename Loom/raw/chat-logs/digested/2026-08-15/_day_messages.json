@@ -5479,6 +5479,17 @@
         "response_id": "39ae91f269444e92942cdd33acbbe148",
         "tool_name": null,
         "reasoning_content": "The user is asking about the AGENTS.md edit — I mentioned it's \"still uncommitted in the working tree.\" They're confused: \"didn't you simulate the lid-open which committed and pushed? Why is there still something uncommitted?\"\n\nThe answer: The wake trigger runs `collect_mac.sh`, which only `git add`s and commits `Loom/raw/chat-logs/` (the digested data). It deliberately does NOT commit code/doc changes — that's by design (I told them earlier: \"只同步采集产物（digested/ 中间态），代码改动由手动 commit 处理\"). So the AGENTS.md doc edit is NOT in `Loom/raw/chat-logs/`, hence not picked up by the auto-commit. That's why it's still uncommitted.\n\nLet me verify the actual uncommitted state to be precise."
+      },
+      {
+        "role": "assistant",
+        "content": "Clear now. Here's why — it's **by design**, not a bug:\n\nThe wake trigger runs `collect_mac.sh`, and that script's auto-commit only does:\n\n```bash\ngit add \"$ROOT/Loom/raw/chat-logs/\"   # ← ONLY the digested DATA\n```\n\nIt deliberately does **not** commit code/doc changes. That was the rule we set earlier: *\"只同步采集产物（digested/ 中间态），代码改动由手动 commit 处理。\"* The reason: auto-committing code changes would mix data-sync commits with actual code work, and could accidentally push half-baked edits. So the auto-push by design only ever ships chat-log data.\n\nWhat's left uncommitted right now:\n- `AGENTS.md` — my doc-comment fix (not under `Loom/raw/chat-logs/` → ignored by auto-commit)\n- `Loom/scripts/collect_mac.sh` — the script I edited **this session** (also code, not data)\n- `Loom/scripts/logs/` — the new log files (untracked; also not data)\n\nSo the \"simulated lid-open\" correctly pushed only the **data** (`digested/`), then stopped — exactly what it's supposed to do. The code/doc edits from this session are intentionally left for a manual commit.\n\nWant me to commit these three now (the refactor's remaining code + doc + logs)? I'd group them as a code change, separate from the auto data-sync commits.",
+        "time": "2026-08-15T13:32:02.557000+00:00",
+        "message_seq": "bbf5c022aafb4582949d24db75284602",
+        "event_seq_anchor": null,
+        "tool_call_id": null,
+        "response_id": "9dd0dfa3a49d4630b152b7af4817838d",
+        "tool_name": null,
+        "reasoning_content": "The user is asking: \"didn't you simulate the lid-open which committed and pushed? Why is there still something uncommitted?\"\n\nThe answer: The wake trigger runs `collect_mac.sh`, which only `git add`s and commits `Loom/raw/chat-logs/` (the digested data). It deliberately does NOT commit code/doc changes — that's by design (I told them earlier: \"只同步采集产物（digested/ 中间态），代码改动由手动 commit 处理\"). So the AGENTS.md doc edit is NOT in `Loom/raw/chat-logs/`, hence not picked up by the auto-commit. That's why it's still uncommitted.\n\nLet me verify the actual uncommitted state to be precise"
       }
     ]
   }
