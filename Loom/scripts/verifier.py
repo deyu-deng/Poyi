@@ -399,6 +399,58 @@ def check_large_files() -> None:
                  f"确认需要请使用 Git LFS 或调整 .gitignore。")
 
 
+def _is_referenced(rel_path: str, base: str) -> bool:
+    """仓库工作树中是否有其他文件引用了 rel_path 或 base 名。
+
+    返回 True 表示被引用（非孤儿）。查不到（git 异常/无匹配）一律放行，避免误拦。
+    注意：git grep 默认不搜未跟踪文件——若「引用方」也是同次提交新增的未跟踪文件，
+    可能漏检；常见情形（引用方是已跟踪且被修改的 SKILL.md/AGENTS.md/shell）不受影响。
+    """
+    for needle in (base, rel_path):
+        try:
+            out = subprocess.run(
+                ["git", "grep", "-F", "-l", "--", needle],
+                cwd=str(REPO), capture_output=True, text=True,
+            ).stdout
+        except Exception:
+            return True
+        hits = [ln.strip() for ln in out.splitlines()
+                if ln.strip() and ln.strip() != rel_path]
+        if hits:
+            return True
+    return False
+
+
+def check_orphan_files() -> None:
+    """staged 新增的脚本文件（*.py/*.sh，排除 dist/）必须被仓库其他文件引用，
+    否则疑似孤儿 → WARN。
+
+    门卫原则：只拦不修。碎片化防线——新脚本必须要么被 import / shell 调用 /
+    SKILL.md / AGENTS.md 引用，要么在提交信息中说明它是手动入口脚本。
+
+    为何 WARN 而非 BLOCKER：collect_mac.sh、manage_skills.py、setup_retrieve.py
+    等入口脚本本就是人工/launchd 调用，仓库内无引用属正常，阻断会误伤。
+    """
+    candidates = []
+    for path in staged_added_paths():
+        if path.startswith("dist/") or "/dist/" in path:
+            continue
+        low = path.lower()
+        if not (low.endswith(".py") or low.endswith(".sh")):
+            continue
+        candidates.append(path)
+    if not candidates:
+        return
+    for path in candidates:
+        base = Path(path).name
+        if not _is_referenced(path, base):
+            warn(
+                f"新增脚本疑似孤儿（未被任何文件引用）：{path}。"
+                f"请确认其调用方（shell 调用 / import / SKILL.md / AGENTS.md），"
+                f"或在提交信息中说明它是手动入口脚本。"
+            )
+
+
 def main() -> int:
     as_json = "--json" in sys.argv
     strict = "--strict" in sys.argv
@@ -415,6 +467,7 @@ def main() -> int:
     check_ai_watermark()
     check_sensitive_files()
     check_large_files()
+    check_orphan_files()
 
     if as_json:
         print(json.dumps({

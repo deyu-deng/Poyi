@@ -61,7 +61,7 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
 │   │   │   └── hermes.py doubao.py windsurf.py  ← Win 主源；Mac 端 check_available() 返回 False
 │   │   ├── aggregate_mac.py  ← Mac 端聚合器（consume exporters；digest_helper 已合入）
 │   │   ├── aggregate_win.py  ← Win 端聚合器
-│   │   └── collect_mac.sh    ← launchd 2h 定时入口
+│   │   └── collect_mac.sh    ← 采集入口（launchd 登录+2h + sleepwatcher 开盖唤醒触发）
 │   └── dist/               ← 编译后的单文件技能副本（由 skills/ 生成）
 │
 └── Vault/                  ← 人+AI 协作区

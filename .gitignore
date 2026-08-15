@@ -24,8 +24,8 @@ Loom/_Inbox/
 # Python 缓存
 __pycache__/
 
-# 导出/聚合运行日志（由 launchd 每日生成）
-Loom/raw/chat-logs/scripts/logs/
+# 聚合/采集运行日志（collect_mac.sh + launchd 输出，本机运行产物不入仓）
+Loom/scripts/logs/
 
 # chat-logs 产物分层（mac 端只 push 采集+聚合中间态，LLM 消化产物由 win 端写）
 # AGENTS §0 边界：mac = 采集/解析；win = LLM 消化
@@ -41,6 +41,8 @@ Loom/raw/chat-logs/sample_*.md
 # 幽灵目录防线：chat-logs 只允许存在于 Loom/raw/ 下（AGENTS.md §1）
 # 旧版 launchd 任务曾误写 Loom/chat-logs/，此规则防止其污染 git status
 Loom/chat-logs/
+# 重构后已删除的 flat 脚本目录；若被旧路径 launchd 任务误写则无视
+Loom/raw/chat-logs/scripts/
 
 # 系统文件
 .DS_Store
