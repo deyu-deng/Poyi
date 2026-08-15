@@ -19,7 +19,8 @@
         "event_seq_anchor": 245708,
         "tool_call_id": null,
         "response_id": "resp_19f1c3475cc_c93cab327484",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -29,7 +30,8 @@
         "event_seq_anchor": 245801,
         "tool_call_id": null,
         "response_id": "resp_19f1c3475cc_c93cab327484",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -39,7 +41,8 @@
         "event_seq_anchor": 245804,
         "tool_call_id": null,
         "response_id": "resp_19f1c3475cc_c93cab327484",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "tool",
@@ -49,7 +52,8 @@
         "event_seq_anchor": 245806,
         "tool_call_id": "call_00_Ii8PeKh7jYQiDQPUf5Kh5651:confirm",
         "response_id": "resp_19f1c3475cc_c93cab327484",
-        "tool_name": "ask_user"
+        "tool_name": "ask_user",
+        "reasoning_content": null
       },
       {
         "role": "tool",
@@ -59,7 +63,8 @@
         "event_seq_anchor": 245808,
         "tool_call_id": "call_00_Ii8PeKh7jYQiDQPUf5Kh5651",
         "response_id": "resp_19f1c3475cc_c93cab327484",
-        "tool_name": "delete"
+        "tool_name": "delete",
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -69,7 +74,8 @@
         "event_seq_anchor": 245932,
         "tool_call_id": null,
         "response_id": "resp_19f1c3475cc_c93cab327484",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       }
     ]
   }

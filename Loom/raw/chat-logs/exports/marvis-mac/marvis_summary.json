@@ -15,10 +15,10 @@
       "conversation_id": "conv_19eddddb9c4_34319520d16d",
       "title": "Mind",
       "status": "completed",
-      "message_count": 2331,
-      "total_tokens": 56107921,
+      "message_count": 2340,
+      "total_tokens": 56305838,
       "created_at": "2026-06-19T11:12:36.292448",
-      "updated_at": "2026-08-14T14:37:18.568922",
+      "updated_at": "2026-08-15T18:53:23.443649",
       "file": "conv_19eddddb9c4_343-Mind.json"
     },
     {
@@ -174,20 +174,20 @@
   ],
   "global_token_summary": {
     "main-auto": {
-      "input_tokens": 73664054,
-      "output_tokens": 749963,
-      "thinking_tokens": 287352,
-      "cached_tokens": 67582002,
-      "total_tokens": 74414017,
-      "calls": 1504
+      "input_tokens": 73822903,
+      "output_tokens": 752987,
+      "thinking_tokens": 288472,
+      "cached_tokens": 67699762,
+      "total_tokens": 74575890,
+      "calls": 1507
     },
     "deepseek-v4-pro-external": {
-      "input_tokens": 12193608,
-      "output_tokens": 481336,
+      "input_tokens": 12228738,
+      "output_tokens": 482250,
       "thinking_tokens": 268350,
-      "cached_tokens": 4997682,
-      "total_tokens": 12674944,
-      "calls": 856
+      "cached_tokens": 5000114,
+      "total_tokens": 12710988,
+      "calls": 858
     },
     "hy3-preview-agent-real": {
       "input_tokens": 278056,
@@ -238,5 +238,5 @@
       "calls": 1
     }
   },
-  "grand_total_tokens": 105372993
+  "grand_total_tokens": 105570910
 }

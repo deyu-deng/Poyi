@@ -17,7 +17,8 @@
         "event_seq_anchor": 2888,
         "tool_call_id": null,
         "response_id": "resp_19fb722c75b_4ee6237e5664",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -27,7 +28,8 @@
         "event_seq_anchor": 4168,
         "tool_call_id": null,
         "response_id": "resp_19fb722c75b_4ee6237e5664",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       }
     ]
   }

@@ -19,7 +19,8 @@
         "event_seq_anchor": 14656,
         "tool_call_id": null,
         "response_id": "resp_19f499f08be_dabdd1e9a29f",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -29,7 +30,8 @@
         "event_seq_anchor": 15534,
         "tool_call_id": null,
         "response_id": "resp_19f499f08be_dabdd1e9a29f",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "user",
@@ -39,7 +41,8 @@
         "event_seq_anchor": 15535,
         "tool_call_id": null,
         "response_id": "resp_19f49a84541_ad89f88adcf4",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -49,7 +52,8 @@
         "event_seq_anchor": 15571,
         "tool_call_id": null,
         "response_id": "resp_19f49a84541_ad89f88adcf4",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "user",
@@ -59,7 +63,8 @@
         "event_seq_anchor": 15572,
         "tool_call_id": null,
         "response_id": "resp_19f4c5135c0_dc0c0976f906",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -69,7 +74,8 @@
         "event_seq_anchor": 16249,
         "tool_call_id": null,
         "response_id": "resp_19f4c5135c0_dc0c0976f906",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "user",
@@ -79,7 +85,8 @@
         "event_seq_anchor": 16250,
         "tool_call_id": null,
         "response_id": "resp_19f4c582efd_f37dbf78aa4f",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -89,7 +96,8 @@
         "event_seq_anchor": 16463,
         "tool_call_id": null,
         "response_id": "resp_19f4c582efd_f37dbf78aa4f",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "user",
@@ -99,7 +107,8 @@
         "event_seq_anchor": 16464,
         "tool_call_id": null,
         "response_id": "resp_19f4c58ede8_10a41d8dbe72",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -109,7 +118,8 @@
         "event_seq_anchor": 16583,
         "tool_call_id": null,
         "response_id": "resp_19f4c58ede8_10a41d8dbe72",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "tool",
@@ -119,7 +129,8 @@
         "event_seq_anchor": 16588,
         "tool_call_id": "call_00_YfXmLeRW9ifQ40HcBYMk0899",
         "response_id": "resp_19f4c58ede8_10a41d8dbe72",
-        "tool_name": "web_fetch"
+        "tool_name": "web_fetch",
+        "reasoning_content": null
       },
       {
         "role": "tool",
@@ -129,7 +140,8 @@
         "event_seq_anchor": 16590,
         "tool_call_id": "call_01_PtS50t97rBrg9BxiPURL5130",
         "response_id": "resp_19f4c58ede8_10a41d8dbe72",
-        "tool_name": "web_search"
+        "tool_name": "web_search",
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -139,7 +151,8 @@
         "event_seq_anchor": 16773,
         "tool_call_id": null,
         "response_id": "resp_19f4c58ede8_10a41d8dbe72",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "tool",
@@ -149,7 +162,8 @@
         "event_seq_anchor": 16779,
         "tool_call_id": "call_00_Zj2UAmzgaBvrKnuc0reb7240",
         "response_id": "resp_19f4c58ede8_10a41d8dbe72",
-        "tool_name": "web_fetch"
+        "tool_name": "web_fetch",
+        "reasoning_content": null
       },
       {
         "role": "tool",
@@ -159,7 +173,8 @@
         "event_seq_anchor": 16781,
         "tool_call_id": "call_02_9UlkHWsNEvvSCbyJDVnz1000",
         "response_id": "resp_19f4c58ede8_10a41d8dbe72",
-        "tool_name": "web_search"
+        "tool_name": "web_search",
+        "reasoning_content": null
       },
       {
         "role": "tool",
@@ -169,7 +184,8 @@
         "event_seq_anchor": 16783,
         "tool_call_id": "call_01_lDJTPuX1exgnasS7NEij2563",
         "response_id": "resp_19f4c58ede8_10a41d8dbe72",
-        "tool_name": "web_search"
+        "tool_name": "web_search",
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -179,7 +195,8 @@
         "event_seq_anchor": 18265,
         "tool_call_id": null,
         "response_id": "resp_19f4c58ede8_10a41d8dbe72",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "user",
@@ -189,7 +206,8 @@
         "event_seq_anchor": 18266,
         "tool_call_id": null,
         "response_id": "resp_19f4c61ecef_354f5aadb46d",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -199,7 +217,8 @@
         "event_seq_anchor": 18540,
         "tool_call_id": null,
         "response_id": "resp_19f4c61ecef_354f5aadb46d",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       }
     ]
   },
@@ -222,7 +241,8 @@
         "event_seq_anchor": 29559,
         "tool_call_id": null,
         "response_id": "resp_19f4c454328_12d2a07c4b4d",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -232,7 +252,8 @@
         "event_seq_anchor": 29710,
         "tool_call_id": null,
         "response_id": "resp_19f4c454328_12d2a07c4b4d",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "user",
@@ -242,7 +263,8 @@
         "event_seq_anchor": 29711,
         "tool_call_id": null,
         "response_id": "resp_19f4c45ef3f_8a1cd64a3099",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -252,7 +274,8 @@
         "event_seq_anchor": 30077,
         "tool_call_id": null,
         "response_id": "resp_19f4c45ef3f_8a1cd64a3099",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "user",
@@ -262,7 +285,8 @@
         "event_seq_anchor": 30078,
         "tool_call_id": null,
         "response_id": "resp_19f4c4750fe_9d72bde1a50f",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "user",
@@ -272,7 +296,8 @@
         "event_seq_anchor": 30081,
         "tool_call_id": null,
         "response_id": "resp_19f4c47c229_ac7977fecdd2",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -282,7 +307,8 @@
         "event_seq_anchor": 30280,
         "tool_call_id": null,
         "response_id": "resp_19f4c47c229_ac7977fecdd2",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "tool",
@@ -292,7 +318,8 @@
         "event_seq_anchor": 30283,
         "tool_call_id": "call_00_8OplAn0OccG3iQA9nxuU5383",
         "response_id": "resp_19f4c47c229_ac7977fecdd2",
-        "tool_name": "web_fetch"
+        "tool_name": "web_fetch",
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -302,7 +329,8 @@
         "event_seq_anchor": 30565,
         "tool_call_id": null,
         "response_id": "resp_19f4c47c229_ac7977fecdd2",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "tool",
@@ -312,7 +340,8 @@
         "event_seq_anchor": 30568,
         "tool_call_id": "call_00_KLP95MyXRXvIZTTIEDXy4225",
         "response_id": "resp_19f4c47c229_ac7977fecdd2",
-        "tool_name": "shell_executor"
+        "tool_name": "shell_executor",
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -322,7 +351,8 @@
         "event_seq_anchor": 30658,
         "tool_call_id": null,
         "response_id": "resp_19f4c47c229_ac7977fecdd2",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "tool",
@@ -332,7 +362,8 @@
         "event_seq_anchor": 30661,
         "tool_call_id": "call_00_4W1kZNdgBH95xS1tn90B4230",
         "response_id": "resp_19f4c47c229_ac7977fecdd2",
-        "tool_name": "shell_executor"
+        "tool_name": "shell_executor",
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -342,7 +373,8 @@
         "event_seq_anchor": 30741,
         "tool_call_id": null,
         "response_id": "resp_19f4c47c229_ac7977fecdd2",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -352,7 +384,8 @@
         "event_seq_anchor": 30744,
         "tool_call_id": null,
         "response_id": "resp_19f4c47c229_ac7977fecdd2",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "tool",
@@ -362,7 +395,8 @@
         "event_seq_anchor": 30746,
         "tool_call_id": "call_00_OiazntRSuZIkCnlvdo5H0477:confirm",
         "response_id": "resp_19f4c47c229_ac7977fecdd2",
-        "tool_name": "ask_user"
+        "tool_name": "ask_user",
+        "reasoning_content": null
       },
       {
         "role": "tool",
@@ -372,7 +406,8 @@
         "event_seq_anchor": 30748,
         "tool_call_id": "call_00_OiazntRSuZIkCnlvdo5H0477",
         "response_id": "resp_19f4c47c229_ac7977fecdd2",
-        "tool_name": "shell_executor"
+        "tool_name": "shell_executor",
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -382,7 +417,8 @@
         "event_seq_anchor": 30874,
         "tool_call_id": null,
         "response_id": "resp_19f4c47c229_ac7977fecdd2",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "user",
@@ -392,7 +428,8 @@
         "event_seq_anchor": 30875,
         "tool_call_id": null,
         "response_id": "resp_19f4c4cfb87_646aaea752df",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -402,7 +439,8 @@
         "event_seq_anchor": 31017,
         "tool_call_id": null,
         "response_id": "resp_19f4c4cfb87_646aaea752df",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "tool",
@@ -412,7 +450,8 @@
         "event_seq_anchor": 31023,
         "tool_call_id": "call_01_albXeqZ72orZzwmTX3zf8904",
         "response_id": "resp_19f4c4cfb87_646aaea752df",
-        "tool_name": "web_fetch"
+        "tool_name": "web_fetch",
+        "reasoning_content": null
       },
       {
         "role": "tool",
@@ -422,7 +461,8 @@
         "event_seq_anchor": 31024,
         "tool_call_id": "call_00_Jo2xArSSysy30fU9mvmR7686",
         "response_id": "resp_19f4c4cfb87_646aaea752df",
-        "tool_name": "web_fetch"
+        "tool_name": "web_fetch",
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -432,7 +472,8 @@
         "event_seq_anchor": 33087,
         "tool_call_id": null,
         "response_id": "resp_19f4c4cfb87_646aaea752df",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       }
     ]
   },
@@ -453,7 +494,8 @@
         "event_seq_anchor": 0,
         "tool_call_id": null,
         "response_id": "resp_19f4c35e155_28c80ce10d18",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -463,7 +505,8 @@
         "event_seq_anchor": 103,
         "tool_call_id": null,
         "response_id": "resp_19f4c35e155_28c80ce10d18",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "tool",
@@ -473,7 +516,8 @@
         "event_seq_anchor": 106,
         "tool_call_id": "call_00_R6COwEYpVUeOysUqLNja5616",
         "response_id": "resp_19f4c35e155_28c80ce10d18",
-        "tool_name": "web_search"
+        "tool_name": "web_search",
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -483,7 +527,8 @@
         "event_seq_anchor": 297,
         "tool_call_id": null,
         "response_id": "resp_19f4c35e155_28c80ce10d18",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "user",
@@ -493,7 +538,8 @@
         "event_seq_anchor": 298,
         "tool_call_id": null,
         "response_id": "resp_19f4c3993a7_05c8144fa4b4",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -503,7 +549,8 @@
         "event_seq_anchor": 358,
         "tool_call_id": null,
         "response_id": "resp_19f4c3993a7_05c8144fa4b4",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "tool",
@@ -513,7 +560,8 @@
         "event_seq_anchor": 361,
         "tool_call_id": "call_00_2bgoDZloDvouciRCUgUb4668",
         "response_id": "resp_19f4c3993a7_05c8144fa4b4",
-        "tool_name": "web_search"
+        "tool_name": "web_search",
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -523,7 +571,8 @@
         "event_seq_anchor": 560,
         "tool_call_id": null,
         "response_id": "resp_19f4c3993a7_05c8144fa4b4",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "user",
@@ -533,7 +582,8 @@
         "event_seq_anchor": 561,
         "tool_call_id": null,
         "response_id": "resp_19f4c3d5c7b_f6f6a1235688",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -543,7 +593,8 @@
         "event_seq_anchor": 716,
         "tool_call_id": null,
         "response_id": "resp_19f4c3d5c7b_f6f6a1235688",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       },
       {
         "role": "tool",
@@ -553,7 +604,8 @@
         "event_seq_anchor": 719,
         "tool_call_id": "call_00_tNy3rHKoNx34hkbC7aTv9849",
         "response_id": "resp_19f4c3d5c7b_f6f6a1235688",
-        "tool_name": "web_fetch"
+        "tool_name": "web_fetch",
+        "reasoning_content": null
       },
       {
         "role": "assistant",
@@ -563,7 +615,8 @@
         "event_seq_anchor": 813,
         "tool_call_id": null,
         "response_id": "resp_19f4c3d5c7b_f6f6a1235688",
-        "tool_name": null
+        "tool_name": null,
+        "reasoning_content": null
       }
     ]
   }
