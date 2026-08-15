@@ -3,7 +3,7 @@
 Mac 版 chat-logs 聚合脚本 —— 导出聚合 + 信号分离。
 
 设计（与 Windows aggregate_win.py 对齐，但使用 mac 目录布局）:
-- 输入: Loom/raw/chat-logs/exports/{antigravity,marvis,cursor,hermes}-mac/*.json
+- 输入: Loom/raw/chat-logs/exports/{antigravity,marvis,cursor}-mac/*.json
 - 输出: Loom/raw/chat-logs/digested/<YYYY-MM-DD>/summary.md
                             digested/<YYYY-MM-DD>/_pending_digestion.json   (AI 语义消化信号)
 
@@ -47,7 +47,7 @@ EXPORTS = CHAT / "exports"
 DIGESTED = CHAT / "digested"
 EXPORT_SCRIPTS = CHAT / "scripts"
 
-TOOLS = ["antigravity", "marvis", "cursor", "hermes"]
+TOOLS = ["antigravity", "marvis", "cursor"]
 
 
 def norm_date(ts):
@@ -193,71 +193,10 @@ def parse_cursor(path: Path):
     return out
 
 
-def parse_hermes(path: Path):
-    """Hermes（本地 TUI AI，无多端同步）解析。
-    
-    字段比 Marvis 更全：消息级带 reasoning_content（思考过程）、
-    tool_calls/tool_name、id（顺序号）；会话级带 model/token_usage/cwd。
-    这是 Phase B『补本地-only 源』的第一个 pilot 源。
-    """
-    d = json.loads(path.read_text(encoding="utf-8"))
-    msgs = []
-    for m in d.get("messages", []):
-        role = m.get("role", "system")
-        content = _text(m.get("content", ""))
-        ts = m.get("created_at")
-        if not ts and m.get("timestamp"):
-            try:
-                ts = datetime.fromtimestamp(
-                    float(m["timestamp"]), tz=__import__("datetime").timezone.utc
-                ).isoformat()
-            except Exception:
-                ts = None
-        msgs.append({
-            "role": role,
-            "content": content,
-            "time": ts,
-            "message_seq": m.get("id"),
-            "event_seq_anchor": None,
-            "tool_call_id": m.get("tool_call_id"),
-            "response_id": m.get("platform_message_id"),
-            "tool_name": m.get("tool_name"),
-            # Hermes 独有：消息级思考过程（Marvis 缺失，Phase B 关键增量）
-            "reasoning_content": m.get("reasoning_content"),
-        })
-    if not msgs:
-        return []
-    title = str(d.get("title") or (msgs[0]["content"][:60] if msgs else "untitled")).replace("\n", " ").strip() or "hermes-session"
-    sid = d.get("session_id") or path.stem
-    tc = d.get("tool_call_count") or sum(1 for m in msgs if m.get("tool_name"))
-    # 会话级模型 / token 统计
-    model_id = d.get("model") or "unknown"
-    model_list = [model_id] if isinstance(model_id, str) else (list(model_id) or [])
-    tu = d.get("token_usage") or {}
-    models_stats = {model_id: {
-        "calls": 0,
-        "thinking_tokens": tu.get("reasoning_tokens", 0),
-        "total_tokens": tu.get("input_tokens", 0) + tu.get("output_tokens", 0),
-    }}
-    total_tokens = (tu.get("input_tokens", 0) + tu.get("output_tokens", 0)
-                    + tu.get("cache_read_tokens", 0))
-    return [{
-        "agent": "hermes", "session_id": sid, "title": title,
-        "model": model_list, "source": str(path), "messages": msgs,
-        "stats": {
-            "message_count": len(msgs),
-            "tool_call_count": tc,
-            "models": models_stats,
-            "total_tokens": total_tokens,
-        },
-    }]
-
-
 PARSERS = {
     "antigravity": parse_antigravity,
     "marvis": parse_marvis,
     "cursor": parse_cursor,
-    "hermes": parse_hermes,
 }
 
 
@@ -269,7 +208,7 @@ def load_all_sessions():
             print(f"[{tool}] 导出目录缺失，跳过")
             continue
         for fp in sorted(d.glob("*.json")):
-            if fp.name in ("marvis_summary.json", "hermes_summary.json"):
+            if fp.name in ("marvis_summary.json",):
                 continue
             try:
                 sessions.extend(PARSERS[tool](fp))
@@ -444,53 +383,43 @@ def main():
     done = 0
     skipped = 0
     reaggregated = 0
+    cleanup = ("decisions.json", "knowledge.json", "preferences.json",
+               "_day_messages.json", "summary.md", "_pending_digestion.json")
     for day in sorted(by_date.keys()):
         day_dir = DIGESTED / day
         fp = compute_day_fingerprint(by_date[day])
-        decisions_exist = day_dir.joinpath("decisions.json").exists()
+        stored_fp = read_fingerprint(day_dir)
 
         if force:
-            # --force：强制重算，清掉旧 AI 产物并重新标记待消化（用于全量重做 digest）
-            for old in ("decisions.json", "knowledge.json", "preferences.json",
-                        "_day_messages.json", "summary.md",
-                        "_pending_digestion.json"):
+            # --force：强制重算，清掉旧产物并重新标记待消化（用于全量重做 digest）
+            for old in cleanup:
                 day_dir.joinpath(old).unlink(missing_ok=True)
             write_day(day, by_date[day], fingerprint=fp)
             done += 1
             continue
 
-        if decisions_exist:
-            stored_fp = read_fingerprint(day_dir)
-            if stored_fp is None:
-                # 旧版已消化日（无指纹）：仅补写指纹，视为稳定，不重消化。
-                # 如需用新字段重做旧 digest：删除该日 _data_fingerprint.json 或运行 --force。
-                (day_dir / "_data_fingerprint.json").write_text(
-                    json.dumps({"fingerprint": fp, "updated_at": datetime.now().isoformat(), "migrated": True},
-                               ensure_ascii=False, indent=2), encoding="utf-8")
-                skipped += 1
-                for junk in ("_pending_digestion.json",):
-                    jp = day_dir / junk
-                    if jp.exists():
-                        jp.unlink()
-                print(f"[跳过] {day}: 已消化（迁移补指纹）")
-                continue
-            if stored_fp == fp:
-                # 已消化且数据指纹未变 → 跳过
-                skipped += 1
-                for junk in ("_pending_digestion.json",):
-                    jp = day_dir / junk
-                    if jp.exists():
-                        jp.unlink()
-                print(f"[跳过] {day}: 已消化且数据未变")
-                continue
-            # 指纹变化 → 数据已变更（如 03:00 之后产生的新对话）→ 重聚合
-            reaggregated += 1
-            for old in ("decisions.json", "knowledge.json", "preferences.json",
-                        "_day_messages.json", "summary.md",
-                        "_pending_digestion.json"):
-                day_dir.joinpath(old).unlink(missing_ok=True)
-            print(f"[重聚合] {day}: 数据已变更，重新标记待消化")
+        if stored_fp is None:
+            # 新日期（或旧版无指纹）：直接聚合并标记待消化
+            write_day(day, by_date[day], fingerprint=fp)
+            done += 1
+            print(f"[聚合] {day}: 新日期，已标记待消化")
+            continue
 
+        if stored_fp == fp:
+            # 数据指纹未变 → 跳过，并清除残留待消化标记，避免 digest_helper 对未变天重抽
+            for junk in ("_pending_digestion.json",):
+                jp = day_dir / junk
+                if jp.exists():
+                    jp.unlink()
+            skipped += 1
+            print(f"[跳过] {day}: 数据未变")
+            continue
+
+        # 指纹变化 → 数据已变更（如产生新对话）→ 重聚合
+        reaggregated += 1
+        for old in cleanup:
+            day_dir.joinpath(old).unlink(missing_ok=True)
+        print(f"[重聚合] {day}: 数据已变更，重新标记待消化")
         write_day(day, by_date[day], fingerprint=fp)
         done += 1
 

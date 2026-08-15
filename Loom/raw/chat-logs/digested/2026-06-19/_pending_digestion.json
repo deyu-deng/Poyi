@@ -1,9 +1,8 @@
 {
   "date": "2026-06-19",
-  "session_count": 6,
-  "message_count": 468,
+  "session_count": 3,
+  "message_count": 180,
   "agents": [
-    "hermes",
     "marvis"
   ]
 }
