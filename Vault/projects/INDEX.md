@@ -1,6 +1,6 @@
 # Projects · 索引（自动生成，勿手改）
 
-> 本文件由 `Loom/scripts/verifier.py --fix-projects` 自动生成，最后生成：2026-08-17。
+> 本文件由 `Loom/scripts/verifier.py --fix-projects` 自动生成，最后生成：2026-08-18。
 > 维护方式：修改各项目 `plan.md` 的 frontmatter 后重跑 `python Loom/scripts/verifier.py --fix-projects`，**勿直接手改本文件**。
 > 当前共登记 13 个项目。
 
@@ -9,7 +9,7 @@
 ## 系统自身
 
 ### Mind
-个人知识操作系统（Mind 仓库自身），唯一入口 AGENTS.md / IDEAL.md。
+个人知识操作系统（Mind 仓库自身），权威入口 AGENTS.md；愿景与评分见 Loom/meta/governance/IDEAL.md。
 
 - **Cloud**：无（规划层 / 系统自身）
 - **技术栈**：Obsidian, Git

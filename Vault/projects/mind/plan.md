@@ -7,7 +7,7 @@ status: active
 created: 2026-03-01
 updated: 2026-08-17
 tech: [Obsidian, Git]
-summary: 个人知识操作系统（Mind 仓库自身），唯一入口 AGENTS.md / IDEAL.md。
+summary: 个人知识操作系统（Mind 仓库自身），权威入口 AGENTS.md；愿景与评分见 Loom/meta/governance/IDEAL.md。
 ---
 
 # Mind
@@ -20,7 +20,7 @@ summary: 个人知识操作系统（Mind 仓库自身），唯一入口 AGENTS.m
 | 状态 | 活跃 |
 | 类型 | 系统 / 基础设施 |
 | 架构 | 双轨：Loom（AI 工作区）+ Vault（人协作区），零污染分离 |
-| 健康分 | 结构~7 / 内容~7 / 管线~8 / 新鲜~5 / 可信~7（详见 `IDEAL.md`，均为估算）|
+| 健康分 | 结构~8 / 内容~7 / 管线~8 / 新鲜~5 / 可信~8 / 神经系统~3（详见 `Loom/meta/governance/IDEAL.md`，均为估算，2026-07-12 口径）|
 
 ## 目标
 无摩擦捕获 → 可链接可复利的知识 → 主动辅助学习与项目管理。
@@ -32,10 +32,11 @@ summary: 个人知识操作系统（Mind 仓库自身），唯一入口 AGENTS.m
 - 单一事实源：身份在 profile，路径在 `AGENTS §0`，内在在 Persona
 
 ## 路线图
-- [ ] 高优 · 基础设施神经系统：transport 抽象 / wiki-lock + hooks / verifier sub-agent
-- [ ] 高优 · hybrid retrieval（BM25 + contextual prefix + cosine rerank）
-- [ ] 中优 · Canvas 可视化（JSON Canvas 1.0）
-- [ ] 中优 · wiki-mode 四模式（LYT / PARA / Zettelkasten / Generic）
+- [x] 高优 · hybrid retrieval（BM25 + contextual prefix + cosine rerank）→ `wiki-retrieve` skill 已落地
+- [x] 中优 · Canvas 可视化（JSON Canvas 1.0）→ `canvas` skill 已落地
+- [x] 中优 · wiki-mode 四模式（LYT / PARA / Zettelkasten / Generic）→ `wiki-mode` skill 已落地
+- [x] 高优 · verifier 审计脚本（`verifier.py`：AGENTS §1↔磁盘 / 技能数 / 项目注册表漂移；2026-08-17 并入项目索引生成）→ 已实现，但**尚未接入 git pre-commit 钩子**（当前钩子为独立 wiki-lint）
+- [ ] 高优 · 基础设施神经系统：transport 抽象 / wiki-lock + hooks（多 writer 锁）
 - [ ] 低优 · 多模型客户端（接 Claude / Gemini / Cursor）
 
 ## 已完成
