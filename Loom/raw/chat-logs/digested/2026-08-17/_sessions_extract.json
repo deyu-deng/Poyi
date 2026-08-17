@@ -1,12 +1,26 @@
 [
   {
     "agent": "marvis",
+    "session_id": "conv_19eddad1348_7973aebd2509",
+    "title": "Mac",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 4,
+    "n_user": 2,
+    "first_user_msg": "有没有什么办法可以用mac上的IDE编辑我的windows上的代码文件？",
+    "user_samples": [
+      "有没有什么办法可以用mac上的IDE编辑我的windows上的代码文件？",
+      "我们使用cursor的SSH功能，win那边应该怎么配置呢？"
+    ]
+  },
+  {
+    "agent": "marvis",
     "session_id": "conv_19fb2bda125_7cd4782908e7",
     "title": "Stithy",
     "model": "",
     "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
-    "n_messages": 38,
-    "n_user": 4,
+    "n_messages": 174,
+    "n_user": 12,
     "first_user_msg": "好了，那我现在怎么开始呢？你应该在progress里面帮我规划好呀",
     "user_samples": [
       "好了，那我现在怎么开始呢？你应该在progress里面帮我规划好呀",
@@ -25,7 +39,7 @@
       "minimax-m3"
     ],
     "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Mind/ffa6a4ae-8cb9-4b01-8688-4268ebf5d884.jsonl",
-    "n_messages": 62,
+    "n_messages": 64,
     "n_user": 6,
     "first_user_msg": "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nMonday, August 17, 2026 at 09:21:19 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- ",
     "user_samples": [
