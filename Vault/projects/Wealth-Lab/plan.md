@@ -1,3 +1,16 @@
+---
+project: Wealth-Lab
+title: Wealth-Lab
+type: research
+group: research
+cloud: D:\Cloud\Projects\Wealth-Lab
+status: active
+created: 2026-08-12
+updated: 2026-08-17
+tech: [Python, AkShare]
+summary: 两年期个人财商实验室，含手写量化回测引擎（2026-08~2028-08）。
+---
+
 # Wealth Lab — 个人财商实验室
 
 两年期个人项目：以自己为实验对象，系统提升财商与"钱生钱"能力。目标不是短期盈利，而是建立可迁移的财富方法论——懂钱、管钱、让钱流动，并把这套思维迁移到任何领域。

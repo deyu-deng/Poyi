@@ -1,84 +1,126 @@
-# Projects · 索引
+# Projects · 索引（自动生成，勿手改）
 
-当前活跃项目目录。每个项目一个二级文件夹。
-> 注：项目文档格式（plan.md / progress.md）待商榷，确定后统一刷新。
+> 本文件由 `Loom/scripts/verifier.py --fix-projects` 自动生成，最后生成：2026-08-17。
+> 维护方式：修改各项目 `plan.md` 的 frontmatter 后重跑 `python Loom/scripts/verifier.py --fix-projects`，**勿直接手改本文件**。
+> 当前共登记 13 个项目。
 
 ---
 
 ## 系统自身
 
 ### Mind
-**个人知识操作系统（本仓库 `/Users/ciel/Mind` 即 Mind；此处仅作进度看板）**
-- 权威规格：[AGENTS.md](../../AGENTS.md)（唯一入口）· [IDEAL.md](../../Loom/meta/IDEAL.md)（完成标准）
-- 健康分卡：见 IDEAL.md「当前状态速览」
-- 详见：[plan.md](Vault/projects/Mind/plan.md) · [progress.md](Vault/projects/Mind/progress.md)
+个人知识操作系统（Mind 仓库自身），唯一入口 AGENTS.md / IDEAL.md。
 
----
+- **Cloud**：无（规划层 / 系统自身）
+- **技术栈**：Obsidian, Git
+- **状态**：进行中 · 创建 2026-03-01 · 更新 2026-08-17
+- 详见：plan.md · progress.md
 
-## 项目清单
+## 产品 / 工程
+
+### Nymo
+桌面级陪伴机器人，四年长期项目，对标首形科技 Origin 平民版。
+
+- **Cloud**：`D:\Cloud\Projects\Nymo`
+- **技术栈**：SolidWorks, ROS2, PyTorch, STM32
+- **状态**：进行中 · 创建 2026-08-12 · 更新 2026-08-17
+- 详见：plan.md · progress.md
+
+### Stithy
+从零手写编程语言系统（编译器+虚拟机+垃圾回收器），以自举为终极目标。
+
+- **Cloud**：`D:\Cloud\Projects\Stithy`
+- **技术栈**：Rust, Zig
+- **状态**：进行中 · 创建 2026-08-12 · 更新 2026-08-17
+- 详见：plan.md · progress.md · research.md
 
 ### Animation
-**B 站动画账号——纯代码驱动的 2D/3D 高质量短片**
-- 核心：固定 IP 人物，代码绘制与驱动，2D/3D 互转，目标迪士尼级质量
-- Cloud：暂无
-- 技术栈：待调研
-- 状态：调研阶段
-- 详见：[plan.md](Animation/plan.md) · [progress.md](Animation/progress.md)
+B站代码驱动 2D/3D 高质量短片，固定 IP，目标迪士尼级质量（技术栈待调研）。
 
-### Prism
-**AI Agent 工作流管理系统（Electron 桌面应用 + Helm 规则引擎）**
-- Cloud：`D:\Cloud\Projects\01-Prism`（有 Git）
-- 技术栈：TypeScript / Electron / Vite / React
-- 状态：explore 阶段，Helm 核心规则已建立，桌面 App 骨架完成
-- 详见：[plan.md](Prism/plan.md) · [progress.md](Prism/progress.md)
-
-### Aura
-**HarmonyOS NEXT 情绪追踪应用（Plobi 产品线之一）**
-- Cloud：`D:\Cloud\Projects\02-Aura`
-- 技术栈：HarmonyOS / ArkTS
-- 状态：完成度 95%+，软著材料已归档，待应用市场上架
-- 详见：[plan.md](Vault/projects/Aura/plan.md) · [progress.md](Vault/projects/Aura/progress.md)
+- **Cloud**：`D:\Cloud\Projects\Animation`
+- **技术栈**：待定
+- **状态**：进行中 · 创建 2026-07-21 · 更新 2026-08-17
+- 详见：plan.md · progress.md · research.md
 
 ### Battery-Box-Cart
-**启真车队（Horizon Fleet）电池箱推车 CAD**
-- Cloud：`D:\Cloud\Projects\03-Electric_Trolley`
-- 技术栈：Creo Parametric
-- 状态：推车装配体迭代至第 9 版，其他子系统待展开
-- 详见：[plan.md](Battery-Box-Cart/plan.md) · [progress.md](Battery-Box-Cart/progress.md)
+启真车队（Horizon Fleet）电池箱推车 CAD，装配体迭代至第 9 版。
 
-### Vaelis
-**Plobi 全栈多智能体总控平台（原名 PlobiOS）**
-- Cloud：`D:\Cloud\Projects\04-Vaelis`
-- 技术栈：Tauri 2 + React + FastAPI + LangGraph + MCP
-- 状态：Phase 1-4 完成（23 Feature），Phase 5 被熔断器阻塞
-- 详见：[plan.md](Vaelis/plan.md) · progress.md（缺失，待补建）
+- **Cloud**：`D:\Cloud\Projects\Battery-Box-Cart`
+- **技术栈**：Creo Parametric
+- **状态**：进行中 · 创建 2026-06-30 · 更新 2026-08-17
+- 详见：plan.md · progress.md · research.md
 
 ### Kit
-**开发者/设计师在线工具箱（plobikit.com）**
-- Cloud：`D:\Cloud\Projects\06-Website`
-- 技术栈：Vanilla HTML/CSS/JS + Cloudflare Pages
-- 状态：17 个工具 + 2 个 Guides 已上线，中英双语 PWA
-- 详见：[plan.md](Kit/plan.md) · [progress.md](Kit/progress.md)
+开发者/设计师在线工具箱 plobikit.com，17 个工具 + 2 Guides 已上线，中英双语 PWA。
 
----
+- **Cloud**：`D:\Cloud\Projects\Kit`
+- **技术栈**：HTML, CSS, JavaScript, Cloudflare Pages
+- **状态**：进行中 · 创建 2026-06-30 · 更新 2026-08-17
+- 详见：plan.md · progress.md · research.md
 
-> 注：`D:\Cloud\Projects\05-Plobi_Animation`（原 lab/实验项目集）、`D:\Cloud\Projects\07-Prism`（空壳）、`D:\Cloud\Projects\Sandbox`（素材池）不在此登记。
+### Prism
+AI Agent 工作流管理系统（Electron 桌面应用 + Helm 规则引擎）。
 
-## 独立项目（无 Cloud 目录）
+- **Cloud**：`D:\Cloud\Projects\Prism`
+- **技术栈**：Electron, React, TypeScript, Vite, Helm
+- **状态**：进行中 · 创建 2026-06-30 · 更新 2026-08-17
+- 详见：plan.md · progress.md · research.md
+
+### Vaelis
+Plobi 全栈多智能体总控平台（原 PlobiOS），Phase1-4 完成(23 Feature)，P5 被熔断器阻塞。
+
+- **Cloud**：`D:\Cloud\Projects\Vaelis`
+- **技术栈**：Tauri, React, FastAPI, LangGraph, MCP
+- **状态**：阻塞 · 创建 2026-06-30 · 更新 2026-08-17
+- 详见：plan.md · progress.md · research.md
+
+### Aura
+HarmonyOS NEXT 情绪追踪应用（Plobi 产品线），软著已归档，待应用市场上架。
+
+- **Cloud**：`D:\Cloud\Projects\Aura`
+- **技术栈**：HarmonyOS, ArkTS
+- **状态**：进行中 · 创建 2026-06-15 · 更新 2026-08-17
+- 详见：plan.md · progress.md · research.md
+
+### Nuclide
+基于 STM32L496RGT6 的最小系统开发板（硬件项目）。
+
+- **Cloud**：`D:\Cloud\Projects\Nuclide`
+- **技术栈**：STM32, Altium, CubeMX
+- **状态**：进行中 · 创建 2026-06-01 · 更新 2026-08-17
+- 详见：plan.md · progress.md
+
+### Personal-Website
+个人网站（turtlelet-site，Vite + React + TypeScript）。
+
+- **Cloud**：`D:\Cloud\Projects\Personal-Website`
+- **技术栈**：React, Vite, TypeScript
+- **状态**：进行中 · 创建 2026-06-01 · 更新 2026-08-17
+- 详见：plan.md · progress.md
+
+## 科研 / 课程
+
+### Wealth-Lab
+两年期个人财商实验室，含手写量化回测引擎（2026-08~2028-08）。
+
+- **Cloud**：`D:\Cloud\Projects\Wealth-Lab`
+- **技术栈**：Python, AkShare
+- **状态**：进行中 · 创建 2026-08-12 · 更新 2026-08-17
+- 详见：plan.md · progress.md · research.md
 
 ### SRTP
-**电动装载机多源能量-热系统协同管理与控制策略研究**
-- 导师：刘震涛老师
-- 时间：2025.04 - 2026.03（已到期，确认状态中）
-- 角色：负责人
-- 文档结构不同于其他项目，见 `SRTP/项目总览.md`
-- 详见：[SRTP/项目总览.md](SRTP/项目总览.md)
+电动装载机多源能量-热系统协同管理与控制策略研究（导师刘震涛），周期 2025.04-2026.03 已结束待确认。
+
+- **Cloud**：无（规划层 / 系统自身）
+- **技术栈**：待定
+- **状态**：暂停 · 创建 2025-04-01 · 更新 2026-08-17
+- 详见：plan.md · progress.md
 
 ---
 
-## 学期规划
+## 漂移告警
 
-学期规划已移至 [meta/semester-spring-2026.md](../meta/semester-spring-2026.md)。
+✅ 无漂移：所有项目 frontmatter 完整、Cloud 目录存在、进度新鲜、无未登记 Cloud 目录。
 
 ---
 

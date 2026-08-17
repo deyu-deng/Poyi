@@ -1,3 +1,16 @@
+---
+project: Nymo
+title: Nymo
+type: engineering
+group: product
+cloud: D:\Cloud\Projects\Nymo
+status: active
+created: 2026-08-12
+updated: 2026-08-17
+tech: [SolidWorks, ROS2, PyTorch, STM32]
+summary: 桌面级陪伴机器人，四年长期项目，对标首形科技 Origin 平民版。
+---
+
 
 # Nymo
 

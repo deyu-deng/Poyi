@@ -1,3 +1,15 @@
+---
+project: Animation
+title: Animation
+type: content
+group: product
+cloud: D:\Cloud\Projects\Animation
+status: active
+created: 2026-07-21
+updated: 2026-08-17
+summary: B站代码驱动 2D/3D 高质量短片，固定 IP，目标迪士尼级质量（技术栈待调研）。
+---
+
 # Animation
 
 > B 站动画账号。固定 IP 人物，纯代码驱动的高质量 2D/3D 短片。目标是用代码做出接近迪士尼画面水准的动画。

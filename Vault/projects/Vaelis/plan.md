@@ -1,3 +1,16 @@
+---
+project: Vaelis
+title: Vaelis
+type: engineering
+group: product
+cloud: D:\Cloud\Projects\Vaelis
+status: blocked
+created: 2026-06-30
+updated: 2026-08-17
+tech: [Tauri, React, FastAPI, LangGraph, MCP]
+summary: Plobi 全栈多智能体总控平台（原 PlobiOS），Phase1-4 完成(23 Feature)，P5 被熔断器阻塞。
+---
+
 # Vaelis
 
 个人 AI Agent——从 **Hermes Agent(Nous Research) fork** 而来,已去品牌化为 Vaelis。同一套 agent core 跑在 CLI、消息网关(Telegram / Discord / Slack 等约 20 个平台)、TUI,以及 Electron 桌面端。跨会话记忆(memory + skills)、委托子 Agent、定时任务、驱动真实终端与浏览器。主要通过 **plugins + skills** 扩展,而非膨胀 core。

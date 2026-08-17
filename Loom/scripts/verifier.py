@@ -15,6 +15,7 @@ Mind 此前在「神经系统」维度为真空白（审计 2026-06-30 标记 Ho
   - AGENTS.md 声明的 wiki 子目录在磁盘缺失
   - 各 INDEX.md 的 wikilink 指向磁盘不存在的页面（结构级死链）
   - 空项目目录（幽灵目录，如 claude-obsidian-source）
+  - 项目注册表（plan.md frontmatter）与磁盘 Cloud 目录 / INDEX 漂移
 
 与 lint 技能的区别：lint 查 wiki *内容*健康（孤儿/死链/风格/写作），人力触发；
 verifier 查 *系统规格*与磁盘是否自洽，由 git pre-commit 自动触发。两者互补。
@@ -28,12 +29,14 @@ verifier 查 *系统规格*与磁盘是否自洽，由 git pre-commit 自动触�
   python3 verifier.py            # 人类可读输出，BLOCKER 才非零退出
   python3 verifier.py --json     # 机器可读 JSON
   python3 verifier.py --strict   # 将 WARN 也视为失败（CI / 全量门禁）
+  python3 verifier.py --fix-projects  # 依据 plan.md frontmatter 重新生成 Vault/projects/INDEX.md
 """
 import json
 import os
 import re
 import subprocess
 import sys
+import datetime
 from pathlib import Path
 
 # ---- 解析仓库根（git 环境；非 git 时退化为脚本父级上溯） ----
@@ -261,9 +264,231 @@ def check_srtp_literature_index() -> None:
         )
 
 
+# ---------------------------------------------------------------------------
+# 项目注册表（plan.md frontmatter）↔ 磁盘 Cloud 目录 / INDEX 漂移
+# 与上方 check_projects()（AGENTS §1 声明 vs Vault/projects 磁盘）互补：
+#   - check_projects   ：结构层一致性（声明列表 ↔ 目录）
+#   - 本组函数         ：内容层一致性（frontmatter 注册 ↔ Cloud 目录 / 过期 / 未登记）
+# ---------------------------------------------------------------------------
+PROJECTS_DIR = REPO / "Vault" / "projects"
+CLOUD_DIR = Path(os.environ.get("CLOUD_PROJECTS", r"D:\Cloud\Projects"))
+
+GROUP_ORDER = ["system", "product", "research"]
+GROUP_LABEL = {
+    "system": "系统自身",
+    "product": "产品 / 工程",
+    "research": "科研 / 课程",
+}
+STALE_DAYS = 30
+STATUS_LABEL = {
+    "active": "进行中",
+    "paused": "暂停",
+    "blocked": "阻塞",
+    "done": "已完成",
+    "archived": "已归档",
+}
+
+
+def parse_frontmatter(text: str):
+    """返回 (meta_dict, body)。无 frontmatter 时 meta=None。"""
+    s = text.lstrip()
+    if not s.startswith("---"):
+        return None, text
+    end = s.find("\n---", 3)
+    if end == -1:
+        return None, text
+    block = s[3:end].strip("\n")
+    body = s[end + 4:]
+    meta: dict = {}
+    for line in block.splitlines():
+        line = line.rstrip()
+        if not line or line.lstrip().startswith("#"):
+            continue
+        if ":" not in line:
+            continue
+        k, v = line.split(":", 1)
+        k, v = k.strip(), v.strip()
+        if v.startswith("[") and v.endswith("]"):
+            inner = v[1:-1].strip()
+            meta[k] = [x.strip() for x in inner.split(",") if x.strip()] if inner else []
+        else:
+            meta[k] = v
+    return meta, body
+
+
+def load_registry_projects() -> list:
+    """扫描 Vault/projects/*/plan.md，返回 [(name, dir, meta|None)]。"""
+    projects = []
+    for d in sorted(PROJECTS_DIR.iterdir()):
+        if not d.is_dir():
+            continue
+        plan = d / "plan.md"
+        if not plan.exists():
+            continue
+        text = read_text(plan) or ""
+        meta, _ = parse_frontmatter(text)
+        projects.append((d.name, d, meta))
+    return projects
+
+
+def registry_drift(projects: list, today: datetime.date) -> list:
+    """返回漂移告警列表（cloud 不存在 / 过期 / Cloud 未登记）。"""
+    warnings: list = []
+    registered_cloud_bases = set()
+    for name, d, meta in projects:
+        if not meta:
+            continue
+        cloud = meta.get("cloud", "")
+        if cloud:
+            registered_cloud_bases.add(os.path.basename(cloud.rstrip("/\\")))
+            if not (REPO / cloud).exists() and not Path(cloud).exists():
+                warnings.append(f"⚠️ {name} 声明的 Cloud 目录不存在：{cloud}")
+        updated = meta.get("updated", "")
+        try:
+            ud = datetime.date.fromisoformat(updated)
+            if (today - ud).days > STALE_DAYS:
+                warnings.append(
+                    f"⚠️ {name} 进度超 {STALE_DAYS} 天未更新（updated={updated}）"
+                )
+        except ValueError:
+            warnings.append(f"⚠️ {name} 的 updated 字段格式异常：{updated}")
+
+    if CLOUD_DIR.is_dir():
+        for cname in sorted(os.listdir(CLOUD_DIR)):
+            cp = CLOUD_DIR / cname
+            if not cp.is_dir():
+                continue
+            if cname.startswith("_"):  # 忽略 Sandbox 等临时目录
+                continue
+            if cname not in registered_cloud_bases:
+                warnings.append(f"⚠️ Cloud 目录未登记：{CLOUD_DIR}\\{cname}")
+    return warnings
+
+
+def generate_project_index(projects: list, today: datetime.date, warnings: list) -> str:
+    """依据 frontmatter 生成 Vault/projects/INDEX.md 文本。"""
+    groups = {g: [] for g in GROUP_ORDER}
+    for name, d, meta in projects:
+        if not meta:
+            continue
+        g = meta.get("group", "product")
+        if g not in groups:
+            g = "product"
+        groups[g].append((name, d, meta))
+    for g in groups:
+        groups[g].sort(key=lambda x: x[2].get("created", ""), reverse=True)
+
+    out = []
+    out.append("# Projects · 索引（自动生成，勿手改）")
+    out.append("")
+    out.append(
+        f"> 本文件由 `Loom/scripts/verifier.py --fix-projects` 自动生成，"
+        f"最后生成：{today.isoformat()}。"
+    )
+    out.append(
+        "> 维护方式：修改各项目 `plan.md` 的 frontmatter 后重跑 "
+        "`python Loom/scripts/verifier.py --fix-projects`，**勿直接手改本文件**。"
+    )
+    out.append(f"> 当前共登记 {len([p for p in projects if p[2]])} 个项目。")
+    out.append("")
+    out.append("---")
+    out.append("")
+
+    for g in GROUP_ORDER:
+        items = groups[g]
+        if not items:
+            continue
+        out.append(f"## {GROUP_LABEL[g]}")
+        out.append("")
+        for name, d, meta in items:
+            title = meta.get("title", name)
+            summary = meta.get("summary", "")
+            cloud = meta.get("cloud", "")
+            tech = meta.get("tech", [])
+            status = meta.get("status", "")
+            status_txt = STATUS_LABEL.get(status, status)
+            created = meta.get("created", "")
+            updated = meta.get("updated", "")
+            out.append(f"### {title}")
+            if summary:
+                out.append(summary)
+                out.append("")
+            if cloud:
+                out.append(f"- **Cloud**：`{cloud}`")
+            else:
+                out.append(f"- **Cloud**：无（规划层 / 系统自身）")
+            out.append(f"- **技术栈**：{', '.join(tech) if tech else '待定'}")
+            out.append(f"- **状态**：{status_txt} · 创建 {created} · 更新 {updated}")
+            links = ["plan.md", "progress.md"]
+            if (d / "research.md").exists():
+                links.append("research.md")
+            out.append(f"- 详见：{' · '.join(links)}")
+            out.append("")
+
+    out.append("---")
+    out.append("")
+    out.append("## 漂移告警")
+    out.append("")
+    if warnings:
+        for w in warnings:
+            out.append(w)
+    else:
+        out.append(
+            "✅ 无漂移：所有项目 frontmatter 完整、Cloud 目录存在、"
+            "进度新鲜、无未登记 Cloud 目录。"
+        )
+    out.append("")
+    out.append("---")
+    out.append("")
+    out.append("## 生命周期")
+    out.append("")
+    out.append("```")
+    out.append("活跃 → 持续更新项目文档")
+    out.append("  ↓")
+    out.append("暂停 > 1 学期 → 标注状态，保留目录")
+    out.append("  ↓")
+    out.append("完成 / 废弃 → Archive/<原项目名>/")
+    out.append("```")
+    out.append("")
+    return "\n".join(out)
+
+
+def check_or_fix_project_registry(fix: bool) -> None:
+    """项目注册表一致性：frontmatter ↔ Cloud 目录 / INDEX 漂移。
+
+    fix=True  → 重新生成 Vault/projects/INDEX.md；
+    fix=False → 仅将漂移作为 WARN 报告（不写文件，由主流程输出）。
+    """
+    projects = load_registry_projects()
+    today = datetime.date.today()
+
+    # 目录存在但无 plan.md（未登记到注册表）
+    for d in sorted(PROJECTS_DIR.iterdir()):
+        if not d.is_dir():
+            continue
+        if not (d / "plan.md").exists():
+            warn(f"⚠️ Vault/projects/{d.name}/ 无 plan.md（未登记到项目注册表）")
+
+    warnings = registry_drift(projects, today)
+
+    if fix:
+        index_text = generate_project_index(projects, today, warnings)
+        (PROJECTS_DIR / "INDEX.md").write_text(index_text, encoding="utf-8")
+        print(
+            f"[fix-projects] 已生成 INDEX.md"
+            f"（{len([p for p in projects if p[2]])} 个项目，{len(warnings)} 条告警）"
+        )
+        for w in warnings:
+            print("  " + w)
+    else:
+        for w in warnings:
+            warn(w)
+
+
 def main() -> int:
     as_json = "--json" in sys.argv
     strict = "--strict" in sys.argv
+    fix_projects = "--fix-projects" in sys.argv
 
     agents_text = read_text(REPO / "AGENTS.md")
     check_projects(agents_text)
@@ -272,6 +497,7 @@ def main() -> int:
     check_wiki_subdirs(agents_text)
     check_index_links()
     check_srtp_literature_index()
+    check_or_fix_project_registry(fix_projects)
 
     if as_json:
         print(json.dumps({

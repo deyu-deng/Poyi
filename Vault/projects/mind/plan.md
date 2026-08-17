@@ -1,3 +1,15 @@
+---
+project: Mind
+title: Mind
+type: system
+group: system
+status: active
+created: 2026-03-01
+updated: 2026-08-17
+tech: [Obsidian, Git]
+summary: 个人知识操作系统（Mind 仓库自身），唯一入口 AGENTS.md / IDEAL.md。
+---
+
 # Mind
 
 > 本仓库即 Mind 系统本身。这里是它的开发进度页；系统结构与规则以 `AGENTS.md` 为准。
