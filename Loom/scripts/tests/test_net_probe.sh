@@ -34,18 +34,25 @@ chmod +x "$PROBE_SCRIPT"
 reset_probe() { echo 0 > "${MIND_PROBE_CNT:-/tmp/mind_probe_cnt}"; }
 probe_cnt()   { cat "${MIND_PROBE_CNT:-/tmp/mind_probe_cnt}" 2>/dev/null || echo 0; }
 
-# fake git：记录调用，按 FAKEGIT_PUSH_RC 决定 push 成败
+# fake git：记录调用，按 FAKEGIT_PUSH_RC 决定 push 成败；
+# FAKEGIT_BEHIND 模拟「本地落后远端」（merge-base --is-ancestor 返回 1）；
+# FAKEGIT_REBASE_RC 模拟变基成败。
 FAKEGIT="$(mktemp -t mind_fakegit.XXXXXX.sh)"
 cat > "$FAKEGIT" <<'EOF'
 #!/usr/bin/env bash
 echo "FAKEGIT $*" >> "${FAKEGIT_LOG:-/tmp/mind_fakegit.log}"
-# 调用形如 `git -C <root> push`：检查参数中是否含 push
-for a in "$@"; do [ "$a" = "push" ] && exit "${FAKEGIT_PUSH_RC:-0}"; done
+_has() { local t="$1"; shift; for a in "$@"; do [ "$a" = "$t" ] && return 0; done; return 1; }
+if _has push "$@";    then exit "${FAKEGIT_PUSH_RC:-0}"; fi
+if _has merge-base "$@"; then exit "${FAKEGIT_BEHIND:-0}"; fi   # 1 => 本地落后远端
+if _has rebase "$@";  then exit "${FAKEGIT_REBASE_RC:-0}"; fi
 exit 0
 EOF
 chmod +x "$FAKEGIT"
 reset_fakegit() { : > "${FAKEGIT_LOG:-/tmp/mind_fakegit.log}"; }
-fakegit_called_push() { grep -q "push" "${FAKEGIT_LOG:-/tmp/mind_fakegit.log}" 2>/dev/null; }
+fakegit_called() { grep -q "$1" "${FAKEGIT_LOG:-/tmp/mind_fakegit.log}" 2>/dev/null; }
+fakegit_called_push() { fakegit_called "push"; }
+fakegit_called_rebase() { fakegit_called "rebase"; }
+fakegit_called_fetch() { fakegit_called "fetch"; }
 
 echo "=== 1. wait_for_network：对抗性场景 ==="
 
@@ -116,8 +123,25 @@ reset_probe; reset_fakegit
 rc=0; try_push /tmp >/dev/null 2>&1 || rc=$?
 [ "$rc" = "0" ] && ok "T10 抖动恢复后推送成功 (rc=0)" || bad "T10 rc=$rc 期望 0"
 
+# T11 本地落后远端（win 已推）→ 先 fetch + 变基再 push，rc=0
+export MIND_PROBE_MODE=up GIT_NET_PROBE="bash $PROBE_SCRIPT" GIT_NET_TIMEOUT=3 GIT_NET_MAX_TRIES=6 GIT_NET_BASE_WAIT=0
+export FAKEGIT_PUSH_RC=0 FAKEGIT_BEHIND=1 FAKEGIT_REBASE_RC=0
+reset_probe; reset_fakegit
+rc=0; try_push /tmp >/dev/null 2>&1 || rc=$?
+[ "$rc" = "0" ] && ok "T11 落后远端变基后推送成功 (rc=0)" || bad "T11 rc=$rc 期望 0"
+fakegit_called_fetch  && ok "T11 发起 fetch"   || bad "T11 未 fetch"
+fakegit_called_rebase && ok "T11 发起 rebase"  || bad "T11 未 rebase"
+fakegit_called_push  && ok "T11 发起 push"    || bad "T11 未 push"
+
+# T12 落后远端 + 变基冲突 → 中止变基，rc=2（不污染仓库）
+export FAKEGIT_BEHIND=1 FAKEGIT_REBASE_RC=1 FAKEGIT_PUSH_RC=0
+reset_probe; reset_fakegit
+rc=0; try_push /tmp >/dev/null 2>&1 || rc=$?
+[ "$rc" = "2" ] && ok "T12 变基冲突返回 rc=2" || bad "T12 rc=$rc 期望 2"
+if fakegit_called_push; then bad "T12 冲突时不应 push"; else ok "T12 冲突中止未 push（安全）"; fi
+
 # 清理
-unset MIND_PROBE_MODE GIT_NET_PROBE GIT_NET_TIMEOUT GIT_NET_MAX_TRIES GIT_NET_BASE_WAIT GIT_BIN FAKEGIT_PUSH_RC
+unset MIND_PROBE_MODE GIT_NET_PROBE GIT_NET_TIMEOUT GIT_NET_MAX_TRIES GIT_NET_BASE_WAIT GIT_BIN FAKEGIT_PUSH_RC FAKEGIT_BEHIND FAKEGIT_REBASE_RC
 rm -f "$PROBE_SCRIPT" "$FAKEGIT" "${MIND_PROBE_CNT:-/tmp/mind_probe_cnt}" "${FAKEGIT_LOG:-/tmp/mind_fakegit.log}"
 
 echo
