@@ -2,7 +2,7 @@
 ---
 name: defuddle
 description: "网页清洗器：剥除广告/导航/页脚/社交按钮，输出纯净 Markdown，节省 40-60% token。基于 kepano/defuddle-cli。触发词：defuddle、清洗网页、剥广告、clean url"
-metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": ["ingest"]}
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": ["ingest"]}
 ---
 # defuddle: 网页清洗器
 

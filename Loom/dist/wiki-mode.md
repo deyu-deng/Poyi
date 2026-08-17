@@ -1,8 +1,8 @@
 <!-- source: wiki-mode -->
 ---
 name: wiki-mode
-description: "Loom 方法论模式切换器：管理 wiki 底层目录拓扑，支持 generic/lyt/para/zettelkasten 四种组织方法论。切换模式只影响未来写入（不迁移已有文件），路由规则存于 Loom/.vault-meta/mode.json。"
-metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": []}
+description: "Loom 方法论模式切换器：管理 wiki 底层目录拓扑，支持 generic/lyt/para/zettelkasten 四种组织方法论。切换模式只影响未来写入（不迁移已有文件），路由规则存于 Loom/.vault-meta/mode.json。 触发词：wiki模式、方法论切换、zettelkasten、para。"
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": []}
 ---
 # wiki-mode: Loom 方法论模式切换器
 
@@ -47,7 +47,7 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-
 | ingest 新建 entity | `wiki/entities/<slug>.md` |
 | ingest 新建 concept | `wiki/concepts/<slug>.md` |
 | create 通用笔记 | `wiki/sessions/<slug>.md` |
-| save 对话归档 | `wiki/sessions/<slug>.md` |
+| ingest 会话捕获 | `wiki/sessions/<slug>.md` |
 | comparisons | `wiki/comparisons/<slug>.md` |
 
 **目录结构**：
@@ -80,7 +80,7 @@ Nick Milo 的 LYT 方法论。以 Map of Content（MOC）为中心，原子笔�
 |------|----------|
 | 新建 MOC（导航页） | `wiki/mocs/<topic>-moc.md` |
 | ingest / create 原子笔记 | `wiki/notes/<YYYYMMDDHHMMSS>-<slug>.md` |
-| save 对话归档 | `wiki/notes/<YYYYMMDDHHMMSS>-session-<slug>.md` |
+| ingest 会话捕获 | `wiki/notes/<YYYYMMDDHHMMSS>-session-<slug>.md` |
 
 **目录结构**：
 ```
@@ -118,7 +118,7 @@ Tiago Forte 的 PARA 方法论。按可操作性（actionability）四层分类�
 | ingest 通用 / 无归属 | `wiki/resources/<slug>.md` | 默认落入 resources |
 | create 项目笔记 | `wiki/projects/<project-slug>/<slug>.md` | 手动创建时需指定项目 |
 | create 领域笔记 | `wiki/areas/<area-slug>/<slug>.md` | 手动创建时需指定领域 |
-| save 对话归档 | `wiki/projects/<project-slug>/sessions/<slug>.md` 或 `wiki/resources/<slug>.md` | 有项目归属 → project；否则 → resources |
+| ingest 会话捕获 | `wiki/projects/<project-slug>/sessions/<slug>.md` 或 `wiki/resources/<slug>.md` | 有项目归属 → project；否则 → resources |
 
 **目录结构**：
 ```
@@ -150,7 +150,7 @@ wiki/
 
 | 操作 | 写入路径 |
 |------|----------|
-| 所有写入（ingest/create/save） | `wiki/<YYYYMMDDHHMMSSffffff>-<slug>.md` |
+| 所有写入（ingest/create） | `wiki/<YYYYMMDDHHMMSSffffff>-<slug>.md` |
 
 **目录结构**：
 ```

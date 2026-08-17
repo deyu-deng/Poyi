@@ -1,6 +1,6 @@
 ---
 name: review
-description: "学科主动复习系统：基于骨架笔记自测驱动，加权随机选题（不会>模糊>未测>熟），记录掌握度到 mastery.json。支持刷题/费曼输出/概念图模式。产物全在 Loom 侧，不污染 Vault。"
+description: "学科主动复习系统：基于骨架笔记自测驱动，加权随机选题（不会>模糊>未测>熟），记录掌握度到 mastery.json。支持刷题/费曼输出/概念图模式。产物全在 Loom 侧，不污染 Vault。 触发词：复习、刷题、自测、掌握度、review。"
 metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": []}
 ---
 # review: 学科主动复习

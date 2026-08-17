@@ -38,9 +38,13 @@
 ## 文件结构
 
 ```
-NoteCraft/
-├── README.md          # 本文件：项目介绍与快速入门
+notes/
+├── README.md          # 本文件：工作流介绍与快速入门
+├── SKILL.md           # Agent skill 定义
 ├── WORKFLOW.md        # 完整工作流：双轨制策略、格式规范、风险控制
+├── STYLE.md           # 笔记风格规范
+├── eval.md            # 能力评估
+├── meta.json          # 元数据
 ├── prompts/           # NotebookLM 提示词模板
 │   ├── skeleton-prompt.md  # 生成第一轨（知识骨架）
 │   └── tactics-prompt.md   # 生成第二轨（解题技巧）
@@ -49,7 +53,7 @@ NoteCraft/
         └── SKILL.md      # /note-merge skill 的完整定义
 ```
 
-你的工作笔记保持原有结构不变，NoteCraft 只存放工作流配置。
+工作流配置（双轨制策略、格式规范）存放于本 skill 目录；你的学科笔记（`Vault/notes/`）保持原有结构不变。
 
 学科笔记示例：
 
