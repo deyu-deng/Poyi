@@ -24,3 +24,9 @@ created: 2026-07-06 00:25:55
 - 清理：删除 Phase 1 中 v5 正则脚本遗留的 261 个低质量 .md 文件
 - 规范：claude-obsidian Karpathy LLM Wiki 架构
 *（内容由AI生成，仅供参考）*
+
+## 2026-08-16 — Mind 每日消化（Mac+Win 合并）首次运行
+- 原料：digested/2026-08-16/_sessions_extract.json（20 会话，Mac+Win 合并）
+- 提炼：decisions 7 / preferences 3 / knowledge 8
+- 写回：decisions.json / preferences.json / knowledge.json
+- 说明：统一聚合脚本 aggregate_unified.py 取代双机互相覆盖的旧架构；此前回流自 2026-07-06 停滞，今日恢复。
