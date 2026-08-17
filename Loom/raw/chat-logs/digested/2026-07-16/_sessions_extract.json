@@ -1,0 +1,21 @@
+[
+  {
+    "agent": "workbuddy",
+    "session_id": "9b64f450-0d47-4176-bc79-a4898db970b3",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "deepseek-v4-pro",
+      "glm-5.2",
+      "glm-5.2-x",
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Projects-Vaelis/9b64f450-0d47-4176-bc79-a4898db970b3.jsonl",
+    "n_messages": 8,
+    "n_user": 2,
+    "first_user_msg": "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nThursday, July 16, 2026 at 21:13:18 GMT+8\n</current_time>\n</additional_data>\n<user_special_instructions>\nPlease refer to the instructions below to complete the user's task.\n<expert_prompt id=\"SeniorDeveloper\" name=\"SeniorDev",
+    "user_samples": [
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nThursday, July 16, 2026 at 21:13:18 GMT+8\n</current_time>\n</additional_data>\n<user_special_instructions>\nPlease refer to the instructions below to complete the user's task.\n<expert_prompt id=\"SeniorDeveloper\" name=\"SeniorDev",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nThursday, July 16, 2026 at 21:14:04 GMT+8\n</current_time>\n</additional_data>\n<user_special_instructions>\nPlease refer to the instructions below to complete the user's task.\n<expert_prompt id=\"SeniorDeveloper\" name=\"SeniorDev"
+    ]
+  }
+]

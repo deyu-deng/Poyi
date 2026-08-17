@@ -1,0 +1,20 @@
+[
+  {
+    "agent": "workbuddy",
+    "session_id": "195e0dd1-ad54-4a03-bbd9-6e8e6a1e9dc1",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "hy3",
+      "kimi-k3-1"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Documents-WorkBuddy-2026-07-21-11-39-16/195e0dd1-ad54-4a03-bbd9-6e8e6a1e9dc1.jsonl",
+    "n_messages": 55,
+    "n_user": 15,
+    "first_user_msg": "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn",
+    "user_samples": [
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nTuesday, July 21, 2026 at 11:48:58 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- A",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nTuesday, July 21, 2026 at 11:51:24 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- A"
+    ]
+  }
+]

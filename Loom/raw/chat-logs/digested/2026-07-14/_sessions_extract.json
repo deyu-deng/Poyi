@@ -1,0 +1,22 @@
+[
+  {
+    "agent": "workbuddy",
+    "session_id": "9b64f450-0d47-4176-bc79-a4898db970b3",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "deepseek-v4-pro",
+      "glm-5.2",
+      "glm-5.2-x",
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Projects-Vaelis/9b64f450-0d47-4176-bc79-a4898db970b3.jsonl",
+    "n_messages": 5,
+    "n_user": 3,
+    "first_user_msg": "<conversation_history_summary>\nSummary of the conversation between an AI agent and user.\nAll tasks described below are already completed.\n**DO NOT re-run, re-do or re-execute any task mentioned!**\n\n<analysis>\nThis segment continues from a prior summary where the Vaelis repo (Hermes fork) had been cl",
+    "user_samples": [
+      "<conversation_history_summary>\nSummary of the conversation between an AI agent and user.\nAll tasks described below are already completed.\n**DO NOT re-run, re-do or re-execute any task mentioned!**\n\n<analysis>\nThis segment continues from a prior summary where the Vaelis repo (Hermes fork) had been cl",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nTuesday, July 14, 2026 at 09:51:25 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- A",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nTuesday, July 14, 2026 at 09:55:12 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- A"
+    ]
+  }
+]

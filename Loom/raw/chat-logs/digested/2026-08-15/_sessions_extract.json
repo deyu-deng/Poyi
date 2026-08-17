@@ -1,0 +1,22 @@
+[
+  {
+    "agent": "workbuddy",
+    "session_id": "ffa6a4ae-8cb9-4b01-8688-4268ebf5d884",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "glm-5.2",
+      "glm-5.2-a",
+      "hy3",
+      "minimax-m3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Mind/ffa6a4ae-8cb9-4b01-8688-4268ebf5d884.jsonl",
+    "n_messages": 276,
+    "n_user": 41,
+    "first_user_msg": "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nSaturday, August 15, 2026 at 12:07:36 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n",
+    "user_samples": [
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nSaturday, August 15, 2026 at 12:07:36 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nSaturday, August 15, 2026 at 12:21:06 GMT+8\n</current_time>\n\n<connector-status>\n77ircloud 铱云AI供应链: disconnected\nagent-mail Agent Mail | 智能体邮箱: connected\nagentkey AgentKey: disconnected\nai-hive AI-HIVE: disconnected\narchive-h",
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nWorkspace Folder: /Users/ciel/Mind\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Con"
+    ]
+  }
+]

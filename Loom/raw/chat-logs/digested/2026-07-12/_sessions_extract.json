@@ -1,0 +1,126 @@
+[
+  {
+    "agent": "workbuddy",
+    "session_id": "0421a7ec-fed9-4595-be0d-c03e33176f5e",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Mind/0421a7ec-fed9-4595-be0d-c03e33176f5e.jsonl",
+    "n_messages": 40,
+    "n_user": 6,
+    "first_user_msg": "<cb_summary>\nSummary of the conversation so far:\nThe conversation is between an AI agent and a user.\nUse this to get up to speed, and continue helping the user as the AI agent.\nSome contents may be omitted, indicated by \"<omitted />\".\n\n<conversation_history_summary>\nSummary:\n\n1. **Primary Request an",
+    "user_samples": [
+      "<cb_summary>\nSummary of the conversation so far:\nThe conversation is between an AI agent and a user.\nUse this to get up to speed, and continue helping the user as the AI agent.\nSome contents may be omitted, indicated by \"<omitted />\".\n\n<conversation_history_summary>\nSummary:\n\n1. **Primary Request an",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nSunday, July 12, 2026 at 19:40:25 GMT+8\n</current_time>\n\n<connector-status>\nagentkey AgentKey: disconnected\nanydev 司内研发环境（anydev): disconnected\nbugly Bugly 质量概览: disconnected\nbugly-token Bugly 质量概览: disconnected\ncanva Canva可",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nSunday, July 12, 2026 at 19:43:45 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- Af"
+    ]
+  },
+  {
+    "agent": "workbuddy",
+    "session_id": "2b6043d7-bd7c-4897-8bce-51672f1e5022",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Mind/2b6043d7-bd7c-4897-8bce-51672f1e5022.jsonl",
+    "n_messages": 32,
+    "n_user": 6,
+    "first_user_msg": "<cb_summary>\nSummary of the conversation so far:\nThe conversation is between an AI agent and a user.\nUse this to get up to speed, and continue helping the user as the AI agent.\nSome contents may be omitted, indicated by \"<omitted />\".\n\n<previous_user_message>\n<user_query>\n有没有发现这个文件夹里有很多文件的实际内容都有矛盾\n<",
+    "user_samples": [
+      "<cb_summary>\nSummary of the conversation so far:\nThe conversation is between an AI agent and a user.\nUse this to get up to speed, and continue helping the user as the AI agent.\nSome contents may be omitted, indicated by \"<omitted />\".\n\n<previous_user_message>\n<user_query>\n有没有发现这个文件夹里有很多文件的实际内容都有矛盾\n<",
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: dark\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn.",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nSunday, July 12, 2026 at 20:04:08 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- Af"
+    ]
+  },
+  {
+    "agent": "workbuddy",
+    "session_id": "d9adac65-05ff-4ade-ab15-c047041d0be3",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "glm-5.2",
+      "glm-5.2-x",
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Projects-Resonote/d9adac65-05ff-4ade-ab15-c047041d0be3.jsonl",
+    "n_messages": 131,
+    "n_user": 15,
+    "first_user_msg": "<cb_summary>\nSummary of the conversation so far:\nThe conversation is between an AI agent and a user.\nUse this to get up to speed, and continue helping the user as the AI agent.\nSome contents may be omitted, indicated by \"<omitted />\".\n\n<previous_user_message>\n<user_query>\n我们的团队技术能力需要提升,需要资深开发者的指导和代码",
+    "user_samples": [
+      "<cb_summary>\nSummary of the conversation so far:\nThe conversation is between an AI agent and a user.\nUse this to get up to speed, and continue helping the user as the AI agent.\nSome contents may be omitted, indicated by \"<omitted />\".\n\n<previous_user_message>\n<user_query>\n我们的团队技术能力需要提升,需要资深开发者的指导和代码",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nSunday, July 12, 2026 at 17:15:36 GMT+8\n</current_time>\n</additional_data>\n<user_special_instructions>\nPlease refer to the instructions below to complete the user's task.\n<expert_prompt id=\"SeniorDeveloper\" name=\"SeniorDevel",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nSunday, July 12, 2026 at 21:12:12 GMT+8\n</current_time>\n</additional_data>\n<user_special_instructions>\nPlease refer to the instructions below to complete the user's task.\n<expert_prompt id=\"SeniorDeveloper\" name=\"SeniorDevel"
+    ]
+  },
+  {
+    "agent": "workbuddy",
+    "session_id": "4ef421e6-52f9-4c04-8da7-8d7efba163c2",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Projects-Vaelis/4ef421e6-52f9-4c04-8da7-8d7efba163c2.jsonl",
+    "n_messages": 15,
+    "n_user": 3,
+    "first_user_msg": "<cb_summary>\nSummary of the conversation so far:\nThe conversation is between an AI agent and a user.\nUse this to get up to speed, and continue helping the user as the AI agent.\nSome contents may be omitted, indicated by \"<omitted />\".\n\n<conversation_history_summary>\nSummary of the conversation betwe",
+    "user_samples": [
+      "<cb_summary>\nSummary of the conversation so far:\nThe conversation is between an AI agent and a user.\nUse this to get up to speed, and continue helping the user as the AI agent.\nSome contents may be omitted, indicated by \"<omitted />\".\n\n<conversation_history_summary>\nSummary of the conversation betwe",
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: dark\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn.",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nMonday, July 13, 2026 at 00:07:41 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- Af"
+    ]
+  },
+  {
+    "agent": "workbuddy",
+    "session_id": "9b64f450-0d47-4176-bc79-a4898db970b3",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "deepseek-v4-pro",
+      "glm-5.2",
+      "glm-5.2-x",
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Projects-Vaelis/9b64f450-0d47-4176-bc79-a4898db970b3.jsonl",
+    "n_messages": 761,
+    "n_user": 75,
+    "first_user_msg": "<conversation_history_summary>\nSummary of the conversation between an AI agent and user (ciel). All tasks described below are already completed.\n**DO NOT re-run, re-do or re-execute any tasks mentioned!**\nUse this summary only for context understanding.\n\n<analysis>\nThe conversation is a senior-devel",
+    "user_samples": [
+      "<conversation_history_summary>\nSummary of the conversation between an AI agent and user (ciel). All tasks described below are already completed.\n**DO NOT re-run, re-do or re-execute any tasks mentioned!**\nUse this summary only for context understanding.\n\n<analysis>\nThe conversation is a senior-devel",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nSunday, July 12, 2026 at 13:12:17 GMT+8\n</current_time>\n</additional_data>\n<user_special_instructions>\nPlease refer to the instructions below to complete the user's task.\n<expert_prompt id=\"SeniorDeveloper\" name=\"吴八哥\" profes",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nSunday, July 12, 2026 at 13:23:54 GMT+8\n</current_time>\n</additional_data>\n<user_special_instructions>\nPlease refer to the instructions below to complete the user's task.\n<expert_prompt id=\"SeniorDeveloper\" name=\"吴八哥\" profes"
+    ]
+  },
+  {
+    "agent": "workbuddy",
+    "session_id": "a1aa1672-5607-4ed2-84b6-3c9d3d2c9f47",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Projects-Vaelis/a1aa1672-5607-4ed2-84b6-3c9d3d2c9f47.jsonl",
+    "n_messages": 3,
+    "n_user": 1,
+    "first_user_msg": "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nSunday, July 12, 2026 at 13:28:39 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- Af",
+    "user_samples": [
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nSunday, July 12, 2026 at 13:28:39 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- Af"
+    ]
+  },
+  {
+    "agent": "workbuddy",
+    "session_id": "cff6e5c8-58d8-4f5f-9f10-ec49aa6909cc",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "glm-5.2",
+      "glm-5.2-x",
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Projects-Vaelis/cff6e5c8-58d8-4f5f-9f10-ec49aa6909cc.jsonl",
+    "n_messages": 10,
+    "n_user": 4,
+    "first_user_msg": "<cb_summary>\nSummary of the conversation so far:\nThe conversation is between an AI agent and a user.\nUse this to get up to speed, and continue helping the user as the AI agent.\nSome contents may be omitted, indicated by \"<omitted />\".\n\n<conversation_history_summary>\nSummary of the conversation betwe",
+    "user_samples": [
+      "<cb_summary>\nSummary of the conversation so far:\nThe conversation is between an AI agent and a user.\nUse this to get up to speed, and continue helping the user as the AI agent.\nSome contents may be omitted, indicated by \"<omitted />\".\n\n<conversation_history_summary>\nSummary of the conversation betwe",
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nMonday, July 13, 2026 at 01:36:01 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- Af"
+    ]
+  }
+]

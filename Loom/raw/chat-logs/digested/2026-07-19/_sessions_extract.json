@@ -1,0 +1,53 @@
+[
+  {
+    "agent": "workbuddy",
+    "session_id": "48910d54-17be-4485-927d-b9491c73e1af",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Documents-WorkBuddy-2026-07-13-10-15-06/48910d54-17be-4485-927d-b9491c73e1af.jsonl",
+    "n_messages": 4,
+    "n_user": 2,
+    "first_user_msg": "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn",
+    "user_samples": [
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nSunday, July 19, 2026 at 18:11:32 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- Af"
+    ]
+  },
+  {
+    "agent": "workbuddy",
+    "session_id": "9b64f450-0d47-4176-bc79-a4898db970b3",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "deepseek-v4-pro",
+      "glm-5.2",
+      "glm-5.2-x",
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Projects-Vaelis/9b64f450-0d47-4176-bc79-a4898db970b3.jsonl",
+    "n_messages": 21,
+    "n_user": 6,
+    "first_user_msg": "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn",
+    "user_samples": [
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nSunday, July 19, 2026 at 16:25:14 GMT+8\n</current_time>\n</additional_data>\n<user_special_instructions>\nPlease refer to the instructions below to complete the user's task.\n<expert_prompt id=\"SeniorDeveloper\" name=\"SeniorDevel",
+      "<cb_summary>\nSummary of the conversation so far:\nThe conversation is between an AI agent and a user.\nUse this to get up to speed, and continue helping the user as the AI agent.\nSome contents may be omitted, indicated by \"<omitted />\".\n\n<conversation_history_summary>\nSummary of the conversation betwe"
+    ]
+  },
+  {
+    "agent": "workbuddy",
+    "session_id": "a1aa1672-5607-4ed2-84b6-3c9d3d2c9f47",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Projects-Vaelis/a1aa1672-5607-4ed2-84b6-3c9d3d2c9f47.jsonl",
+    "n_messages": 12,
+    "n_user": 1,
+    "first_user_msg": "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn",
+    "user_samples": [
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn"
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "agent": "workbuddy",
+    "session_id": "ffa6a4ae-8cb9-4b01-8688-4268ebf5d884",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "glm-5.2",
+      "glm-5.2-a",
+      "hy3",
+      "minimax-m3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Mind/ffa6a4ae-8cb9-4b01-8688-4268ebf5d884.jsonl",
+    "n_messages": 64,
+    "n_user": 8,
+    "first_user_msg": "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn",
+    "user_samples": [
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn",
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nWorkspace Folder: /Users/ciel/Mind\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are includ",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nFriday, August 14, 2026 at 18:52:32 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- "
+    ]
+  }
+]

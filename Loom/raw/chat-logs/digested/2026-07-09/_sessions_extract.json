@@ -1,0 +1,69 @@
+[
+  {
+    "agent": "workbuddy",
+    "session_id": "0421a7ec-fed9-4595-be0d-c03e33176f5e",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Mind/0421a7ec-fed9-4595-be0d-c03e33176f5e.jsonl",
+    "n_messages": 131,
+    "n_user": 13,
+    "first_user_msg": "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: dark\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn.",
+    "user_samples": [
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: dark\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn.",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nThursday, July 9, 2026 at 09:23:11 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- A",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nThursday, July 9, 2026 at 09:48:56 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- A"
+    ]
+  },
+  {
+    "agent": "workbuddy",
+    "session_id": "2b6043d7-bd7c-4897-8bce-51672f1e5022",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Mind/2b6043d7-bd7c-4897-8bce-51672f1e5022.jsonl",
+    "n_messages": 73,
+    "n_user": 6,
+    "first_user_msg": "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: dark\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn.",
+    "user_samples": [
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: dark\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn.",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nThursday, July 9, 2026 at 10:17:18 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- A",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nThursday, July 9, 2026 at 10:21:43 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- A"
+    ]
+  },
+  {
+    "agent": "workbuddy",
+    "session_id": "848a25a9-434c-4b36-8af6-0425008ba2a3",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Projects-Resonote/848a25a9-434c-4b36-8af6-0425008ba2a3.jsonl",
+    "n_messages": 16,
+    "n_user": 2,
+    "first_user_msg": "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: dark\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn.",
+    "user_samples": [
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: dark\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn.",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nThursday, July 9, 2026 at 12:25:52 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- A"
+    ]
+  },
+  {
+    "agent": "workbuddy",
+    "session_id": "341a7505-32f9-47d6-8778-f605816dc370",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-WorkBuddy-2026-07-09-09-34-55/341a7505-32f9-47d6-8778-f605816dc370.jsonl",
+    "n_messages": 60,
+    "n_user": 6,
+    "first_user_msg": "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: dark\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn.",
+    "user_samples": [
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: dark\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn.",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nThursday, July 9, 2026 at 09:47:11 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- A",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nThursday, July 9, 2026 at 10:23:13 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- A"
+    ]
+  }
+]
