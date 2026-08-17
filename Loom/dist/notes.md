@@ -2,7 +2,7 @@
 ---
 name: notes
 description: "批量整理课程笔记：扫描目录 → 去重 → 风格审查 → 逐章重写/扩充 → 更新索引。Designed for the dual-track note workflow (STYLE.md + WORKFLOW.md)。触发词：'整理笔记'、'统一笔记风格'、'规范化笔记'。"
-metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": ["filesystem"]}
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": ["filesystem"]}
 ---
 # Note Normalizer
 

@@ -79,7 +79,7 @@ ls D:/Cloud/Projects/ | grep "^{编号}-"
 - 项目名
 - 创建日期
 - 类型
-- 一句话目标
+- Goal（一句话目标）
 
 ---
 
@@ -105,7 +105,7 @@ cat > Projects/{编号-名称}/README.md << 'EOF'
 
 > 创建于 {YYYY-MM-DD} | 类型：engineering | 编号：{编号}
 
-## 一句话目标
+## Goal
 {用户输入的目标}
 
 ## 子目录
@@ -409,7 +409,7 @@ filesystem §5.2（决策：选类型）
         ↓
 newproject（本文件）（执行：建双根两层）
         ↓ mkdir 真实工作层 + README.md（模板 A–F）
-        ↓ mkdir Mind 规划层 + plan.md + progress.md（Step 6）
+        ↓ mkdir Mind 规划层 + plan.md + progress.md + research.md（Step 6）
 ```
 
 加载顺序：filesystem **必须先加载**，newproject 才能用。
@@ -437,21 +437,30 @@ cat > D:/Mind/Vault/projects/{项目kebab名}/plan.md << 'EOF'
 > 创建于 {YYYY-MM-DD} | 类型：{type} | 编号：{编号}
 > 真实工作目录：D:/Cloud/<type>/{编号-名称}/
 
-## 一句话目标
-{用户输入}
+## Goal
+{一句话目标}
 
-## 范围
-- 做：
-- 不做：
+## Roadmap
+| # | 阶段 | 交付标准 |
+|---|------|----------|
+| 1 |  |  |
+| 2 |  |  |
 
-## 关键里程碑
+## Milestones
 - [ ] M1：
 - [ ] M2：
 
-## 依赖 / 风险
--
+## Status
+- 当前阶段：
+- 下一步：
 
-## 参考
+## Decisions
+- （只留结论，一行一条；理由进 research.md）
+
+## Risks
+- 
+
+## References
 - AGENTS.md §4（项目治理）
 EOF
 
@@ -460,17 +469,36 @@ cat > D:/Mind/Vault/projects/{项目kebab名}/progress.md << 'EOF'
 
 > 最后更新：{YYYY-MM-DD}
 
-## 当前状态
+## Status
 - 阶段：
+- 进行中：
 - 阻塞：
+- 下一步：
 
-## 日志
+## Sprint
+| 日期 | 任务 | 状态 |
+|------|------|------|
+
+## Log
 ### {YYYY-MM-DD}
-- 
+- 完成：
+- 决策：
+- 阻塞：
+EOF
 
-## 下一步
+cat > D:/Mind/Vault/projects/{项目kebab名}/research.md << 'EOF'
+# {项目名} — Research
+
+> 最后更新：{YYYY-MM-DD}
+
+## Notes
+### {YYYY-MM-DD} · {主题}
+- 来源：[AI调研] / [灵感] / [链接]
+- 结论：
+
+## TODO
 - [ ] 
 EOF
 ```
 
-> `research` 类项目可在规划层额外加 `research.md`（文献与方向追踪）；其余类型保持 `plan.md` + `progress.md` 两件套即可。
+> 所有长期项目统一三件套：`plan.md`（蓝图）+ `progress.md`（看板）+ `research.md`（调研）。标准区块标题一律用英文单词（Goal / Roadmap / Milestones / Status / Decisions / Risks / References / Sprint / Log / Notes / TODO），正文可用中文。`experimental`（Sandbox）与 `document`（已落 Vault）不建规划层。

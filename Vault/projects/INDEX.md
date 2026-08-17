@@ -1,7 +1,7 @@
 # Projects · 索引
 
 当前活跃项目目录。每个项目一个二级文件夹。
-> 注：项目文档格式（plan.md / progress.md）待商榷，确定后统一刷新。
+> 注：项目文档统一三件套（plan.md / progress.md / research.md），格式见 newproject skill Step 6。
 
 ---
 
@@ -11,7 +11,7 @@
 **个人知识操作系统（本仓库 `/Users/ciel/Mind` 即 Mind；此处仅作进度看板）**
 - 权威规格：[AGENTS.md](../../AGENTS.md)（唯一入口）· [IDEAL.md](../../Loom/meta/IDEAL.md)（完成标准）
 - 健康分卡：见 IDEAL.md「当前状态速览」
-- 详见：[plan.md](Vault/projects/Mind/plan.md) · [progress.md](Vault/projects/Mind/progress.md)
+- 详见：[plan.md](Vault/projects/Mind/plan.md) · [progress.md](Vault/projects/Mind/progress.md) · [research.md](Vault/projects/Mind/research.md)
 
 ---
 
@@ -23,28 +23,28 @@
 - Cloud：暂无
 - 技术栈：待调研
 - 状态：调研阶段
-- 详见：[plan.md](Animation/plan.md) · [progress.md](Animation/progress.md)
+- 详见：[plan.md](Animation/plan.md) · [progress.md](Animation/progress.md) · [research.md](Animation/research.md)
 
 ### Prism
 **AI Agent 工作流管理系统（Electron 桌面应用 + Helm 规则引擎）**
 - Cloud：`D:\Cloud\Projects\01-Prism`（有 Git）
 - 技术栈：TypeScript / Electron / Vite / React
 - 状态：explore 阶段，Helm 核心规则已建立，桌面 App 骨架完成
-- 详见：[plan.md](Prism/plan.md) · [progress.md](Prism/progress.md)
+- 详见：[plan.md](Prism/plan.md) · [progress.md](Prism/progress.md) · [research.md](Prism/research.md)
 
 ### Aura
 **HarmonyOS NEXT 情绪追踪应用（Plobi 产品线之一）**
 - Cloud：`D:\Cloud\Projects\02-Aura`
 - 技术栈：HarmonyOS / ArkTS
 - 状态：完成度 95%+，软著材料已归档，待应用市场上架
-- 详见：[plan.md](Vault/projects/Aura/plan.md) · [progress.md](Vault/projects/Aura/progress.md)
+- 详见：[plan.md](Vault/projects/Aura/plan.md) · [progress.md](Vault/projects/Aura/progress.md) · [research.md](Vault/projects/Aura/research.md)
 
 ### Battery-Box-Cart
 **启真车队（Horizon Fleet）电池箱推车 CAD**
 - Cloud：`D:\Cloud\Projects\03-Electric_Trolley`
 - 技术栈：Creo Parametric
 - 状态：推车装配体迭代至第 9 版，其他子系统待展开
-- 详见：[plan.md](Battery-Box-Cart/plan.md) · [progress.md](Battery-Box-Cart/progress.md)
+- 详见：[plan.md](Battery-Box-Cart/plan.md) · [progress.md](Battery-Box-Cart/progress.md) · [research.md](Battery-Box-Cart/research.md)
 
 ### Vaelis
 **Plobi 全栈多智能体总控平台（原名 PlobiOS）**
@@ -58,7 +58,7 @@
 - Cloud：`D:\Cloud\Projects\06-Website`
 - 技术栈：Vanilla HTML/CSS/JS + Cloudflare Pages
 - 状态：17 个工具 + 2 个 Guides 已上线，中英双语 PWA
-- 详见：[plan.md](Kit/plan.md) · [progress.md](Kit/progress.md)
+- 详见：[plan.md](Kit/plan.md) · [progress.md](Kit/progress.md) · [research.md](Kit/research.md)
 
 ### Stithy
 **从零完全手写编程语言系统（编译器 + 虚拟机 + 垃圾回收器）**

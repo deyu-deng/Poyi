@@ -2,7 +2,7 @@
 ---
 name: daily
 description: "消息中枢：聚合消息扫描、热点雷达、机会挖掘三个子模块。加载本 skill 后，Agent 按用户意图路由到对应子模块。触发词：'待办'、'热点'、'机会'、'今日要做'、'今天有什么活动'。"
-metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": ["profile"]}
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": ["profile"]}
 ---
 # Daily Info — 每日信息中枢
 

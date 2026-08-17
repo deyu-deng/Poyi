@@ -2,7 +2,7 @@
 ---
 name: lint
 description: "Wiki 健康检查：每 10-15 次 ingest 或每周运行，执行 10 项检查（孤立页、死链、过期主张、缺失页、frontmatter 缺口、命名违规、写作风格等）。输出 lint-report，自动修复前先询问；附 Dataview 仪表盘与 Canvas 地图。"
-metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": ["ingest"]}
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": ["ingest"]}
 ---
 # lint: Wiki 健康检查
 

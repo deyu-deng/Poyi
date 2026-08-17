@@ -2,7 +2,7 @@
 ---
 name: papers
 description: "科研文件管理 Skill。统一 Research/ 下所有课题的文件结构、命名、引用规范。原 research-workflow + papers/projects/SRTP.md (见附录 projects/SRTP.md) 已整合。触发词：'文献'、'论文'、'SRTP'、'科研'、'写论文'、'投稿'。"
-metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": ["filesystem"]}
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": ["filesystem"]}
 ---
 # Research Orchestrator — 科研文件管理总入口
 
@@ -346,7 +346,7 @@ Vault/Research/{课题}/
 **示例**：
 - ✅ `01-SRTP`
 - ✅ `02-Thesis`
-- ❌ `01-SRTP`（应首字母大写，除非约定）
+- ❌ `01-srtp`（应首字母大写，除非约定）
 - ❌ `01-s-r-t-p`（单词内不应拆字符）
 - ❌ `01_Project`（下划线）
 
@@ -354,7 +354,7 @@ Vault/Research/{课题}/
 
 ## 内部 6 模块命名
 
-固定使用以下单词（来自原 SRTP-research-rules + filesystem）：
+固定使用以下单词（来自原 srtp-research-rules + filesystem）：
 
 | 模块 | 单词 | 内容 |
 |---|---|---|

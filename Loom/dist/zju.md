@@ -2,7 +2,7 @@
 ---
 name: zju
 description: "ZJU 校园事务自动化脚本集：自动签到、作业待办、智云课堂语音转 Markdown、图书馆查询。位于 D://Tools//Scripts//ZJU-live-better//。"
-metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": []}
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": []}
 ---
 # ZJU-live-better 技能文档
 

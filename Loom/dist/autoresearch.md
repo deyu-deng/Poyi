@@ -2,7 +2,7 @@
 ---
 name: autoresearch
 description: "自主研究循环：接收一个主题，执行迭代网页搜索与抓取，合成发现并全部归档到 wiki（concepts/entities/sources + 综合页 Research: Topic）。基于 Karpathy autoresearch，最大 3 轮，带 web 安全卫生与成本预算。"
-metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": ["ingest"]}
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": ["ingest"]}
 ---
 # autoresearch: 自主研究循环
 

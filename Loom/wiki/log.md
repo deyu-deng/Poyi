@@ -31,3 +31,11 @@ created: 2026-07-06 00:25:55
 
 - Stithy 实现语言拍板 Rust（所有权 + 模式匹配适合 AST 与 VM，生态成熟）
 - progress.md / plan.md / research.md / INDEX.md 同步更新
+
+## 2026-08-17 — 项目文档模板重构：三件套 + 英文标题
+
+- newproject skill Step 6 模板重构：标准区块标题统一英文单词（Goal / Roadmap / Milestones / Status / Decisions / Risks / References / Sprint / Log / Notes / TODO）
+- 三件套职责重新切分：plan.md（蓝图，删命名史/自举原理）· progress.md（看板：Status + Sprint + 倒序 Log）· research.md（Notes + TODO）
+- README 模板「一句话目标」同步改为 Goal
+- Stithy 三件套按新模板重排；Mind / Nymo 补齐 research.md
+- INDEX.md 全项目补 research.md 链接；dist 重新编译

@@ -148,7 +148,7 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
 ### 第六步：Vault 项目区
 
 读取 `Vault/projects/INDEX.md` → 了解 11 个项目的入口路径。
-需要接手某个具体项目时，读取 `<项目目录>/plan.md` + `progress.md`。
+需要接手某个具体项目时，读取 `<项目目录>/plan.md` + `progress.md` + `research.md`（三件套，见 newproject skill Step 6）。
 
 ### 第七步：Vault 元文件
 
@@ -175,7 +175,7 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
    - **响应**：不问废话，直接提取结构化概念，调用内部检索，将笔记存入 `Loom/wiki/concepts/`，并强制注入 `[[相关已有笔记]]` 双链。实现知识复利。
 2. **场景二：灵感立项与执行 (Manager 意图)**
    - **触发**：用户说“开个新计划”或“推进 XX 项目”。
-   - **响应**：严格在 `Vault/projects/` 下用 `kebab-case` 创建目录，并初始化/更新 `plan.md` 和 `progress.md`。
+   - **响应**：严格在 `Vault/projects/` 下用 `kebab-case` 创建目录，并初始化/更新 `plan.md`、`progress.md` 和 `research.md` 三件套。
 3. **场景三：强迫症文件管家 (Engineer 意图)**
    - **触发**：任何涉及文件创建或保存的操作。
    - **响应**：作为底层拦截器，强制校验目录结构（只能在 9 大顶层目录）与命名（`kebab-case`），自动纠正偏离。

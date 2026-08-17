@@ -2,7 +2,7 @@
 ---
 name: save
 description: "对话归档到 Wiki：取刚讨论的内容归档为永久 wiki 页面（synthesis/concept/source/decision/session 五型）。Wiki 复利——经常 save。含目标根目录决策、frontmatter 模板、保存 vs 跳过标准。"
-metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": []}
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": []}
 ---
 # save: 对话归档到 Wiki
 

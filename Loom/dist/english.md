@@ -2,7 +2,7 @@
 ---
 name: english
 description: "英语学习增强器：用户问英语表达时，先检索 Vault 知识库锚点（AI/数学/物理/计算机/工程笔记）用已知概念类比解释，再记录学习痕迹到 Loom/wiki/english-data/，并同步语料本到 Vault。会话中自然穿插复用已学表达。"
-metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": ["notes"]}
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": ["notes"]}
 ---
 # English Learning Augmenter
 

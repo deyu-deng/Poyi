@@ -2,7 +2,7 @@
 ---
 name: mind
 description: "Mind 系统全局洗脑与接管协议入口。Agent 收到此技能后，必须读取 <MIND_ROOT>/AGENTS.md 并切入知识库维护角色。触发词：/mind、Mind系统、知识库。"
-metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": []}
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": []}
 ---
 # mind: 全局唤醒与知识编排器
 

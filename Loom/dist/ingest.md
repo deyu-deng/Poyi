@@ -2,7 +2,7 @@
 ---
 name: ingest
 description: "源文件吞入器：读取文件/URL/图片，清洗后写入 wiki 并交叉引用一切。单源通常触及 8-15 个页面（source/entity/concept），支持 Delta 去重、矛盾检测、批量吞入。所有写入用 Obsidian Flavored Markdown。触发词：ingest、吞入、处理文件/网页/PDF、归档进知识库、整理聊天记录进知识库。"
-metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-08-14", "deps": []}
+metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": []}
 ---
 # ingest: 源文件吞入
 
