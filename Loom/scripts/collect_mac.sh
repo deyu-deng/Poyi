@@ -115,8 +115,10 @@ if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
   # 只同步采集产物（digested/ 中间态），代码改动由手动 commit 处理。
   GIT=/usr/bin/git
   GIT_BIN="${GIT_BIN:-$GIT}"
-  if ! "$GIT" -C "$ROOT" diff --quiet -- "$ROOT/Loom/raw/chat-logs/"; then
-    "$GIT" -C "$ROOT" add "$ROOT/Loom/raw/chat-logs/"
+  # 先 stage（含未跟踪的新日期目录），再比对暂存区，才能捕获「新增日期」这类纯新增。
+  # 仅用 `git diff` 会漏掉未跟踪文件，导致新会话日永不提交。
+  "$GIT" -C "$ROOT" add "$ROOT/Loom/raw/chat-logs/"
+  if ! "$GIT" -C "$ROOT" diff --cached --quiet -- "$ROOT/Loom/raw/chat-logs/"; then
     TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
     "$GIT" -C "$ROOT" commit -m "chore(chat-logs): 自动采集同步 $TS"
     # 推送前先等网络就绪（开盖瞬间 WiFi 常未连上），就绪后再 push；

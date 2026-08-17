@@ -8,6 +8,7 @@
 - 新增平台 = 新增一个文件，aggregate_win.py 会自动发现
 """
 
+import sys
 from abc import ABC, abstractmethod
 from typing import List, Dict, Any, Optional
 from pathlib import Path
@@ -34,6 +35,11 @@ class BaseExporter(ABC):
     def __init__(self, looM_root: Path):
         self.looM_root = looM_root
         self.raw_dir = looM_root / "raw" / "chat-logs" / "exports"
+
+    @property
+    def is_mac(self) -> bool:
+        """平台探测：macOS (darwin) 返回 True。供各 exporter 选择数据源。"""
+        return sys.platform == "darwin"
 
     @abstractmethod
     def check_available(self) -> bool:

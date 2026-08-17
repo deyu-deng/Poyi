@@ -13,6 +13,7 @@ from .antigravity import AntigravityExporter
 from .windsurf import WindsurfExporter
 from .doubao import DoubaoExporter
 from .cursor import CursorExporter
+from .workbuddy import WorkbuddyExporter
 
 __all__ = [
     "BaseExporter",
@@ -22,6 +23,7 @@ __all__ = [
     "WindsurfExporter",
     "DoubaoExporter",
     "CursorExporter",
+    "WorkbuddyExporter",
 ]
 
 # 导出器注册表：按 display_name 排序，方便遍历
@@ -32,6 +34,7 @@ EXPORTER_REGISTRY = [
     WindsurfExporter,
     DoubaoExporter,
     CursorExporter,
+    WorkbuddyExporter,
 ]
 
 
