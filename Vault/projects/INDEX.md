@@ -60,6 +60,15 @@
 - 状态：17 个工具 + 2 个 Guides 已上线，中英双语 PWA
 - 详见：[plan.md](Kit/plan.md) · [progress.md](Kit/progress.md)
 
+### Stithy
+**从零完全手写编程语言系统（编译器 + 虚拟机 + 垃圾回收器）**
+- Cloud：暂无（长期项目，macOS 本地推进）
+- 技术栈：Rust · 自研字节码 VM
+- 状态：立项，六阶段路线图已定（VM → Parser → 类型推断 → 代码生成 → GC → JIT+自举）
+- 核心约束：AI 仅顾问，完全手写；宏伟目标：性能对标 C/Rust、自举、零依赖（不用 LLVM）
+- 命名：Stithy（古英语"铁砧/铁匠铺"，与 Forge 同源，语言名与项目名统一）
+- 详见：[plan.md](Stithy/plan.md) · [progress.md](Stithy/progress.md) · [research.md](Stithy/research.md)
+
 ---
 
 > 注：`D:\Cloud\Projects\05-Plobi_Animation`（原 lab/实验项目集）、`D:\Cloud\Projects\07-Prism`（空壳）、`D:\Cloud\Projects\Sandbox`（素材池）不在此登记。

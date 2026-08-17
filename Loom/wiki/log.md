@@ -1,13 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 67e28a0cadea4c0368daeffdef023791_52778832788e11f1b3d35254007bceed
-    ReservedCode1: Mj0HDq5WfV1a4ufV0lV41USacWpd2FYorAe9nBn2aCUW2kzLB0vhsK2Cmhw/1AnHuZ+6JZoaGqNmDZ6C1d0TcDEI68FbUHJ1ecL3emGSkOtOyRiT8WRLNbZEddqPcloHIz4y69+AmEAHBK07zRllh6emO10rUsauKedsTH3F5MIIRNEQV0HOCKmisfo=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 67e28a0cadea4c0368daeffdef023791_52778832788e11f1b3d35254007bceed
-    ReservedCode2: Mj0HDq5WfV1a4ufV0lV41USacWpd2FYorAe9nBn2aCUW2kzLB0vhsK2Cmhw/1AnHuZ+6JZoaGqNmDZ6C1d0TcDEI68FbUHJ1ecL3emGSkOtOyRiT8WRLNbZEddqPcloHIz4y69+AmEAHBK07zRllh6emO10rUsauKedsTH3F5MIIRNEQV0HOCKmisfo=
----
 
 ---
 title: log
@@ -23,4 +13,21 @@ created: 2026-07-06 00:25:55
 - 创建页面：Agent-数字分身.md, 私域内容运营.md, Mind-系统审计.md, Courses-模块化管理.md, Loom-消化管线.md, 定时任务生态.md, HarmonyOS-开发.md
 - 清理：删除 Phase 1 中 v5 正则脚本遗留的 261 个低质量 .md 文件
 - 规范：claude-obsidian Karpathy LLM Wiki 架构
-*（内容由AI生成，仅供参考）*
+
+## 2026-08-12 — 新项目立项：Stithy（编程语言系统）
+
+- 创建 Vault/projects/Stithy/：plan.md（六阶段路线图）+ progress.md + research.md
+- 定位：从零完全手写编译器 + VM + GC，AI 仅顾问不代写，长期项目
+- 技术方向：先字节码后 JIT；HM 类型推断起步；目标自举
+
+## 2026-08-12 — 命名定案：Forge → Stithy
+
+- 语言名与项目名统一为 Stithy（古英语"铁砧/铁匠铺"，/ˈstɪði/，与 Forge 同源）
+- 全库检索验证无编程语言占用；弃用 Whetstone / Tuyere
+- 项目目录 Forge → Stithy，plan.md / progress.md / research.md / INDEX.md / AGENTS.md 同步更新
+- 宏伟目标定案：性能对标 C/Rust、自举、零依赖手写（不用 LLVM 后端）
+
+## 2026-08-14 — 实现语言定案：Rust
+
+- Stithy 实现语言拍板 Rust（所有权 + 模式匹配适合 AST 与 VM，生态成熟）
+- progress.md / plan.md / research.md / INDEX.md 同步更新
