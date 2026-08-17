@@ -64,6 +64,8 @@ class MarvisExporter(BaseExporter):
                     "session_id": conv_id,
                     "user_id": user_id,
                     "title": conv["title"] or "",
+                    "model": "",
+                    "source": str(db_path),
                     "started": conv["created_at"],
                     "updated": conv["updated_at"],
                     "messages": [],
