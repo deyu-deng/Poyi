@@ -1,0 +1,17 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddddb9c4_34319520d16d",
+    "title": "Mind",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 15,
+    "n_user": 5,
+    "first_user_msg": "我们github用户名更改了，现在叫deyu-deng",
+    "user_samples": [
+      "我们github用户名更改了，现在叫deyu-deng",
+      "然后请你拉取远程最新的代码",
+      "然后请你拉取远程最新的代码"
+    ]
+  }
+]

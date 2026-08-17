@@ -1,0 +1,91 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddddb9c4_34319520d16d",
+    "title": "Mind",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 54,
+    "n_user": 2,
+    "first_user_msg": "请你从第一性原理出发告诉我这个skill覆盖了mind系统的所有吗？有没有什么需要优化的地方呢？",
+    "user_samples": [
+      "请你从第一性原理出发告诉我这个skill覆盖了mind系统的所有吗？有没有什么需要优化的地方呢？",
+      "动手吧"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f7e559c22_c80f18cc4a40",
+    "title": "Wealth-Lab",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 63,
+    "n_user": 7,
+    "first_user_msg": "请使用`mind`skill 我们可以着这方面也开一个坑",
+    "user_samples": [
+      "请使用`mind`skill 我们可以着这方面也开一个坑",
+      "然后我坚信要有一个项目来促使我学习，我愿意花两年的时间沉淀，并在过程中付出几千元的成本。你觉得应该做什么基础一点的项目呢？",
+      "你确定这个方向我个人能赚钱吗？"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f82928172_59029264803c",
+    "title": "Nymo",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 125,
+    "n_user": 12,
+    "first_user_msg": "首形科技里面最有含金量的招聘岗位是哪一个？",
+    "user_samples": [
+      "首形科技里面最有含金量的招聘岗位是哪一个？",
+      "我想做一个一个值得我用剩下四年投入进去，并可以通过做这个项目可以获得全栈能力的，且对我的生活品质有实际提升的项目来学习的项目。你觉得有什么方向可以考虑，不需要考虑可行性我可以长期投入",
+      "请使用`mind`skill 就选A，然后我们给这个项目取一个名字，开一个坑"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19fb2bda125_7cd4782908e7",
+    "title": "Stithy",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 124,
+    "n_user": 6,
+    "first_user_msg": "做了这个可不可以让我学到CS的所有知识呢？如果不能，那能够涵盖多少内容呢？对我的求职有没有好处呢？",
+    "user_samples": [
+      "做了这个可不可以让我学到CS的所有知识呢？如果不能，那能够涵盖多少内容呢？对我的求职有没有好处呢？",
+      "请使用`mind`skill 好的，可以记录下来这个项目开一个坑",
+      "为什么叫forge呢？"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19fe04ebdac_ac8d43396b71",
+    "title": "ZJU",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 22,
+    "n_user": 4,
+    "first_user_msg": "今年招生计划是怎么样的？",
+    "user_samples": [
+      "今年招生计划是怎么样的？",
+      "今年招生计划是怎么样的？",
+      "那车辆工程怎么没有看到呢？"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19ff596ab4d_7a294dab7529",
+    "title": "Code",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 31,
+    "n_user": 4,
+    "first_user_msg": "用尽量速度快，内存占用少的方法解这个题。",
+    "user_samples": [
+      "用尽量速度快，内存占用少的方法解这个题。",
+      "解释一下两种方法的具体语法细节，我看不懂语法",
+      "什么是键，什么是值？"
+    ]
+  }
+]

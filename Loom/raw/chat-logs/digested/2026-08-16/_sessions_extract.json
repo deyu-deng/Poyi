@@ -1,0 +1,17 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddddb9c4_34319520d16d",
+    "title": "Mind",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 91,
+    "n_user": 14,
+    "first_user_msg": "AGENTS.md里面的物理结构有没有更新机制",
+    "user_samples": [
+      "AGENTS.md里面的物理结构有没有更新机制",
+      "现在有多少个脚本在维护这个系统。能不能按结构树列出来",
+      "现在都放在什么地方了"
+    ]
+  }
+]

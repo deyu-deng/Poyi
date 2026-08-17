@@ -1,0 +1,17 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f0dbcbf89_7c69af622bd2",
+    "title": "Note",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 224,
+    "n_user": 21,
+    "first_user_msg": "你看看Vault里面的笔记有一些地方处理的不好",
+    "user_samples": [
+      "你看看Vault里面的笔记有一些地方处理的不好",
+      "比如说物理笔记，这里的答案就渲染不了，导致折叠不了。",
+      "肯定是不是重载的问题，请你想办法解决"
+    ]
+  }
+]

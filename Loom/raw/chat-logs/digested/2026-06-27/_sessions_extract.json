@@ -1,0 +1,32 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddad1348_7973aebd2509",
+    "title": "Mac",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 93,
+    "n_user": 9,
+    "first_user_msg": "我发现虽然我开了自动调整亮度，但是还是有时候Mac不会自己调整亮度，有没有什么快捷的手动触发方式",
+    "user_samples": [
+      "我发现虽然我开了自动调整亮度，但是还是有时候Mac不会自己调整亮度，有没有什么快捷的手动触发方式",
+      "懂了懂了",
+      "我突然发现用户文件夹里面多出来了一个intel文件夹，给我造成了严重的直接负担"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddddb9c4_34319520d16d",
+    "title": "Mind",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 344,
+    "n_user": 43,
+    "first_user_msg": "可以可以。我看一下",
+    "user_samples": [
+      "可以可以。我看一下",
+      "还是很臃肿。有一些元解释你可以去掉",
+      "还是有点臃肿，可不可以不要展示锚点给我。你先上网搜搜有没有什么好的英语笔记形式。给我一个汇报"
+    ]
+  }
+]

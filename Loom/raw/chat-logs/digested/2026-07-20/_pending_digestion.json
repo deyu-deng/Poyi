@@ -1,8 +1,9 @@
 {
   "date": "2026-07-20",
-  "session_count": 3,
-  "message_count": 47,
+  "session_count": 6,
+  "message_count": 132,
   "agents": [
+    "marvis",
     "workbuddy"
   ]
 }

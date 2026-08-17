@@ -1,5 +1,20 @@
 [
   {
+    "agent": "marvis",
+    "session_id": "conv_19eddddb9c4_34319520d16d",
+    "title": "Mind",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 285,
+    "n_user": 24,
+    "first_user_msg": "我们现在做的东西会上传到云端吗？会不会影响两端同步呢？",
+    "user_samples": [
+      "我们现在做的东西会上传到云端吗？会不会影响两端同步呢？",
+      "是私有的",
+      "你说我们mac端和win端都收集原料，然后mac的推送到远端，win那边统一LLM处理消化后更新mind系统所有（注意是相关的每一行字）相关的文档。你觉得现在可以做到吗？"
+    ]
+  },
+  {
     "agent": "workbuddy",
     "session_id": "ffa6a4ae-8cb9-4b01-8688-4268ebf5d884",
     "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",

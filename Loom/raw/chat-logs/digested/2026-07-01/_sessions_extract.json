@@ -1,0 +1,15 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddddb9c4_34319520d16d",
+    "title": "Mind",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 6,
+    "n_user": 1,
+    "first_user_msg": "继续",
+    "user_samples": [
+      "继续"
+    ]
+  }
+]

@@ -1,5 +1,48 @@
 [
   {
+    "agent": "marvis",
+    "session_id": "conv_19eddddb9c4_34319520d16d",
+    "title": "Mind",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 67,
+    "n_user": 9,
+    "first_user_msg": "再试一次",
+    "user_samples": [
+      "再试一次",
+      "SSH到底怎么操作，我之前试过很久都没有成功过",
+      "需要我告诉你什么？"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19edddde197_4698e1e28d51",
+    "title": "App",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 5,
+    "n_user": 1,
+    "first_user_msg": "混元模型能力怎么样，他们说很垃圾",
+    "user_samples": [
+      "混元模型能力怎么样，他们说很垃圾"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19ee95f9f65_5be3ce401c3f",
+    "title": "Vaelis",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 23,
+    "n_user": 8,
+    "first_user_msg": "我想问问我们是打算做什么来着？",
+    "user_samples": [
+      "我想问问我们是打算做什么来着？",
+      "我们现在降级了，打算完全模拟人类键鼠操作就行了。我们看上了pico2.你觉得怎么样？",
+      "我们还要完善体验，因为我平时的任务大部分就是同意Agent的请求。所以我们要把我们的windows作为一个长期开机的服务器运行一个AI帮我自动检测是否任务还在跑，就点击屏幕。"
+    ]
+  },
+  {
     "agent": "workbuddy",
     "session_id": "0421a7ec-fed9-4595-be0d-c03e33176f5e",
     "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",

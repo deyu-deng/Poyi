@@ -1,5 +1,19 @@
 [
   {
+    "agent": "marvis",
+    "session_id": "conv_19f631e608f_24539e9ffa24",
+    "title": "Animation",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 4,
+    "n_user": 2,
+    "first_user_msg": "你说一种物质一般有几种物理性质",
+    "user_samples": [
+      "你说一种物质一般有几种物理性质",
+      "情绪我们要区分的话有几个维度"
+    ]
+  },
+  {
     "agent": "workbuddy",
     "session_id": "9b64f450-0d47-4176-bc79-a4898db970b3",
     "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
