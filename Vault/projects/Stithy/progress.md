@@ -1,13 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 67e28a0cadea4c0368daeffdef023791_c0f0ac27964911f1ac84525400f8a581
-    ReservedCode1: FaeaazDUm8av5RI9co4Sy8KCy975sas/F4YcdNZ6aRzn9GGzUC6JOmWL2NBVDDf2+hsYMiJFvLRL/UX/4X+B2MwI1RbQ7XRhw+SHlIJNqs0U21e3vYAN/0xtBgDmV2MJ0ZsSOcpQFqs4zALIIOyKagEua1CPWUptgqeedD/Esfc6zORl47nYrbRObi0=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 67e28a0cadea4c0368daeffdef023791_c0f0ac27964911f1ac84525400f8a581
-    ReservedCode2: FaeaazDUm8av5RI9co4Sy8KCy975sas/F4YcdNZ6aRzn9GGzUC6JOmWL2NBVDDf2+hsYMiJFvLRL/UX/4X+B2MwI1RbQ7XRhw+SHlIJNqs0U21e3vYAN/0xtBgDmV2MJ0ZsSOcpQFqs4zALIIOyKagEua1CPWUptgqeedD/Esfc6zORl47nYrbRObi0=
----
 
 # Stithy · 进度
 
@@ -36,4 +26,25 @@ AIGC:
 - [ ] 阶段一：设计指令集草案（指令数量、load/store 是否带类型）
 - [ ] 阶段一：值表示方案（tagged union vs NaN-boxing）
 - [ ] 阶段一：手写字节码跑通斐波那契递归
-*（内容由AI生成，仅供参考）*
+
+## [2026-08-14] — 开工规划（下一步行动）
+
+> 目标：把"学习"与"项目开发"拧成一条主线，每步都有明确验收标准。详细学习清单见 research.md「学习路线」。
+
+### 近期主线（按顺序推进）
+
+| # | 任务 | 做什么 | 验收标准 | 参考 |
+|---|------|--------|----------|------|
+| 1 | **定实现语言** | Rust vs Zig 二选一，拍板后不再改 | 写下决策及理由（一句话即可） | research.md 待调研问题；Rust 所有权/模式匹配适合 AST 与 VM |
+| 2 | **补地基（可并行）** | C 指针/内存模型 + 数据结构（栈/树/哈希）+ CSAPP 前 6 章 | 能徒手画出函数调用栈帧变化、说出栈上/堆上分配差异 | K&R / Sedgewick / CSAPP |
+| 3 | **语言上手** | 学 Rust（若定 Rust）：所有权、借用、模式匹配、enum | 能独立写 200 行左右的小程序（如链表、表达式求值） | 《Rust 程序设计》或官方 book |
+| 4 | **CI 预演** | Crafting Interpreters 第一部分：写一遍 tree-walk 解释器（jlox） | 解释器能跑通书上的 lox 示例程序 | craftingsinterpreters.com |
+| 5 | **阶段一开工** | 指令集草案 → 值表示方案 → VM 骨架 → 手写字节码跑斐波那契 | 斐波那契递归正确执行（可调试、可打印栈） | SPJ 前几章按需查阅 |
+
+### 节奏建议
+- 每周固定 ≥ 6 小时整块时间给 Stithy（学习 + 编码一体，不拆散）
+- 任务 2 与任务 3 可并行：C 补内存模型的同时学 Rust 所有权，概念互相印证
+- 任务 4 是阶段一的认知预演，写 CI 时同步思考"我的 Stithy VM 和 jlox 有什么区别"
+
+### 当前第一件事
+- [ ] 拍板实现语言（Rust vs Zig）——其余所有任务依赖它，别拖
