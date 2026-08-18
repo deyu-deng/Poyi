@@ -42,8 +42,8 @@
       "minimax-m3"
     ],
     "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Mind/ffa6a4ae-8cb9-4b01-8688-4268ebf5d884.jsonl",
-    "n_messages": 9,
-    "n_user": 3,
+    "n_messages": 19,
+    "n_user": 5,
     "first_user_msg": "<cb_summary>\nSummary of the conversation so far:\nThe conversation is between an AI agent and a user.\nUse this to get up to speed, and continue helping the user as the AI agent.\nSome contents may be omitted, indicated by \"<omitted />\".\n\n<conversation_history_summary>\nSummary of the conversation betwe",
     "user_samples": [
       "<cb_summary>\nSummary of the conversation so far:\nThe conversation is between an AI agent and a user.\nUse this to get up to speed, and continue helping the user as the AI agent.\nSome contents may be omitted, indicated by \"<omitted />\".\n\n<conversation_history_summary>\nSummary of the conversation betwe",
