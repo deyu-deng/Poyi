@@ -1,12 +1,12 @@
 # Stithy — Progress
 
-> 最后更新：2026-08-17
+> 最后更新：2026-08-18
 
 ## Status
 - 阶段：阶段一（字节码虚拟机）· 准备期
-- 进行中：装 Rust + CSAPP 第 1 章 + hello world
+- 进行中：hello world 跑通 + CSAPP 第 1 章（周一遗留，今日补）
 - 阻塞：无
-- 下一步：指令集草案（指令数量、load/store 是否带类型）
+- 下一步：CSAPP 第 2 章 + Rust book ch1-2（后续排期待定）
 
 ## Sprint
 
