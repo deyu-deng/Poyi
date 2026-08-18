@@ -13,5 +13,39 @@
       "你要重新安排任务呀，不要只是新建东西",
       "复盘再说，先安排好今天的任务"
     ]
+  },
+  {
+    "agent": "workbuddy",
+    "session_id": "2b6043d7-bd7c-4897-8bce-51672f1e5022",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Mind/2b6043d7-bd7c-4897-8bce-51672f1e5022.jsonl",
+    "n_messages": 69,
+    "n_user": 14,
+    "first_user_msg": "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nWorkspace Folder: /Users/ciel/Mind\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are includ",
+    "user_samples": [
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nWorkspace Folder: /Users/ciel/Mind\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are includ",
+      "<cb_summary>\nSummary of the conversation so far:\nThe conversation is between an AI agent and a user.\nUse this to get up to speed, and continue helping the user as the AI agent.\nSome contents may be omitted, indicated by \"<omitted />\".\n\n<previous_user_message>\n<user_query>\n有没有发现这个文件夹里有很多文件的实际内容都有矛盾\n<",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nTuesday, August 18, 2026 at 17:22:23 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n-"
+    ]
+  },
+  {
+    "agent": "workbuddy",
+    "session_id": "d9adac65-05ff-4ade-ab15-c047041d0be3",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "glm-5.2",
+      "glm-5.2-x",
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Projects-Resonote/d9adac65-05ff-4ade-ab15-c047041d0be3.jsonl",
+    "n_messages": 21,
+    "n_user": 1,
+    "first_user_msg": "<system-reminder>\n<expert_selection state=\"active\">\n\nThe user has selected the \"SeniorDeveloper\" expert. The following are the complete expert instructions.\n\nExpert plugin path:\n/Users/ciel/.workbuddy/plugins/marketplaces/experts/plugins/senior-developer/agents/senior-developer.md\n\n---\nname: senior-",
+    "user_samples": [
+      "<system-reminder>\n<expert_selection state=\"active\">\n\nThe user has selected the \"SeniorDeveloper\" expert. The following are the complete expert instructions.\n\nExpert plugin path:\n/Users/ciel/.workbuddy/plugins/marketplaces/experts/plugins/senior-developer/agents/senior-developer.md\n\n---\nname: senior-"
+    ]
   }
 ]
