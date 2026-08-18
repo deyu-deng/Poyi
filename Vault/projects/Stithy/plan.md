@@ -27,7 +27,7 @@
 
 ## Status
 - 当前阶段：阶段一 —— 字节码虚拟机设计（W1 补地基 + Rust 入门）
-- 下一步：装 Rust（rustup）+ CSAPP 第 1 章 + hello world
+- 下一步：hello world + CSAPP 第 1 章（Rust 环境已装好）
 - 冲刺计划：见 progress.md `Sprint`
 
 ## Decisions
