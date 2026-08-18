@@ -335,13 +335,18 @@ def registry_drift(projects: list, today: datetime.date) -> list:
     """返回漂移告警列表（cloud 不存在 / 过期 / Cloud 未登记）。"""
     warnings: list = []
     registered_cloud_bases = set()
+    # cloud 基址是否在本机可访问：Windows 端 CLOUD_PROJECTS 指向真实云盘，
+    # Mac 等仅持知识壳的设备无此目录。存在性校验只在可访问时进行——
+    # 否则 cloud 字段（Windows 设备事实）在 Mac 上会无谓报 WARN。
+    # 反向的"未登记"检查（下方 CLOUD_DIR.is_dir() 分支）已同样受此约束。
+    cloud_available = CLOUD_DIR.is_dir()
     for name, d, meta in projects:
         if not meta:
             continue
         cloud = meta.get("cloud", "")
         if cloud:
             registered_cloud_bases.add(os.path.basename(cloud.rstrip("/\\")))
-            if not (REPO / cloud).exists() and not Path(cloud).exists():
+            if cloud_available and not (REPO / cloud).exists() and not Path(cloud).exists():
                 warnings.append(f"⚠️ {name} 声明的 Cloud 目录不存在：{cloud}")
         updated = meta.get("updated", "")
         try:
