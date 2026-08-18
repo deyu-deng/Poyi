@@ -514,3 +514,4 @@ EOF
 > 所有长期项目统一三件套：`plan.md`（蓝图）+ `progress.md`（看板）+ `research.md`（调研）。标准区块标题一律用英文单词（Goal / Roadmap / Milestones / Status / Decisions / Risks / References / Sprint / Log / Notes / TODO），正文可用中文。`experimental`（Sandbox）与 `document`（已落 Vault）不建规划层。
 > `research` 类项目可在规划层额外加 `research.md`（文献与方向追踪）；其余类型保持 `plan.md` + `progress.md` 两件套即可。
 > **建完后务必运行 `python Loom/scripts/verifier.py --fix-projects` 刷新 INDEX.md** —— 索引由 plan.md frontmatter 自动生成，勿手改（该命令同时做项目注册表漂移校验）。
+*（内容由AI生成，仅供参考）*

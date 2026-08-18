@@ -503,3 +503,4 @@ EOF
 ```
 
 > 所有长期项目统一三件套：`plan.md`（蓝图）+ `progress.md`（看板）+ `research.md`（调研）。标准区块标题一律用英文单词（Goal / Roadmap / Milestones / Status / Decisions / Risks / References / Sprint / Log / Notes / TODO），正文可用中文。`experimental`（Sandbox）与 `document`（已落 Vault）不建规划层。
+*（内容由AI生成，仅供参考）*
