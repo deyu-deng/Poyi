@@ -2,7 +2,7 @@
 
 > 本文件由 `Loom/scripts/verifier.py --fix-projects` 自动生成，最后生成：2026-08-18。
 > 维护方式：修改各项目 `plan.md` 的 frontmatter 后重跑 `python Loom/scripts/verifier.py --fix-projects`，**勿直接手改本文件**。
-> 当前共登记 13 个项目。
+> 当前共登记 14 个项目。
 
 ---
 
@@ -17,6 +17,14 @@
 - 详见：plan.md · progress.md · research.md
 
 ## 产品 / 工程
+
+### Resonote
+音乐编曲 / 记谱辅助工具，提供 MIDI 导出、Guitar Pro(.gp) 导出与编曲流水线。
+
+- **Cloud**：`Resonote`
+- **技术栈**：Python, MIDI, GuitarPro, MusicXML
+- **状态**：进行中 · 创建 2026-08-18 · 更新 2026-08-18
+- 详见：plan.md · progress.md
 
 ### Nymo
 桌面级陪伴机器人，四年长期项目，对标首形科技 Origin 平民版。

@@ -63,7 +63,7 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
     ├── journal/            ← 日记（2026-03 至今）
     ├── meta/               ← 元文件：Persona / 学期规划 / 电脑地图 / SOUL / decisions / Meta(覆盖层)
     ├── notes/              ← 七大领域笔记（AI/数学/物理/计算机/工程/工具/语言）
-    └── projects/           ← 13 个项目（含 Mind 系统自身）：Animation / Aura / Battery-Box-Cart / Stithy / Kit / Mind / Prism / SRTP / Nymo / Nuclide / Personal-Website / Vaelis / Wealth-Lab
+    └── projects/           ← 14 个项目（含 Mind 系统自身）：Animation / Aura / Battery-Box-Cart / Stithy / Kit / Mind / Prism / Resonote / SRTP / Nymo / Nuclide / Personal-Website / Vaelis / Wealth-Lab
         └── INDEX.md        ← 项目导航入口
 ```
 
@@ -219,3 +219,4 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
 - **2026-07-27**：四角色系统废除 + skill 内容标准落地（用户决策"不要四角色，太麻烦了"）。① 以 Claude 官方 Agent Skills 标准为标杆定稿 `Loom/meta/skill-standard.md`：frontmatter 仅 `name`+`description` 必填，可选 `allowed-tools`/`when_to_use`，禁 `role`/`x-role`/`version`/`type`/`created`/`status`/`title`/`metadata`/`scope`/`layer`/`supersedes`/`source`/`x-depends-on` 等非标准字段。② 26 个 SKILL.md 批量去 cruft（仅留允许字段）+ 11 文件正文反斜杠翻正斜杠（`triage` 补建缺失 frontmatter）。③ `manage_skills.py` 删 `LEGACY_ROLE_MAP`/`ROLE_META`、补 `delete` 子命令、`sync` 改扁平表 + 强制校准 frontmatter（自愈）。④ AGENTS.md §2 / INDEX.md 去四角色分组，改扁平技能清单（保留依赖信息）。⑤ 合并唯一真重复 `research`→`autoresearch`（删目录 + 同步）。⑥ 索引对齐现实：厘清 `daily` 即 `inbox` 改名+升级版（supersedes message-digest/info-radar/opportunity-scout，旧"722 次不在索引"悬案闭环）；`triage` 为新建文件分拣引擎；旧 `inbox` 目录已不存在（引用待清理）。终态：全树 0 非标准 frontmatter 字段、0 反斜杠、25 个技能。
 
 - **2026-08-14**：保守合并（用户拍板"先走真合并"）。基于官方标准 + 证据核查，合并 2 个真重复技能：① `inbox-cleanup`→`triage`（D:/Inbox 专用路由域知识搬为 `triage/references/inbox-rules.md`，删 inbox-cleanup 目录）；② `notecraft`→`notes`（STYLE.md/WORKFLOW.md/README.md/prompts//skills/note-merge 搬入 notes/，删 notecraft 目录，修 notes/SKILL.md 的 `skills/notecraft/STYLE.md` 失效引用）。顺手修 stale 引用：AGENTS §2/§3、INDEX 扁平表与 YAML、profile 描述（message-digest/info-radar/opportunity-scout→daily）、daily 路由去 inbox-cleanup、review/english 关联去 notecraft；INDEX 已废弃表补 inbox-cleanup/notecraft 两行、message-digest 等路径 inbox/→daily/；notes YAML 补 sub_skill；重跑 compile.py 并清 dist 死文件（inbox-cleanup/inbox-file-cleanup/inbox/research 4 个 .md）。终态：全树 **23 个技能、0 非标准 frontmatter 字段、0 反斜杠**。
+- **2026-08-18**：登记 Resonote 为正式项目（用户决策：Mac 真代码迁 Windows `D:\Cloud\Projects\Resonote`、Mac 不再保留本地副本，仅持看板）。新增 `Vault/projects/Resonote/`（plan.md + progress.md），`cloud` 字段用相对名 `Resonote`（遵循 7-09 分层模型：设备事实走 `CLOUD_PROJECTS` 环境变量、不写死盘符）；`verifier --fix-projects` 刷新 INDEX（13→14 项目）；同步 AGENTS.md §1 projects 列表（13→14，含 Resonote）。结构变更经 verifier 全绿（0 BLOCKER/0 WARN）。
