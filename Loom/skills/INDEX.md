@@ -1,6 +1,6 @@
 ---
 INDEX_version: 4.0.0
-last_updated: 2026-08-16
+last_updated: 2026-08-18
 owner: deyu-deng
 total_skills: 22
 ---
@@ -18,28 +18,28 @@ total_skills: 22
 <!-- SKILL_TABLE_START -->
 | 技能 | 描述（用途 + 触发） |
 |---|---|
-| `autoresearch` | 自主研究循环：接收一个主题，执行迭代网页搜索与抓取，合成发现并全部归档到 wiki（concepts/entities/sources + 综合页 Research: Topic）。基于 Karpathy autoresearch，最大 3 轮，带 web 安全卫生与成本预算。 |
-| `canvas` | Loom 知识图谱可视化引擎：将 wiki 知识图谱转为 Obsidian Canvas（JSON Canvas 1.0 规范），按 type 颜色分组、自动网格布局生成 .canvas 文件。Canvas 是 wiki 的只读视觉投影，支持 /canvas、/canvas <topic>、/canvas full 及 add image/note/text 子命令。 |
+| `autoresearch` | 自主研究循环：接收一个主题，执行迭代网页搜索与抓取，合成发现并全部归档到 wiki（concepts/entities/sources + 综合页 Research: Topic）。基于 Karpathy autoresearch，最大 3 轮，带 web 安全卫生与成本预算。 触发词：自主研究、调研、research、深度研究、查资料。 |
+| `canvas` | Loom 知识图谱可视化引擎：将 wiki 知识图谱转为 Obsidian Canvas（JSON Canvas 1.0 规范），按 type 颜色分组、自动网格布局生成 .canvas 文件。Canvas 是 wiki 的只读视觉投影，支持 /canvas、/canvas <topic>、/canvas full 及 add image/note/text 子命令。 触发词：canvas、知识图谱、图谱、可视化。 |
 | `daily` | 消息中枢：聚合消息扫描、热点雷达、机会挖掘三个子模块。加载本 skill 后，Agent 按用户意图路由到对应子模块。触发词：'待办'、'热点'、'机会'、'今日要做'、'今天有什么活动'。 |
 | `defuddle` | 网页清洗器：剥除广告/导航/页脚/社交按钮，输出纯净 Markdown，节省 40-60% token。基于 kepano/defuddle-cli。触发词：defuddle、清洗网页、剥广告、clean url |
-| `english` | 英语学习增强器：用户问英语表达时，先检索 Vault 知识库锚点（AI/数学/物理/计算机/工程笔记）用已知概念类比解释，再记录学习痕迹到 Loom/wiki/english-data/，并同步语料本到 Vault。会话中自然穿插复用已学表达。 |
+| `english` | 英语学习增强器：用户问英语表达时，先检索 Vault 知识库锚点（AI/数学/物理/计算机/工程笔记）用已知概念类比解释，再记录学习痕迹到 Loom/wiki/english-data/，并同步语料本到 Vault。会话中自然穿插复用已学表达。 触发词：英语、英语表达、英文怎么说、English。 |
 | `exam` | 从微信公众号收集历年试卷，OCR 提取题目，AI 自行解答，生成统一排版的 LaTeX PDF 文档。触发词：'收集试卷'、'历年卷'、'OCR 试卷'。 |
-| `filesystem` | 跨平台文件系统规则：约束 Agent 在所有文件操作中的路径、命名、目录结构行为。平台检测 + 决策树 + 自查机制。触发词：'放哪里'、'命名'、'建项目'、'装依赖'、'文件结构'、'系统盘满了'。 |
-| `ingest` | 源文件吞入器：读取文件/URL/图片，清洗后写入 wiki 并交叉引用一切。单源通常触及 8-15 个页面（source/entity/concept），支持 Delta 去重、矛盾检测、批量吞入。所有写入用 Obsidian Flavored Markdown。触发词：ingest、吞入、处理文件/网页/PDF、归档进知识库、整理聊天记录进知识库。 |
-| `lint` | Wiki 健康检查：每 10-15 次 ingest 或每周运行，执行 10 项检查（孤立页、死链、过期主张、缺失页、frontmatter 缺口、命名违规、写作风格等）。输出 lint-report，自动修复前先询问；附 Dataview 仪表盘与 Canvas 地图。 |
+| `filesystem` | 跨平台文件系统规则：约束 Agent 在所有文件操作中的路径、命名、目录结构行为。平台检测 + 决策树 + 自查机制。触发词：'放哪里'、'命名'、'装依赖'、'文件结构'、'系统盘满了'。 |
+| `ingest` | 知识入库器：把外部源（文件/URL/图片）与正在进行的对话都写入 wiki 并交叉引用一切。源吞入支持 Delta 去重、矛盾检测、批量；会话捕获支持五型分类（synthesis/concept/source/decision/session）与保存 vs 跳过判断。所有写入用 Obsidian Flavored Markdown。触发词：ingest、吞入、处理文件/网页/PDF、归档进知识库、整理聊天记录进知识库、对话归档、保存对话、存这次讨论、save。 |
+| `lint` | Wiki 健康检查：每 10-15 次 ingest 或每周运行，执行 10 项检查（孤立页、死链、过期主张、缺失页、frontmatter 缺口、命名违规、写作风格等）。输出 lint-report，自动修复前先询问；附 Dataview 仪表盘与 Canvas 地图。 触发词：lint、wiki体检、死链检查、知识库健康。 |
 | `mind` | Mind 系统全局洗脑与接管协议入口。Agent 收到此技能后，必须读取 <MIND_ROOT>/AGENTS.md 并切入知识库维护角色。触发词：/mind、Mind系统、知识库。 |
-| `newproject` | 为新建项目自动生成标准目录结构。根据项目类型（engineering/research/coursework/content/experimental/document）选择对应模板，强制执行 filesystem §4 的标准子目录布局。触发词：'建项目'、'新建'、'开始做XX'。Sandbox/ 下的目录是用户主动维护的素材池，不主动清理。 |
+| `newproject` | 为新建项目自动生成标准目录结构。根据项目类型（engineering/research/coursework/content/experimental/document）选择对应模板，强制执行 filesystem §4 的标准子目录布局。触发词：'建项目'、'新建'、'开始做XX'。 |
 | `notes` | 批量整理课程笔记：扫描目录 → 去重 → 风格审查 → 逐章重写/扩充 → 更新索引。Designed for the dual-track note workflow (STYLE.md + WORKFLOW.md)。触发词：'整理笔记'、'统一笔记风格'、'规范化笔记'。 |
 | `papers` | 科研文件管理 Skill。统一 Research/ 下所有课题的文件结构、命名、引用规范。原 research-workflow + papers/projects/SRTP.md 已整合。触发词：'文献'、'论文'、'SRTP'、'科研'、'写论文'、'投稿'。 |
-| `profile` | 统一的用户画像 skill。daily 三模块（digest/radar/scout）共享的用户画像，作为唯一权威来源。被 daily 等 skill 引用，避免重复维护。 |
-| `query` | Wiki 查询引擎：策略性读取、精准回答、主动归档让知识复利。三层查询（Quick/Standard/Deep）按复杂度匹配深度；优先 hot.md→index→页面，附 wikilink 引用，好答案归档回 wiki。 |
-| `review` | 学科主动复习系统：基于骨架笔记自测驱动，加权随机选题（不会>模糊>未测>熟），记录掌握度到 mastery.json。支持刷题/费曼输出/概念图模式。产物全在 Loom 侧，不污染 Vault。 |
+| `profile` | 统一的用户画像 skill。daily 三模块（digest/radar/scout）共享的用户画像，作为唯一权威来源。被 daily 等 skill 引用，避免重复维护。 触发词：用户画像、我的偏好、profile、我是谁。 |
+| `query` | Wiki 查询引擎：策略性读取、精准回答、主动归档让知识复利。三层查询（Quick/Standard/Deep）按复杂度匹配深度；优先 hot.md→index→页面，附 wikilink 引用，好答案归档回 wiki。 触发词：wiki查询、查wiki、query。 |
+| `review` | 学科主动复习系统：基于骨架笔记自测驱动，加权随机选题（不会>模糊>未测>熟），记录掌握度到 mastery.json。支持刷题/费曼输出/概念图模式。产物全在 Loom 侧，不污染 Vault。 触发词：复习、刷题、自测、掌握度、review。 |
 | `save` | 对话归档到 Wiki：取刚讨论的内容归档为永久 wiki 页面（synthesis/concept/source/decision/session 五型）。Wiki 复利——经常 save。含目标根目录决策、frontmatter 模板、保存 vs 跳过标准。 |
-| `think` | 10 原则思考框架（OBSERVE-外 / OBSERVE-内 / LISTEN / THINK / CONNECT-横 / CONNECT-系 / FEEL / ACCEPT / CREATE / GROW）：用于架构决策、复盘、模糊请求、多利益方权衡。元技能，告知其他技能如何思考。 |
-| `triage` | 通用文件分拣引擎：将任意目录的散落文件按 filesystem 决策树与 profile 上下文自动归类到目标路径。当用户要求整理 Inbox / Downloads、分拣或归类文件，或提供目录路径时触发。 |
-| `wiki-mode` | Loom 方法论模式切换器：管理 wiki 底层目录拓扑，支持 generic/lyt/para/zettelkasten 四种组织方法论。切换模式只影响未来写入（不迁移已有文件），路由规则存于 Loom/.vault-meta/mode.json。 |
-| `wiki-retrieve` | Loom 混合语义检索引擎：当 query 的确定性路径（hot→index→pages）不够时，用 BM25 稀疏检索 + 可选上下文前缀 + 可选稠密重排三层管线，从 wiki 召回最相关页面与段落。query 优先，retrieve 兜底。 |
-| `zju` | ZJU 校园事务自动化脚本集：自动签到、作业待办、智云课堂语音转 Markdown、图书馆查询。位于 D://Tools//Scripts//ZJU-live-better//。 |
+| `think` | 10 原则思考框架（OBSERVE-外 / OBSERVE-内 / LISTEN / THINK / CONNECT-横 / CONNECT-系 / FEEL / ACCEPT / CREATE / GROW）：用于架构决策、复盘、模糊请求、多利益方权衡。元技能，告知其他技能如何思考。 触发词：思考框架、架构决策、复盘、think、权衡。 |
+| `triage` | 通用文件分拣引擎：将任意目录的散落文件按 filesystem 决策树与 profile 上下文自动归类到目标路径。当用户要求整理 Inbox / Downloads、分拣或归类文件，或提供目录路径时触发。 触发词：整理文件、分拣、归类、清理目录、triage。 |
+| `wiki-mode` | Loom 方法论模式切换器：管理 wiki 底层目录拓扑，支持 generic/lyt/para/zettelkasten 四种组织方法论。切换模式只影响未来写入（不迁移已有文件），路由规则存于 Loom/.vault-meta/mode.json。 触发词：wiki模式、方法论切换、zettelkasten、para。 |
+| `wiki-retrieve` | Loom 混合语义检索引擎：当 query 的确定性路径（hot→index→pages）不够时，用 BM25 稀疏检索 + 可选上下文前缀 + 可选稠密重排三层管线，从 wiki 召回最相关页面与段落。query 优先，retrieve 兜底。 触发词：语义检索、检索wiki、retrieve、搜知识库。 |
+| `zju` | ZJU 校园事务自动化脚本集：自动签到、作业待办、智云课堂语音转 Markdown、图书馆查询。位于 D://Tools//Scripts//ZJU-live-better//。 触发词：浙大、ZJU、校园事务、签到、智云课堂。 |
 <!-- SKILL_TABLE_END -->
 
 > 注：`animation` 为原武器库（raw-arsenal），暂不计入活跃技能数。
@@ -51,13 +51,13 @@ total_skills: 22
 ```yaml
 skills:
   - name: autoresearch
-    description: "自主研究循环：接收一个主题，执行迭代网页搜索与抓取，合成发现并全部归档到 wiki（concepts/entities/sources + 综合页 Research: Topic）。基于 Karpathy autoresearch，最大 3 轮，带 web 安全卫生与成本预算。"
+    description: "自主研究循环：接收一个主题，执行迭代网页搜索与抓取，合成发现并全部归档到 wiki（concepts/entities/sources + 综合页 Research: Topic）。基于 Karpathy autoresearch，最大 3 轮，带 web 安全卫生与成本预算。 触发词：自主研究、调研、research、深度研究、查资料。"
     location: Loom/skills/autoresearch/SKILL.md
     status: active
     triggers: [auto, 自动研究]
     depends_on: [mind, ingest]
   - name: canvas
-    description: "Loom 知识图谱可视化引擎：将 wiki 知识图谱转为 Obsidian Canvas（JSON Canvas 1.0 规范），按 type 颜色分组、自动网格布局生成 .canvas 文件。Canvas 是 wiki 的只读视觉投影，支持 /canvas、/canvas <topic>、/canvas full 及 add image/note/text 子命令。"
+    description: "Loom 知识图谱可视化引擎：将 wiki 知识图谱转为 Obsidian Canvas（JSON Canvas 1.0 规范），按 type 颜色分组、自动网格布局生成 .canvas 文件。Canvas 是 wiki 的只读视觉投影，支持 /canvas、/canvas <topic>、/canvas full 及 add image/note/text 子命令。 触发词：canvas、知识图谱、图谱、可视化。"
     location: Loom/skills/canvas/SKILL.md
     status: active
     triggers: [canvas, 画布]
@@ -72,7 +72,7 @@ skills:
     status: active
     triggers: [defuddle, 清洗, 链接清洗]
   - name: english
-    description: "英语学习增强器：用户问英语表达时，先检索 Vault 知识库锚点（AI/数学/物理/计算机/工程笔记）用已知概念类比解释，再记录学习痕迹到 Loom/wiki/english-data/，并同步语料本到 Vault。会话中自然穿插复用已学表达。"
+    description: "英语学习增强器：用户问英语表达时，先检索 Vault 知识库锚点（AI/数学/物理/计算机/工程笔记）用已知概念类比解释，再记录学习痕迹到 Loom/wiki/english-data/，并同步语料本到 Vault。会话中自然穿插复用已学表达。 触发词：英语、英语表达、英文怎么说、English。"
     location: Loom/skills/english/SKILL.md
     status: active
     triggers: [英语表达, 翻译, 英语学习, 这个用英语怎么说, 英文怎么说]
@@ -84,18 +84,18 @@ skills:
     triggers: [收集试卷, 历年卷, OCR 试卷]
     depends_on: [filesystem]
   - name: filesystem
-    description: "跨平台文件系统规则：约束 Agent 在所有文件操作中的路径、命名、目录结构行为。平台检测 + 决策树 + 自查机制。触发词：'放哪里'、'命名'、'建项目'、'装依赖'、'文件结构'、'系统盘满了'。"
+    description: "跨平台文件系统规则：约束 Agent 在所有文件操作中的路径、命名、目录结构行为。平台检测 + 决策树 + 自查机制。触发词：'放哪里'、'命名'、'装依赖'、'文件结构'、'系统盘满了'。"
     location: Loom/skills/filesystem/SKILL.md
     status: active
     triggers: [放哪里, 命名, 目录结构, 找位置, 在哪, C盘, 清理]
   - name: ingest
-    description: "源文件吞入器：读取文件/URL/图片，清洗后写入 wiki 并交叉引用一切。单源通常触及 8-15 个页面（source/entity/concept），支持 Delta 去重、矛盾检测、批量吞入。所有写入用 Obsidian Flavored Markdown。触发词：ingest、吞入、处理文件/网页/PDF、归档进知识库、整理聊天记录进知识库。"
+    description: "知识入库器：把外部源（文件/URL/图片）与正在进行的对话都写入 wiki 并交叉引用一切。源吞入支持 Delta 去重、矛盾检测、批量；会话捕获支持五型分类（synthesis/concept/source/decision/session）与保存 vs 跳过判断。所有写入用 Obsidian Flavored Markdown。触发词：ingest、吞入、处理文件/网页/PDF、归档进知识库、整理聊天记录进知识库、对话归档、保存对话、存这次讨论、save。"
     location: Loom/skills/ingest/SKILL.md
     status: active
     triggers: [ingest, 吞入, 处理这篇, 吞这个]
     depends_on: [mind]
   - name: lint
-    description: "Wiki 健康检查：每 10-15 次 ingest 或每周运行，执行 10 项检查（孤立页、死链、过期主张、缺失页、frontmatter 缺口、命名违规、写作风格等）。输出 lint-report，自动修复前先询问；附 Dataview 仪表盘与 Canvas 地图。"
+    description: "Wiki 健康检查：每 10-15 次 ingest 或每周运行，执行 10 项检查（孤立页、死链、过期主张、缺失页、frontmatter 缺口、命名违规、写作风格等）。输出 lint-report，自动修复前先询问；附 Dataview 仪表盘与 Canvas 地图。 触发词：lint、wiki体检、死链检查、知识库健康。"
     location: Loom/skills/lint/SKILL.md
     status: active
     triggers: [lint, 健康检查, 清理 wiki, wiki 质量]
@@ -106,7 +106,7 @@ skills:
     status: active
     triggers: [wiki, 知识库, scaffold, 搭 wiki, 初始化 wiki]
   - name: newproject
-    description: "为新建项目自动生成标准目录结构。根据项目类型（engineering/research/coursework/content/experimental/document）选择对应模板，强制执行 filesystem §4 的标准子目录布局。触发词：'建项目'、'新建'、'开始做XX'。Sandbox/ 下的目录是用户主动维护的素材池，不主动清理。"
+    description: "为新建项目自动生成标准目录结构。根据项目类型（engineering/research/coursework/content/experimental/document）选择对应模板，强制执行 filesystem §4 的标准子目录布局。触发词：'建项目'、'新建'、'开始做XX'。"
     location: Loom/skills/newproject/SKILL.md
     status: active
     triggers: [建项目, 新建, 开始做XX]
@@ -124,18 +124,18 @@ skills:
     triggers: [文献, 论文, SRTP, 科研, 写论文]
     depends_on: [filesystem]
   - name: profile
-    description: "统一的用户画像 skill。daily 三模块（digest/radar/scout）共享的用户画像，作为唯一权威来源。被 daily 等 skill 引用，避免重复维护。"
+    description: "统一的用户画像 skill。daily 三模块（digest/radar/scout）共享的用户画像，作为唯一权威来源。被 daily 等 skill 引用，避免重复维护。 触发词：用户画像、我的偏好、profile、我是谁。"
     location: Loom/skills/profile/SKILL.md
     status: active
     triggers: [修改用户信息, 加群, 改组织]
   - name: query
-    description: "Wiki 查询引擎：策略性读取、精准回答、主动归档让知识复利。三层查询（Quick/Standard/Deep）按复杂度匹配深度；优先 hot.md→index→页面，附 wikilink 引用，好答案归档回 wiki。"
+    description: "Wiki 查询引擎：策略性读取、精准回答、主动归档让知识复利。三层查询（Quick/Standard/Deep）按复杂度匹配深度；优先 hot.md→index→页面，附 wikilink 引用，好答案归档回 wiki。 触发词：wiki查询、查wiki、query。"
     location: Loom/skills/query/SKILL.md
     status: active
     triggers: [wiki 查询, 搜索知识库, wiki 里有没有]
     depends_on: [mind]
   - name: review
-    description: "学科主动复习系统：基于骨架笔记自测驱动，加权随机选题（不会>模糊>未测>熟），记录掌握度到 mastery.json。支持刷题/费曼输出/概念图模式。产物全在 Loom 侧，不污染 Vault。"
+    description: "学科主动复习系统：基于骨架笔记自测驱动，加权随机选题（不会>模糊>未测>熟），记录掌握度到 mastery.json。支持刷题/费曼输出/概念图模式。产物全在 Loom 侧，不污染 Vault。 触发词：复习、刷题、自测、掌握度、review。"
     location: Loom/skills/review/SKILL.md
     status: active
     triggers: [复习, 自测, 刷题, 掌握度, 费曼, 抽题]
@@ -144,31 +144,29 @@ skills:
     description: "对话归档到 Wiki：取刚讨论的内容归档为永久 wiki 页面（synthesis/concept/source/decision/session 五型）。Wiki 复利——经常 save。含目标根目录决策、frontmatter 模板、保存 vs 跳过标准。"
     location: Loom/skills/save/SKILL.md
     status: active
-    triggers: [保存, 归档, /save, 存档]
-    depends_on: [mind]
   - name: think
-    description: "10 原则思考框架（OBSERVE-外 / OBSERVE-内 / LISTEN / THINK / CONNECT-横 / CONNECT-系 / FEEL / ACCEPT / CREATE / GROW）：用于架构决策、复盘、模糊请求、多利益方权衡。元技能，告知其他技能如何思考。"
+    description: "10 原则思考框架（OBSERVE-外 / OBSERVE-内 / LISTEN / THINK / CONNECT-横 / CONNECT-系 / FEEL / ACCEPT / CREATE / GROW）：用于架构决策、复盘、模糊请求、多利益方权衡。元技能，告知其他技能如何思考。 触发词：思考框架、架构决策、复盘、think、权衡。"
     location: Loom/skills/think/SKILL.md
     status: active
     triggers: [/think, 深度思考, 帮我分析, 权衡]
   - name: triage
-    description: "通用文件分拣引擎：将任意目录的散落文件按 filesystem 决策树与 profile 上下文自动归类到目标路径。当用户要求整理 Inbox / Downloads、分拣或归类文件，或提供目录路径时触发。"
+    description: "通用文件分拣引擎：将任意目录的散落文件按 filesystem 决策树与 profile 上下文自动归类到目标路径。当用户要求整理 Inbox / Downloads、分拣或归类文件，或提供目录路径时触发。 触发词：整理文件、分拣、归类、清理目录、triage。"
     location: Loom/skills/triage/SKILL.md
     status: active
   - name: wiki-mode
-    description: "Loom 方法论模式切换器：管理 wiki 底层目录拓扑，支持 generic/lyt/para/zettelkasten 四种组织方法论。切换模式只影响未来写入（不迁移已有文件），路由规则存于 Loom/.vault-meta/mode.json。"
+    description: "Loom 方法论模式切换器：管理 wiki 底层目录拓扑，支持 generic/lyt/para/zettelkasten 四种组织方法论。切换模式只影响未来写入（不迁移已有文件），路由规则存于 Loom/.vault-meta/mode.json。 触发词：wiki模式、方法论切换、zettelkasten、para。"
     location: Loom/skills/wiki-mode/SKILL.md
     status: active
     triggers: [wiki mode, wiki 模式]
     depends_on: [mind]
   - name: wiki-retrieve
-    description: "Loom 混合语义检索引擎：当 query 的确定性路径（hot→index→pages）不够时，用 BM25 稀疏检索 + 可选上下文前缀 + 可选稠密重排三层管线，从 wiki 召回最相关页面与段落。query 优先，retrieve 兜底。"
+    description: "Loom 混合语义检索引擎：当 query 的确定性路径（hot→index→pages）不够时，用 BM25 稀疏检索 + 可选上下文前缀 + 可选稠密重排三层管线，从 wiki 召回最相关页面与段落。query 优先，retrieve 兜底。 触发词：语义检索、检索wiki、retrieve、搜知识库。"
     location: Loom/skills/wiki-retrieve/SKILL.md
     status: active
     triggers: [wiki 检索, 知识检索]
     depends_on: [mind]
   - name: zju
-    description: "ZJU 校园事务自动化脚本集：自动签到、作业待办、智云课堂语音转 Markdown、图书馆查询。位于 D://Tools//Scripts//ZJU-live-better//。"
+    description: "ZJU 校园事务自动化脚本集：自动签到、作业待办、智云课堂语音转 Markdown、图书馆查询。位于 D://Tools//Scripts//ZJU-live-better//。 触发词：浙大、ZJU、校园事务、签到、智云课堂。"
     location: Loom/skills/zju/SKILL.md
     status: active
     triggers: [启动签到, 自动签到]
@@ -180,7 +178,7 @@ skills:
 
 各 skill 的 `depends_on` 见下方 YAML 视图。主要编排关系：
 
-- **mind** 路由：ingest, query, lint, save, wiki-retrieve, canvas, wiki-mode, think, autoresearch, defuddle
+- **mind** 路由：ingest, query, lint, wiki-retrieve, canvas, wiki-mode, think, autoresearch, defuddle
 - **daily** 整合三模块（digest / radar / scout）：profile, newproject, zju, triage
 - **review / english** 关联：notes, exam
 - **filesystem** 强校验支撑：papers, notes

@@ -55,4 +55,4 @@ summary: ''
 
 ## 策略
 
-- 双轨制策略见 `Skills/NoteCraft/WORKFLOW.md`
+- 双轨制策略见 [notes skill 的 WORKFLOW](../../../../Loom/skills/notes/WORKFLOW.md)（NoteCraft 已合并入 notes）

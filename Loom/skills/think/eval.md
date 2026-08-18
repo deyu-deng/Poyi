@@ -8,4 +8,4 @@
 - 用户要新建项目目录（用 newproject）
 - 用户要查询 wiki（用 query）
 - 用户要整理笔记（用 notes）
-- 用户要归档对话（用 save）
+- 用户要归档对话（用 ingest）

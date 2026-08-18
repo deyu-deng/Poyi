@@ -7,5 +7,5 @@
 ## Should not trigger
 - 用户要查询 wiki 概念（用 query）
 - 用户想做自主研究循环（用 autoresearch）
-- 用户要归档对话到 wiki（用 save）
+- 用户要归档对话到 wiki（用 ingest）
 - 用户要可视化知识图谱（用 canvas）

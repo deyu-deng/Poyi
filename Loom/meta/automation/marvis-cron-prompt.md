@@ -40,7 +40,7 @@
 
 ### Step 2: 锁定目标 (Targeting)
 列出你需要去核对并改写的所有文件路径。
-*   *例*：`/Users/ciel/Mind/Vault/projects/aura/plan.md`
+*   *例*：`/Users/ciel/Mind/Vault/projects/Aura/plan.md`
 *   *例*：`/Users/ciel/Mind/Vault/meta/profile/profile.md`
 
 ### Step 3: 手术实施 (Execution)

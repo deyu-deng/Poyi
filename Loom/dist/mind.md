@@ -130,10 +130,9 @@ YYYY-MM-DD. [发生了什么]
 | 用户说 | 操作 | 子技能 |
 |--------|------|--------|
 | "scaffold", "搭 wiki", "初始化", "建知识库" | SCAFFOLD | 本技能 |
-| "ingest [源]", "处理这篇", "吞入" | INGEST | `ingest` |
+| "ingest [源]", "处理这篇", "吞入", "保存这", "归档", "/save", "存这次讨论" | INGEST | `ingest` |
 | "wiki 里有没有 X", "查询 X" | QUERY | `query` |
 | "lint", "健康检查", "清理 wiki" | LINT | `lint` |
-| "保存这", "归档", "/save" | SAVE | `save` |
 | "研究 [主题]", "auto research" | AUTORESEARCH | `autoresearch` |
 | "/think [问题]", "深度思考" | THINK | `think` |
 
@@ -231,7 +230,7 @@ Created: YYYY-MM-DD
 > **Librarian 后台断言 (2026-07-02 重构)**：
 > Ingest 不应仅仅是将文本总结为 Markdown，而是要在知识图谱中建立连接。
 >
-> 每次执行 `ingest` 或 `save` 创建新概念文件时，Librarian 必须自动执行：
+> 每次执行 `ingest` 创建新概念文件时，Librarian 必须自动执行：
 > 1. 调用 `wiki-retrieve` 技能（混合语义检索），使用新概念/术语作为 Query。
 > 2. 将检索出的相关已有笔记自动以 `[[已有笔记名]]` 的形式注入到新文件的 `See Also` 中。
 > 3. 更新全局 `wiki/index.md`，并刷新热缓存。真正实现“知识复利”而非孤立的文件堆积。

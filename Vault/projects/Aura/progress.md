@@ -53,7 +53,7 @@
 ### 软著作权
 
 - 文档已备齐：源代码 PDF、软件说明书、签章页
-- 存放路径：D:\Cloud\Projects\02-Aura\Docs\
+- 存放路径：D:\Cloud\Projects\Aura\Docs\
 - 提交流程待推进
 
 ## 历史

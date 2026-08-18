@@ -178,3 +178,32 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-
 
 ### 7.4 入库闭环
 新建 / 修改 skill 后跑 `manage_skills.py sync && manage_skills.py eval && manage_skills.py doctor`，eval 0 警告、doctor 0 ERROR/WARN 方可入库。
+
+---
+
+## 8. 度量边界与跨技能门禁（2026-08-16 落地）
+
+> 第一性原理复盘结论：治理门禁（eval/doctor）度量的是「是否符合规范」，不是「能否把事做成」。
+> 本节能把度量从「像不像 skill」推到「会不会撞车」，但**能力冒烟测试**（薄/外部脚本类 skill 实际跑通）仍未建——这是下一步杠杆，不是本文件范围。
+
+### 8.1 触发词声明式约定（消除 13 个 INFO）
+- 全部 22 个 skill 的 `description` 必须含显式 `触发词：` 段（已补完，doctor 的 INFO 已归零）。
+- 格式约束：`触发词：` 后接 `、` 分隔的 token；**token 内不得含空格**（否则 `extract_triggers` 按 `\s` 拆碎，产生伪 token / 误撞）；单个 token 长度 ≤10（防描述里误吞的散文片段被当成触发词）。
+- 语义重叠但模态不同的 skill，用**不同 token** 区分，而非共用（见 §8.3）。
+
+### 8.2 跨技能门禁（A，已并入 doctor，不新建文件）
+- `manage_skills.py` 新增 `scan_trigger_collisions()`：收集每个 skill 的显式触发 token，**两个 skill 精确声明同一 token 即报 WARN**（路由歧义）。
+- 已在 doctor 末尾输出「跨技能触发词碰撞」段；当前 22 技能 **0 碰撞**。
+- 设计原则：**直接并入已有 doctor，不另起测试 harness / 不新建测试文件**。
+
+### 8.3 已解决的真实相撞
+- `filesystem` 摘除 `建项目`（2026-08-16）：`newproject` 才是「建项目」执行层，`filesystem` 仅决策层（路由到 newproject）。两者不再争同一 token。
+
+### 8.4 治理红线（用户 2026-08-16 明确：合并为主、能不新建就不新建）
+1. **语义重叠优先合并**，而非保留二者或新建第三个。
+2. **扩能力优先编辑已有 skill / 已有脚本**；不新建 skill、不新建独立脚本文件——新门禁/新检查一律并入 `manage_skills.py`。
+3. 任何「新建」动作须先在 skill-standard 留痕并说明理由。
+
+### 8.5 合并优先的待办（下一步，未执行）
+- **`save ⊂ ingest`**：`save`（对话归档）本质是 `ingest`（文件/URL/图片/聊天记录吞入）的模态子集；`ingest` 描述已声明「整理聊天记录进知识库」。建议将 `save` 合并进 `ingest`（删 `save/` 目录 + 改 `mind/SKILL.md` 引用 + sync 重建表格）。当前仅澄清边界：`save` 触发词限定为「对话归档 / 保存对话 / 存这次讨论」，与 `ingest` 的「文件/URL」明确分流。
+- `query` / `wiki-retrieve`：已用 `deps` 显式（`wiki-retrieve → query`），`query` 为只读主路径、`wiki-retrieve` 为语义兜底，边界清晰，暂不合并。

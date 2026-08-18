@@ -1,6 +1,6 @@
 ---
 name: newproject
-description: "为新建项目自动生成标准目录结构。根据项目类型（engineering/research/coursework/content/experimental/document）选择对应模板，强制执行 filesystem §4 的标准子目录布局。触发词：'建项目'、'新建'、'开始做XX'。Sandbox/ 下的目录是用户主动维护的素材池，不主动清理。"
+description: "为新建项目自动生成标准目录结构。根据项目类型（engineering/research/coursework/content/experimental/document）选择对应模板，强制执行 filesystem §4 的标准子目录布局。触发词：'建项目'、'新建'、'开始做XX'。"
 metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": ["filesystem"]}
 ---
 # Newproject — 6 种项目脚手架模板
@@ -13,7 +13,7 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-
 ## 命名规则（与 filesystem §2 完全一致）
 
 - **禁下划线 `_`**、一个词优先、多词用 kebab-case、禁中英混杂
-- 项目根：`Projects/{编号-名称}/`、`Research/{编号-主题}/` 等
+- 项目根：`Projects/{名称}/`、`Research/{主题}/` 等（**扁平 kebab，不带编号**；历史 `01-Prism` 式编号已废弃）
 - 包名：kebab-case 小写（如 `prism-bridge`）
 - 子目录：英文小写单词（`code`、`design`、`docs`、`homework`、`notes` 等）
 
@@ -25,7 +25,7 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-
 
 | 层 | 路径（Windows） | 作用 | 内容 |
 |---|---|---|---|
-| **真实工作层** | `D:/Cloud/<type>/{编号-名称}/` | 实际产出文件 | 代码/素材/数据/文档（见模板 A–F） |
+| **真实工作层** | `D:/Cloud/<type>/{名称}/`（扁平 kebab，无编号） | 实际产出文件 | 代码/素材/数据/文档（见模板 A–F） |
 | **Mind 规划层** | `D:/Mind/Vault/projects/{项目kebab名}/` | 规划与进度追踪 | `plan.md` + `progress.md`（AGENTS.md §4） |
 
 - `<MIND_ROOT>`：Windows = `D:/Mind`；macOS = `/Users/ciel/Mind`。本文凡写 `D:/Mind` 即 `<MIND_ROOT>`。
@@ -44,18 +44,18 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-
 
 | 类型代码 | 含义 | 目标根目录 |
 |---|---|---|
-| `engineering` | 长期工程（有完整 PRD） | `Projects/{编号-名称}/` |
-| `research` | 学术研究课题 | `Research/{编号-主题}/` |
+| `engineering` | 长期工程（有完整 PRD） | `Projects/{名称}/` |
+| `research` | 学术研究课题 | `Research/{主题}/` |
 | `coursework` | 课程大作业 | `Courses/{学期-课名}/Homework/{编号-作业名}/` |
 | `content` | 内容创作（视频/动画/设计） | `Media/{分类}/{名称}/` |
 | `experimental` | 一次性实验 / 可能废弃 | `Projects/Sandbox/{类型}/{名称}/` |
 | `document` | 文档 / 知识库章节 | `Vault/{学科}/...` |
 
-### Step 2: 取编号 / 命名确认
+### Step 2: 命名确认（无编号）
 
-- `engineering` / `research`：扫描 `Projects/` 或 `Research/`，取下一个未用两位数（01, 02, ...）
-- `coursework`：扫描 `Courses/{学期-课名}/Homework/`，取下一个未用编号
-- 其他：用户给名（kebab-case 单个英文词）
+- 所有类型统一用 kebab-case 扁平名（如 `prism`、`nymo`、`wealth-lab`），**不再使用 `01-` 前缀编号**
+- `engineering` / `research` / `content` / `coursework`：扫描对应根目录确认名称未被占用
+- 名称由用户给定或确认；冲突时提示改名
 
 ### Step 3: 重复检查
 
@@ -87,20 +87,20 @@ ls D:/Cloud/Projects/ | grep "^{编号}-"
 
 **触发条件**：用户说「做一个工程 / App / 工具 / 网站」等长期项目。
 
-**目标路径**：`Projects/{编号-名称}/`
+**目标路径**：`Projects/{名称}/`
 
 **目录结构**：
 
 ```bash
-mkdir -p Projects/{编号-名称}/{Code,Design,Docs,Photos,Data}
-mkdir -p Projects/{编号-名称}/Code/{包名}
+mkdir -p Projects/{名称}/{Code,Design,Docs,Photos,Data}
+mkdir -p Projects/{名称}/Code/{包名}
 ```
 
 **初始化文件**：
 
 ```bash
-# Projects/{编号-名称}/README.md
-cat > Projects/{编号-名称}/README.md << 'EOF'
+# Projects/{名称}/README.md
+cat > Projects/{名称}/README.md << 'EOF'
 # {项目名称}
 
 > 创建于 {YYYY-MM-DD} | 类型：engineering | 编号：{编号}
@@ -123,8 +123,8 @@ npm run dev
 ```
 EOF
 
-# Projects/{编号-名称}/.gitignore
-cat > Projects/{编号-名称}/.gitignore << 'EOF'
+# Projects/{名称}/.gitignore
+cat > Projects/{名称}/.gitignore << 'EOF'
 node_modules/
 dist/
 build/
@@ -136,8 +136,8 @@ build/
 .vscode/
 EOF
 
-# Projects/{编号-名称}/Docs/CHANGELOG.md（自动初始化为空）
-cat > Projects/{编号-名称}/Docs/CHANGELOG.md << 'EOF'
+# Projects/{名称}/Docs/CHANGELOG.md（自动初始化为空）
+cat > Projects/{名称}/Docs/CHANGELOG.md << 'EOF'
 # Changelog
 
 > 所有重要变更记录在此。
@@ -155,19 +155,19 @@ EOF
 
 **触发条件**：用户说「做研究 / SRTP / 课题 / 文献综述」等学术项目。
 
-**目标路径**：`Research/{编号-主题}/`
+**目标路径**：`Research/{主题}/`
 
 **目录结构**：
 
 ```bash
-mkdir -p Research/{编号-主题}/{Lit/Papers/English,Lit/Papers/Chinese,Lit/Patents,Notes,Code,Data,Docs,Drafts}
+mkdir -p Research/{主题}/{Lit/Papers/English,Lit/Papers/Chinese,Lit/Patents,Notes,Code,Data,Docs,Drafts}
 ```
 
 **初始化文件**：
 
 ```bash
-# Research/{编号-主题}/README.md
-cat > Research/{编号-主题}/README.md << 'EOF'
+# Research/{主题}/README.md
+cat > Research/{主题}/README.md << 'EOF'
 # {课题名}
 
 > 创建于 {YYYY-MM-DD} | 类型：research | 编号：{编号}
@@ -367,12 +367,12 @@ EOF
 
 ## 反例（禁止出现的结构）
 
-❌ `Projects/MyProject/` — 没编号
-❌ `Projects/01-Test/code/index.js` — 工程没有 Code 子目录包裹
+❌ `Projects/MyProject/` — 没用 kebab-case（应为 `my-project`）
+❌ `Projects/my-test/code/index.js` — 工程没有 Code 子目录包裹
 ❌ `Research/MyResearch/papers/paper1.pdf` — 没用 Papers/English/ 路径
 ❌ `Sandbox/Hackathon/health-agent/` — Sandbox 下应先有类型子目录
 ❌ `Courses/2025秋冬-线性代数/homework1.py` — 作业应在 Homework 子目录下
-❌ `Projects/05-Plobi_Animation` — 下划线命名（参见 naming-debt.md）
+❌ `Projects/plobi_animation` — 下划线命名（应 plobi-animation，参见 naming-debt.md）
 
 ---
 
@@ -432,10 +432,20 @@ mkdir -p D:/Mind/Vault/projects/{项目kebab名}
 
 ```bash
 cat > D:/Mind/Vault/projects/{项目kebab名}/plan.md << 'EOF'
-# {项目名} — Plan
+---
+project: {项目kebab名}
+title: {项目名}
+type: {type}
+group: {group}            # system | product | research（按类型映射）
+cloud: D:/Cloud/<type>/{名称}   # 无独立工作目录时删除此行
+status: active
+created: {YYYY-MM-DD}
+updated: {YYYY-MM-DD}
+tech: [{技术栈逗号分隔}]
+summary: {一句话目标}
+---
 
-> 创建于 {YYYY-MM-DD} | 类型：{type} | 编号：{编号}
-> 真实工作目录：D:/Cloud/<type>/{编号-名称}/
+# {项目名} — Plan
 
 ## Goal
 {一句话目标}
@@ -502,3 +512,5 @@ EOF
 ```
 
 > 所有长期项目统一三件套：`plan.md`（蓝图）+ `progress.md`（看板）+ `research.md`（调研）。标准区块标题一律用英文单词（Goal / Roadmap / Milestones / Status / Decisions / Risks / References / Sprint / Log / Notes / TODO），正文可用中文。`experimental`（Sandbox）与 `document`（已落 Vault）不建规划层。
+> `research` 类项目可在规划层额外加 `research.md`（文献与方向追踪）；其余类型保持 `plan.md` + `progress.md` 两件套即可。
+> **建完后务必运行 `python Loom/scripts/verifier.py --fix-projects` 刷新 INDEX.md** —— 索引由 plan.md frontmatter 自动生成，勿手改（该命令同时做项目注册表漂移校验）。

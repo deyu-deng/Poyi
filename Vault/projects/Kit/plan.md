@@ -1,3 +1,16 @@
+---
+project: Kit
+title: Kit
+type: product
+group: product
+cloud: D:\Cloud\Projects\Kit
+status: active
+created: 2026-06-30
+updated: 2026-08-17
+tech: [HTML, CSS, JavaScript, Cloudflare Pages]
+summary: 开发者/设计师在线工具箱 plobikit.com，17 个工具 + 2 Guides 已上线，中英双语 PWA。
+---
+
 # WebTools Hub
 
 开发者与设计师在线工具箱，域名 plobikit.com。核心卖点：Privacy-First & Local-Only——所有工具在浏览器端本地运行，不上传用户数据。

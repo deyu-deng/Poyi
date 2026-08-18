@@ -8,4 +8,4 @@
 - 用户要整理课程笔记（用 notes）
 - 用户想做学科的主动自测复习（用 review）
 - 用户要查询 wiki 概念（用 query）
-- 用户要归档对话到 wiki（用 save）
+- 用户要归档对话到 wiki（用 ingest）

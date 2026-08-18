@@ -7,5 +7,5 @@
 ## Should not trigger
 - 用户要整理课程笔记（用 notes）
 - 用户要查询 wiki 概念（用 query）
-- 用户要归档对话（用 save）
+- 用户要归档对话（用 ingest）
 - 用户要做自主研究（用 autoresearch）

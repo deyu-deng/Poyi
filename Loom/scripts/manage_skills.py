@@ -224,8 +224,29 @@ def create_skill(name, desc):
     sync_docs()
 
 
+def scan_trigger_collisions():
+    """跨技能触发词精确碰撞检测：两个 skill 显式声明同一触发 token 即报警（WARN）。"""
+    per_skill = {}
+    for item in sorted(SKILLS_DIR.iterdir()):
+        if not is_active_skill_dir(item):
+            continue
+        data, _ = parse_frontmatter((item / "SKILL.md").read_text(encoding="utf-8"))
+        # 长度 >10 的 token 视为散文泄漏（如描述里误吞的句子片段），跳过以免误报
+        per_skill[item.name] = {t for t in extract_triggers(data.get("description", ""))
+                                if len(t) <= 10}
+    collisions = {}
+    names = list(per_skill)
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            ov = per_skill[names[i]] & per_skill[names[j]]
+            if ov:
+                collisions.setdefault(names[i], []).append((names[j], ov))
+                collisions.setdefault(names[j], []).append((names[i], ov))
+    return collisions
+
+
 def doctor():
-    """健康度扫描：eval 缺失 / metadata 缺失 / last_validated 过期 / description 缺触发词 / deps 悬空。"""
+    """健康度扫描：eval 缺失 / metadata 缺失 / last_validated 过期 / description 缺触发词 / deps 悬空 / 跨技能触发词碰撞。"""
     print("=== Skill doctor（健康度扫描）===")
     all_names = {d.name for d in SKILLS_DIR.iterdir()
                  if is_active_skill_dir(d)}
@@ -284,8 +305,24 @@ def doctor():
         else:
             print(f"  [OK] {name}")
 
+    # 5. 跨技能触发词碰撞（精确 token 相撞 = 路由歧义）
+    collisions = scan_trigger_collisions()
+    if collisions:
+        print("\n--- 跨技能触发词碰撞 (WARN) ---")
+        seen = set()
+        for name in sorted(collisions):
+            for other, toks in collisions[name]:
+                key = tuple(sorted((name, other)))
+                if key in seen:
+                    continue
+                seen.add(key)
+                print(f"  [WARN] {name} ∩ {other}: {sorted(toks)}")
+                warns += 1
+    else:
+        print("\n--- 跨技能触发词碰撞：无 ---")
+
     print(f"=== 完成：{total} 技能, {errs} ERROR, {warns} WARN, {infos} INFO ===")
-    print("提示：ERROR 必须修；WARN 建议修；INFO 为触发词风格提示（靠 token 重叠兜底）。")
+    print("提示：ERROR 必须修；WARN 建议修（含跨技能触发词相撞）；INFO 为触发词风格提示（靠 token 重叠兜底）。")
 
 
 # ---------------------------------------------------------------------------

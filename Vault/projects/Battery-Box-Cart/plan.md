@@ -1,6 +1,19 @@
+---
+project: Battery-Box-Cart
+title: Battery-Box-Cart
+type: engineering
+group: product
+cloud: D:\Cloud\Projects\Battery-Box-Cart
+status: active
+created: 2026-06-30
+updated: 2026-08-17
+tech: [Creo Parametric]
+summary: 启真车队（Horizon Fleet）电池箱推车 CAD，装配体迭代至第 9 版。
+---
+
 # 底盘车架组
 
-启真车队（Horizon Fleet）底盘车架组项目。Cloud 目录 `03-Electric_Trolley`，当前存放电池箱推车的 Creo CAD 模型。
+启真车队（Horizon Fleet）底盘车架组项目。Cloud 目录 `Battery-Box-Cart`，当前存放电池箱推车的 Creo CAD 模型。
 
 ## 技术架构
 

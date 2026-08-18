@@ -1,3 +1,16 @@
+---
+project: Stithy
+title: Stithy
+type: engineering
+group: product
+cloud: D:\Cloud\Projects\Stithy
+status: active
+created: 2026-08-12
+updated: 2026-08-17
+tech: [Rust, Zig]
+summary: 从零手写编程语言系统（编译器+虚拟机+垃圾回收器），以自举为终极目标。
+---
+
 # Stithy — Plan
 
 > 创建于 2026-08-12 | 类型：engineering | 长期项目
