@@ -14,7 +14,7 @@
 - **Cloud**：无（规划层 / 系统自身）
 - **技术栈**：Obsidian, Git
 - **状态**：进行中 · 创建 2026-03-01 · 更新 2026-08-17
-- 详见：plan.md · progress.md
+- 详见：plan.md · progress.md · research.md
 
 ## 产品 / 工程
 
@@ -24,7 +24,7 @@
 - **Cloud**：`D:\Cloud\Projects\Nymo`
 - **技术栈**：SolidWorks, ROS2, PyTorch, STM32
 - **状态**：进行中 · 创建 2026-08-12 · 更新 2026-08-17
-- 详见：plan.md · progress.md
+- 详见：plan.md · progress.md · research.md
 
 ### Stithy
 从零手写编程语言系统（编译器+虚拟机+垃圾回收器），以自举为终极目标。

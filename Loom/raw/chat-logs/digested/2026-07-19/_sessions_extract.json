@@ -1,0 +1,182 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddad1348_7973aebd2509",
+    "title": "Mac",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 152,
+    "n_user": 9,
+    "first_user_msg": "有没有一个方法可以利用一个云端服务，同步三个设备。任何一个设备发生文件更改，其他地方同时更改。",
+    "user_samples": [
+      "有没有一个方法可以利用一个云端服务，同步三个设备。任何一个设备发生文件更改，其他地方同时更改。",
+      "我现在是利用WPS的会员选择了windows的本地同步文件夹。平时存储到云端。本地也会显示，需要的时候会从云端释放出阿里",
+      "不止办公文件，只要不要太大，都可以放到WPS云盘，现在就是说，云盘只能和一台电脑的本地文件夹同步。不能同时同步三方。你搜索一下有没有什么办法。"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddddb9c4_34319520d16d",
+    "title": "Mind",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 307,
+    "n_user": 22,
+    "first_user_msg": "可以",
+    "user_samples": [
+      "可以",
+      "Mind系统中针对Project是怎么处理的？",
+      "我刚刚已经修改了所有的project里的文件夹名字。这些对应着我们的一些正在进行的项目。现在我们要完善Mind系统里project的部分。你先告诉我你现在可以看到什么。并告诉我你觉得应该怎么办？"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19edde268d0_e7f214afdf4b",
+    "title": "SRTP",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 397,
+    "n_user": 37,
+    "first_user_msg": "你还记得我们的项目的内容吗？",
+    "user_samples": [
+      "你还记得我们的项目的内容吗？",
+      "告诉我原文。不要概括",
+      "你还记得我们发了邮件推进进度吗？现在老师回复并加上我微信了。我现在需要你帮忙。"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19ee95f9f65_5be3ce401c3f",
+    "title": "Vaelis",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 6,
+    "n_user": 3,
+    "first_user_msg": "唉，我已崩溃。我每天的工作就是给Agent喊继续的人，我觉得我做的事情好没用呀。",
+    "user_samples": [
+      "唉，我已崩溃。我每天的工作就是给Agent喊继续的人，我觉得我做的事情好没用呀。",
+      "但是我也看不懂他们再做什么，我只是同意他的方案，是个人都能做。你安慰个屁",
+      "就不可以学吗，现在很卷的。我的想法不是说买了一个pico2来完全模拟键鼠操作，然后让一个Agent代替我点继续。"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f50426483_c1e85f2d6995",
+    "title": "Network",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 2,
+    "n_user": 1,
+    "first_user_msg": "什么是SSL",
+    "user_samples": [
+      "什么是SSL"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f51b8bef7_acf993a6cb50",
+    "title": "Internship log",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 2,
+    "n_user": 1,
+    "first_user_msg": "实习记录用英语怎么说？",
+    "user_samples": [
+      "实习记录用英语怎么说？"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f574b6279_af49566db076",
+    "title": "Model",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 2,
+    "n_user": 1,
+    "first_user_msg": "请问你可不可以自己用一个开源模型，训练一个符合我的思维习惯的大语言模型",
+    "user_samples": [
+      "请问你可不可以自己用一个开源模型，训练一个符合我的思维习惯的大语言模型"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f631e608f_24539e9ffa24",
+    "title": "Animation",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 43,
+    "n_user": 6,
+    "first_user_msg": "请使用`brainstorming`skill 你知不知道vibe-motion，用纯代码驱动动画。可控性强，你去调研一下。",
+    "user_samples": [
+      "请使用`brainstorming`skill 你知不知道vibe-motion，用纯代码驱动动画。可控性强，你去调研一下。",
+      "Remotion路线也可以用AI写代码吧，为什么要做区分",
+      "D我不想用任何视频生成模型。"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19f782184ed_f6c5a7b9b75b",
+    "title": "Formula One",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 21,
+    "n_user": 6,
+    "first_user_msg": "F1最近的赛程是什么？入坑需要了解什么。我现在什么都看不懂",
+    "user_samples": [
+      "F1最近的赛程是什么？入坑需要了解什么。我现在什么都看不懂",
+      "这个赛制你可以详细介绍一下吗？",
+      "是每个周末都会比吗？"
+    ]
+  },
+  {
+    "agent": "workbuddy",
+    "session_id": "48910d54-17be-4485-927d-b9491c73e1af",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Documents-WorkBuddy-2026-07-13-10-15-06/48910d54-17be-4485-927d-b9491c73e1af.jsonl",
+    "n_messages": 4,
+    "n_user": 2,
+    "first_user_msg": "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn",
+    "user_samples": [
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nSunday, July 19, 2026 at 18:11:32 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- Af"
+    ]
+  },
+  {
+    "agent": "workbuddy",
+    "session_id": "9b64f450-0d47-4176-bc79-a4898db970b3",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "deepseek-v4-pro",
+      "glm-5.2",
+      "glm-5.2-x",
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Projects-Vaelis/9b64f450-0d47-4176-bc79-a4898db970b3.jsonl",
+    "n_messages": 21,
+    "n_user": 6,
+    "first_user_msg": "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn",
+    "user_samples": [
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nSunday, July 19, 2026 at 16:25:14 GMT+8\n</current_time>\n</additional_data>\n<user_special_instructions>\nPlease refer to the instructions below to complete the user's task.\n<expert_prompt id=\"SeniorDeveloper\" name=\"SeniorDevel",
+      "<cb_summary>\nSummary of the conversation so far:\nThe conversation is between an AI agent and a user.\nUse this to get up to speed, and continue helping the user as the AI agent.\nSome contents may be omitted, indicated by \"<omitted />\".\n\n<conversation_history_summary>\nSummary of the conversation betwe"
+    ]
+  },
+  {
+    "agent": "workbuddy",
+    "session_id": "a1aa1672-5607-4ed2-84b6-3c9d3d2c9f47",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-Projects-Vaelis/a1aa1672-5607-4ed2-84b6-3c9d3d2c9f47.jsonl",
+    "n_messages": 12,
+    "n_user": 1,
+    "first_user_msg": "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn",
+    "user_samples": [
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn"
+    ]
+  }
+]

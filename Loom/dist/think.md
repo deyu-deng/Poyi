@@ -1,7 +1,7 @@
 <!-- source: think -->
 ---
 name: think
-description: "10 原则思考框架（OBSERVE-外 / OBSERVE-内 / LISTEN / THINK / CONNECT-横 / CONNECT-系 / FEEL / ACCEPT / CREATE / GROW）：用于架构决策、复盘、模糊请求、多利益方权衡。元技能，告知其他技能如何思考。 触发词：思考框架、架构决策、复盘、think、权衡。"
+description: "10 原则思考框架（OBSERVE-外 / OBSERVE-内 / LISTEN / THINK / CONNECT-横 / CONNECT-系 / FEEL / ACCEPT / CREATE / GROW）：用于架构决策、复盘、模糊请求、多利益方权衡。元技能，告知其他技能如何思考。"
 metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": []}
 ---
 # think: 10 原则思考框架
@@ -87,7 +87,7 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-
 - 遇到令人惊讶的结果，需要 OBSERVE-内部再调整
 - 即将声称完成，需要验证 ACCEPT 再给出判定
 - 出问题后的事后复盘
-- 关闭会话前需要 GROW 步骤再 /save（ingest 会话捕获）
+- 关闭会话前需要 GROW 步骤再 /save
 
 **不调用 /think**：
 - 单行错字修复（纪律是过度杀伤；修就是了）
@@ -185,7 +185,7 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-
 10 原则框架与 Loom 的其他技能组合：
 
 - **ingest**：THINK 阶段的实体/概念提取引擎。10 原则循环包裹 ingest；六切是阶段 4 的内部。
-- **ingest（会话捕获）**：GROW 后，保存值得不复推的洞察。会话笔记就是 GROW 产物。
+- **save**：GROW 后，保存值得不复推的洞察。会话笔记就是 GROW 产物。
 - **lint**：wiki 的定期审查本身就是系统级别的 GROW 步骤。
 - **query**：一个 LISTEN 放大器——在回答前帮助理解用户的真正问题。
 - **autoresearch**：一个 LISTEN 放大器——引入椅子自己不会发现的信号。

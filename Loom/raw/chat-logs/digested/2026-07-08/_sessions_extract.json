@@ -1,0 +1,61 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddddb9c4_34319520d16d",
+    "title": "Mind",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 10,
+    "n_user": 1,
+    "first_user_msg": "启动了，请你再试一次",
+    "user_samples": [
+      "启动了，请你再试一次"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19edddde197_4698e1e28d51",
+    "title": "App",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 33,
+    "n_user": 5,
+    "first_user_msg": "帮我下载workbuddy",
+    "user_samples": [
+      "帮我下载workbuddy",
+      "好了",
+      "拉完了，我自己去浏览器下好了。你真的是拉完了"
+    ]
+  },
+  {
+    "agent": "marvis",
+    "session_id": "conv_19edde268d0_e7f214afdf4b",
+    "title": "SRTP",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 14,
+    "n_user": 5,
+    "first_user_msg": "我们的课题的研究方向是什么来着",
+    "user_samples": [
+      "我们的课题的研究方向是什么来着",
+      "老师写的表格内容是什么？",
+      "好的，很好。现在我们先要用Aminer调研一下有没有和我们项目方向重叠过多的研究论文和专利。请你设计提示词。"
+    ]
+  },
+  {
+    "agent": "workbuddy",
+    "session_id": "4dd51c46-d21f-476a-820d-790c5958f3ac",
+    "title": "<system-reminder data-role=\"user-context\"> <user_info> OS Ve",
+    "model": [
+      "hy3"
+    ],
+    "source": "/Users/ciel/.workbuddy/projects/Users-ciel-WorkBuddy-2026-07-08-23-33-02/4dd51c46-d21f-476a-820d-790c5958f3ac.jsonl",
+    "n_messages": 6,
+    "n_user": 2,
+    "first_user_msg": "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn",
+    "user_samples": [
+      "<system-reminder data-role=\"user-context\">\n<user_info>\nOS Version: darwin\nShell: /bin/zsh\nIDE Theme: light\nNote: Prefer using absolute paths over relative paths as tool call args when possible.\n</user_info>\n<identity_context>\nThe following identity files are included in Project Context for this turn",
+      "<system-reminder data-role=\"user-context\">\n<additional_data>\n<current_time>\nWednesday, July 8, 2026 at 23:54:07 GMT+8\n</current_time>\n</additional_data>\n<memory_and_skills_reminder>\nThe system prompt defines \"working_memory_files\" and \"agent_skills\". You must strictly follow those rules.\n\nMemory:\n- "
+    ]
+  }
+]

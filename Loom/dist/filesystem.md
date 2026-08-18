@@ -1,7 +1,7 @@
 <!-- source: filesystem -->
 ---
 name: filesystem
-description: "跨平台文件系统规则：约束 Agent 在所有文件操作中的路径、命名、目录结构行为。平台检测 + 决策树 + 自查机制。触发词：'放哪里'、'命名'、'装依赖'、'文件结构'、'系统盘满了'。"
+description: "跨平台文件系统规则：约束 Agent 在所有文件操作中的路径、命名、目录结构行为。平台检测 + 决策树 + 自查机制。触发词：'放哪里'、'命名'、'建项目'、'装依赖'、'文件结构'、'系统盘满了'。"
 metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": []}
 ---
 # Filesystem — 跨平台文件系统 skill

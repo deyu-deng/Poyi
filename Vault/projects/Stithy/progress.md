@@ -1,39 +1,39 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: 67e28a0cadea4c0368daeffdef023791_c0f0ac27964911f1ac84525400f8a581
-    ReservedCode1: FaeaazDUm8av5RI9co4Sy8KCy975sas/F4YcdNZ6aRzn9GGzUC6JOmWL2NBVDDf2+hsYMiJFvLRL/UX/4X+B2MwI1RbQ7XRhw+SHlIJNqs0U21e3vYAN/0xtBgDmV2MJ0ZsSOcpQFqs4zALIIOyKagEua1CPWUptgqeedD/Esfc6zORl47nYrbRObi0=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: 67e28a0cadea4c0368daeffdef023791_c0f0ac27964911f1ac84525400f8a581
-    ReservedCode2: FaeaazDUm8av5RI9co4Sy8KCy975sas/F4YcdNZ6aRzn9GGzUC6JOmWL2NBVDDf2+hsYMiJFvLRL/UX/4X+B2MwI1RbQ7XRhw+SHlIJNqs0U21e3vYAN/0xtBgDmV2MJ0ZsSOcpQFqs4zALIIOyKagEua1CPWUptgqeedD/Esfc6zORl47nYrbRObi0=
----
+# Stithy — Progress
 
-# Stithy · 进度
+> 最后更新：2026-08-17
 
-## [2026-08-12] — 项目立项
-### ✅ 完成
-- [x] 项目在 Mind 系统中建档（plan.md / progress.md）
-- [x] 明确项目形态：从零手写编译器 + VM + GC，AI 仅顾问，完全手写
-- [x] 六阶段路线图确定（VM → Parser → 类型推断 → 代码生成 → GC → JIT+自举）
-- [x] 技术选型倾向：Rust 或 Zig；先字节码后 JIT；HM 类型推断起步
+## Status
+- 阶段：阶段一（字节码虚拟机）· 准备期
+- 进行中：装 Rust + CSAPP 第 1 章 + hello world
+- 阻塞：无
+- 下一步：指令集草案（指令数量、load/store 是否带类型）
 
-### 🔄 进行中
-- [ ] 无
+## Sprint
 
-### 🚧 阻塞
-- [ ] 无
+### Week 1（08-17 ~ 08-23）地基启动 + Rust 入门
+| 日期 | 任务 | 状态 |
+|------|------|------|
+| 周一 08-17 | 装 Rust（rustup）+ 环境搭建；CSAPP 第 1 章；hello world | ☐ |
+| 周二 08-18 | CSAPP 第 2 章；Rust book ch1-2 | ☐ |
+| 周三 08-19 | CSAPP 第 3 章第一部分；Rust book ch3 | ☐ |
+| 周四 08-20 | K&R 指针与数组（ch5）；Rust book ch4 所有权（本周重点） | ☐ |
+| 周五 08-21 | 小 C 程序 + 手画调用栈帧；Rust book ch5 | ☐ |
+| 周六 08-22 | CSAPP 第 3 章栈帧精读；Rust book ch6 enum+match（本周重点） | ☐ |
+| 周日 08-23 | 周复盘：画栈帧图 + Rust enum 表达式求值 v0 | ☐ |
 
-## [2026-08-12] — 命名定案
-### ✅ 完成
-- [x] 语言名与项目名统一为 **Stithy**（/ˈstɪði/，古英语"铁砧/铁匠铺"，与 Forge 同源）
-- [x] 全库检索验证无编程语言占用，备选 Whetstone / Tuyere 弃用
-- [x] 宏伟目标定案：性能对标 C/Rust、自举、零依赖手写（不用 LLVM 后端）
-- [x] 项目目录 Forge → Stithy，文档同步更新
+后续冲刺（W2-W6：内存模型 / Rust 深化 / CI 预演 / VM 核心 / 斐波那契收尾）滚动展开。
 
-### 📋 待办
-- [ ] 确定实现语言（Rust vs Zig 二选一）
-- [ ] 阶段一：设计指令集草案（指令数量、load/store 是否带类型）
-- [ ] 阶段一：值表示方案（tagged union vs NaN-boxing）
-- [ ] 阶段一：手写字节码跑通斐波那契递归
-*（内容由AI生成，仅供参考）*
+## Log
+
+### 2026-08-17
+- 完成：6 周每日行动安排建立；三件套按新模板（英文标题）重构
+- 决策：项目文档标准标题统一英文单词（Goal/Roadmap/Status/Sprint/Log/Notes/TODO）
+
+### 2026-08-14
+- 决策：实现语言定案 **Rust**（所有权 + 模式匹配适合 AST 与 VM，生态成熟；理由见 research.md）
+- 完成：开工规划（补地基 → 语言上手 → CI 预演 → 阶段一开工）
+
+### 2026-08-12
+- 决策：语言名与项目名统一为 **Stithy**（/ˈstɪði/，古英语"铁砧/铁匠铺"，与 Forge 同源）
+- 完成：全库检索无编程语言占用；宏伟目标定案（性能对标 C/Rust、自举、零依赖）
+- 完成：项目立项，六阶段路线图确定（VM → Parser → 类型推断 → 代码生成 → GC → JIT+自举）

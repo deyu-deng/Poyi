@@ -1,0 +1,17 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddddb9c4_34319520d16d",
+    "title": "Mind",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 418,
+    "n_user": 26,
+    "first_user_msg": "你知道claude-obisidian这个项目吗？",
+    "user_samples": [
+      "你知道claude-obisidian这个项目吗？",
+      "你看看Ducument文件夹，它是一个git仓库",
+      "我们进行了很大的整改，你去远程仓库拉取新的数据"
+    ]
+  }
+]

@@ -44,15 +44,38 @@ wait_for_network() {
   return 1
 }
 
-# 尝试推送：先等网络，再 push。
+# 尝试推送：先等网络，再整合远端（多机仓库：win 可能已推过），最后 push。
 # 入参：$1 = 仓库根目录（默认 $ROOT）
-# 返回：0 = 推送成功；1 = 网络不可用未推；2 = 网络可用但推送被远端拒绝/认证失败
+# 返回：0 = 推送成功；1 = 网络不可用/未推；2 = 远端拒绝或变基冲突
 try_push() {
   local root="${1:-$ROOT}"
   local gitbin="${GIT_BIN:-/usr/bin/git}"
   if ! wait_for_network; then
     echo "[collect_mac] $(date -u +%FT%TZ) 网络不可用，跳过推送，下次触发重试"
     return 1
+  fi
+  # 多机仓库：远端可能已有 win 端推的提交。先 fetch，若本地落后则变基到
+  # origin/main，否则非快进推送会被拒（这正是此前 2 个自动提交卡在本地、
+  # 未上远端的根因：远端多了 win 的 skills 重构 merge）。
+  set +e
+  "$gitbin" -C "$root" fetch origin main >/dev/null 2>&1
+  local frc=$?
+  set -e
+  if [ "$frc" -ne 0 ]; then
+    echo "[collect_mac] $(date -u +%FT%TZ) fetch 失败，下次重试"
+    return 1
+  fi
+  if ! "$gitbin" -C "$root" merge-base --is-ancestor "origin/main" HEAD; then
+    echo "[collect_mac] $(date -u +%FT%TZ) 本地落后远端，变基到 origin/main"
+    set +e
+    "$gitbin" -C "$root" rebase "origin/main"
+    local rrc=$?
+    set -e
+    if [ "$rrc" -ne 0 ]; then
+      "$gitbin" -C "$root" rebase --abort >/dev/null 2>&1
+      echo "[collect_mac] $(date -u +%FT%TZ) 变基冲突，已中止；请手动处理，下次重试"
+      return 2
+    fi
   fi
   # 注意：collect_mac.sh 主流程以 `set -e` 运行，本函数也被其 source 后调用；
   # 此处用 `set +e` 包裹，确保 push 非零退出能落入失败分支而非直接终止脚本。
@@ -92,8 +115,10 @@ if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
   # 只同步采集产物（digested/ 中间态），代码改动由手动 commit 处理。
   GIT=/usr/bin/git
   GIT_BIN="${GIT_BIN:-$GIT}"
-  if ! "$GIT" -C "$ROOT" diff --quiet -- "$ROOT/Loom/raw/chat-logs/"; then
-    "$GIT" -C "$ROOT" add "$ROOT/Loom/raw/chat-logs/"
+  # 先 stage（含未跟踪的新日期目录），再比对暂存区，才能捕获「新增日期」这类纯新增。
+  # 仅用 `git diff` 会漏掉未跟踪文件，导致新会话日永不提交。
+  "$GIT" -C "$ROOT" add "$ROOT/Loom/raw/chat-logs/"
+  if ! "$GIT" -C "$ROOT" diff --cached --quiet -- "$ROOT/Loom/raw/chat-logs/"; then
     TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
     "$GIT" -C "$ROOT" commit -m "chore(chat-logs): 自动采集同步 $TS"
     # 推送前先等网络就绪（开盖瞬间 WiFi 常未连上），就绪后再 push；

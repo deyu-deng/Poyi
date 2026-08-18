@@ -1,0 +1,17 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19eddad1348_7973aebd2509",
+    "title": "Mac",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 14,
+    "n_user": 4,
+    "first_user_msg": "我他妈也看不懂呀，我想知道computor use的具体代码实现",
+    "user_samples": [
+      "我他妈也看不懂呀，我想知道computor use的具体代码实现",
+      "这个方向有什么是人可以做到，但是computor use做不到的动作",
+      "他真的能操纵所有有GUI的软件吗。"
+    ]
+  }
+]

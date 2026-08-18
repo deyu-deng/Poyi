@@ -15,10 +15,14 @@ class MarvisExporter(BaseExporter):
 
     def __init__(self, looM_root: Path):
         super().__init__(looM_root)
-        self.appdata = Path(os.environ["APPDATA"])
-        self.db_glob = str(
-            self.appdata / "Tencent" / "Marvis" / "User" / "*" / "database" / "data.db"
-        )
+        if self.is_mac:
+            # Mac: ~/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/<id>/database/data.db
+            base = Path.home() / "Library" / "Application Support" / "com.tencent.mac.marvis"
+            self.db_glob = str(base / "MarvisData" / "User" / "*" / "database" / "data.db")
+        else:
+            # Windows: %APPDATA%/Tencent/Marvis/User/<id>/database/data.db
+            appdata = Path(os.environ.get("APPDATA", ""))
+            self.db_glob = str(appdata / "Tencent" / "Marvis" / "User" / "*" / "database" / "data.db")
 
     def check_available(self) -> bool:
         dbs = glob.glob(self.db_glob)
@@ -60,6 +64,8 @@ class MarvisExporter(BaseExporter):
                     "session_id": conv_id,
                     "user_id": user_id,
                     "title": conv["title"] or "",
+                    "model": "",
+                    "source": str(db_path),
                     "started": conv["created_at"],
                     "updated": conv["updated_at"],
                     "messages": [],

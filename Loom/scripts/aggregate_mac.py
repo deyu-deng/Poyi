@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Mac 版 chat-logs 聚合脚本 —— 导出聚合 + 信号分离。
+Mac 版 chat-logs 聚合脚本 —— 通过统一 exporters 框架抽取 + 信号分离。
 
-设计（与 Windows aggregate_win.py 对齐，但使用 mac 目录布局）:
-- 输入: Loom/raw/chat-logs/exports/{antigravity,marvis,cursor}-mac/*.json
+设计（与 Windows aggregate_win.py 对齐，使用 mac 目录布局）:
+- 输入: 由 exporters/ 框架从各本地源（Marvis / Antigravity / WorkBuddy ...）实时抽取
 - 输出: Loom/raw/chat-logs/digested/<YYYY-MM-DD>/summary.md
                             digested/<YYYY-MM-DD>/_pending_digestion.json   (AI 语义消化信号)
                             digested/<YYYY-MM-DD>/_sessions_extract.json   (供语义消化读取的精简抽取)
@@ -18,15 +18,13 @@ Mac 版 chat-logs 聚合脚本 —— 导出聚合 + 信号分离。
 
 幂等: 若某日期已存在 decisions.json（已完成语义消化），跳过该日期。
 用法:
-  python3 aggregate_mac.py            # 用现有 exports 聚合
-  python3 aggregate_mac.py --refresh  # 先运行三个导出脚本再聚合
+  python3 aggregate_mac.py            # 用各本地源聚合
   python3 aggregate_mac.py --force    # 强制重算（仍保留已存在的 decisions.json 日期）
 """
 
 import json
 import os
 import sys
-import subprocess
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -40,12 +38,13 @@ if hasattr(sys.stderr, "reconfigure"):
 # ── 路径（脚本相对定位，不写死用户目录）──────────────────
 SCRIPT = Path(__file__).resolve()
 MIND_ROOT = SCRIPT.parents[2]            # .../Loom/scripts -> Mind
+LOOM_ROOT = SCRIPT.parents[1]            # .../Loom
 CHAT = MIND_ROOT / "Loom" / "raw" / "chat-logs"
-EXPORTS = CHAT / "exports"
 DIGESTED = CHAT / "digested"
-EXPORT_SCRIPTS = CHAT / "scripts"
 
-TOOLS = ["antigravity", "marvis", "cursor"]
+# exporters 框架与本脚本同目录
+sys.path.insert(0, str(SCRIPT.parent))
+from exporters import EXPORTER_REGISTRY  # noqa: E402
 
 
 def norm_date(ts):
@@ -84,110 +83,28 @@ def _text(content, limit=None):
     return t
 
 
-# ── 各格式解析 → 规范会话 ────────────────────────────────
+def collect_sessions():
+    """通过 exporters 框架从各本地源抽取会话。
 
-def parse_antigravity(path: Path):
-    d = json.loads(path.read_text(encoding="utf-8"))
-    out = []
-    for i, conv in enumerate(d.get("conversations", [])):
-        msgs = []
-        for t in conv.get("turns", []):
-            e = t.get("entry", {})
-            ts = e.get("created_at")
-            role = t.get("role", "system")
-            content = _text(e.get("content", ""))
-            msgs.append({"role": role, "content": content, "time": ts})
-        if not msgs:
-            continue
-        user_msgs = [m for m in msgs if m["role"] == "user"]
-        title = (user_msgs[0]["content"][:60] if user_msgs else msgs[0]["content"][:60]).replace("\n", " ").strip() or "antigravity-session"
-        sid = (conv.get("metadata") or {}).get("conversation_id") or f"antigravity-{i}-{norm_date(msgs[0]['time'])}"
-        out.append({
-            "agent": "antigravity", "session_id": sid, "title": title,
-            "model": "", "source": str(path), "messages": msgs,
-            "stats": {"message_count": len(msgs), "tool_call_count": 0},
-        })
-    return out
-
-
-def parse_marvis(path: Path):
-    d = json.loads(path.read_text(encoding="utf-8"))
-    msgs = []
-    for m in d.get("messages", []):
-        role = m.get("role", "system")
-        content = _text(m.get("content", ""))
-        msgs.append({
-            "role": role, "content": content, "time": m.get("created_at"),
-            "_tool_name": m.get("tool_name"),
-        })
-    if not msgs:
-        return []
-    title = str(d.get("title") or (msgs[0]["content"][:60] if msgs else "untitled")).replace("\n", " ").strip() or "marvis-session"
-    sid = d.get("conversation_id") or path.stem
-    tc = sum(1 for m in msgs if m.get("_tool_name"))
-    return [{
-        "agent": "marvis", "session_id": sid, "title": title,
-        "model": "", "source": str(path), "messages": msgs,
-        "stats": {"message_count": len(msgs), "tool_call_count": tc},
-    }]
-
-
-def parse_cursor(path: Path):
-    d = json.loads(path.read_text(encoding="utf-8"))
-    out = []
-    for c in d.get("composers", []):
-        cid = c.get("composer_id", "unknown")
-        cd = c.get("composer_data", {}) or {}
-        title = cd.get("name") or cd.get("title") or "cursor-session"
-        if isinstance(title, dict):
-            title = title.get("text", "cursor-session")
-        comp_ts = (c.get("time_info") or {}).get("composer_created_at_iso")
-        msgs = []
-        for b in c.get("bubbles", []):
-            bd = b.get("data", {})
-            if not isinstance(bd, dict):
-                continue
-            ttype = str(bd.get("type") or bd.get("bubbleType") or "")
-            role = "assistant"
-            if "user" in ttype.lower():
-                role = "user"
-            content = _text(bd.get("text") or bd.get("richText") or bd.get("content") or "")
-            ts = bd.get("createdAt") or bd.get("timestamp") or bd.get("time") or comp_ts
-            if ts and isinstance(ts, (int, float)):
-                ts = datetime.fromtimestamp(ts / 1000.0, tz=__import__("datetime").timezone.utc).isoformat()
-            msgs.append({"role": role, "content": content, "time": ts})
-        if not msgs:
-            continue
-        out.append({
-            "agent": "cursor", "session_id": cid,
-            "title": str(title).replace("\n", " ").strip() or "cursor-session",
-            "model": "", "source": str(path), "messages": msgs,
-            "stats": {"message_count": len(msgs), "tool_call_count": 0},
-        })
-    return out
-
-
-PARSERS = {
-    "antigravity": parse_antigravity,
-    "marvis": parse_marvis,
-    "cursor": parse_cursor,
-}
-
-
-def load_all_sessions():
+    跨平台安全：单个源初始化/抽取抛错（如 Win 专属源在 Mac 上读 APPDATA 失败）
+    不影响其他源。check_available() 返回 False 的源自动跳过。
+    """
     sessions = []
-    for tool in TOOLS:
-        d = EXPORTS / f"{tool}-mac"
-        if not d.is_dir():
-            print(f"[{tool}] 导出目录缺失，跳过")
+    for cls in EXPORTER_REGISTRY:
+        try:
+            exp = cls(LOOM_ROOT)
+        except Exception as e:
+            print(f"[{cls.__name__}] 初始化失败，跳过: {e}")
             continue
-        for fp in sorted(d.glob("*.json")):
-            if fp.name in ("marvis_summary.json", "hermes_summary.json"):
+        try:
+            if not exp.check_available():
+                print(f"[{exp.name}] 源不可用，跳过")
                 continue
-            try:
-                sessions.extend(PARSERS[tool](fp))
-            except Exception as e:
-                print(f"[{tool}] 解析 {fp.name} 失败: {e}")
+            got = exp.extract() or []
+            print(f"[{exp.name}] 提取 {len(got)} 个会话")
+            sessions.extend(got)
+        except Exception as e:
+            print(f"[{exp.name}] 提取失败: {e}")
     return sessions
 
 
@@ -281,32 +198,11 @@ def write_day(day, records):
     print(f"[聚合] {day}: {total_sessions} 会话, {total_msgs} 消息, agents={agents}")
 
 
-def run_exports():
-    print("=== 运行导出脚本 ===")
-    for name in ("export_antigravity.py", "export_marvis.py", "export_cursor.py"):
-        sp = EXPORT_SCRIPTS / name
-        if not sp.exists():
-            print(f"  {name} 不存在，跳过")
-            continue
-        try:
-            subprocess.run([sys.executable, str(sp)], cwd=str(sp.parent),
-                           capture_output=True, text=True, timeout=300, encoding="utf-8", errors="ignore")
-            print(f"  [OK] {name}")
-        except subprocess.TimeoutExpired:
-            print(f"  [超时] {name}")
-        except Exception as e:
-            print(f"  [错误] {name}: {e}")
-
-
 def main():
-    refresh = "--refresh" in sys.argv
     force = "--force" in sys.argv
 
-    if refresh:
-        run_exports()
-
-    sessions = load_all_sessions()
-    # 去重：marvis 可能有多份导出文件共享同一 conversation_id，按 (agent, session_id) 保留消息多的
+    sessions = collect_sessions()
+    # 去重：同 (agent, session_id) 保留消息多的（marvis 等多份导出可能共享 conversation_id）
     best = {}
     for s in sessions:
         k = (s["agent"], s["session_id"])
