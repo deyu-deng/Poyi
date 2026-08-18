@@ -1,0 +1,17 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19fb2bda125_7cd4782908e7",
+    "title": "Stithy",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 26,
+    "n_user": 3,
+    "first_user_msg": "好了，环境下载好了，但是还没开始写代码，也还没开始读书。请你更新项目进度",
+    "user_samples": [
+      "好了，环境下载好了，但是还没开始写代码，也还没开始读书。请你更新项目进度",
+      "你要重新安排任务呀，不要只是新建东西",
+      "复盘再说，先安排好今天的任务"
+    ]
+  }
+]
