@@ -1,0 +1,15 @@
+[
+  {
+    "agent": "marvis",
+    "session_id": "conv_19fb2bda125_7cd4782908e7",
+    "title": "Stithy",
+    "model": "",
+    "source": "/Users/ciel/Library/Application Support/com.tencent.mac.marvis/MarvisData/User/EFCD4BECB526397CD8BDF71BECA093CE/database/data.db",
+    "n_messages": 4,
+    "n_user": 1,
+    "first_user_msg": "这几个和AI有关的额度是什么意思呢？",
+    "user_samples": [
+      "这几个和AI有关的额度是什么意思呢？"
+    ]
+  }
+]
