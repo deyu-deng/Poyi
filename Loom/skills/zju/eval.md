@@ -7,5 +7,5 @@
 ## Should not trigger
 - 用户要整理课程笔记（用 notes）
 - 用户要查询 wiki（用 query）
-- 用户要新建项目（用 newproject）
+- 用户要新建项目（用 project）
 - 用户要归档对话（用 ingest）

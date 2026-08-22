@@ -1,7 +1,7 @@
 <!-- source: query -->
 ---
 name: query
-description: "Wiki 查询引擎：策略性读取、精准回答、主动归档让知识复利。三层查询（Quick/Standard/Deep）按复杂度匹配深度；优先 hot.md→index→页面，附 wikilink 引用，好答案归档回 wiki。"
+description: "Wiki 查询引擎：策略性读取、精准回答、主动归档让知识复利。三层查询（Quick/Standard/Deep）按复杂度匹配深度；优先 hot.md→index→页面，附 wikilink 引用，好答案归档回 wiki。 触发词：wiki查询、查wiki、query。"
 metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": []}
 ---
 # query: Wiki 查询引擎

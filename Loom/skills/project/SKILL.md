@@ -1,16 +1,63 @@
 ---
-name: newproject
-description: "为新建项目自动生成标准目录结构。根据项目类型（engineering/research/coursework/content/experimental/document）选择对应模板，强制执行 filesystem §4 的标准子目录布局。触发词：'建项目'、'新建'、'开始做XX'。"
-metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": ["filesystem"]}
+name: project
+description: "全周期项目生命周期管理：从创建脚手架到规划、进度追踪、状态流转（open/close/pause/block/archive）一站式覆盖。根据项目类型（engineering/research/coursework/content/experimental/document）选择模板并强制双根两层结构。触发词：'建项目'、'新建'、'开始做XX'、'项目状态'、'更新进度'、'开启/关闭/暂停/归档项目'、'/project'。"
+metadata: {"version": "3.0.0", "owner": "deyu-deng", "last_validated": "2026-08-22", "deps": ["filesystem"]}
 ---
-# Newproject — 6 种项目脚手架模板
+# Project — 全周期项目生命周期管理
 
 > **加载本 skill 后，必须先与 filesystem §5.2 决策树确认项目类型，再执行对应模板。**
 > **重要**：Sandbox/ 下的目录是用户主动维护的素材池（filesystem §0 陷阱 0.8）。即使实验项目 30 天无活动，Agent 也**不要主动建议**归档或删除 —— 只在用户明确要求时执行。
 
+本 skill 管理一个项目从生到死的全部相位，**全程读写同一份事实源**（`plan.md` 的 frontmatter + `progress.md`），不另立状态文件。
+
 ---
 
-## 命名规则（与 filesystem §2 完全一致）
+## 单一事实源原则（为什么是单个 skill）
+
+所有相位共享：
+
+| 事实 | 存储位置 | 谁写 |
+|---|---|---|
+| 项目身份 / 类型 / 分组 / 云目录 / 状态 / 日期 | `Vault/projects/{kebab}/plan.md` 的 frontmatter | create → 之后各相位只改 `status` / `updated` |
+| 进度 / Sprint / Log | `Vault/projects/{kebab}/progress.md` | update / open / close / archive |
+| 真实工作文件 | `<CLOUD_PROJECTS>/{名称}/`（双根模型工作端） | create 建目录 |
+
+若拆成多个 skill，每个都得重新推导「哪个项目、什么类型、cloud 在哪」，要么重复逻辑、要么约定共享状态 —— 那其实就是单 skill 的内部状态，白拆。故 **用 project 这一个 skill 覆盖全周期**。
+
+---
+
+## 命令语法总览
+
+```
+/project new     <type> <name>          # 脚手架 + 双根两层 + 注册（即 project skill）
+/project plan    <name>                 # 深化 roadmap / milestones / decisions
+/project status  <name>                 # 只读速报（quick-status）
+/project update  <name> [--note "..."]  # 追加 progress.md + bump updated
+/project open    <name>                 # status → active（从 paused/blocked/done 重新开启）
+/project close   <name>                 # status → done（结项）
+/project pause   <name>                 # status → paused
+/project block   <name>                 # status → blocked
+/project archive <name>                 # status → archived（不移动目录）
+```
+
+## 状态机（对齐 verifier STATUS_LABEL）
+
+`STATUS_LABEL` 取值：`active` / `paused` / `blocked` / `done` / `archived`（由 verifier 定义，禁止自造）。
+
+| 相位 | 作用 | 改动文件 | 附带动作 |
+|---|---|---|---|
+| `create` | 建双根两层 + 三件套 + 注册 | `plan.md` / `progress.md` / 真实目录 | 末尾跑一次 `verifier.py --fix-projects` |
+| `plan` | 深化蓝图 | `plan.md` | — |
+| `status` | 只读速报 | （无写） | — |
+| `update` | 追加进度 | `progress.md` | `updated: {今天}` |
+| `open` / `close` / `pause` / `block` | 状态流转 | `plan.md` frontmatter `status` | `updated: {今天}` |
+| `archive` | 归档 | `plan.md` frontmatter `status: archived` | 不移动目录；INDEX 标 已归档 |
+
+---
+
+## Part 1 · 创建（create）
+
+### 命名规则（与 filesystem §2 完全一致）
 
 - **禁下划线 `_`**、一个词优先、多词用 kebab-case、禁中英混杂
 - 项目根：`Projects/{名称}/`、`Research/{主题}/` 等（**扁平 kebab，不带编号**；历史 `01-Prism` 式编号已废弃）
@@ -407,12 +454,12 @@ EOF
 ```
 filesystem §5.2（决策：选类型）
         ↓
-newproject（本文件）（执行：建双根两层）
+project（本文件）（执行：建双根两层）
         ↓ mkdir 真实工作层 + README.md（模板 A–F）
         ↓ mkdir Mind 规划层 + plan.md + progress.md + research.md（Step 6）
 ```
 
-加载顺序：filesystem **必须先加载**，newproject 才能用。
+加载顺序：filesystem **必须先加载**，project 才能用。
 **不再调用已废弃的 `project-docs` skill** —— 三件套由本 skill 在 Step 6 内联生成。
 
 ---
@@ -515,3 +562,47 @@ EOF
 > `research` 类项目可在规划层额外加 `research.md`（文献与方向追踪）；其余类型保持 `plan.md` + `progress.md` 两件套即可。
 > **建完后务必运行 `python Loom/scripts/verifier.py --fix-projects` 刷新 INDEX.md** —— 索引由 plan.md frontmatter 自动生成，勿手改（该命令同时做项目注册表漂移校验）。
 *（内容由AI生成，仅供参考）*
+
+## Part 2 · 生命周期操作（create 之后的后半生）
+
+> 除 `create` 末尾与 `update` 外，状态流转**不跑 verifier**（仅改 frontmatter / progress 文本，verifier 在 `create` 时已注册过；`--fix-projects` 仅在 create 末尾跑一次）。
+
+### 2.1 plan — 深化蓝图
+
+读 `plan.md`，按 `Roadmap` / `Milestones` / `Decisions` 提示用户补充或修订；可 LLM 辅助生成草案，但**落盘前让用户确认**。不新建文件，只改 `plan.md`。
+
+### 2.2 status — 只读速报（quick-status）
+
+读 `plan.md` + `progress.md`，输出：当前阶段 / 阻塞 / 下一步 / 最近 Log 条目。**不写任何文件**。
+
+### 2.3 update — 追加进度
+
+在 `progress.md` 的 `## Log` 追加 `### {今天}` 小节，写完成情况 / 决策 / 阻塞；同步把 `plan.md` frontmatter 的 `updated` bump 为今天。
+
+### 2.4 open / close / pause / block / archive — 状态流转
+
+统一步骤：
+1. 编辑 `plan.md` frontmatter：`status: <目标值>`；`updated: {今天}`。
+2. 若该相位需记 Log（上表"附带动作"列），在 `progress.md` 的 `## Log` 追加对应小节。
+3. 全部为 frontmatter / progress 文本改动，**不跑 verifier**。
+4. 回用户一句确认（如「`Aura` 已 `close` → 状态 已完成」）。
+
+> 状态值严格取自 verifier `STATUS_LABEL`（active/paused/blocked/done/archived），禁止自造（如 `someday` / `backlog`），否则 INDEX 渲染 fallback 成裸英文。
+
+---
+
+## 全周期闭环示例
+
+```
+/project new engineering prism        → 建双根 + 三件套 + verifier 注册（status: active）
+/project plan prism                   → 填 Roadmap / Milestones / Decisions
+…（日常开发）…
+/project update prism --note "完成编译器前端"   → Sprint+Log 追加，updated bump
+/project status prism                 → 速报当前阶段/阻塞/下一步
+/project pause prism                  → status: paused（考试周搁置）
+/project open prism                   → status: active（回归）
+/project close prism                  → status: done（结项）
+/project archive prism                → status: archived（留原位，INDEX 标 已归档）
+```
+
+每一步都只碰 `plan.md` / `progress.md` 同一份事实源，verifier 全程无需为状态流转重跑（仅 create 末尾跑一次 --fix-projects 生成 INDEX）。

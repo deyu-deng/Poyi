@@ -1,7 +1,7 @@
 <!-- source: triage -->
 ---
 name: triage
-description: "通用文件分拣引擎：将任意目录的散落文件按 filesystem 决策树与 profile 上下文自动归类到目标路径。当用户要求整理 Inbox / Downloads、分拣或归类文件，或提供目录路径时触发。"
+description: "通用文件分拣引擎：将任意目录的散落文件按 filesystem 决策树与 profile 上下文自动归类到目标路径。当用户要求整理 Inbox / Downloads、分拣或归类文件，或提供目录路径时触发。 触发词：整理文件、分拣、归类、清理目录、triage。"
 metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": ["filesystem", "profile"]}
 ---
 # Triage — 通用文件分拣引擎

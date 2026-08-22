@@ -8,4 +8,4 @@
 - 用户要吞入新文件进 wiki（用 ingest）
 - 用户要可视化知识图谱（用 canvas）
 - 用户要做语义检索兜底召回（用 wiki-retrieve）
-- 用户要新建项目（用 newproject）
+- 用户要新建项目（用 project）

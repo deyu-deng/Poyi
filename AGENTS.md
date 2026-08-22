@@ -99,7 +99,7 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
 | `ingest` | 知识入库器：把外部源（文件/URL/图片）与正在进行的对话都写入 wiki 并交叉引用一切。源吞入支持 Delta 去重、矛盾检测、批量；会话捕获支持五型分类（synthesis/concept/source/decision/session）与保存 vs 跳过判断。所有写入用 Obsidian Flavored Markdown。触发词：ingest、吞入、处理文件/网页/PDF、归档进知识库、整理聊天记录进知识库、对话归档、保存对话、存这次讨论、save。 |
 | `lint` | Wiki 健康检查：每 10-15 次 ingest 或每周运行，执行 10 项检查（孤立页、死链、过期主张、缺失页、frontmatter 缺口、命名违规、写作风格等）。输出 lint-report，自动修复前先询问；附 Dataview 仪表盘与 Canvas 地图。 触发词：lint、wiki体检、死链检查、知识库健康。 |
 | `mind` | Mind 系统全局洗脑与接管协议入口。Agent 收到此技能后，必须读取 <MIND_ROOT>/AGENTS.md 并切入知识库维护角色。触发词：/mind、Mind系统、知识库。 |
-| `newproject` | 为新建项目自动生成标准目录结构。根据项目类型（engineering/research/coursework/content/experimental/document）选择对应模板，强制执行 filesystem §4 的标准子目录布局。触发词：'建项目'、'新建'、'开始做XX'。 |
+| `project` | 全周期项目生命周期管理：建项目脚手架 + 规划/进度/状态流转（open/close/pause/block/archive）一站式覆盖。按类型（engineering/research/coursework/content/experimental/document）选模板并强制双根两层结构。触发词：'建项目'、'项目状态'、'更新进度'、'开启/关闭/归档项目'、'/project'。 |
 | `notes` | 批量整理课程笔记：扫描目录 → 去重 → 风格审查 → 逐章重写/扩充 → 更新索引。Designed for the dual-track note workflow (STYLE.md + WORKFLOW.md)。触发词：'整理笔记'、'统一笔记风格'、'规范化笔记'。 |
 | `papers` | 科研文件管理 Skill。统一 Research/ 下所有课题的文件结构、命名、引用规范。原 research-workflow + papers/projects/SRTP.md 已整合。触发词：'文献'、'论文'、'SRTP'、'科研'、'写论文'、'投稿'。 |
 | `profile` | 统一的用户画像 skill。daily 三模块（digest/radar/scout）共享的用户画像，作为唯一权威来源。被 daily 等 skill 引用，避免重复维护。 触发词：用户画像、我的偏好、profile、我是谁。 |
@@ -148,7 +148,7 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
 ### 第六步：Vault 项目区
 
 读取 `Vault/projects/INDEX.md` → 了解 13 个项目的入口路径。
-需要接手某个具体项目时，读取 `<项目目录>/plan.md` + `progress.md` + `research.md`（三件套，见 newproject skill Step 6）。
+需要接手某个具体项目时，读取 `<项目目录>/plan.md` + `progress.md` + `research.md`（三件套，见 project skill Step 6）。
 
 ### 第七步：Vault 元文件
 

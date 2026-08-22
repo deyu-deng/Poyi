@@ -76,7 +76,7 @@
 
 **状态**：用户刻意保留的占位（"我就是喜欢这样"）。
 
-**不要主动清理、合并、重命名**。详见 filesystem §0 陷阱 0.8 和 newproject skill 的"Sandbox/ 特殊规则"。
+**不要主动清理、合并、重命名**。详见 filesystem §0 陷阱 0.8 和 project skill 的"Sandbox/ 特殊规则"。
 
 ## D:\Mind\Loom\skills\（唯一 skill 目录）
 

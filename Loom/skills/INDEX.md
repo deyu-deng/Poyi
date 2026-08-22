@@ -28,7 +28,7 @@ total_skills: 22
 | `ingest` | 知识入库器：把外部源（文件/URL/图片）与正在进行的对话都写入 wiki 并交叉引用一切。源吞入支持 Delta 去重、矛盾检测、批量；会话捕获支持五型分类（synthesis/concept/source/decision/session）与保存 vs 跳过判断。所有写入用 Obsidian Flavored Markdown。触发词：ingest、吞入、处理文件/网页/PDF、归档进知识库、整理聊天记录进知识库、对话归档、保存对话、存这次讨论、save。 |
 | `lint` | Wiki 健康检查：每 10-15 次 ingest 或每周运行，执行 10 项检查（孤立页、死链、过期主张、缺失页、frontmatter 缺口、命名违规、写作风格等）。输出 lint-report，自动修复前先询问；附 Dataview 仪表盘与 Canvas 地图。 触发词：lint、wiki体检、死链检查、知识库健康。 |
 | `mind` | Mind 系统全局洗脑与接管协议入口。Agent 收到此技能后，必须读取 <MIND_ROOT>/AGENTS.md 并切入知识库维护角色。触发词：/mind、Mind系统、知识库。 |
-| `newproject` | 为新建项目自动生成标准目录结构。根据项目类型（engineering/research/coursework/content/experimental/document）选择对应模板，强制执行 filesystem §4 的标准子目录布局。触发词：'建项目'、'新建'、'开始做XX'。 |
+| `project` | 全周期项目生命周期管理：建项目脚手架 + 规划/进度/状态流转（open/close/pause/block/archive）一站式覆盖。按类型（engineering/research/coursework/content/experimental/document）选模板并强制双根两层结构。触发词：'建项目'、'项目状态'、'更新进度'、'开启/关闭/归档项目'、'/project'。 |
 | `notes` | 批量整理课程笔记：扫描目录 → 去重 → 风格审查 → 逐章重写/扩充 → 更新索引。Designed for the dual-track note workflow (STYLE.md + WORKFLOW.md)。触发词：'整理笔记'、'统一笔记风格'、'规范化笔记'。 |
 | `papers` | 科研文件管理 Skill。统一 Research/ 下所有课题的文件结构、命名、引用规范。原 research-workflow + papers/projects/SRTP.md 已整合。触发词：'文献'、'论文'、'SRTP'、'科研'、'写论文'、'投稿'。 |
 | `profile` | 统一的用户画像 skill。daily 三模块（digest/radar/scout）共享的用户画像，作为唯一权威来源。被 daily 等 skill 引用，避免重复维护。 触发词：用户画像、我的偏好、profile、我是谁。 |
@@ -105,11 +105,11 @@ skills:
     location: Loom/skills/mind/SKILL.md
     status: active
     triggers: [wiki, 知识库, scaffold, 搭 wiki, 初始化 wiki]
-  - name: newproject
-    description: "为新建项目自动生成标准目录结构。根据项目类型（engineering/research/coursework/content/experimental/document）选择对应模板，强制执行 filesystem §4 的标准子目录布局。触发词：'建项目'、'新建'、'开始做XX'。"
-    location: Loom/skills/newproject/SKILL.md
+  - name: project
+    description: "全周期项目生命周期管理：建项目脚手架 + 规划/进度/状态流转（open/close/pause/block/archive）一站式覆盖。按类型（engineering/research/coursework/content/experimental/document）选模板并强制双根两层结构。触发词：'建项目'、'项目状态'、'更新进度'、'开启/关闭/归档项目'、'/project'。"
+    location: Loom/skills/project/SKILL.md
     status: active
-    triggers: [建项目, 新建, 开始做XX]
+    triggers: [建项目, 新建, 开始做XX, 项目状态, 更新进度, 归档项目, /project]
     depends_on: [filesystem]
   - name: notes
     description: "批量整理课程笔记：扫描目录 → 去重 → 风格审查 → 逐章重写/扩充 → 更新索引。Designed for the dual-track note workflow (STYLE.md + WORKFLOW.md)。触发词：'整理笔记'、'统一笔记风格'、'规范化笔记'。"
@@ -179,7 +179,7 @@ skills:
 各 skill 的 `depends_on` 见下方 YAML 视图。主要编排关系：
 
 - **mind** 路由：ingest, query, lint, wiki-retrieve, canvas, wiki-mode, think, autoresearch, defuddle
-- **daily** 整合三模块（digest / radar / scout）：profile, newproject, zju, triage
+- **daily** 整合三模块（digest / radar / scout）：profile, project, zju, triage
 - **review / english** 关联：notes, exam
 - **filesystem** 强校验支撑：papers, notes
 
@@ -188,7 +188,7 @@ skills:
 ## 命名规则（2026-06-13 生效）
 
 - ✅ 一个词最佳（如 `profile` `exam` `notes` `zju`）
-- ✅ 必须多词时用 kebab-case（如 `newproject` 实际是 1 词）
+- ✅ 必须多词时用 kebab-case（如 `project` 实际是 1 词）
 - ❌ 禁下划线 `_`
 - ❌ 禁中英混杂
 - ❌ 禁超过两个词
@@ -210,7 +210,7 @@ skills:
 | SRTP-research-rules | papers/projects/SRTP.md | 合并 |
 | filesystem | filesystem/SKILL.md | 合并 |
 | filesystem | filesystem/SKILL.md | 合并 |
-| newproject | newproject/SKILL.md | 改名 |
+| project | project/SKILL.md | 改名 |
 | profile | profile/SKILL.md | 改名 |
 | inbox | inbox/SKILL.md | 改名 |
 | papers | papers/SKILL.md | 改名 |
@@ -227,6 +227,12 @@ skills:
 - **newproject** 从 v1.2.0 升级到 v2.0.0，内置项目文档三件套格式规范（§7）
 - 新增 plan.md（六区块：目标/路线/里程碑/约束与风险）
 - 新增 progress.md（Obsidian 复选框 + changelog 标题风格，四状态分类）
+
+### 2026-08-22 (v3.6.0) — newproject 更名为 project（全周期扩展）
+
+- 技能由 `newproject` 更名为 `project`（目录 `Loom/skills/newproject/` → `Loom/skills/project/`，dist 同步 `newproject.md` → `project.md`）
+- 职责由「脚手架」扩展为「全周期」：`new`(建双根两层+注册) / `plan`(深化蓝图) / `status`(只读速报) / `update`(追加进度) / `open`·`close`·`pause`·`block`·`archive`(状态流转，archive 不移动目录)
+- 全局引用一致性更新：AGENTS §2、本 INDEX、filesystem 路由、各 skill eval.md、`skill-standard.md`；历史变更日志与审计日志保留旧名 `newproject` 以存真
 - 新增 research.md（日期倒序 + [AI调研]/[灵感] 来源标注）
 - 新增项目类型差异化规则（科研/工程/产品/创作/系统/实验）
 - 新增 §8 handoff 模板，用于文档填充任务转交

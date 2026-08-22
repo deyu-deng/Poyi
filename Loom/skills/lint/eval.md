@@ -6,6 +6,6 @@
 
 ## Should not trigger
 - 用户要把新文件吞入 wiki（用 ingest）
-- 用户想新建项目目录（用 newproject）
+- 用户想新建项目目录（用 project）
 - 用户要查询某个 wiki 页面（用 query）
 - 用户要可视化知识图谱（用 canvas）

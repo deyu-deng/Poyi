@@ -59,7 +59,7 @@ Agent 加载本 skill 后，**第一步**检测当前操作系统：
 ### 陷阱 1.2：命名不要凭程序员审美
 
 - ❌ 差名字示例：`cloudfile`、`papers`、`notes`、`exam`、`profile`、`scaffold`、`host`、`sign`
-- ✅ 用户最终拍板的名字反映**真实用途**：filesystem / newproject / papers / notes / daily / exam / profile / zju
+- ✅ 用户最终拍板的名字反映**真实用途**：filesystem / project / papers / notes / daily / exam / profile / zju
 - **规则**：建/改 skill 名前，**必须问用户**。给候选时至少给 3 个，每个带语义解释
 - **强化**：用户明确"一个词最佳，最多两个词"，**严格 ≤ 2 词**
 
@@ -185,7 +185,7 @@ X 是什么类型？
 ├── 代码文件 (.ts/.py/.js/.tsx)
 │   ├── 属于哪个项目？→ Projects/{项目}/Code/{包名}/
 │   ├── Sandbox 实验？→ Projects/Sandbox/{类型}/{实验名}/Code/
-│   └── 新建项目？→ §3.2（调用 newproject skill）
+│   └── 新建项目？→ §3.2（调用 project skill）
 ├── 媒体文件 (.mp4/.mp3/.jpg/.png)
 │   ├── 创作内容？→ Movies/ / Music/ / Pictures/（系统文件夹，见平台文件）
 │   ├── 课程录像？→ Courses/{学期-课名}/Slides/
@@ -210,7 +210,7 @@ X 是什么类型？
 
 ### 3.2 "我要新建一个项目？"
 
-**调用 `newproject` skill**。
+**调用 `project` skill**。
 
 ### 3.3 "我要 npm install 吗？"
 
@@ -313,7 +313,7 @@ Archive/Organizations/
 
 ### 5.1 项目脚手架检查
 
-Agent 收到"创建项目 X"指令时，**必须调用 `newproject` skill**（不要在本 skill 内 mkdir）。
+Agent 收到"创建项目 X"指令时，**必须调用 `project` skill**（不要在本 skill 内 mkdir）。
 
 ### 5.2 命名合规检查
 
@@ -334,7 +334,7 @@ Agent 写新文件前必须检查文件名是否违反 §2。违反时**禁止�
 
 | 场景 | 调用 |
 |---|---|
-| 新建项目脚手架 | `newproject` skill |
+| 新建项目脚手架 | `project` skill |
 | 科研文件操作 | `papers` skill |
 | 笔记整理 | `notes` skill |
 | 消息扫描 | `daily` skill |

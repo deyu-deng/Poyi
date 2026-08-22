@@ -14,5 +14,5 @@
 - 生成一张 canvas 知识图谱（用 canvas）
 - 整理我的 Inbox 文件夹（用 triage）
 - 今天有什么热点（用 daily）
-- 新建一个项目目录（用 newproject）
+- 新建一个项目目录（用 project）
 - 整理课程笔记（用 notes）

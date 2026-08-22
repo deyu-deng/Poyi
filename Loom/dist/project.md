@@ -1,20 +1,67 @@
-<!-- source: newproject -->
+<!-- source: project -->
 ---
-name: newproject
-description: "为新建项目自动生成标准目录结构。根据项目类型（engineering/research/coursework/content/experimental/document）选择对应模板，强制执行 filesystem §4 的标准子目录布局。触发词：'建项目'、'新建'、'开始做XX'。Sandbox/ 下的目录是用户主动维护的素材池，不主动清理。"
-metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": ["filesystem"]}
+name: project
+description: "全周期项目生命周期管理：从创建脚手架到规划、进度追踪、状态流转（open/close/pause/block/archive）一站式覆盖。根据项目类型（engineering/research/coursework/content/experimental/document）选择模板并强制双根两层结构。触发词：'建项目'、'新建'、'开始做XX'、'项目状态'、'更新进度'、'开启/关闭/暂停/归档项目'、'/project'。"
+metadata: {"version": "3.0.0", "owner": "deyu-deng", "last_validated": "2026-08-22", "deps": ["filesystem"]}
 ---
-# Newproject — 6 种项目脚手架模板
+# Project — 全周期项目生命周期管理
 
 > **加载本 skill 后，必须先与 filesystem §5.2 决策树确认项目类型，再执行对应模板。**
 > **重要**：Sandbox/ 下的目录是用户主动维护的素材池（filesystem §0 陷阱 0.8）。即使实验项目 30 天无活动，Agent 也**不要主动建议**归档或删除 —— 只在用户明确要求时执行。
 
+本 skill 管理一个项目从生到死的全部相位，**全程读写同一份事实源**（`plan.md` 的 frontmatter + `progress.md`），不另立状态文件。
+
 ---
 
-## 命名规则（与 filesystem §2 完全一致）
+## 单一事实源原则（为什么是单个 skill）
+
+所有相位共享：
+
+| 事实 | 存储位置 | 谁写 |
+|---|---|---|
+| 项目身份 / 类型 / 分组 / 云目录 / 状态 / 日期 | `Vault/projects/{kebab}/plan.md` 的 frontmatter | create → 之后各相位只改 `status` / `updated` |
+| 进度 / Sprint / Log | `Vault/projects/{kebab}/progress.md` | update / open / close / archive |
+| 真实工作文件 | `<CLOUD_PROJECTS>/{名称}/`（双根模型工作端） | create 建目录 |
+
+若拆成多个 skill，每个都得重新推导「哪个项目、什么类型、cloud 在哪」，要么重复逻辑、要么约定共享状态 —— 那其实就是单 skill 的内部状态，白拆。故 **用 project 这一个 skill 覆盖全周期**。
+
+---
+
+## 命令语法总览
+
+```
+/project new     <type> <name>          # 脚手架 + 双根两层 + 注册（即 project skill）
+/project plan    <name>                 # 深化 roadmap / milestones / decisions
+/project status  <name>                 # 只读速报（quick-status）
+/project update  <name> [--note "..."]  # 追加 progress.md + bump updated
+/project open    <name>                 # status → active（从 paused/blocked/done 重新开启）
+/project close   <name>                 # status → done（结项）
+/project pause   <name>                 # status → paused
+/project block   <name>                 # status → blocked
+/project archive <name>                 # status → archived（不移动目录）
+```
+
+## 状态机（对齐 verifier STATUS_LABEL）
+
+`STATUS_LABEL` 取值：`active` / `paused` / `blocked` / `done` / `archived`（由 verifier 定义，禁止自造）。
+
+| 相位 | 作用 | 改动文件 | 附带动作 |
+|---|---|---|---|
+| `create` | 建双根两层 + 三件套 + 注册 | `plan.md` / `progress.md` / 真实目录 | 末尾跑一次 `verifier.py --fix-projects` |
+| `plan` | 深化蓝图 | `plan.md` | — |
+| `status` | 只读速报 | （无写） | — |
+| `update` | 追加进度 | `progress.md` | `updated: {今天}` |
+| `open` / `close` / `pause` / `block` | 状态流转 | `plan.md` frontmatter `status` | `updated: {今天}` |
+| `archive` | 归档 | `plan.md` frontmatter `status: archived` | 不移动目录；INDEX 标 已归档 |
+
+---
+
+## Part 1 · 创建（create）
+
+### 命名规则（与 filesystem §2 完全一致）
 
 - **禁下划线 `_`**、一个词优先、多词用 kebab-case、禁中英混杂
-- 项目根：`Projects/{编号-名称}/`、`Research/{编号-主题}/` 等
+- 项目根：`Projects/{名称}/`、`Research/{主题}/` 等（**扁平 kebab，不带编号**；历史 `01-Prism` 式编号已废弃）
 - 包名：kebab-case 小写（如 `prism-bridge`）
 - 子目录：英文小写单词（`code`、`design`、`docs`、`homework`、`notes` 等）
 
@@ -26,7 +73,7 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-
 
 | 层 | 路径（Windows） | 作用 | 内容 |
 |---|---|---|---|
-| **真实工作层** | `D:/Cloud/<type>/{编号-名称}/` | 实际产出文件 | 代码/素材/数据/文档（见模板 A–F） |
+| **真实工作层** | `D:/Cloud/<type>/{名称}/`（扁平 kebab，无编号） | 实际产出文件 | 代码/素材/数据/文档（见模板 A–F） |
 | **Mind 规划层** | `D:/Mind/Vault/projects/{项目kebab名}/` | 规划与进度追踪 | `plan.md` + `progress.md`（AGENTS.md §4） |
 
 - `<MIND_ROOT>`：Windows = `D:/Mind`；macOS = `/Users/ciel/Mind`。本文凡写 `D:/Mind` 即 `<MIND_ROOT>`。
@@ -45,18 +92,18 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-
 
 | 类型代码 | 含义 | 目标根目录 |
 |---|---|---|
-| `engineering` | 长期工程（有完整 PRD） | `Projects/{编号-名称}/` |
-| `research` | 学术研究课题 | `Research/{编号-主题}/` |
+| `engineering` | 长期工程（有完整 PRD） | `Projects/{名称}/` |
+| `research` | 学术研究课题 | `Research/{主题}/` |
 | `coursework` | 课程大作业 | `Courses/{学期-课名}/Homework/{编号-作业名}/` |
 | `content` | 内容创作（视频/动画/设计） | `Media/{分类}/{名称}/` |
 | `experimental` | 一次性实验 / 可能废弃 | `Projects/Sandbox/{类型}/{名称}/` |
 | `document` | 文档 / 知识库章节 | `Vault/{学科}/...` |
 
-### Step 2: 取编号 / 命名确认
+### Step 2: 命名确认（无编号）
 
-- `engineering` / `research`：扫描 `Projects/` 或 `Research/`，取下一个未用两位数（01, 02, ...）
-- `coursework`：扫描 `Courses/{学期-课名}/Homework/`，取下一个未用编号
-- 其他：用户给名（kebab-case 单个英文词）
+- 所有类型统一用 kebab-case 扁平名（如 `prism`、`nymo`、`wealth-lab`），**不再使用 `01-` 前缀编号**
+- `engineering` / `research` / `content` / `coursework`：扫描对应根目录确认名称未被占用
+- 名称由用户给定或确认；冲突时提示改名
 
 ### Step 3: 重复检查
 
@@ -88,20 +135,20 @@ ls D:/Cloud/Projects/ | grep "^{编号}-"
 
 **触发条件**：用户说「做一个工程 / App / 工具 / 网站」等长期项目。
 
-**目标路径**：`Projects/{编号-名称}/`
+**目标路径**：`Projects/{名称}/`
 
 **目录结构**：
 
 ```bash
-mkdir -p Projects/{编号-名称}/{Code,Design,Docs,Photos,Data}
-mkdir -p Projects/{编号-名称}/Code/{包名}
+mkdir -p Projects/{名称}/{Code,Design,Docs,Photos,Data}
+mkdir -p Projects/{名称}/Code/{包名}
 ```
 
 **初始化文件**：
 
 ```bash
-# Projects/{编号-名称}/README.md
-cat > Projects/{编号-名称}/README.md << 'EOF'
+# Projects/{名称}/README.md
+cat > Projects/{名称}/README.md << 'EOF'
 # {项目名称}
 
 > 创建于 {YYYY-MM-DD} | 类型：engineering | 编号：{编号}
@@ -124,8 +171,8 @@ npm run dev
 ```
 EOF
 
-# Projects/{编号-名称}/.gitignore
-cat > Projects/{编号-名称}/.gitignore << 'EOF'
+# Projects/{名称}/.gitignore
+cat > Projects/{名称}/.gitignore << 'EOF'
 node_modules/
 dist/
 build/
@@ -137,8 +184,8 @@ build/
 .vscode/
 EOF
 
-# Projects/{编号-名称}/Docs/CHANGELOG.md（自动初始化为空）
-cat > Projects/{编号-名称}/Docs/CHANGELOG.md << 'EOF'
+# Projects/{名称}/Docs/CHANGELOG.md（自动初始化为空）
+cat > Projects/{名称}/Docs/CHANGELOG.md << 'EOF'
 # Changelog
 
 > 所有重要变更记录在此。
@@ -156,19 +203,19 @@ EOF
 
 **触发条件**：用户说「做研究 / SRTP / 课题 / 文献综述」等学术项目。
 
-**目标路径**：`Research/{编号-主题}/`
+**目标路径**：`Research/{主题}/`
 
 **目录结构**：
 
 ```bash
-mkdir -p Research/{编号-主题}/{Lit/Papers/English,Lit/Papers/Chinese,Lit/Patents,Notes,Code,Data,Docs,Drafts}
+mkdir -p Research/{主题}/{Lit/Papers/English,Lit/Papers/Chinese,Lit/Patents,Notes,Code,Data,Docs,Drafts}
 ```
 
 **初始化文件**：
 
 ```bash
-# Research/{编号-主题}/README.md
-cat > Research/{编号-主题}/README.md << 'EOF'
+# Research/{主题}/README.md
+cat > Research/{主题}/README.md << 'EOF'
 # {课题名}
 
 > 创建于 {YYYY-MM-DD} | 类型：research | 编号：{编号}
@@ -368,12 +415,12 @@ EOF
 
 ## 反例（禁止出现的结构）
 
-❌ `Projects/MyProject/` — 没编号
-❌ `Projects/01-Test/code/index.js` — 工程没有 Code 子目录包裹
+❌ `Projects/MyProject/` — 没用 kebab-case（应为 `my-project`）
+❌ `Projects/my-test/code/index.js` — 工程没有 Code 子目录包裹
 ❌ `Research/MyResearch/papers/paper1.pdf` — 没用 Papers/English/ 路径
 ❌ `Sandbox/Hackathon/health-agent/` — Sandbox 下应先有类型子目录
 ❌ `Courses/2025秋冬-线性代数/homework1.py` — 作业应在 Homework 子目录下
-❌ `Projects/05-Plobi_Animation` — 下划线命名（参见 naming-debt.md）
+❌ `Projects/plobi_animation` — 下划线命名（应 plobi-animation，参见 naming-debt.md）
 
 ---
 
@@ -408,12 +455,12 @@ EOF
 ```
 filesystem §5.2（决策：选类型）
         ↓
-newproject（本文件）（执行：建双根两层）
+project（本文件）（执行：建双根两层）
         ↓ mkdir 真实工作层 + README.md（模板 A–F）
         ↓ mkdir Mind 规划层 + plan.md + progress.md + research.md（Step 6）
 ```
 
-加载顺序：filesystem **必须先加载**，newproject 才能用。
+加载顺序：filesystem **必须先加载**，project 才能用。
 **不再调用已废弃的 `project-docs` skill** —— 三件套由本 skill 在 Step 6 内联生成。
 
 ---
@@ -433,10 +480,20 @@ mkdir -p D:/Mind/Vault/projects/{项目kebab名}
 
 ```bash
 cat > D:/Mind/Vault/projects/{项目kebab名}/plan.md << 'EOF'
-# {项目名} — Plan
+---
+project: {项目kebab名}
+title: {项目名}
+type: {type}
+group: {group}            # system | product | research（按类型映射）
+cloud: D:/Cloud/<type>/{名称}   # 无独立工作目录时删除此行
+status: active
+created: {YYYY-MM-DD}
+updated: {YYYY-MM-DD}
+tech: [{技术栈逗号分隔}]
+summary: {一句话目标}
+---
 
-> 创建于 {YYYY-MM-DD} | 类型：{type} | 编号：{编号}
-> 真实工作目录：D:/Cloud/<type>/{编号-名称}/
+# {项目名} — Plan
 
 ## Goal
 {一句话目标}
@@ -503,4 +560,50 @@ EOF
 ```
 
 > 所有长期项目统一三件套：`plan.md`（蓝图）+ `progress.md`（看板）+ `research.md`（调研）。标准区块标题一律用英文单词（Goal / Roadmap / Milestones / Status / Decisions / Risks / References / Sprint / Log / Notes / TODO），正文可用中文。`experimental`（Sandbox）与 `document`（已落 Vault）不建规划层。
+> `research` 类项目可在规划层额外加 `research.md`（文献与方向追踪）；其余类型保持 `plan.md` + `progress.md` 两件套即可。
+> **建完后务必运行 `python Loom/scripts/verifier.py --fix-projects` 刷新 INDEX.md** —— 索引由 plan.md frontmatter 自动生成，勿手改（该命令同时做项目注册表漂移校验）。
 *（内容由AI生成，仅供参考）*
+
+## Part 2 · 生命周期操作（create 之后的后半生）
+
+> 除 `create` 末尾与 `update` 外，状态流转**不跑 verifier**（仅改 frontmatter / progress 文本，verifier 在 `create` 时已注册过；`--fix-projects` 仅在 create 末尾跑一次）。
+
+### 2.1 plan — 深化蓝图
+
+读 `plan.md`，按 `Roadmap` / `Milestones` / `Decisions` 提示用户补充或修订；可 LLM 辅助生成草案，但**落盘前让用户确认**。不新建文件，只改 `plan.md`。
+
+### 2.2 status — 只读速报（quick-status）
+
+读 `plan.md` + `progress.md`，输出：当前阶段 / 阻塞 / 下一步 / 最近 Log 条目。**不写任何文件**。
+
+### 2.3 update — 追加进度
+
+在 `progress.md` 的 `## Log` 追加 `### {今天}` 小节，写完成情况 / 决策 / 阻塞；同步把 `plan.md` frontmatter 的 `updated` bump 为今天。
+
+### 2.4 open / close / pause / block / archive — 状态流转
+
+统一步骤：
+1. 编辑 `plan.md` frontmatter：`status: <目标值>`；`updated: {今天}`。
+2. 若该相位需记 Log（上表"附带动作"列），在 `progress.md` 的 `## Log` 追加对应小节。
+3. 全部为 frontmatter / progress 文本改动，**不跑 verifier**。
+4. 回用户一句确认（如「`Aura` 已 `close` → 状态 已完成」）。
+
+> 状态值严格取自 verifier `STATUS_LABEL`（active/paused/blocked/done/archived），禁止自造（如 `someday` / `backlog`），否则 INDEX 渲染 fallback 成裸英文。
+
+---
+
+## 全周期闭环示例
+
+```
+/project new engineering prism        → 建双根 + 三件套 + verifier 注册（status: active）
+/project plan prism                   → 填 Roadmap / Milestones / Decisions
+…（日常开发）…
+/project update prism --note "完成编译器前端"   → Sprint+Log 追加，updated bump
+/project status prism                 → 速报当前阶段/阻塞/下一步
+/project pause prism                  → status: paused（考试周搁置）
+/project open prism                   → status: active（回归）
+/project close prism                  → status: done（结项）
+/project archive prism                → status: archived（留原位，INDEX 标 已归档）
+```
+
+每一步都只碰 `plan.md` / `progress.md` 同一份事实源，verifier 全程无需为状态流转重跑（仅 create 末尾跑一次 --fix-projects 生成 INDEX）。

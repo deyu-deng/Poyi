@@ -6,6 +6,6 @@
 
 ## Should not trigger
 - 用户要跑消息中枢扫描热点（用 daily）
-- 用户要新建项目（用 newproject）
+- 用户要新建项目（用 project）
 - 用户要查询 wiki（用 query）
 - 用户要整理笔记（用 notes）

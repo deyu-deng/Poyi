@@ -34,7 +34,7 @@
 | `ingest.md` | 7.9 KB | `skills/ingest/` | 无 |
 | `lint.md` | 6.2 KB | `skills/lint/` | 无 |
 | `mind.md` | 10.5 KB | `skills/mind/` | 无 |
-| `newproject.md` | 11.1 KB | `skills/newproject/` | 无 |
+| `project.md` | 19.9 KB | `skills/project/` | 无 |
 | `notes.md` | 5.2 KB | `skills/notes/` | 无 |
 | `papers.md` | 17.3 KB | `skills/papers/` | 5 个 |
 | `profile.md` | 8.3 KB | `skills/profile/` | 无 |

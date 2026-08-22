@@ -26,11 +26,11 @@
 
 ---
 
-## 与 newproject skill 的引用
+## 与 project skill 的引用
 
 ### 通过 §3.2 决策树引用
 
-- "我要新建一个项目？" → 调用 `newproject` skill
+- "我要新建一个项目？" → 调用 `project` skill
 - filesystem §3.2 写了这一行
 - 当前状态：✅ 正常
 
