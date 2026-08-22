@@ -3,7 +3,7 @@ project: Resonote
 title: Resonote
 type: engineering
 group: product
-cloud: Resonote
+cloud: D:\Cloud\Projects\Resonote
 status: active
 created: 2026-08-18
 updated: 2026-08-18
