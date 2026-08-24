@@ -67,7 +67,7 @@ Thumbs.db
 # === social 原始数据（private，不进 git）===
 # IM 类源（wechat/dingtalk）含私人聊天，按 data-sources.json 隐私分级为 private。
 # 仅 README 作为采集说明入仓；exports/digested/media 等运行产物不入仓。
-Loom/raw/social/
+Loom/raw/social/*
 !Loom/raw/social/README.md
 
 # 平台与设备绑定配置 (不进行 Git 同步)
