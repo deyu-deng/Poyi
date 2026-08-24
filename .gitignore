@@ -64,6 +64,12 @@ Thumbs.db
 # 本地审计备份目录（含未入库的管线原件副本）
 .audit-backup-*/
 
+# === social 原始数据（private，不进 git）===
+# IM 类源（wechat/dingtalk）含私人聊天，按 data-sources.json 隐私分级为 private。
+# 仅 README 作为采集说明入仓；exports/digested/media 等运行产物不入仓。
+Loom/raw/social/
+!Loom/raw/social/README.md
+
 # 平台与设备绑定配置 (不进行 Git 同步)
 .claudian
 .UTSystemConfig/
