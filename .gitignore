@@ -27,12 +27,20 @@ __pycache__/
 # 聚合/采集运行日志（collect_mac.sh + launchd 输出，本机运行产物不入仓）
 Loom/scripts/logs/
 
+# === 数据源分层（隐私分级）===
+# Win raw 导出：Win 是处理节点，raw 数据已在管线脚下，不需要上云。
+# Mac 采集产物走 digested/（_sessions_extract.json），仍跟踪——靠 Git 传输到 Win。
+Loom/raw/*/raw/
+
 # chat-logs 产物分层（mac 端只 push 采集+聚合中间态，LLM 消化产物由 win 端写）
 # AGENTS §0 边界：mac = 采集/解析；win = LLM 消化
 Loom/raw/chat-logs/digested/*/decisions.json
 Loom/raw/chat-logs/digested/*/knowledge.json
 Loom/raw/chat-logs/digested/*/preferences.json
 Loom/raw/chat-logs/digested/*/summary.md
+
+# 管线账本（本地运行状态，不入库）
+**/_pending_digestion.json
 
 # 临时展示文件（Phase A 字段恢复对照样例，本机查看不入仓）
 Loom/raw/chat-logs/sample_field_recovery.md
@@ -47,6 +55,14 @@ Loom/raw/chat-logs/scripts/
 # 系统文件
 .DS_Store
 Thumbs.db
+
+# 审计/回滚护栏产物（编辑引擎的幂等账本，本机写入，不入库）
+# 注：管线脚本目前在 .audit-backup-2026-08-20/ 暂存，恢复后生效
+**/_applied.json
+**/_claim_ledger.json
+**/_source_ledger.json
+# 本地审计备份目录（含未入库的管线原件副本）
+.audit-backup-*/
 
 # 平台与设备绑定配置 (不进行 Git 同步)
 .claudian
