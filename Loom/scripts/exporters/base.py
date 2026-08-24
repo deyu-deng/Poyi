@@ -34,7 +34,7 @@ class BaseExporter(ABC):
 
     def __init__(self, looM_root: Path):
         self.looM_root = looM_root
-        self.raw_dir = looM_root / "raw" / "chat-logs" / "exports"
+        self.raw_dir = looM_root / "raw" / "chatlog" / "raw"
 
     @property
     def is_mac(self) -> bool:
