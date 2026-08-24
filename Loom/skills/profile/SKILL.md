@@ -70,7 +70,7 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-
 | Hermes | 调研/编排/记忆 | 已停用，历史数据已归档 |
 
 - 桌面 AI 三件套：Marvis + Antigravity + Hermes（Hermes 已退役）
-- 自维护 25 个 skill，位于 `/Users/ciel/Mind/Loom/skills/`
+- 自维护 skill 集（数量以 `Loom/skills/INDEX.md` 为准），位于 `<MIND_ROOT>/Loom/skills/`
 - AI 交互风格：偏好"最小可行版本"先行、逐步迭代；跳过 AI 的多问题轰炸
 - Antigravity 模型策略：日常用 Gemini 3.1 Pro (High)，复杂项目（Aura 架构/竞品分析/系统迁移）切换 Claude Sonnet 4.6 Thinking
 - 代码开发工作流：AI 生成 implementation_plan.md → task.md → 逐步执行 → 编译验证（`hvigor assembleApp` 零错误硬要求）
@@ -93,7 +93,7 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-
 ## 技术环境 (双端隔离配置)
 
 ### 🪟 Windows 桌面端 (主生产力)
-- **知识管理**：Obsidian（`D:/Cloud/Vault/`）
+- **知识管理**：Obsidian（`D:/Mind`，vault 根；内含 `Vault/` 与 `Loom/`，2026-07 已从 `D:/Cloud/Vault/` 迁入）
 - **文献管理**：Zotero
 - **CAD**：SolidWorks / Creo
 - **Adobe**：Premiere / AE
@@ -187,7 +187,7 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-
 互补文件（本 profile 不重复维护的内容）：
 - `Vault/meta/Persona.md` —— 内在画像（技能评分、情绪模式、核心价值观、弱点、长期愿景）
 - `Vault/projects/INDEX.md` —— 项目索引（权威项目列表）
-- `Loom/raw/chat-logs/digested/*/preferences.json` —— 每日偏好原子条目
+- `Loom/raw/chatlog/digested/*/preferences.json` —— 每日偏好原子条目
 
 ---
 

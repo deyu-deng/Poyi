@@ -12,7 +12,7 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-
 
 ### 阶段一：定位与扫描
 
-1. 确定目标课程目录，通常格式为 `D:/Mind/Vault/<学科名>/skeleton/`
+1. 确定目标课程目录，通常格式为 `<MIND_ROOT>/Vault/notes/<领域名>/skeleton/`
 2. 派发 file-agent 扫描目标目录下所有 `.md` 文件，列出文件名、路径、修改时间
 
 ### 阶段二：去重
@@ -69,9 +69,9 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-
 
 **教材和其他参考资料去 Course 目录里找**（实际路径含学期层级）：
 
-`D:/Cloud/Course/<学期>/<课程名>/教材/`
+`D:/Cloud/Courses/<学期>/<课程名>/教材/`
 
-例如整理人工智能笔记时，教材位置为 `D:/Cloud/Course/2025秋冬/人工智能/教材/`。标准结构：`D:/Cloud/Course/<学期>/<课程>/课件/|作业/|教材/|资料`。
+例如整理人工智能笔记时，教材位置为 `D:/Cloud/Courses/2025秋冬/人工智能/教材/`。标准结构：`D:/Cloud/Courses/<学期>/<课程>/课件/|作业/|教材/|资料`。
 
 在阶段四重写/扩充阶段，让 file-agent 先读取 `STYLE.md` 和 `WORKFLOW.md` 获取格式规范，再读取 Course 目录下对应的教材文件获取章节内容，据此扩充笔记。
 

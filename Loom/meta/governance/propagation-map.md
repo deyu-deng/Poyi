@@ -57,10 +57,10 @@
 
 | 信源 | 位置 | 状态 | 上次消化 |
 |---|---|---|---|
-| Antigravity IDE 对话 | `raw/chat-logs/exports/2026-06-30/` | **未消化** | - |
+| Antigravity IDE 对话 | `raw/chatlog/exports/2026-06-30/` | **未消化** | - |
 | Marvis 日常聊天 | 本会话上下文 | 持续消化 | 2026-06-30 |
 | Doubao Windows | 待提取 | 未开始 | - |
-| Hermes 历史 | `raw/chat-logs/exports/2026-06-1x/` (hermes-win_*) | ✅ 已消化 | 2026-06-30 |
+| Hermes 历史 | `raw/chatlog/exports/2026-06-1x/` (hermes-win_*) | ✅ 已消化 | 2026-06-30 |
 | Doubao Mac | 待提取 | 未开始 | - |
 
 ---
@@ -146,7 +146,7 @@
 
 > **注意**：日记 → Persona 的更新不需要每次写日记都做，建议每周或每两周批量消化一次日记，统一更新 Persona.md。
 
-### 10. 对话归档消化（Loom/raw/chat-logs/）
+### 10. 对话归档消化（Loom/raw/chatlog/）
 
 > 触发：将 raw/ 对话消化归档到 digested/ 后（即 `summary.md` + `knowledge.json` + `preferences.json` 已生成）。
 
@@ -199,7 +199,7 @@
 
 | 触发源 (Trigger Source) | 监控路径 (Watch Path) | 自动化动作 (Action Hook) | 验收状态 (Validation) |
 |---|---|---|---|
-| **对话归档消化** | `Loom/raw/chat-logs/digested/*/knowledge.json` | 发现文件变更时，自动比对 JSON 内容与 `projects/*/plan.md` 及 `Vault/meta/profile SKILL.md`，主动提议或执行修改。 | 确保新挖掘的技术栈和决策 100% 落盘。 |
+| **对话归档消化** | `Loom/raw/chatlog/digested/*/knowledge.json` | 发现文件变更时，自动比对 JSON 内容与 `projects/*/plan.md` 及 `Vault/meta/profile SKILL.md`，主动提议或执行修改。 | 确保新挖掘的技术栈和决策 100% 落盘。 |
 | **项目状态翻转** | `Vault/projects/*/progress.md` | 侦测到项目里程碑完成或产生新阻塞时，同步更新 `inbox/data/activity_state.md`。 | inbox 的代办与实际项目进度零延迟。 |
 | **复习薄弱点** | `Loom/wiki/review/*/mastery.json` | 当 `weak_points` 新增条目时，在 `Vault/notes/` 对应学科的 skeleton 文件中自动注入 `[!] 待补强` 标签。 | 实现“复习自测 → 笔记补充”的闭环自动化。 |
 | **知识网络重组** | `Loom/wiki/log.md` | 侦测到 `ingest` 或 `save` 动作后，自动触发 `lint` 技能重构 `wiki/index.md`，并刷新热缓存。 | `index.md` 条目数与物理文件绝对一致。 |

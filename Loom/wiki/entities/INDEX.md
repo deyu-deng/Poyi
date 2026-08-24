@@ -13,7 +13,7 @@ tags: [wiki, entities, moc]
 
 ## AI 工具
 - [[Marvis]] — Windows 端主生产力 Agent（消化管线 + 定时任务）
-- [[Cursor]] / [[Antigravity]] / Hermes — 见 chat-logs 导出（Cursor、Antigravity 已有实体页）
+- [[Cursor]] / [[Antigravity]] / Hermes — 见 chatlog 导出（Cursor、Antigravity 已有实体页）
 
 ## 项目
 - [[Aura]] — 私域内容自动生成与变现（见 [[私域内容运营]]）

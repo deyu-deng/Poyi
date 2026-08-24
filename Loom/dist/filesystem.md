@@ -2,7 +2,7 @@
 ---
 name: filesystem
 description: "跨平台文件系统规则：约束 Agent 在所有文件操作中的路径、命名、目录结构行为。平台检测 + 决策树 + 自查机制。触发词：'放哪里'、'命名'、'装依赖'、'文件结构'、'系统盘满了'。"
-metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": []}
+metadata: {"version": "1.1.0", "owner": "deyu-deng", "last_validated": "2026-08-23", "deps": []}
 ---
 # Filesystem — 跨平台文件系统 skill
 
@@ -23,6 +23,7 @@ Agent 加载本 skill 后，**第一步**检测当前操作系统：
    ├── MINGW* / MSYS* / CYGWIN* → references/platforms/windows.md (见附录 references/platforms/windows.md)
    └── 其他   → 默认加载 references/platforms/windows.md (见附录 references/platforms/windows.md)，并告知用户平台未知
 3. 后续所有路径决策以平台文件中的期望结构为准
+4. **静默漂移自检（A 方案）**：若 `scripts/drift-check.py` 存在，执行 `python scripts/drift-check.py --quiet`；退出码 0 则继续，非 0 则把输出的差异报告展示给用户，询问是否更新 windows.md / generate-map.py（详见 `references/self-update.md (见附录 references/self-update.md)`）
 ```
 
 **平台文件内容**：
@@ -202,7 +203,7 @@ X 是什么类型？
 ├── 凭证 (身份证/合同)
 │   └── Archive/Credentials/{ID|Party}/...
 ├── 配置/缓存（软件运行时）
-│   └── Data/{Config|Cache|Collaboration}/...
+│   └── Data/{AppData|Cache|Config}/...
 ├── 工具脚本
 │   └── Tools/Scripts/{你的脚本}/
 ├── 其他 / 不确定
@@ -388,6 +389,23 @@ filesystem/
 ---
 
 ## 9. changelog
+
+### 2026-08-23 v1.2.0
+
+- **新增被动自更新双通道（A+B 方案）**：`scripts/drift-check.py` 结构漂移检测脚本（复用 generate-map.py DIRECTORY_NOTES 为期望源，扫描顶层+二层，报告缺失/新增）
+- **A 方案**：SKILL.md §0 平台检测新增第 4 步「静默漂移自检」，Agent 加载 skill 时自动跑 `drift-check.py --quiet`，有差异才提示
+- **B 方案**：每周日 09:00 定时任务自动巡检 drift-check，有差异才提醒用户
+- **generate-map.py 清理**：移除 Software/iTunes、Software/KGMusic 等失效键，Tools/Media 对齐实际（ComfyUI）
+- **self-update.md 重写**：新增 drift-check 说明，旧手动触发条件降级为兜底
+
+### 2026-08-23 v1.1.0
+
+- **目录结构对齐实际磁盘**：`references/platforms/windows.md (见附录 references/platforms/windows.md)` 更新 Development 为 Home/Toolchains/Virtualization、Data 为 AppData/Cache/Config、新增 Mind 顶层（Loom skill 权威源 + Vault）
+- **项目命名规则修正**：废弃 `Projects/{NN-Name}/` 编号制，改为无编号扁平 kebab-case
+- **路径速查表全面刷新**：移除失效路径（D:\Data\Literature、D:\Data\Collaboration、D:\Development\AI、D:\Development\Runtimes 等），补充实际路径
+- **computer-map.json 落点修正**：`D:\Cloud\Vault\Context` → `D:\Mind\Vault\Context`，generate-map.py 输出路径同步
+- **cross-references 死链清理**：inbox skill 已归档移除，相关引用标记为历史
+- **generate-map.py 注释同步**：DIRECTORY_NOTES 更新 Development/Data/Mind 新结构
 
 ### 2026-06-30 v3.2.0
 
@@ -691,11 +709,9 @@ Windows 使用盘符（C: / D: / ...）区分物理/逻辑分区：
 
 | 子目录 | 内容 | 示例 | 禁止 |
 |---|---|---|---|
-| `Runtimes/` | 系统级运行时环境 | Miniconda、Node.js、JDK、.NET SDK、Go、npm 全局包 | 项目 venv/poetry 环境 |
-| `SDKs/` | 独立工具型 SDK | Android SDK、CUDA Toolkit、Unreal Engine、Windows SDK | 项目级 SDK 配置 |
-| `AI/` | AI 模型和推理引擎 | Ollama 模型、Whisper 模型、Stable Diffusion 权重 | 项目内的模型缓存 |
-| `Libraries/` | 跨项目共享的库源码 | 下载研究的框架源码、通用工具库 | 项目 `node_modules/`、`site-packages/` |
-| `Tools/` | 开发辅助工具（便携版） | 数据库 GUI 客户端、API 测试工具 | 注册表依赖的软件（→ `D:\Software\`） |
+| `Home/` | 模拟 Windows 用户目录副本 | .ssh/.config/.vscode/.ohos 等 dotfiles | 项目代码 |
+| `Toolchains/` | 工具链族（按工具分） | Android/ARM/C++/Flutter/Huawei/Node/Python/Rust/TeX | 项目级配置 |
+| `Virtualization/` | 虚拟化 | WSL | 生产数据 |
 
 ---
 
@@ -703,20 +719,28 @@ Windows 使用盘符（C: / D: / ...）区分物理/逻辑分区：
 
 | 用途 | 路径 |
 |---|---|
-| 项目代码 | `D:\Cloud\Projects\01-Prism\` 等 |
-| SRTP 文献 | `D:\Cloud\Research\01-SRTP\Lit\` |
-| 笔记 | `D:\Mind\Vault\notes\` |
+| 项目代码 | `D:\Cloud\Projects\{名称}\`（无编号扁平 kebab-case，如 Aura/Vaelis/Prism） |
+| 项目沙盒 | `D:\Cloud\Projects\_Sandbox\` |
+| 第一课堂 | `D:\Cloud\Courses\` |
+| 履历/事件 | `D:\Cloud\Events\` |
+| 媒体资产 | `D:\Cloud\Media\` |
+| 破解版安装包收藏 | `D:\Cloud\Library\`（CAD/Media/Game/Dev 分组） |
+| 知识库核心 | `D:\Mind\Vault\`（notes/journal/meta/projects/inbox） |
+| 知识库笔记 | `D:\Mind\Vault\notes\` |
 | 日记 | `D:\Mind\Vault\journal\` |
 | 知识库决策/工作流 | `D:\Mind\Vault\meta\` |
-| 破解版安装包收藏 | `D:\Cloud\Library\`（CAD/Media/Game/Dev 分组） |
+| 知识库项目规划 | `D:\Mind\Vault\projects\`（plan.md+progress.md+research.md 三件套） |
+| Skill 权威源 | `D:\Mind\Loom\skills\` |
 | 已装软件本地 | `D:\Software\` |
-| 临时安装包 | `D:\Inbox\` 根（扁平化） |
-| Zotero 文献库 | `D:\Data\Literature\storage\` |
-| 微信本地数据库 | `D:\Data\Collaboration\WeChat\` |
-| 钉钉本地数据库 | `D:\Data\Collaboration\DingTalk\` |
-| Ollama 模型 | `D:\Development\AI\OllamaModels\` |
-| Python 环境 | `D:\Development\Runtimes\Miniconda\` |
-| npm 全局路径 | `D:\Development\Runtimes\npm-global\` |
+| 便携工具/脚本 | `D:\Tools\`（Dev/Media/Network/Scripts/System） |
+| 临时中转站 | `D:\Inbox\` 根（扁平化） |
+| Zotero 文献库 | `D:\Data\AppData\Zotero\` |
+| 微信本地数据库 | `D:\Data\AppData\WeChat\` |
+| QQ 本地数据库 | `D:\Data\AppData\QQ\` |
+| 华为模拟器/DevEco 数据 | `D:\Data\AppData\Huawei\`、`D:\Data\Cache\DevEco\` |
+| npm 全局路径 | `D:\Data\AppData\npm\` |
+| 开发工具链 | `D:\Development\Toolchains\`（Android/ARM/C++/Flutter/Huawei/Node/Python/Rust/TeX） |
+| WSL 虚拟化 | `D:\Development\Virtualization\WSL\` |
 
 ---
 
@@ -728,7 +752,7 @@ Windows 使用盘符（C: / D: / ...）区分物理/逻辑分区：
 
 ## C 盘 vs D 盘职责
 
-- **D 盘**：用户主动管理的资产（Cloud/Library、Projects/Sandbox、Cloud/Vault）
+- **D 盘**：用户主动管理的资产（Cloud/Library、Projects、Mind/Vault + Loom）
 - **C 盘**：被动产生的数据（软件缓存、聊天数据库、OneDrive 临时、卸载备份残留）+ 必须保留的系统区
 
 详见 `references/c-drive-audit.md`。
@@ -769,7 +793,7 @@ C 盘满时**第一嫌疑区**：`C:\Users\<user>\Desktop\` 常有卸载备份�
 
 ## computer-map.json
 
-Windows 下 `computer-map.json` 位置：`D:\Cloud\Vault\Context\computer-map.json`。由 `generate-map.py` 生成，只扫 D 盘。
+Windows 下 `computer-map.json` 位置：`D:\Mind\Vault\Context\computer-map.json`。由 `D:\Mind\Loom\skills\filesystem\scripts\generate-map.py` 生成，只扫 D 盘。
 
 ---
 
@@ -792,6 +816,7 @@ Windows 下 `computer-map.json` 位置：`D:\Cloud\Vault\Context\computer-map.js
 # 自更新机制
 
 > 文件系统是动态的，用户随时可能新增/删除/重命名目录。本机制确保 platforms/ 下的期望结构保持与实际一致。
+> **2026-08-23 升级（A+B 双被动方案）**：新增 `scripts/drift-check.py` 结构漂移检测，由「Agent 加载 skill 时静默自检」+「每周定时巡检」双通道触发，不再依赖用户主动开口。旧的手动触发条件保留为兜底。
 
 ---
 
@@ -799,9 +824,21 @@ Windows 下 `computer-map.json` 位置：`D:\Cloud\Vault\Context\computer-map.js
 
 | # | 触发场景 | 说明 |
 |---|---|---|
-| 1 | Agent 执行 `ls` 扫描时发现新目录，**连续 ≥2 次**出现 | 避免临时目录（如挂载点、一次性解压）误触发 |
-| 2 | 用户说「把这个放到 XX/」而 XX 不在期望结构中 | 用户的实际使用习惯已超出规范 |
-| 3 | 用户显式说「目录结构变了」「我改了文件结构」「更新文件结构」 | 用户主动告知变更 |
+| 1 | **A 方案·skill 加载钩子** | Agent 每次加载 filesystem skill 时自动执行 `drift-check.py --quiet`，退出码非 0 才展示差异报告（见 SKILL.md §0 第 4 步） |
+| 2 | **B 方案·每周定时巡检** | 每周定时任务自动跑 `drift-check.py`，有差异才提醒用户确认更新 |
+| 3 | Agent 执行 `ls` 扫描时发现新目录，**连续 ≥2 次**出现 | 兜底：避免临时目录误触发 |
+| 4 | 用户说「把这个放到 XX/」而 XX 不在期望结构中 | 用户的实际使用习惯已超出规范 |
+| 5 | 用户显式说「目录结构变了」「我改了文件结构」「更新文件结构」 | 用户主动告知变更 |
+
+---
+
+## drift-check.py 快速说明
+
+- **位置**：`scripts/drift-check.py`（与 generate-map.py 同目录）
+- **原理**：以 generate-map.py 的 `DIRECTORY_NOTES` 为期望结构（与 windows.md 同源），扫描实际磁盘顶层+二层，报告「缺失」（期望有实际无）与「新增」（实际有期望无）两类漂移
+- **参数**：`--quiet` 无差异时零输出（skill 加载钩子用）；`--base` 自定义根目录（测试用）
+- **退出码**：0 = 一致；1 = 有差异；2 = 运行错误
+- **噪音控制**：`.` 开头隐藏目录、`node_modules`/`.git` 等深目录、已知噪音顶层（Program Files、WPS 残留等）不报告
 
 ---
 

@@ -1,6 +1,6 @@
 # Projects · 索引（自动生成，勿手改）
 
-> 本文件由 `Loom/scripts/verifier.py --fix-projects` 自动生成，最后生成：2026-08-18。
+> 本文件由 `Loom/scripts/verifier.py --fix-projects` 自动生成，最后生成：2026-08-24。
 > 维护方式：修改各项目 `plan.md` 的 frontmatter 后重跑 `python Loom/scripts/verifier.py --fix-projects`，**勿直接手改本文件**。
 > 当前共登记 14 个项目。
 
@@ -21,7 +21,7 @@
 ### Resonote
 音乐编曲 / 记谱辅助工具，提供 MIDI 导出、Guitar Pro(.gp) 导出与编曲流水线。
 
-- **Cloud**：`Resonote`
+- **Cloud**：`D:\Cloud\Projects\Resonote`
 - **技术栈**：Python, MIDI, GuitarPro, MusicXML
 - **状态**：进行中 · 创建 2026-08-18 · 更新 2026-08-18
 - 详见：plan.md · progress.md
@@ -75,11 +75,11 @@ AI Agent 工作流管理系统（Electron 桌面应用 + Helm 规则引擎）。
 - 详见：plan.md · progress.md · research.md
 
 ### Vaelis
-Plobi 全栈多智能体总控平台（原 PlobiOS），Phase1-4 完成(23 Feature)，P5 被熔断器阻塞。
+个人 AI Agent(Hermes Agent fork,去品牌化 Vaelis)。定位贾维斯式 AI 秘书;核心窄腰+边缘扩展;Mind 为记忆脑;底座确认不迁移;UI 走 Hermes 克制风格 + Marvis 式交互卡片。
 
 - **Cloud**：`D:\Cloud\Projects\Vaelis`
-- **技术栈**：Tauri, React, FastAPI, LangGraph, MCP
-- **状态**：阻塞 · 创建 2026-06-30 · 更新 2026-08-17
+- **技术栈**：Electron, React, TypeScript, Python, FastAPI, MCP, Hermes Agent
+- **状态**：进行中 · 创建 2026-06-30 · 更新 2026-08-24
 - 详见：plan.md · progress.md · research.md
 
 ### Aura
@@ -119,10 +119,10 @@ HarmonyOS NEXT 情绪追踪应用（Plobi 产品线），软著已归档，待�
 ### SRTP
 电动装载机多源能量-热系统协同管理与控制策略研究（导师刘震涛），周期 2025.04-2026.03 已结束待确认。
 
-- **Cloud**：无（规划层 / 系统自身）
+- **Cloud**：`D:\Cloud\Research\01-SRTP`
 - **技术栈**：待定
 - **状态**：暂停 · 创建 2025-04-01 · 更新 2026-08-17
-- 详见：plan.md · progress.md
+- 详见：plan.md · progress.md · research.md
 
 ---
 

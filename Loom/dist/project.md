@@ -19,8 +19,8 @@ metadata: {"version": "3.0.0", "owner": "deyu-deng", "last_validated": "2026-08-
 
 | 事实 | 存储位置 | 谁写 |
 |---|---|---|
-| 项目身份 / 类型 / 分组 / 云目录 / 状态 / 日期 | `Vault/projects/{kebab}/plan.md` 的 frontmatter | create → 之后各相位只改 `status` / `updated` |
-| 进度 / Sprint / Log | `Vault/projects/{kebab}/progress.md` | update / open / close / archive |
+| 项目身份 / 类型 / 分组 / 云目录 / 状态 / 日期 | `Vault/projects/{名称}/plan.md` 的 frontmatter | create → 之后各相位只改 `status` / `updated` |
+| 进度 / Sprint / Log | `Vault/projects/{名称}/progress.md` | update / open / close / archive |
 | 真实工作文件 | `<CLOUD_PROJECTS>/{名称}/`（双根模型工作端） | create 建目录 |
 
 若拆成多个 skill，每个都得重新推导「哪个项目、什么类型、cloud 在哪」，要么重复逻辑、要么约定共享状态 —— 那其实就是单 skill 的内部状态，白拆。故 **用 project 这一个 skill 覆盖全周期**。
@@ -58,12 +58,12 @@ metadata: {"version": "3.0.0", "owner": "deyu-deng", "last_validated": "2026-08-
 
 ## Part 1 · 创建（create）
 
-### 命名规则（与 filesystem §2 完全一致）
+### 命名规则（与 filesystem §2 一致，名称以用户给定为准）
 
-- **禁下划线 `_`**、一个词优先、多词用 kebab-case、禁中英混杂
-- 项目根：`Projects/{名称}/`、`Research/{主题}/` 等（**扁平 kebab，不带编号**；历史 `01-Prism` 式编号已废弃）
-- 包名：kebab-case 小写（如 `prism-bridge`）
-- 子目录：英文小写单词（`code`、`design`、`docs`、`homework`、`notes` 等）
+- **项目目录名以用户给定为准**：专有名词（如 `Aura`、`Nymo`、`Prism`、`Kit`、`Mind`、`SRTP`）保持原样，不强制 kebab-case，允许既有编号（如 `Research/01-SRTP`）、允许大写与连字符。仅在用户未给名称或明显冲突时建议规范化。
+- 包名（代码内部）：仍建议 kebab-case 小写（如 `prism-bridge`），这是代码生态惯例，与项目目录名解耦。
+- 子目录：以用户实际写法为准（如 `Code`/`Design`/`Docs`/`Pictures`），不强求小写。
+- Sandbox 下的命名完全由用户掌控（见 Sandbox/ 特殊规则），不在此约束内。
 
 ---
 
@@ -73,8 +73,8 @@ metadata: {"version": "3.0.0", "owner": "deyu-deng", "last_validated": "2026-08-
 
 | 层 | 路径（Windows） | 作用 | 内容 |
 |---|---|---|---|
-| **真实工作层** | `D:/Cloud/<type>/{名称}/`（扁平 kebab，无编号） | 实际产出文件 | 代码/素材/数据/文档（见模板 A–F） |
-| **Mind 规划层** | `D:/Mind/Vault/projects/{项目kebab名}/` | 规划与进度追踪 | `plan.md` + `progress.md`（AGENTS.md §4） |
+| **真实工作层** | `D:/Cloud/<type>/{名称}/`（名称以用户给定为准，专有名词与既有编号保留原样） | 实际产出文件 | 代码/素材/数据/文档（见模板 A–F） |
+| **Mind 规划层** | `D:/Mind/Vault/projects/{项目名称}/` | 规划与进度追踪 | `plan.md` + `progress.md`（AGENTS.md §4） |
 
 - `<MIND_ROOT>`：Windows = `D:/Mind`；macOS = `/Users/ciel/Mind`。本文凡写 `D:/Mind` 即 `<MIND_ROOT>`。
 - `D:/Cloud/...` 是**真文件**根；`D:/Mind/Vault/projects/...` 是 **Mind 规划脚手架**，只放规划文档，不放大文件。
@@ -96,12 +96,12 @@ metadata: {"version": "3.0.0", "owner": "deyu-deng", "last_validated": "2026-08-
 | `research` | 学术研究课题 | `Research/{主题}/` |
 | `coursework` | 课程大作业 | `Courses/{学期-课名}/Homework/{编号-作业名}/` |
 | `content` | 内容创作（视频/动画/设计） | `Media/{分类}/{名称}/` |
-| `experimental` | 一次性实验 / 可能废弃 | `Projects/Sandbox/{类型}/{名称}/` |
+| `experimental` | 一次性实验 / 可能废弃 | `Projects/_Sandbox/{类型}/{名称}/`（或 `Research/Sandbox/...`，以用户实际 Sandbox 位置为准） |
 | `document` | 文档 / 知识库章节 | `Vault/{学科}/...` |
 
 ### Step 2: 命名确认（无编号）
 
-- 所有类型统一用 kebab-case 扁平名（如 `prism`、`nymo`、`wealth-lab`），**不再使用 `01-` 前缀编号**
+- **名称以用户给定为准**：专有名词（如 `Aura`、`Nymo`、`Prism`、`Kit`、`Mind`、`SRTP`）保持原样，不强制 kebab-case，允许既有编号（如 `Research/01-SRTP`）。仅在用户未给名称或名称明显冲突时建议规范化。
 - `engineering` / `research` / `content` / `coursework`：扫描对应根目录确认名称未被占用
 - 名称由用户给定或确认；冲突时提示改名
 
@@ -324,7 +324,7 @@ EOF
 
 **触发条件**：用户说「试试看 / 实验 / sandbox / 不知道能不能成」。
 
-**目标路径**：`Projects/Sandbox/{类型}/{名称}/`
+**目标路径**：以用户实际 Sandbox 位置为准（当前为 `Projects/_Sandbox/{类型}/{名称}/` 或 `Research/Sandbox/...`），不强制固定路径
 
 **`{类型}` 分类**：
 - `Code` — 代码实验
@@ -336,14 +336,14 @@ EOF
 **目录结构**：
 
 ```bash
-mkdir -p Projects/Sandbox/{类型}/{名称}/{Code,Data,Notes}
+mkdir -p Projects/_Sandbox/{类型}/{名称}/{Code,Data,Notes}
 ```
 
 **初始化文件**：
 
 ```bash
-# Projects/Sandbox/{类型}/{名称}/README.md
-cat > Projects/Sandbox/{类型}/{名称}/README.md << 'EOF'
+# Projects/_Sandbox/{类型}/{名称}/README.md
+cat > Projects/_Sandbox/{类型}/{名称}/README.md << 'EOF'
 # {实验名}
 
 > 类型：experimental | Sandbox/{类型} | 创建：{YYYY-MM-DD}
@@ -359,8 +359,8 @@ cat > Projects/Sandbox/{类型}/{名称}/README.md << 'EOF'
 - [ ] 已废弃
 EOF
 
-# Projects/Sandbox/{类型}/{名称}/Notes.md（单文件记录）
-cat > Projects/Sandbox/{类型}/{名称}/Notes.md << 'EOF'
+# Projects/_Sandbox/{类型}/{名称}/Notes.md（单文件记录）
+cat > Projects/_Sandbox/{类型}/{名称}/Notes.md << 'EOF'
 # 实验笔记
 
 > 一切实验过程、踩坑、结论记录在此。
@@ -408,25 +408,25 @@ EOF
 2. **永远先检查冲突**：见 Step 3
 3. **永远问用户**：当类型模糊时，列出 6 种让用户选
 4. **永远记录动作**：mkdir 后在 Obsidian Daily Note 写一行
-5. **永远不嵌套项目**：Projects/Sandbox/A/B/C 这种结构禁止
-6. **永远用 kebab-case**：违反命名规则时拒绝执行
+5. **永远不嵌套项目**：Projects/_Sandbox/A/B/C 这种结构禁止
+6. **尊重用户给定名称**：专有名词与既有编号保留原样，不强制 kebab-case；仅在用户明确要求时规范化
 
 ---
 
 ## 反例（禁止出现的结构）
 
-❌ `Projects/MyProject/` — 没用 kebab-case（应为 `my-project`）
+❌ `Projects/foo/bar/` — 项目嵌套项目（禁止，见通用规则 5）
 ❌ `Projects/my-test/code/index.js` — 工程没有 Code 子目录包裹
 ❌ `Research/MyResearch/papers/paper1.pdf` — 没用 Papers/English/ 路径
 ❌ `Sandbox/Hackathon/health-agent/` — Sandbox 下应先有类型子目录
 ❌ `Courses/2025秋冬-线性代数/homework1.py` — 作业应在 Homework 子目录下
-❌ `Projects/plobi_animation` — 下划线命名（应 plobi-animation，参见 naming-debt.md）
+❌ `Projects/plobi_animation` — 一般项目避免下划线（Sandbox 例外，见 Sandbox/ 特殊规则）
 
 ---
 
 ## Sandbox/ 的特殊规则（重要）
 
-`D:/Cloud/Projects/Sandbox/` 是用户的**主动维护素材池**，不是普通实验项目区。
+`D:/Cloud/Projects/_Sandbox/` 是用户的**主动维护素材池**，不是普通实验项目区。
 
 **用户原话**（2026-06-13）：
 > "我就是喜欢这样，以后我的不同类型但又不属于某个特定的项目的东西我会往里面放。"
@@ -435,7 +435,7 @@ EOF
 
 1. **不要建议清理 Sandbox/ 下的空目录** — 它们是用户刻意保留的占位
 2. **不要建议清理 Sandbox/Code/Hackathon/ 等下的 v1/v2/v3/final 多版本** — 那是用户的工作方式
-3. **不要主动重命名 Sandbox/ 下的任何内容** — 即便文件名违反 kebab-case 规则
+3. **不要主动重命名 Sandbox/ 下的任何内容** — 即便其命名不符合项目命名建议
 4. **不要主动监控 Sandbox/ 下项目的活动状况** — "30 天无活动" 之类的话术**禁止**
 
 **何时 Agent 可以动 Sandbox/**：
@@ -470,18 +470,18 @@ project（本文件）（执行：建双根两层）
 对**长期项目**（`engineering` / `research` / `content` / `coursework`）在创建真实工作层后，**额外**于 `<MIND_ROOT>/Vault/projects/` 下建规划脚手架：
 
 ```bash
-mkdir -p D:/Mind/Vault/projects/{项目kebab名}
+mkdir -p D:/Mind/Vault/projects/{项目名称}
 ```
 
-- 目录名用 kebab-case 项目名（如 `prism-bridge`），**不加编号**；与 AGENTS.md §4 一致。
+- 目录名以用户给定为准（专有名词/编号/大写连字符均保留）；与 AGENTS.md §4 一致。
 - `experimental`（Sandbox）与 `document`（已落 Vault）**不建**此层。
 
 ### plan.md 模板
 
 ```bash
-cat > D:/Mind/Vault/projects/{项目kebab名}/plan.md << 'EOF'
+cat > D:/Mind/Vault/projects/{项目名称}/plan.md << 'EOF'
 ---
-project: {项目kebab名}
+project: {项目名称}
 title: {项目名}
 type: {type}
 group: {group}            # system | product | research（按类型映射）
@@ -522,7 +522,7 @@ summary: {一句话目标}
 - AGENTS.md §4（项目治理）
 EOF
 
-cat > D:/Mind/Vault/projects/{项目kebab名}/progress.md << 'EOF'
+cat > D:/Mind/Vault/projects/{项目名称}/progress.md << 'EOF'
 # {项目名} — Progress
 
 > 最后更新：{YYYY-MM-DD}
@@ -544,7 +544,7 @@ cat > D:/Mind/Vault/projects/{项目kebab名}/progress.md << 'EOF'
 - 阻塞：
 EOF
 
-cat > D:/Mind/Vault/projects/{项目kebab名}/research.md << 'EOF'
+cat > D:/Mind/Vault/projects/{项目名称}/research.md << 'EOF'
 # {项目名} — Research
 
 > 最后更新：{YYYY-MM-DD}
@@ -559,7 +559,8 @@ cat > D:/Mind/Vault/projects/{项目kebab名}/research.md << 'EOF'
 EOF
 ```
 
-> 所有长期项目统一三件套：`plan.md`（蓝图）+ `progress.md`（看板）+ `research.md`（调研）。标准区块标题一律用英文单词（Goal / Roadmap / Milestones / Status / Decisions / Risks / References / Sprint / Log / Notes / TODO），正文可用中文。`experimental`（Sandbox）与 `document`（已落 Vault）不建规划层。
+> 所有长期项目统一三件套：`plan.md`（蓝图）+ `progress.md`（看板）+ `research.md`（调研）。**严格对齐模板骨架**：`plan.md` 须含规范区块 **Goal / Roadmap / Milestones / Status / Decisions / Risks / References**（顺序与命名以本 skill 模板为准，中英文标题皆可，但区块集合须完整）；`progress.md` 须含 **Status / Sprint / Log**；`research.md` 须含 **Notes / TODO**。`experimental`（Sandbox）与 `document`（已落 Vault）不建规划层。
+> **内容保留原则**：归位到对应区块即可，**不得删除或改写用户既有内容**——规范区块之外的额外章节（如技术架构、产品定位、第一性原理推导、成本路线等）一律原样保留，缺的规范区块补占位（如 `- （待补充）`）而非凭空编造。
 > `research` 类项目可在规划层额外加 `research.md`（文献与方向追踪）；其余类型保持 `plan.md` + `progress.md` 两件套即可。
 > **建完后务必运行 `python Loom/scripts/verifier.py --fix-projects` 刷新 INDEX.md** —— 索引由 plan.md frontmatter 自动生成，勿手改（该命令同时做项目注册表漂移校验）。
 *（内容由AI生成，仅供参考）*

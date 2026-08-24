@@ -3,6 +3,7 @@
 import re
 import json
 import sqlite3
+from datetime import datetime
 from pathlib import Path
 from typing import List, Dict, Any
 
@@ -137,6 +138,11 @@ class AntigravityExporter(BaseExporter):
                     "model": "Gemini (Antigravity)",
                     "trajectory_type": meta["trajectory_type"],
                     "source": meta["source"],
+                    # protobuf payload 抽不出逐条消息时间，用 db 文件 mtime 作会话级兜底，
+                    # 供 aggregate 的 bucket_by_date 归档（否则整源消息会被静默丢弃）
+                    "fallback_time": datetime.fromtimestamp(
+                        db_path.stat().st_mtime
+                    ).isoformat(),
                     "messages": messages,
                     "stats": {
                         "message_count": len(messages),

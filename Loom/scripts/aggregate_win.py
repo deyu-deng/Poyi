@@ -11,7 +11,6 @@ v4.0 变更：Phase 2 正则消化已移除。AI 语义消化由 Marvis 定时�
 """
 
 import json
-import os
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -24,13 +23,14 @@ if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
 
-# ── 路径配置 ──────────────────────────────────────────────
-LOOM_ROOT = Path(r"D:\Mind\Loom")
-CHAT_LOGS = LOOM_ROOT / "raw" / "chat-logs"
+# ── 路径配置（脚本相对定位，与 aggregate_mac.py 对齐；AGENTS §0 禁止写死盘符）──
+_SCRIPT = Path(__file__).resolve()
+LOOM_ROOT = _SCRIPT.parents[1]              # .../Loom/scripts -> Loom
+CHAT_LOGS = LOOM_ROOT / "raw" / "chatlog"
 RAW = CHAT_LOGS / "raw"
 DIGESTED = CHAT_LOGS / "digested"
 SCRIPTS = LOOM_ROOT / "scripts"
-LOG_DIR = Path(os.environ["USERPROFILE"]) / "Logs"
+LOG_DIR = SCRIPTS / "logs"
 
 TODAY = datetime.now().strftime("%Y-%m-%d")
 RAW_TODAY = RAW / TODAY

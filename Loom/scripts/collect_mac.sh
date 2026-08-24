@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# collect_mac.sh — Mac 端 chat-logs 采集 + 解析 + 推送全链路
+# collect_mac.sh — Mac 端 chatlog 采集 + 解析 + 推送全链路
 # 触发：登录时（launchd RunAtLoad）+ 每 2 小时（StartInterval）+ 唤醒时（sleepwatcher 调 ~/.wakeup_collect）
 # 职责边界：只采集 + 解析中间态，不跑 LLM 语义消化（那是 win 端的事）。
 #
@@ -65,9 +65,9 @@ sync_remote() {
   fi
   # 本地落后：若有未提交改动先 stash，变基后再恢复，避免 rebase 因脏树直接失败
   local dirty=0
-  if ! "$gitbin" -C "$root" diff --quiet HEAD -- "$root/Loom/raw/chat-logs/"; then
+  if ! "$gitbin" -C "$root" diff --quiet HEAD -- "$root/Loom/raw/chatlog/"; then
     dirty=1
-    "$gitbin" -C "$root" stash push -u -m "auto-sync-stash" -- "$root/Loom/raw/chat-logs/" >/dev/null 2>&1
+    "$gitbin" -C "$root" stash push -u -m "auto-sync-stash" -- "$root/Loom/raw/chatlog/" >/dev/null 2>&1
   fi
   echo "[collect_mac] $(date -u +%Y-%m-%dT%H:%M:%SZ) 本地落后远端，变基对齐 origin/main"
   set +e
@@ -142,7 +142,7 @@ if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
   fi
 
   echo "[collect_mac] $(date -u +%Y-%m-%dT%H:%M:%SZ) 聚合 + 抽取当日消息"
-  "$PY" "$AGG" --refresh
+  "$PY" "$AGG" --force
   echo "[collect_mac] $(date -u +%Y-%m-%dT%H:%M:%SZ) 聚合完成"
 
   # 仅当有实际变化时才提交 + 推送，避免空 commit 刷远端。
@@ -151,10 +151,12 @@ if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
   GIT_BIN="${GIT_BIN:-$GIT}"
   # 先 stage（含未跟踪的新日期目录），再比对暂存区，才能捕获「新增日期」这类纯新增。
   # 仅用 `git diff` 会漏掉未跟踪文件，导致新会话日永不提交。
-  "$GIT" -C "$ROOT" add "$ROOT/Loom/raw/chat-logs/"
-  if ! "$GIT" -C "$ROOT" diff --cached --quiet -- "$ROOT/Loom/raw/chat-logs/"; then
+  "$GIT" -C "$ROOT" add "$ROOT/Loom/raw/chatlog/"
+  if ! "$GIT" -C "$ROOT" diff --cached --quiet -- "$ROOT/Loom/raw/chatlog/"; then
     TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-    "$GIT" -C "$ROOT" commit -m "chore(chat-logs): 自动采集同步 $TS"
+    # 路径限定提交：即使索引里残留其他已暂存文件，也只提交采集产物，
+    # 防止 launchd 自动提交把用户手工 stage 的无关改动一并带上远端。
+    "$GIT" -C "$ROOT" commit -m "chore(chatlog): 自动采集同步 $TS" -- "$ROOT/Loom/raw/chatlog/"
     # 推送前先等网络就绪（开盖瞬间 WiFi 常未连上），就绪后再 push；
     # 仍失败（离线/远端拒绝）不阻断采集，下次触发重试。
     try_push "$ROOT"

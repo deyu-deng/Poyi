@@ -37,11 +37,9 @@ Windows 使用盘符（C: / D: / ...）区分物理/逻辑分区：
 
 | 子目录 | 内容 | 示例 | 禁止 |
 |---|---|---|---|
-| `Runtimes/` | 系统级运行时环境 | Miniconda、Node.js、JDK、.NET SDK、Go、npm 全局包 | 项目 venv/poetry 环境 |
-| `SDKs/` | 独立工具型 SDK | Android SDK、CUDA Toolkit、Unreal Engine、Windows SDK | 项目级 SDK 配置 |
-| `AI/` | AI 模型和推理引擎 | Ollama 模型、Whisper 模型、Stable Diffusion 权重 | 项目内的模型缓存 |
-| `Libraries/` | 跨项目共享的库源码 | 下载研究的框架源码、通用工具库 | 项目 `node_modules/`、`site-packages/` |
-| `Tools/` | 开发辅助工具（便携版） | 数据库 GUI 客户端、API 测试工具 | 注册表依赖的软件（→ `D:\Software\`） |
+| `Home/` | 模拟 Windows 用户目录副本 | .ssh/.config/.vscode/.ohos 等 dotfiles | 项目代码 |
+| `Toolchains/` | 工具链族（按工具分） | Android/ARM/C++/Flutter/Huawei/Node/Python/Rust/TeX | 项目级配置 |
+| `Virtualization/` | 虚拟化 | WSL | 生产数据 |
 
 ---
 
@@ -49,20 +47,28 @@ Windows 使用盘符（C: / D: / ...）区分物理/逻辑分区：
 
 | 用途 | 路径 |
 |---|---|
-| 项目代码 | `D:\Cloud\Projects\01-Prism\` 等 |
-| SRTP 文献 | `D:\Cloud\Research\01-SRTP\Lit\` |
-| 笔记 | `D:\Mind\Vault\notes\` |
+| 项目代码 | `D:\Cloud\Projects\{名称}\`（无编号扁平 kebab-case，如 Aura/Vaelis/Prism） |
+| 项目沙盒 | `D:\Cloud\Projects\_Sandbox\` |
+| 第一课堂 | `D:\Cloud\Courses\` |
+| 履历/事件 | `D:\Cloud\Events\` |
+| 媒体资产 | `D:\Cloud\Media\` |
+| 破解版安装包收藏 | `D:\Cloud\Library\`（CAD/Media/Game/Dev 分组） |
+| 知识库核心 | `D:\Mind\Vault\`（notes/journal/meta/projects/inbox） |
+| 知识库笔记 | `D:\Mind\Vault\notes\` |
 | 日记 | `D:\Mind\Vault\journal\` |
 | 知识库决策/工作流 | `D:\Mind\Vault\meta\` |
-| 破解版安装包收藏 | `D:\Cloud\Library\`（CAD/Media/Game/Dev 分组） |
+| 知识库项目规划 | `D:\Mind\Vault\projects\`（plan.md+progress.md+research.md 三件套） |
+| Skill 权威源 | `D:\Mind\Loom\skills\` |
 | 已装软件本地 | `D:\Software\` |
-| 临时安装包 | `D:\Inbox\` 根（扁平化） |
-| Zotero 文献库 | `D:\Data\Literature\storage\` |
-| 微信本地数据库 | `D:\Data\Collaboration\WeChat\` |
-| 钉钉本地数据库 | `D:\Data\Collaboration\DingTalk\` |
-| Ollama 模型 | `D:\Development\AI\OllamaModels\` |
-| Python 环境 | `D:\Development\Runtimes\Miniconda\` |
-| npm 全局路径 | `D:\Development\Runtimes\npm-global\` |
+| 便携工具/脚本 | `D:\Tools\`（Dev/Media/Network/Scripts/System） |
+| 临时中转站 | `D:\Inbox\` 根（扁平化） |
+| Zotero 文献库 | `D:\Data\AppData\Zotero\` |
+| 微信本地数据库 | `D:\Data\AppData\WeChat\` |
+| QQ 本地数据库 | `D:\Data\AppData\QQ\` |
+| 华为模拟器/DevEco 数据 | `D:\Data\AppData\Huawei\`、`D:\Data\Cache\DevEco\` |
+| npm 全局路径 | `D:\Data\AppData\npm\` |
+| 开发工具链 | `D:\Development\Toolchains\`（Android/ARM/C++/Flutter/Huawei/Node/Python/Rust/TeX） |
+| WSL 虚拟化 | `D:\Development\Virtualization\WSL\` |
 
 ---
 
@@ -74,7 +80,7 @@ Windows 使用盘符（C: / D: / ...）区分物理/逻辑分区：
 
 ## C 盘 vs D 盘职责
 
-- **D 盘**：用户主动管理的资产（Cloud/Library、Projects/Sandbox、Cloud/Vault）
+- **D 盘**：用户主动管理的资产（Cloud/Library、Projects、Mind/Vault + Loom）
 - **C 盘**：被动产生的数据（软件缓存、聊天数据库、OneDrive 临时、卸载备份残留）+ 必须保留的系统区
 
 详见 `references/c-drive-audit.md`。
@@ -115,7 +121,7 @@ C 盘满时**第一嫌疑区**：`C:\Users\<user>\Desktop\` 常有卸载备份�
 
 ## computer-map.json
 
-Windows 下 `computer-map.json` 位置：`D:\Cloud\Vault\Context\computer-map.json`。由 `generate-map.py` 生成，只扫 D 盘。
+Windows 下 `computer-map.json` 位置：`D:\Mind\Vault\Context\computer-map.json`。由 `D:\Mind\Loom\skills\filesystem\scripts\generate-map.py` 生成，只扫 D 盘。
 
 ---
 

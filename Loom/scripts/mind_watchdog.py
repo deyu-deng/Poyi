@@ -27,7 +27,7 @@ class MindEventHandler(FileSystemEventHandler):
         path = Path(event.src_path)
         
         # 1. 监听对话归档
-        if "chat-logs" in path.as_posix() and "digested" in path.as_posix() and path.name == "knowledge.json":
+        if "chatlog" in path.as_posix() and "digested" in path.as_posix() and path.name == "knowledge.json":
             print(f"[Watchdog] 侦测到对话归档更新: {path}")
             self.trigger_librarian_ingest(path)
             

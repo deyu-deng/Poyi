@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Mac 版 chat-logs 聚合脚本 —— 通过统一 exporters 框架抽取 + 信号分离。
+Mac 版 chatlog 聚合脚本 —— 通过统一 exporters 框架抽取 + 信号分离。
 
 设计（与 Windows aggregate_win.py 对齐，使用 mac 目录布局）:
 - 输入: 由 exporters/ 框架从各本地源（Marvis / Antigravity / WorkBuddy ...）实时抽取
-- 输出: Loom/raw/chat-logs/digested/<YYYY-MM-DD>/summary.md
+- 输出: Loom/raw/chatlog/digested/<YYYY-MM-DD>/summary.md
                             digested/<YYYY-MM-DD>/_pending_digestion.json   (AI 语义消化信号)
                             digested/<YYYY-MM-DD>/_sessions_extract.json   (供语义消化读取的精简抽取)
 
@@ -39,7 +39,7 @@ if hasattr(sys.stderr, "reconfigure"):
 SCRIPT = Path(__file__).resolve()
 MIND_ROOT = SCRIPT.parents[2]            # .../Loom/scripts -> Mind
 LOOM_ROOT = SCRIPT.parents[1]            # .../Loom
-CHAT = MIND_ROOT / "Loom" / "raw" / "chat-logs"
+CHAT = MIND_ROOT / "Loom" / "raw" / "chatlog"
 DIGESTED = CHAT / "digested"
 
 # exporters 框架与本脚本同目录
@@ -109,14 +109,21 @@ def collect_sessions():
 
 
 def bucket_by_date(sessions):
-    """返回 {date: [per-day-session-record]}。"""
+    """返回 {date: [per-day-session-record]}。
+
+    无时间戳的消息（如 Antigravity protobuf 抽取）归入会话兜底日期
+    （会话内最早可定位的日期，其次导出器提供的 fallback_time），
+    不再静默丢弃——否则整源数据会在分桶环节全部丢失。
+    """
     by_date = defaultdict(list)
     for s in sessions:
         per_day = defaultdict(lambda: {"n": 0, "user": 0, "first_user": None, "samples": []})
+        dated = [d for d in (norm_date(m.get("time")) for m in s["messages"]) if d]
+        fallback_day = min(dated) if dated else norm_date(s.get("fallback_time"))
         for m in s["messages"]:
-            day = norm_date(m.get("time"))
+            day = norm_date(m.get("time")) or fallback_day
             if not day:
-                # 没有时间戳的消息归入会话最早可用日期（或跳过）
+                # 连兜底日期都无法定位（无任何时间线索），只能跳过
                 continue
             rec = per_day[day]
             rec["n"] += 1

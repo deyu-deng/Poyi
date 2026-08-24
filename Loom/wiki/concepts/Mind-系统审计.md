@@ -23,8 +23,8 @@ tags: [mind, 审计, 对抗性测试, 文件系统]
 
 ## 关键事实
 
-- P0发现：SOUL.md仍存在（上次审计的修复未生效）；chat-logs下声称的4目录(marvis/chatgpt/openai/windsurf)物理不存在
-- P1发现：srtp项目缺plan.md；propagation-map中raw/2026-06-30(~600文件)实际路径为chat-logs/raw/2026-06-30/
+- P0发现：SOUL.md仍存在（上次审计的修复未生效）；chatlog下声称的4目录(marvis/chatgpt/openai/windsurf)物理不存在
+- P1发现：srtp项目缺plan.md；propagation-map中raw/2026-06-30(~600文件)实际路径为chatlog/raw/2026-06-30/
 - P2发现：Wiki几乎为空（12文件，各domain/concept/entity/source均显示'暂无条目'）
 - 23个技能目录物理存在，与INDEX.md一致
 - Loom存在损坏文件（截断的.json扩展名）

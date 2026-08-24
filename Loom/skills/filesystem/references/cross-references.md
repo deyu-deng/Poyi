@@ -6,11 +6,13 @@
 
 ## 与 inbox skill 的引用
 
+> **2026-08-23 更新**：inbox skill 已并入 Loom 权威库时归档移除，以下引用为历史记录，目标文件已不存在，不再作为 active 引用。
+
 ### MSYS 路径陷阱（跨 skill 通用规则）
 
-- **定义位置**：`inbox/references/cron-delivery-pitfalls.md §F`
+- **定义位置**：~~`inbox/references/cron-delivery-pitfalls.md §F`~~（inbox 已移除）
 - **filesystem 应引用的位置**：§0 关键陷阱（在陷阱 0.11 之后加一条 0.12）
-- **当前状态**：✅ 已处理（2026-06-30，cron-delivery-pitfalls.md 已标注 Hermes-era 警告）
+- **当前状态**：⚠️ 源已失效，规则已由 filesystem SKILL.md §0 陷阱覆盖
 - **规则摘要**：脚本里出现 `/c/` `/d/` `/tmp/` 一律视为 bug，改用 `$TEMP` `%TEMP%` 或 `D:\\` 绝对路径
 - **真实案例**：2026-06-15 20:11 inbox cron 把 `/c/tmp/` 解析为 `D:\\c\\tmp\\`，在 D 盘根创建了 `c/` 目录
 

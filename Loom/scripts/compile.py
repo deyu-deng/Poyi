@@ -21,7 +21,8 @@ SKILLS_DIR = LOOM_DIR / "skills"
 DIST_DIR = LOOM_DIR / "dist"
 
 # 不需要编译的 skill（独立子系统）；以 _ 开头的目录（如 _archive）自动跳过
-SKIP_SKILLS = {"animation", "notecraft"}
+# animation / notecraft 已分别于 2026-08 归档/合并删除，跳过名单随之清空
+SKIP_SKILLS: set = set()
 SKIP_DIR_PREFIXES = ("_",)
 
 REF_PATTERNS = [

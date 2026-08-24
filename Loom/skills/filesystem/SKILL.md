@@ -1,7 +1,7 @@
 ---
 name: filesystem
 description: "跨平台文件系统规则：约束 Agent 在所有文件操作中的路径、命名、目录结构行为。平台检测 + 决策树 + 自查机制。触发词：'放哪里'、'命名'、'装依赖'、'文件结构'、'系统盘满了'。"
-metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-27", "deps": []}
+metadata: {"version": "1.1.0", "owner": "deyu-deng", "last_validated": "2026-08-23", "deps": []}
 ---
 # Filesystem — 跨平台文件系统 skill
 
@@ -22,6 +22,7 @@ Agent 加载本 skill 后，**第一步**检测当前操作系统：
    ├── MINGW* / MSYS* / CYGWIN* → references/platforms/windows.md
    └── 其他   → 默认加载 references/platforms/windows.md，并告知用户平台未知
 3. 后续所有路径决策以平台文件中的期望结构为准
+4. **静默漂移自检（A 方案）**：若 `scripts/drift-check.py` 存在，执行 `python scripts/drift-check.py --quiet`；退出码 0 则继续，非 0 则把输出的差异报告展示给用户，询问是否更新 windows.md / generate-map.py（详见 `references/self-update.md`）
 ```
 
 **平台文件内容**：
@@ -201,7 +202,7 @@ X 是什么类型？
 ├── 凭证 (身份证/合同)
 │   └── Archive/Credentials/{ID|Party}/...
 ├── 配置/缓存（软件运行时）
-│   └── Data/{Config|Cache|Collaboration}/...
+│   └── Data/{AppData|Cache|Config}/...
 ├── 工具脚本
 │   └── Tools/Scripts/{你的脚本}/
 ├── 其他 / 不确定
@@ -387,6 +388,23 @@ filesystem/
 ---
 
 ## 9. changelog
+
+### 2026-08-23 v1.2.0
+
+- **新增被动自更新双通道（A+B 方案）**：`scripts/drift-check.py` 结构漂移检测脚本（复用 generate-map.py DIRECTORY_NOTES 为期望源，扫描顶层+二层，报告缺失/新增）
+- **A 方案**：SKILL.md §0 平台检测新增第 4 步「静默漂移自检」，Agent 加载 skill 时自动跑 `drift-check.py --quiet`，有差异才提示
+- **B 方案**：每周日 09:00 定时任务自动巡检 drift-check，有差异才提醒用户
+- **generate-map.py 清理**：移除 Software/iTunes、Software/KGMusic 等失效键，Tools/Media 对齐实际（ComfyUI）
+- **self-update.md 重写**：新增 drift-check 说明，旧手动触发条件降级为兜底
+
+### 2026-08-23 v1.1.0
+
+- **目录结构对齐实际磁盘**：`references/platforms/windows.md` 更新 Development 为 Home/Toolchains/Virtualization、Data 为 AppData/Cache/Config、新增 Mind 顶层（Loom skill 权威源 + Vault）
+- **项目命名规则修正**：废弃 `Projects/{NN-Name}/` 编号制，改为无编号扁平 kebab-case
+- **路径速查表全面刷新**：移除失效路径（D:\Data\Literature、D:\Data\Collaboration、D:\Development\AI、D:\Development\Runtimes 等），补充实际路径
+- **computer-map.json 落点修正**：`D:\Cloud\Vault\Context` → `D:\Mind\Vault\Context`，generate-map.py 输出路径同步
+- **cross-references 死链清理**：inbox skill 已归档移除，相关引用标记为历史
+- **generate-map.py 注释同步**：DIRECTORY_NOTES 更新 Development/Data/Mind 新结构
 
 ### 2026-06-30 v3.2.0
 

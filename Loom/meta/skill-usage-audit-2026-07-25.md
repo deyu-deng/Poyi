@@ -1,7 +1,7 @@
 # Skill 使用频率审计与裁剪建议
 
 > 日期: 2026-07-25 · 路线: B（保守裁剪 + 标准化）
-> 数据源: `Loom/raw/chat-logs/`（30 个每日 digested 摘要 + 4 平台 raw exports，约 109 个 digest 文件 + exports）
+> 数据源: `Loom/raw/chatlog/`（30 个每日 digested 摘要 + 4 平台 raw exports，约 109 个 digest 文件 + exports）
 
 ## 0. TL;DR
 

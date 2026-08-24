@@ -35,7 +35,7 @@ Mind 不是一个文件仓库，而是一个**能自我维持的个人知识操�
 - 每条笔记有实质内容；空壳 skeleton 仅允许显式标注「待 ingest」。
 
 ### 3. 管线运转 — target 9
-- chat-logs 消化**每日自动追平**，`digested/` 滞后 ≤ 1 天。
+- chatlog 消化**每日自动追平**，`digested/` 滞后 ≤ 1 天。
 - Inbox 捕获自动发生，不靠手动搬运。
 - 提醒 / 雷达 / 机会按 `inbox` skill 节奏自动触发。
 - Hot Cache 自动刷新，不靠人手动跑。

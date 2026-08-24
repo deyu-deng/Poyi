@@ -175,10 +175,10 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
    - **响应**：不问废话，直接提取结构化概念，调用内部检索，将笔记存入 `Loom/wiki/concepts/`，并强制注入 `[[相关已有笔记]]` 双链。实现知识复利。
 2. **场景二：灵感立项与执行 (Manager 意图)**
    - **触发**：用户说“开个新计划”或“推进 XX 项目”。
-   - **响应**：严格在 `Vault/projects/` 下用 `kebab-case` 创建目录，并初始化/更新 `plan.md`、`progress.md` 和 `research.md` 三件套。
+   - **响应**：在 `Vault/projects/` 下按用户给定名称创建目录（命名见 §5 项目命名约定，不强制 kebab-case），并初始化/更新 `plan.md`、`progress.md` 和 `research.md` 三件套。
 3. **场景三：强迫症文件管家 (Engineer 意图)**
    - **触发**：任何涉及文件创建或保存的操作。
-   - **响应**：作为底层拦截器，强制校验目录结构（只能在 9 大顶层目录）与命名（`kebab-case`），自动纠正偏离。
+   - **响应**：作为底层拦截器，强制校验目录结构（只能在 9 大顶层目录）；命名尊重用户给定名称（见 §5），不强制 kebab-case，不自动纠正专有名词/编号/大写连字符。
 4. **场景四：信源日抛消化 (Cron 闭环)**
    - **触发**：外部廉价 Agent 定时运行 `aggregate_win.py` 将聊天数据落盘至 `Loom/raw/chat-logs/exports/`，并提炼为 `knowledge.json`。
    - **响应**：被 `mind_watchdog.py` 唤醒后，自动将这些提炼出的精华编织进知识库。
@@ -190,7 +190,7 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
 - **Vault 禁止出现指向 Loom 的链接**：两个区独立呈现
 - **Vault 禁止 AI 元注释**：不写"来源：XX""经 X 消化""最后更新：YYYY-MM-DD"
 - **项目命名用自然英文**，多词以 `-` 连接（如 `Battery-Box-Cart`），大小写按项目名本身
-- **文件命名用英文 kebab-case**（如 `Words.md` 而非 `词汇.md`）——适用于 `projects/`、`Loom/scripts/`、`Loom/skills/` 及代码类文件。**例外**：`Vault/notes/` 七大领域笔记刻意使用中文描述性文件名（可含空格，如 `工程图学.md`、`ch01 质点运动学.md`），因人类在 Obsidian 中以中文导航，此为该域的既定设计选择，不强制英文化、亦不触发 Engineer 路径纠偏。
+- **文件命名用英文 kebab-case**（如 `Words.md` 而非 `词汇.md`）——适用于 `Loom/scripts/`、`Loom/skills/` 及代码类文件；`projects/` 目录名见 §5 项目命名约定（用户给定为准，不强制 kebab）。**例外**：`Vault/notes/` 七大领域笔记刻意使用中文描述性文件名（可含空格，如 `工程图学.md`、`ch01 质点运动学.md`），因人类在 Obsidian 中以中文导航，此为该域的既定设计选择，不强制英文化、亦不触发 Engineer 路径纠偏。
 - **SOUL.md 位于 Vault/meta/SOUL.md** —— 系统灵魂文件
 - **修复腐烂度的审计报告**位于 Loom/meta/archive/decay-audit-*.md
 - **技能修改优先于新建**：当需要扩展已有技能的功能时，优先在现有 SKILL.md 内增加章节，而非创建新的独立 skill。新建 skill 仅在该功能无法合理归属到任何已有 skill 时才允许。此规则旨在防止 skill 碎片化（参见审计日志 2026-07-19）

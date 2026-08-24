@@ -13,8 +13,12 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
-SKILLS_DIR = Path(r"D:\Mind\Loom\skills")
-AGENTS_MD = Path(r"D:\Mind\AGENTS.md")
+# 脚本相对定位（AGENTS §0：<MIND_ROOT> 双端占位，禁止写死盘符；
+# 本文件位于 <MIND_ROOT>/Loom/scripts/ 下，向上两级即仓库根）
+_SCRIPT = Path(__file__).resolve()
+MIND_ROOT = _SCRIPT.parents[2]
+SKILLS_DIR = MIND_ROOT / "Loom" / "skills"
+AGENTS_MD = MIND_ROOT / "AGENTS.md"
 INDEX_MD = SKILLS_DIR / "INDEX.md"
 INDEX_VERSION = "4.0.0"
 TODAY = date.today().isoformat()
