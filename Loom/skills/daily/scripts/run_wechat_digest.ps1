@@ -1,5 +1,5 @@
-# -*- coding: utf-8 -*-
-# run_wechat_digest.ps1 — 微信管道一键全自动入口
+﻿# -*- coding: utf-8 -*-
+# run_wechat_digest.ps1 - 微信管道一键全自动入口
 #
 # 职责：
 #   1. 从 passphrase.txt 读取微信密钥（dbKey / imageXorKey / imageAesKey）
@@ -11,21 +11,23 @@
 # 用法（无需手动开任何软件）：
 #   powershell -ExecutionPolicy Bypass -File run_wechat_digest.ps1
 #
-# ⚠️ 重建自规范（2026-08-24）：下列 CONFIG 中带 (需核对) 的项请在你机器上确认后填好。
-#   - passphrase.txt 的实际格式（key=value 还是纯 hex 行）
-#   - WeChat 数据目录（_c19c 后缀目录）的真实路径
+# 说明：本脚本位置无关——MIND_ROOT 由脚本自身路径推导，仓库迁到任何目录都能直接用。
+#       CONFIG 中带 (需核对) 的项请在你机器上确认后填好。
 
 # ===================== CONFIG（按需核对） =====================
 $CHATLOG_EXE   = "D:/Tools/wechat/chatlog/chatlog.exe"      # chatlog 二进制
 $WORK_DIR      = "D:/Tools/wechat/chatlog"                  # chatlog.json / 日志落点
-$PASSPHRASE    = "D:/Tools/wechat/chatlog/passphrase.txt"   # 密钥文件（UTF-8）
+$PASSPHRASE    = "D:/Tools/wechat/keys/passphrase.txt"      # 密钥文件（UTF-8，ReadWxKey 输出）
 $PYTHON        = "C:/Users/xgbc/.workbuddy/binaries/python/versions/3.13.12/python.exe"
-$DIGEST_SCRIPT = "D:/Mind/Loom/skills/daily/scripts/digest_scan.py"
-$EXTRACT_SCRIPT= "D:/Mind/Loom/scripts/extract_insights.py"
 $HTTP_ADDR     = "127.0.0.1:5030"
 # WeChat 数据目录：留空则自动探测；手动填可跳过探测（例：C:/Users/xgbc/Documents/WeChat Files\xxxx_c19c）
 $WECHAT_DATA_DIR = ""
 # =============================================================
+
+# --- 由脚本自身路径推导仓库根（位置无关，适配仓库迁移） ---
+$MIND_ROOT = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\..')).Path
+$DIGEST_SCRIPT  = Join-Path $MIND_ROOT 'Loom\skills\daily\scripts\digest_scan.py'
+$EXTRACT_SCRIPT = Join-Path $MIND_ROOT 'Loom\scripts\extract_insights.py'
 
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
@@ -34,13 +36,18 @@ function Write-Log($msg) { Write-Host $msg -ForegroundColor Cyan }
 
 # --- 读密钥（UTF-8 显式读，避免 GBK 乱码导致密钥不匹配） ---
 function Read-Keys {
-    if (-not (Test-Path $PASSPHRASE)) { throw "passphrase.txt 不存在: $PASSPHRASE" }
-    $lines = [System.IO.File]::ReadAllLines($PASSPHRASE, [System.Text.Encoding]::UTF8)
+    # 候选路径：配置项优先，其次常见位置（keys/ 子目录）
+    $candidates = @($PASSPHRASE, "D:/Tools/wechat/keys/passphrase.txt", "D:/Tools/wechat/chatlog/passphrase.txt")
+    $found = $null
+    foreach ($c in $candidates) { if (Test-Path $c) { $found = $c; break } }
+    if (-not $found) { throw "passphrase.txt 不存在（已尝试: $($candidates -join ', ')）" }
+    Write-Log "读取密钥: $found"
+    $lines = [System.IO.File]::ReadAllLines($found, [System.Text.Encoding]::UTF8)
     $k = @{ dbKey=""; imageXorKey=""; imageAesKey="" }
     foreach ($ln in $lines) {
         $t = $ln.Trim()
-        if ($t -match '^(dbKey|data_key)\s*[=:]\s*(.+)$')        { $k.dbKey = $Matches[2].Trim() }
-        elseif ($t -match '^(imageXorKey|image_xor_key)\s*[=:]\s*(.+)$') { $k.imageXorKey = $Matches[2].Trim() }
+        if ($t -match '^(dbKey|data_key)\s*[=:]\s*(.+)$')                 { $k.dbKey = $Matches[2].Trim() }
+        elseif ($t -match '^(imageXorKey|image_xor_key)\s*[=:]\s*(.+)$')  { $k.imageXorKey = $Matches[2].Trim() }
         elseif ($t -match '^(imageAesKey|image_aes_key|img_key)\s*[=:]\s*(.+)$') { $k.imageAesKey = $Matches[2].Trim() }
     }
     # 兜底：若整行就是 64-hex（无 key= 前缀），按顺序赋值
@@ -60,11 +67,9 @@ function Resolve-DataDir {
     $docs = [System.Environment]::GetFolderPath('MyDocuments')
     $base = Join-Path $docs 'WeChat Files'
     if (Test-Path $base) {
-        # 优先匹配 *_c19c 目录
         $c19 = Get-ChildItem $base -Directory -Recurse -ErrorAction SilentlyContinue |
                Where-Object { $_.Name -match '_c19c$' } | Select-Object -First 1
         if ($c19) { return $c19.FullName }
-        # 否则取最近修改的账号目录
         $acct = Get-ChildItem $base -Directory -ErrorAction SilentlyContinue |
                 Sort-Object LastWriteTime -Descending | Select-Object -First 1
         if ($acct) { return $acct.FullName }
@@ -78,32 +83,22 @@ function Ensure-ChatlogConfig($keys, $dataDir) {
     $cfg = @{ version = 4; platform = "windows"; data_dir = $dataDir;
               data_key = $keys.dbKey; img_key = $keys.imageAesKey;
               http_addr = $HTTP_ADDR; auto_decrypt = $true }
-    # 兼容旧字段：部分 chatlog 版本认 image_xor_key
     $cfg.image_xor_key = $keys.imageXorKey
     $cfg | ConvertTo-Json -Depth 3 | Out-File -FilePath $cfgPath -Encoding utf8
     Write-Log "已写入 chatlog.json -> $cfgPath"
 }
 
-# --- 启动 chatlog server（无界面常驻） ---
+# --- 启动 chatlog server（无界面常驻，输出写日志） ---
 function Start-ChatlogServer {
     if (-not (Test-Path $CHATLOG_EXE)) { throw "chatlog.exe 不存在: $CHATLOG_EXE" }
     $logPath = Join-Path $WORK_DIR 'chatlog_server.log'
-    $psi = New-Object System.Diagnostics.ProcessStartInfo
-    $psi.FileName = $CHATLOG_EXE
-    $psi.Arguments = "server --addr $HTTP_ADDR --work-dir `"$WORK_DIR`" --auto-decrypt"
-    $psi.UseShellExecute = $false
-    $psi.RedirectStandardOutput = $true
-    $psi.RedirectStandardError = $true
-    $psi.CreateNoWindow = $true
-    $proc = [System.Diagnostics.Process]::Start($psi)
-    Write-Log "chatlog server 启动 (pid=$($proc.Id))，日志 -> $logPath"
-    # 后台把输出写入日志
-    $job = Start-ThreadJob -ScriptBlock {
-        param($p, $log)
-        $p.StandardOutput.ReadToEnd() | Out-File -FilePath $log -Encoding utf8 -Append
-        $p.StandardError.ReadToEnd()  | Out-File -FilePath $log -Encoding utf8 -Append
-    } -ArgumentList $proc, $logPath
-    return $proc
+    $logErr  = Join-Path $WORK_DIR 'chatlog_server.err'
+    $p = Start-Process -FilePath $CHATLOG_EXE `
+        -ArgumentList "server","--addr",$HTTP_ADDR,"--work-dir",$WORK_DIR,"--auto-decrypt" `
+        -NoNewWindow -PassThru `
+        -RedirectStandardOutput $logPath -RedirectStandardError $logErr
+    Write-Log "chatlog server 启动 (pid=$($p.Id))，日志 -> $logPath"
+    return $p
 }
 
 # --- 等待服务就绪 ---
@@ -123,13 +118,14 @@ function Wait-Ready($timeoutSec=120) {
 # ===================== MAIN =====================
 try {
     Write-Log "== 微信管道启动 =="
+    Write-Log "MIND_ROOT = $MIND_ROOT"
     $keys = Read-Keys
     $dataDir = Resolve-DataDir
     Write-Log "数据目录: $dataDir"
     Ensure-ChatlogConfig $keys $dataDir
     $server = Start-ChatlogServer
     if (-not (Wait-Ready)) {
-        Write-Log "⚠️ chatlog 服务在 $($timeoutSec=120) 秒内未就绪，请查看 chatlog_server.log"
+        Write-Log "chatlog 服务在 120 秒内未就绪，请查看 chatlog_server.log / .err"
         exit 1
     }
     Write-Log "== 拉取并落盘 digest =="
@@ -141,6 +137,6 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "extract_insights.py 失败 (exit=$LASTEXITCODE)" }
     Write-Log "== 完成。chatlog server 保持常驻（pid=$($server.Id)） =="
 } catch {
-    Write-Host "❌ 失败: $_" -ForegroundColor Red
+    Write-Host "失败: $_" -ForegroundColor Red
     exit 1
 }
