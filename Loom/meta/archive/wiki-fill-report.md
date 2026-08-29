@@ -1,7 +1,7 @@
 # Wiki 填充报告
 
 - 生成时间: 2026-07-02 17:56
-- 数据来源: `D:/Mind/Loom/raw/chat-logs/digested/`
+- 数据来源: `D:/Projects/Poyi/Loom/raw/chat-logs/digested/`
 
 ## 统计摘要
 

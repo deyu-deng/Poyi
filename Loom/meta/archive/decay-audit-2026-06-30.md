@@ -39,7 +39,7 @@ AIGC:
 | 5 | `Loom/skills/inbox/references/scout-pitfalls.md` | L157 | "hermes 跨平台" | 🟡 改为"跨平台"即可 |
 | 6 | `Loom/skills/filesystem/references/sync-strategy.md` | 全文 | 标题 `Sync 策略：D:\Cloud\ vs ~/.hermes/skills/`，全篇围绕 Hermes `external_dirs` 机制、`~/.hermes/skills/` 与 Vault 的双重维护问题 | 🔴 整篇文档的上下文已过时。Marvis 不再有 `~/.hermes/skills/` 副本机制。建议归档或重写为「Vault vs Loom 双重维护问题」 |
 | 7 | `Loom/skills/filesystem/references/naming-workflow.md` | L140 | "`~/.hermes/skills/` 是 Hermes 加载的副本" | 🟡 同 sync-strategy，需改写 |
-| 8 | `Loom/skills/filesystem/references/misc-conventions.md` | L81, L85 | "D:\Mind\Loom\skills\ vs ~/.hermes\skills\" | 🟡 改写为仅讨论 Loom skills |
+| 8 | `Loom/skills/filesystem/references/misc-conventions.md` | L81, L85 | "D:\Projects\Poyi\Loom\skills\ vs ~/.hermes\skills\" | 🟡 改写为仅讨论 Loom skills |
 | 9 | `Loom/skills/filesystem/references/platforms/macos.md` | L198-L202 | "已知 Bug：Hermes cwd 缓存旧用户名" | 🟡 改为"Agent cwd 缓存旧用户名" |
 | 10 | `Loom/skills/INDEX.md` | L63 | `sync-strategy.md` 描述为 "D:/Cloud vs ~/.hermes 同步" | 🟡 更新描述 |
 | 11 | `Loom/skills/animation/INDEX.md` | L67, L84 | "Windows + Hermes 环境"、"Hermes 库可执行 skill" | 🟡 改为"Windows + Agent 环境"、"Agent 库可执行 skill" |
@@ -57,11 +57,11 @@ AIGC:
 
 | 来源 | 声称位置 | 实际位置 |
 |---|---|---|
-| `profile/SKILL.md` L74 | "自维护 8 个 skill，位于 `D:\Cloud\Vault\Skills\`" | **`D:\Mind\Vault\Skills\` 不存在**，实际在 `D:\Mind\Loom\skills\`（23 个目录） |
+| `profile/SKILL.md` L74 | "自维护 8 个 skill，位于 `D:\Cloud\Vault\Skills\`" | **`D:\Projects\Poyi\Vault\Skills\` 不存在**，实际在 `D:\Projects\Poyi\Loom\skills\`（23 个目录） |
 | `filesystem/references/sync-strategy.md` L7 | "`D:\Cloud\Vault\Skills\` 是唯一权威源" | 同上，不存在 |
 
 **影响**：任何按 profile 指引去 `Vault/Skills/` 找 skill 的 Agent 会找不到。  
-**修复**：profile L74 改为 `D:\Mind\Loom\skills\`；sync-strategy.md 整体需重写。
+**修复**：profile L74 改为 `D:\Projects\Poyi\Loom\skills\`；sync-strategy.md 整体需重写。
 
 ### 2.2 🔴 严重：Skill 数量矛盾
 
@@ -207,7 +207,7 @@ profile 中「项目」表已对齐 Vault/projects/INDEX.md（使用 FormulaStud
 #### 🔴 P0 — 立即修复（本周内）
 
 1. **统一 Skill 物理位置声明**  
-   修改 `profile/SKILL.md` L74：`D:\Cloud\Vault\Skills\` → `D:\Mind\Loom\skills\`  
+   修改 `profile/SKILL.md` L74：`D:\Cloud\Vault\Skills\` → `D:\Projects\Poyi\Loom\skills\`  
    修改 `filesystem/references/sync-strategy.md`：全篇重写，去掉 `~/.hermes/skills/` 逻辑
 
 2. **清理 SOUL.md**  

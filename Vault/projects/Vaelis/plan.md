@@ -17,7 +17,7 @@ summary: 个人 AI Agent(Hermes Agent fork,去品牌化 Vaelis)。定位贾维�
 
 ## Goal
 
-打造个人 AI Agent(Hermes Agent fork,去品牌化 Vaelis),定位**贾维斯式主动型 AI 秘书**:以 Mind(D:\Mind)为记忆脑,核心窄腰 + 边缘扩展,全面对接用户生活与项目,主动推进长程任务。
+打造个人 AI Agent(Hermes Agent fork,去品牌化 Vaelis),定位**贾维斯式主动型 AI 秘书**:以 Mind(D:\Projects\Poyi)为记忆脑,核心窄腰 + 边缘扩展,全面对接用户生活与项目,主动推进长程任务。
 
 ## Roadmap
 
@@ -64,7 +64,7 @@ summary: 个人 AI Agent(Hermes Agent fork,去品牌化 Vaelis)。定位贾维�
 
 - **贾维斯式 AI 秘书（本轮新增）**:Vaelis 核心定位从"AI Agent"升级为**主动型 AI 秘书**——对标钢铁侠 Jarvis,注重 AI 秘书性质与主动性质,全面了解用户(而非仅项目),主动推进长程任务。
 - **AI Native 生活系统**:人类只负责审核和提出新想法;12 条需求 + 5 项高级扩展(深夜自治/被动学习/信息猎犬/自我诊断升级/隐形管家),规格见 `output/AI-Native-Life-System-Spec-V1.md`。
-- **Mind(D:\Mind) = 记忆脑**:运行中学习到的技能/经验/偏好写入 Vault/Loom,任务前检索复用;对接 `plugins/memory/mind/` MemoryProvider(P0 provider / P1 +/mind skill / P2 向量增强)。**MVP 画像层直接原生适配 Mind**,不另起炉灶。
+- **Mind(D:\Projects\Poyi) = 记忆脑**:运行中学习到的技能/经验/偏好写入 Vault/Loom,任务前检索复用;对接 `plugins/memory/mind/` MemoryProvider(P0 provider / P1 +/mind skill / P2 向量增强)。**MVP 画像层直接原生适配 Mind**,不另起炉灶。
 - **底座不迁移**:继续 Hermes Agent(独立分支 + cherry-pick 上游修复),vs OpenClaw/IronClaw/AutoGPT/CrewAI/LangGraph 对比结论见 research.md。
 - **交互目标**:底层 Hermes 克制 UI + 上层 Marvis 式结果卡片(卡片化结果/安全确认 UX/领域路由无感化)。
 

@@ -183,8 +183,8 @@ def fetch_talker_messages(talker):
 
 
 def resolve_output_dir():
-    """落盘到 D:/Mind/Loom/raw/social/wechat/exports/<YYYY-MM-DD>/。
-    从本文件位置推导 Mind 根（Loom/skills/daily/scripts -> parents[4] = D:/Mind）；失败回退 $TEMP。
+    """落盘到 D:/Projects/Poyi/Loom/raw/social/wechat/exports/<YYYY-MM-DD>/。
+    从本文件位置推导 Mind 根（Loom/skills/daily/scripts -> parents[4] = D:/Projects/Poyi）；失败回退 $TEMP。
     """
     today = datetime.now().strftime("%Y-%m-%d")
     try:

@@ -3,7 +3,7 @@ type: audit
 title: "Mind 系统对抗性审计报告"
 date: 2026-07-01
 auditor: 第一性原则对抗性测试
-scope: D:\Mind 全系统
+scope: D:\Projects\Poyi 全系统
 severity_distribution:
   critical: 3
   medium: 5
@@ -58,7 +58,7 @@ Mind 系统**不是虚假项目**，核心骨架真实存在，有完整的 Git 
 **影响**：新 Agent 严格按照自举协议执行时，会在第五步遇到文件不存在的错误，导致接管流程中断。
 
 **证据**：
-- `Test-Path "D:\Mind\Loom\chat-logs\marvis"` → False
+- `Test-Path "D:\Projects\Poyi\Loom\chat-logs\marvis"` → False
 - chat-logs 实际只有 digested/、raw/、scripts/ 三个目录
 
 ---
@@ -167,7 +167,7 @@ INDEX.md 中已有明确说明，不影响使用，但与"所有技能都有 SKI
 - ✅ decay-audit-2026-06-30.md 报告内容详实（14850 字节）
 - ✅ 报告中发现的严重问题**已被修复**：
   - profile 中 skill 数量从"8个"更新为"23个" ✅
-  - profile 中 skill 位置从 `D:\Cloud\Vault\Skills\` 更新为 `D:\Mind\Loom\skills\` ✅
+  - profile 中 skill 位置从 `D:\Cloud\Vault\Skills\` 更新为 `D:\Projects\Poyi\Loom\skills\` ✅
   - SOUL.md 已从 Hermes 配置更新为通用人格入口 ✅
   - sync-strategy.md（Hermes 时代遗留）已删除 ✅
 - ✅ 审计机制有闭环：发现问题 → 修复问题

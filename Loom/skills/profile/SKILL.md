@@ -93,7 +93,7 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-
 ## 技术环境 (双端隔离配置)
 
 ### 🪟 Windows 桌面端 (主生产力)
-- **知识管理**：Obsidian（`D:/Mind`，vault 根；内含 `Vault/` 与 `Loom/`，2026-07 已从 `D:/Cloud/Vault/` 迁入）
+- **知识管理**：Obsidian（`D:/Projects/Poyi`，vault 根；内含 `Vault/` 与 `Loom/`，2026-07 已从 `D:/Cloud/Vault/` 迁入）
 - **文献管理**：Zotero
 - **CAD**：SolidWorks / Creo
 - **Adobe**：Premiere / AE

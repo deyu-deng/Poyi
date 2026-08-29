@@ -16,7 +16,7 @@ if hasattr(sys.stdout, 'reconfigure'):
 if hasattr(sys.stderr, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8')
 
-LOOM_DIR = Path(__file__).resolve().parent.parent  # D:\Mind\Loom
+LOOM_DIR = Path(__file__).resolve().parent.parent  # D:\Projects\Poyi\Loom
 SKILLS_DIR = LOOM_DIR / "skills"
 DIST_DIR = LOOM_DIR / "dist"
 

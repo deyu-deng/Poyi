@@ -402,7 +402,7 @@ filesystem/
 - **目录结构对齐实际磁盘**：`references/platforms/windows.md` 更新 Development 为 Home/Toolchains/Virtualization、Data 为 AppData/Cache/Config、新增 Mind 顶层（Loom skill 权威源 + Vault）
 - **项目命名规则修正**：废弃 `Projects/{NN-Name}/` 编号制，改为无编号扁平 kebab-case
 - **路径速查表全面刷新**：移除失效路径（D:\Data\Literature、D:\Data\Collaboration、D:\Development\AI、D:\Development\Runtimes 等），补充实际路径
-- **computer-map.json 落点修正**：`D:\Cloud\Vault\Context` → `D:\Mind\Vault\Context`，generate-map.py 输出路径同步
+- **computer-map.json 落点修正**：`D:\Cloud\Vault\Context` → `D:\Projects\Poyi\Vault\Context`，generate-map.py 输出路径同步
 - **cross-references 死链清理**：inbox skill 已归档移除，相关引用标记为历史
 - **generate-map.py 注释同步**：DIRECTORY_NOTES 更新 Development/Data/Mind 新结构
 

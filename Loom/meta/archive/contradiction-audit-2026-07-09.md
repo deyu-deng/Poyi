@@ -76,7 +76,7 @@
 
 ## 七、路径环境错配（Windows 路径写在 Mac 机器上）
 
-- `INDEX.md` YAML 中 `english` 技能的 `knowledge_domains` 及多处引用使用 `D:\Mind\Vault\notes\...` Windows 绝对路径（更新日志称"从 macOS 改为 Windows"）。
+- `INDEX.md` YAML 中 `english` 技能的 `knowledge_domains` 及多处引用使用 `D:\Projects\Poyi\Vault\notes\...` Windows 绝对路径（更新日志称"从 macOS 改为 Windows"）。
 - 但本机是 macOS，真实路径是 `/Users/ciel/Mind/Vault/notes/...`，且目录名带空格。
 - **结论**：任何按索引路径去读取的操作都会失败；索引与运行环境脱节。
 
@@ -99,7 +99,7 @@ AGENTS §6 审计日志（2026-07-01 / 07-02）声称已完成全量物理盘点
 
 | 优先级 | 问题 | 修复动作 |
 |---|---|---|
-| P0 | 七、路径环境错配 | 将 `D:\Mind\...` 改为 `/Users/ciel/Mind/...` |
+| P0 | 七、路径环境错配 | 将 `D:\Projects\Poyi\...` 改为 `/Users/ciel/Mind/...` |
 | P0 | 三/四、技能索引漏登 + 数量矛盾 | 重算 INDEX.yaml，补齐 5 个 wiki 技能，校正 total_skills |
 | P1 | 一/二、幽灵目录 | AGENTS §1 与磁盘对齐，删 `.beacon`/`.UTSystemConfig` 声明、修正 `.claude`/`.claudian` 层级、去掉 `output/` |
 | P1 | 六、影子项目 | 决定 `plobi-os`/`claude-obsidian-source` 是否登记，登记则补 INDEX，否则归档 |

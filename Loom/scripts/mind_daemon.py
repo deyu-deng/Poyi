@@ -11,7 +11,7 @@ from fastapi import FastAPI, Request
 app = FastAPI(title="Mind Daemon (Nerve Center)")
 
 # Base paths
-MIND_ROOT = Path("D:/Mind").resolve()
+MIND_ROOT = Path("D:/Projects/Poyi").resolve()
 INBOX_DIR = MIND_ROOT / "Vault" / "inbox"
 
 # Ensure inbox exists

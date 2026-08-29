@@ -6,7 +6,7 @@
 
 ## 2026-06-25: Mind 拆分（Loom + Vault）
 
-**背景**：原 `D:\Cloud\Vault`（拆分后 Windows 根改为 `D:\Mind`）混合了 AI 工作区和用户笔记，使用混乱。
+**背景**：原 `D:\Cloud\Vault`（拆分后 Windows 根改为 `D:\Projects\Poyi`）混合了 AI 工作区和用户笔记，使用混乱。
 
 **决策**：拆分为两个独立目录：
 - **Loom**（织机）：AI 工作区，遵循 Karpathy LLM Wiki 三层架构

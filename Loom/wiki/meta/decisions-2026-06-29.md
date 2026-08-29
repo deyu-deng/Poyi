@@ -12,9 +12,9 @@ status: stable
 
 ## 决策 1: LLM Wiki 知识库改造
 
-选定 D:\Mind 作为新知识库根目录，拆分为 Loom（AI管理区）和 Vault（用户笔记区），从 Cloud 中提出来放 D 盘根目录。Git 仓库对应 Mind。
+选定 D:\Projects\Poyi 作为新知识库根目录，拆分为 Loom（AI管理区）和 Vault（用户笔记区），从 Cloud 中提出来放 D 盘根目录。Git 仓库对应 Mind。
 
-**Context**: 基于 Karpathy LLM Wiki 理念和 claude-obsidian 项目参考，用户决定彻底重构知识库。原 Vault 在 D:\Cloud 下臃肿难用，决定拆成 AI 全权管理区（Loom）和用户自管笔记区（Vault），命名选定 Loom（织机），物理路径 D:\Mind\。Mac 端选方案 A，也走 ~/Mind 通过 Git 同步。
+**Context**: 基于 Karpathy LLM Wiki 理念和 claude-obsidian 项目参考，用户决定彻底重构知识库。原 Vault 在 D:\Cloud 下臃肿难用，决定拆成 AI 全权管理区（Loom）和用户自管笔记区（Vault），命名选定 Loom（织机），物理路径 D:\Projects\Poyi\。Mac 端选方案 A，也走 ~/Mind 通过 Git 同步。
 
 ## 决策 2: Research 文献整理
 

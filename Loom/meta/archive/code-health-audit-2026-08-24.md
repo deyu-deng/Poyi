@@ -32,7 +32,7 @@
 | P0-3 | 原 `router.py` PARA 模式分支 | `startswith("projects/")`，但 inventory 路径带 `Vault/` 前缀 | PARA 模式排序完全失效，永不命中 | 📦 方案：改为 `startswith("Vault/projects/")` |
 | P0-4 | 原 `edit_engine.py` is_noise() | 不检查消息 role，tool/assistant/system 内容当洞见写入 | 实测 2026-08-19 洞见 97% 来自非 user 角色；已污染 `Vault/projects/Aura/progress.md`（22 条垃圾编辑，**未清理**，红线：不动 Vault 内容） | 📦 方案：仅放行 role 以 user/me 开头的消息 + noise 标志优先 |
 | P0-5 | 原 `edit_engine.py` _applied.json 写入 | 覆盖写而非追加 | 跨日期丢失幂等历史，重复应用风险 | 📦 方案：`old + new` 追加 |
-| P0-6 | 原 `edit_engine.py` run_rollback() | 无路径深度检查 | 可把 `_claim_ledger.json` 恢复到 `D:/Mind/` 仓库根 | 📦 方案：`len(rel.parts) < 2: continue` |
+| P0-6 | 原 `edit_engine.py` run_rollback() | 无路径深度检查 | 可把 `_claim_ledger.json` 恢复到 `D:/Projects/Poyi/` 仓库根 | 📦 方案：`len(rel.parts) < 2: continue` |
 | P0-7 | 原 `digest.py` cleanup_snapshots() | `shutil.rmtree` 连同 `_applied.json`/`_claim_ledger.json` 一起删 | 成功事务销毁自身审计轨迹，回滚与对账永久失效 | 📦 方案：rmtree 前摘出账本、事后归位 |
 
 ### P1 — 功能性 bug
@@ -51,14 +51,14 @@
 |---|---|---|---|
 | P2-1 | `Loom/scripts/collect_mac.sh:157` | `git commit` 未限定路径，launchd 自动提交可卷入用户手工 stage 的无关文件 | ✅ 已修（`-- "$ROOT/Loom/raw/chat-logs/"` 路径限定） |
 | P2-2 | `Loom/scripts/compile.py:24` | `SKIP_SKILLS={"animation","notecraft"}` 两目录均已于 2026-08 归档/合并删除，属过时残留 | ✅ 已修（清空集合） |
-| P2-3 | `Loom/scripts/manage_skills.py:16-17` | 硬编码 `D:\Mind`；AGENTS §6 的 sync 命令在 Mac 端必然失效 | ✅ 已修（脚本相对定位 `__file__.parents[2]`，doctor 实测通过） |
+| P2-3 | `Loom/scripts/manage_skills.py:16-17` | 硬编码 `D:\Projects\Poyi`；AGENTS §6 的 sync 命令在 Mac 端必然失效 | ✅ 已修（脚本相对定位 `__file__.parents[2]`，doctor 实测通过） |
 | P2-4 | `Loom/scripts/aggregate_win.py:28,33` | 硬编码 `LOOM_ROOT`；`LOG_DIR=~/Logs` 在 ensure_dirs() 无条件创建家目录杂散目录（v4.0 已无日志写入） | ✅ 已修（相对定位 + LOG_DIR 归位 `Loom/scripts/logs/`（已在 .gitignore），顺带清理死 `import os`） |
-| P2-5 | `Loom/skills/mind/SKILL.md:10` | 硬编码 `D:/Mind/AGENTS.md`，违反 AGENTS §0 `<MIND_ROOT>` 约定，Mac 端读取失败 | ✅ 已修（`<MIND_ROOT>` 占位 + 双端路径提示） |
-| P2-6 | `Loom/skills/notes/SKILL.md:14,71-73` | `D:/Mind/Vault/<学科名>/skeleton/` 层级错误（实际为 `Vault/notes/<领域>/`）；`D:/Cloud/Course` 应为 `Courses` | ✅ 已修（`<MIND_ROOT>/Vault/notes/<领域名>/skeleton/`；Course→Courses，实测 `D:/Cloud/Courses` 存在） |
-| P2-7 | `Loom/skills/profile/SKILL.md:73,96` | "自维护 25 个 skill"（实际 22，计数漂移）+ `/Users/ciel/...` 单端路径；`D:/Cloud/Vault/` 已于 2026-07 迁移至 `D:/Mind` | ✅ 已修（计数改引 INDEX.md 为准；vault 根改 D:/Mind 并注迁移史） |
+| P2-5 | `Loom/skills/mind/SKILL.md:10` | 硬编码 `D:/Projects/Poyi/AGENTS.md`，违反 AGENTS §0 `<MIND_ROOT>` 约定，Mac 端读取失败 | ✅ 已修（`<MIND_ROOT>` 占位 + 双端路径提示） |
+| P2-6 | `Loom/skills/notes/SKILL.md:14,71-73` | `D:/Projects/Poyi/Vault/<学科名>/skeleton/` 层级错误（实际为 `Vault/notes/<领域>/`）；`D:/Cloud/Course` 应为 `Courses` | ✅ 已修（`<MIND_ROOT>/Vault/notes/<领域名>/skeleton/`；Course→Courses，实测 `D:/Cloud/Courses` 存在） |
+| P2-7 | `Loom/skills/profile/SKILL.md:73,96` | "自维护 25 个 skill"（实际 22，计数漂移）+ `/Users/ciel/...` 单端路径；`D:/Cloud/Vault/` 已于 2026-07 迁移至 `D:/Projects/Poyi` | ✅ 已修（计数改引 INDEX.md 为准；vault 根改 D:/Projects/Poyi 并注迁移史） |
 | P2-8 | `.gitignore` | 缺编辑引擎账本（`_applied/_claim_ledger/_source_ledger.json`）与审计备份目录模式 | ✅ 已修（追加 4 条模式，账本规则在管线恢复后即生效） |
 | P2-9 | `Loom/scripts/collect_mac.sh:126` | 版本钉死的 Mac Python 二进制路径（3.13.12），升级即断 | ⏸ 见 §3 |
-| P2-10 | `Loom/scripts/mind_daemon.py:14` | 硬编码 `D:/Mind` | ⏸ 见 §3（生命周期不明） |
+| P2-10 | `Loom/scripts/mind_daemon.py:14` | 硬编码 `D:/Projects/Poyi` | ⏸ 见 §3（生命周期不明） |
 | P2-11 | 原 `digest.py` | `--mode` 默认值写死 generic（应运行时读 mode.json）；snapshot_phase 快照全部 302 文档而目标仅 ~5 个 | 📦 方案存档 |
 | P2-12 | `Loom/scripts/setup_retrieve.py:195` | 默认 `--wiki-path` 硬编码（有 CLI 覆盖，实害低） | ⏸ 见 §3 |
 
@@ -88,9 +88,9 @@
 | 5 | `Loom/scripts/manage_skills.py` | SKILLS_DIR/AGENTS_MD 改 `__file__` 相对定位 | AGENTS §6 的 sync 命令双端可用（P2-3） | 低：Win 端解析结果与原值完全一致；`doctor` 实测 22 技能 0 ERROR |
 | 6 | `Loom/scripts/aggregate_win.py` | LOOM_ROOT 相对定位；LOG_DIR 由 `~/Logs` 改 `Loom/scripts/logs`；删除死 `import os` | 消除家目录杂散文件夹副作用；路径规范（P2-4） | 低：v4.0 已无日志写入，LOG_DIR 仅剩 mkdir；编译通过 |
 | 7 | `.gitignore` | 追加 `**/_applied.json`、`**/_claim_ledger.json`、`**/_source_ledger.json`、`.audit-backup-*/` | 防本机审计/账本产物与备份目录入库（P2-8） | 无 |
-| 8 | `Loom/skills/mind/SKILL.md` | `D:/Mind/AGENTS.md` → `<MIND_ROOT>/AGENTS.md`（附双端实路径） | AGENTS §0 占位符约定（P2-5） | 无 |
+| 8 | `Loom/skills/mind/SKILL.md` | `D:/Projects/Poyi/AGENTS.md` → `<MIND_ROOT>/AGENTS.md`（附双端实路径） | AGENTS §0 占位符约定（P2-5） | 无 |
 | 9 | `Loom/skills/notes/SKILL.md` | 3 处路径：skeleton 定位、Course→Courses（教材路径×2） | 对齐物理现实（P2-6，`D:/Cloud/Courses` 实测存在） | 无 |
-| 10 | `Loom/skills/profile/SKILL.md` | 2 处：skill 计数改引 INDEX.md + `<MIND_ROOT>`；Obsidian 根 `D:/Cloud/Vault/`→`D:/Mind` | 消除计数漂移与过时迁移前路径（P2-7） | 无 |
+| 10 | `Loom/skills/profile/SKILL.md` | 2 处：skill 计数改引 INDEX.md + `<MIND_ROOT>`；Obsidian 根 `D:/Cloud/Vault/`→`D:/Projects/Poyi` | 消除计数漂移与过时迁移前路径（P2-7） | 无 |
 
 **验证汇总**：py_compile 全过（9 个脚本）｜bash -n 过｜verifier.py 全绿（exit 0）｜manage_skills.py doctor 22 技能 0 ERROR｜bucket_by_date 合成测试 4 场景全过｜test_net_probe.sh 21/23（失败项见 P3-6）。
 

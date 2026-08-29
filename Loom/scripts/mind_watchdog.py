@@ -17,7 +17,7 @@ except ImportError:
     print("Error: The 'watchdog' package is required. Please run 'pip install watchdog'.")
     sys.exit(1)
 
-MIND_ROOT = Path("d:/Mind").resolve()
+MIND_ROOT = Path("d:/Projects/Poyi").resolve()
 
 class MindEventHandler(FileSystemEventHandler):
     def on_modified(self, event):

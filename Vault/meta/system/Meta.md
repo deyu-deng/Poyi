@@ -52,7 +52,7 @@ _Inbox/             # Agent 临时区，不入库
 ### vault 路径
 
 - **macOS（当前设备）**：`/Users/ciel/Mind` = `<MIND_ROOT>`
-- **Windows（镜像）**：`D:\Mind` = `<MIND_ROOT>`（注：`D:\Cloud\Vault` 为 2026-06-25 拆分前旧路径，已作废）
+- **Windows（镜像）**：`D:\Projects\Poyi` = `<MIND_ROOT>`（注：`D:\Cloud\Vault` 为 2026-06-25 拆分前旧路径，已作废）
 
 ### 同步策略（三路）
 

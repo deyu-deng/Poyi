@@ -15,7 +15,7 @@
 | — | transport 抽象层（最高痛） | ⬜ |
 | — | wiki-lock + PostToolUse hooks（多 writer 锁） | ⬜ |
 | — | 多模型客户端（接 Claude / Gemini / Cursor） | ⬜ |
-| — | Win 脚本 `D:/Mind` → `<MIND_ROOT>` 统一 | ⬜ |
+| — | Win 脚本 `D:/Projects/Poyi` → `<MIND_ROOT>` 统一 | ⬜ |
 | — | `verifier.py` 接入 git pre-commit 钩子 | ⬜ |
 
 ## Log

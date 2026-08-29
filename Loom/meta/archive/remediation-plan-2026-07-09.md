@@ -17,25 +17,25 @@
 
 ## 三、路径约定
 
-- `<MIND_ROOT>`：macOS = `/Users/ciel/Mind`；Windows = `D:\Mind`。
+- `<MIND_ROOT>`：macOS = `/Users/ciel/Mind`；Windows = `D:\Projects\Poyi`。
 - 文档中一律用 `<MIND_ROOT>`，**禁止写死盘符**（设备覆盖层内显式标注平台者除外）。
-- 旧引用 `D:\Cloud\Vault` 是 2026-06-25 拆分前的旧路径，当前 Windows 根 = `D:\Mind`。
+- 旧引用 `D:\Cloud\Vault` 是 2026-06-25 拆分前的旧路径，当前 Windows 根 = `D:\Projects\Poyi`。
 
 ## 四、修复清单（P0 → P2）
 
 ### P0（宪法级，活文档）
-- [ ] `Vault/meta/Meta.md`：§1 命名改为指向 AGENTS（删 PascalCase 表）；§3 修正 Win 根 `D:\Cloud\Vault`→`D:\Mind`；修正 `Context/` 幽灵路径（`RULES.md`→已归档 `Loom/meta/archive/RULES.md`、`Persona.md`/`computer-map.*.json`→`Vault/meta/`）；指向 Meta.mac/win 覆盖层。
+- [ ] `Vault/meta/Meta.md`：§1 命名改为指向 AGENTS（删 PascalCase 表）；§3 修正 Win 根 `D:\Cloud\Vault`→`D:\Projects\Poyi`；修正 `Context/` 幽灵路径（`RULES.md`→已归档 `Loom/meta/archive/RULES.md`、`Persona.md`/`computer-map.*.json`→`Vault/meta/`）；指向 Meta.mac/win 覆盖层。
 - [ ] 新建 `Vault/meta/Meta.mac.md`、`Vault/meta/Meta.win.md`（设备覆盖层）。
 - [ ] `Vault/meta/INDEX.md`：`Knowledge/` 引用 → `Vault/notes/`。
-- [ ] `Vault/meta/decisions.md`：Win 旧根 `D:\Cloud\Vault`→`D:\Mind`；标注"4 顶层"结构为历史（见 AGENTS §1）。
+- [ ] `Vault/meta/decisions.md`：Win 旧根 `D:\Cloud\Vault`→`D:\Projects\Poyi`；标注"4 顶层"结构为历史（见 AGENTS §1）。
 
 ### P1
 - [ ] `AGENTS.md`：新增"平台与路径约定"段；§1 树 `/Users/ciel/Mind`→`<MIND_ROOT>`；§3 步骤八 `D:\Cloud\Courses\` 标注 Windows-only；§6 `manage_skills` 路径→`<MIND_ROOT>`；明确 Vault/meta 只管人内容、设备事实在覆盖层。
-- [ ] `Loom/meta/propagation-map.md`：`D:\Mind`→`<MIND_ROOT>`。
-- [ ] `Loom/skills/INDEX.md`：YAML `knowledge_domains` 及引用 `D:\Mind`→`<MIND_ROOT>`。
+- [ ] `Loom/meta/propagation-map.md`：`D:\Projects\Poyi`→`<MIND_ROOT>`。
+- [ ] `Loom/skills/INDEX.md`：YAML `knowledge_domains` 及引用 `D:\Projects\Poyi`→`<MIND_ROOT>`。
 
 ### P2（后续 / 可暂缓）
-- [ ] 各 skill `SKILL.md` 内 `D:\Mind` 示例改为 `<MIND_ROOT>` 或平台标注（`notes`/`wiki-retrieve`/`mind`/`filesystem` references 等）。
+- [ ] 各 skill `SKILL.md` 内 `D:\Projects\Poyi` 示例改为 `<MIND_ROOT>` 或平台标注（`notes`/`wiki-retrieve`/`mind`/`filesystem` references 等）。
 - [ ] **冻结区不改动**：`Loom/meta/archive/*`（已归档）、`Loom/dist/*`（编译副本）、`Loom/wiki/concepts/*`（知识碎片）、`Loom/raw/chat-logs/digested/*`（历史摘要）。
 - [ ] `computer-map.win.json` 在 Mac 端为死重：保留（设备覆盖层），但确保不被 Mac Agent 误用；考虑文档说明或 `.gitignore`。
 

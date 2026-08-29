@@ -59,7 +59,7 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-
 
 ### 阶段五：更新索引
 
-在课程目录（如 `D:/Mind/Vault/notes/人工智能 AI/`）下检查并维护课程级索引文件：
+在课程目录（如 `D:/Projects/Poyi/Vault/notes/人工智能 AI/`）下检查并维护课程级索引文件：
 - 进度表：标注实际完成状态
 - 快速链接：确保指向正确的文件名
 - 如有缺失章节，标注为「待整理」
@@ -89,7 +89,7 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-
 ## 使用说明
 
 Main Agent 加载本 skill 后，应：
-1. 先确认目标课程（如果用户未指定，从 `D:/Mind/Vault/notes/` 目录结构推断或询问）
+1. 先确认目标课程（如果用户未指定，从 `D:/Projects/Poyi/Vault/notes/` 目录结构推断或询问）
 2. 按五阶段流程顺序执行
 3. 每阶段完成后向用户汇报进展
 4. 全部完成后向用户展示所有重写或更新过的笔记文件清单

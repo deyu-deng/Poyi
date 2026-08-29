@@ -14,7 +14,7 @@
 
 Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导致的交叉污染，统一约定：
 
-- **`<MIND_ROOT>`**：macOS = `/Users/ciel/Mind`；Windows = `D:\Mind`。本文件及所有活文档一律用 `<MIND_ROOT>`，禁止写死盘符。
+- **`<MIND_ROOT>`**：macOS = `/Users/ciel/Mind`；Windows = `D:\Projects\Poyi`。本文件及所有活文档一律用 `<MIND_ROOT>`，禁止写死盘符。
 - **分层**：
   1. **共享内核（本文件）** = 系统权威（结构 / 命名 / 路由）。两个 Agent 都遵守，不各写一套。
   2. **设备覆盖层** = `Vault/meta/Meta.mac.md`（macOS 专属）/ `Vault/meta/Meta.win.md`（Windows 专属）：含各自 computer-map、账户、同步策略。各端 Agent 只改自己的覆盖层。
@@ -209,7 +209,7 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
 ## 审计日志
 
 - **2026-07-19**：技能碎片化教训。Agent 将项目文档格式规范错误地新建为独立 `project-docs` skill，而非合并进已有的 `newproject` skill。用户指出后纠正：合并进 `newproject` v2.0.0 §7-§8，删除 `project-docs/` 目录。据此在 §5 新增"技能修改优先于新建"规则。根因：Agent 倾向于新建而非修改已有文件，需显式约束。
-- **2026-07-09**：双 meta 对齐修复（分层模型）。AGENTS.md 新增 §0「平台与路径约定」（`<MIND_ROOT>` 占位符 + 共享内核/设备覆盖层/人的内容 三层）；§1 树根改 `<MIND_ROOT>`；步骤八课程目录标注 Windows-only；manage_skills 路径改 `<MIND_ROOT>`。Vault/meta/Meta.md 改为镜像 AGENTS §5（删 PascalCase 重定义、修正 Context/ 幽灵路径、Win 根 D:\Cloud\Vault→D:\Mind），并新增 Meta.mac.md / Meta.win.md 设备覆盖层；INDEX.md 的 Knowledge/ 引用改 Vault/notes/；decisions.md 旧路径与过时结构标注。
+- **2026-07-09**：双 meta 对齐修复（分层模型）。AGENTS.md 新增 §0「平台与路径约定」（`<MIND_ROOT>` 占位符 + 共享内核/设备覆盖层/人的内容 三层）；§1 树根改 `<MIND_ROOT>`；步骤八课程目录标注 Windows-only；manage_skills 路径改 `<MIND_ROOT>`。Vault/meta/Meta.md 改为镜像 AGENTS §5（删 PascalCase 重定义、修正 Context/ 幽灵路径、Win 根 D:\Cloud\Vault→D:\Projects\Poyi），并新增 Meta.mac.md / Meta.win.md 设备覆盖层；INDEX.md 的 Knowledge/ 引用改 Vault/notes/；decisions.md 旧路径与过时结构标注。
 - **2026-07-01**：对抗性审计（全量物理扫描 + 索引逐条核验）。P0：修正 AGENTS.md §1 虚报的 4 个 chat-logs 子目录（marvis/chatgpt/openai/windsurf），对齐物理现实；修正 propagation-map 3 条断裂信源路径（Antigravity/Doubao/Hermes）；补建 SRTP/plan.md。健康度 5.4/10 → 待下次评估。
 - **2026-07-02**：清理 Vault/meta/ 下不属于 Mind 系统的文件。将 RULES.md（Mind Vault Mac端规则，含 PascalCase 命名规则，与 AGENTS.md kebab-case 冲突）和 workflows.md（Mac/Claude Code 工作流）移入 Loom/meta/archive/；更新 §1 结构描述移除对这两个文件的引用；确认 Persona.md 与 AGENTS.md §4 kebab-case 规则表述一致无冲突；propagation-map 无指向这两个文件的引用。
 - **2026-06-30**：全物理盘点审计。删除 Loom/AGENTS.md（513 行蓝图残骸）、BOOTSTRAP.md（链路断裂）、.claude/skills/mac-filesystem-hygiene（跨平台污染）。本文件重写为单入口。补全 INDEX.md 缺失的 3 个 skill。修复 english 技能 macOS 路径。P0-P3 全链清零。

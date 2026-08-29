@@ -32,7 +32,7 @@ summary: ''
 ## 运行方式（Windows 适配）
 
 ```powershell
-python "D:\Mind\Loom\skills\_archive\animation\vibe-motion-arsenal\light-spotlight-render\scripts\render_light_spotlight.py" `
+python "D:\Projects\Poyi\Loom\skills\_archive\animation\vibe-motion-arsenal\light-spotlight-render\scripts\render_light_spotlight.py" `
   --label-text "hello" `
   --output "D:\out\hello-spotlight.html"
 ```

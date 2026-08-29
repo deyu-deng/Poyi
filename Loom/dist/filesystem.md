@@ -403,7 +403,7 @@ filesystem/
 - **目录结构对齐实际磁盘**：`references/platforms/windows.md (见附录 references/platforms/windows.md)` 更新 Development 为 Home/Toolchains/Virtualization、Data 为 AppData/Cache/Config、新增 Mind 顶层（Loom skill 权威源 + Vault）
 - **项目命名规则修正**：废弃 `Projects/{NN-Name}/` 编号制，改为无编号扁平 kebab-case
 - **路径速查表全面刷新**：移除失效路径（D:\Data\Literature、D:\Data\Collaboration、D:\Development\AI、D:\Development\Runtimes 等），补充实际路径
-- **computer-map.json 落点修正**：`D:\Cloud\Vault\Context` → `D:\Mind\Vault\Context`，generate-map.py 输出路径同步
+- **computer-map.json 落点修正**：`D:\Cloud\Vault\Context` → `D:\Projects\Poyi\Vault\Context`，generate-map.py 输出路径同步
 - **cross-references 死链清理**：inbox skill 已归档移除，相关引用标记为历史
 - **generate-map.py 注释同步**：DIRECTORY_NOTES 更新 Development/Data/Mind 新结构
 
@@ -725,12 +725,12 @@ Windows 使用盘符（C: / D: / ...）区分物理/逻辑分区：
 | 履历/事件 | `D:\Cloud\Events\` |
 | 媒体资产 | `D:\Cloud\Media\` |
 | 破解版安装包收藏 | `D:\Cloud\Library\`（CAD/Media/Game/Dev 分组） |
-| 知识库核心 | `D:\Mind\Vault\`（notes/journal/meta/projects/inbox） |
-| 知识库笔记 | `D:\Mind\Vault\notes\` |
-| 日记 | `D:\Mind\Vault\journal\` |
-| 知识库决策/工作流 | `D:\Mind\Vault\meta\` |
-| 知识库项目规划 | `D:\Mind\Vault\projects\`（plan.md+progress.md+research.md 三件套） |
-| Skill 权威源 | `D:\Mind\Loom\skills\` |
+| 知识库核心 | `D:\Projects\Poyi\Vault\`（notes/journal/meta/projects/inbox） |
+| 知识库笔记 | `D:\Projects\Poyi\Vault\notes\` |
+| 日记 | `D:\Projects\Poyi\Vault\journal\` |
+| 知识库决策/工作流 | `D:\Projects\Poyi\Vault\meta\` |
+| 知识库项目规划 | `D:\Projects\Poyi\Vault\projects\`（plan.md+progress.md+research.md 三件套） |
+| Skill 权威源 | `D:\Projects\Poyi\Loom\skills\` |
 | 已装软件本地 | `D:\Software\` |
 | 便携工具/脚本 | `D:\Tools\`（Dev/Media/Network/Scripts/System） |
 | 临时中转站 | `D:\Inbox\` 根（扁平化） |
@@ -793,7 +793,7 @@ C 盘满时**第一嫌疑区**：`C:\Users\<user>\Desktop\` 常有卸载备份�
 
 ## computer-map.json
 
-Windows 下 `computer-map.json` 位置：`D:\Mind\Vault\Context\computer-map.json`。由 `D:\Mind\Loom\skills\filesystem\scripts\generate-map.py` 生成，只扫 D 盘。
+Windows 下 `computer-map.json` 位置：`D:\Projects\Poyi\Vault\Context\computer-map.json`。由 `D:\Projects\Poyi\Loom\skills\filesystem\scripts\generate-map.py` 生成，只扫 D 盘。
 
 ---
 
@@ -806,7 +806,7 @@ Windows 下 `computer-map.json` 位置：`D:\Mind\Vault\Context\computer-map.jso
 | `D:\Cloud\` 为核心资产根 | 无 Cloud/，Projects/Research/ 提升到 ~/ 根 |
 | `D:\Software\` 已装软件 | `/Applications/` + `~/Data/<App>/` |
 | `D:\Inbox\` 临时中转 | `~/Downloads/` 替代 |
-| Vault 在 `D:\Mind\Vault\` | Vault 在 `/Users/ciel/Mind` 内 |
+| Vault 在 `D:\Projects\Poyi\Vault\` | Vault 在 `/Users/ciel/Mind` 内 |
 *（内容由AI生成，仅供参考）*
 
 

@@ -27,7 +27,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-MIND = Path("D:/Mind")
+MIND = Path("D:/Projects/Poyi")
 RAW_ROOT = MIND / "Loom/raw"
 DATA_SOURCES = RAW_ROOT / "data-sources.json"
 INVENTORY = MIND / "Loom/meta/inventory.json"

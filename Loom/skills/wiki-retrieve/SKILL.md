@@ -111,7 +111,7 @@ metadata: {"version": "1.0.0", "owner": "deyu-deng", "last_validated": "2026-07-
 ### 全量构建
 
 ```bash
-python D:/Mind/Loom/scripts/setup_retrieve.py --force
+python D:/Projects/Poyi/Loom/scripts/setup_retrieve.py --force
 ```
 
 首次部署时运行，构建完整 BM25 索引。
@@ -210,7 +210,7 @@ L3(cosine via ollama/nomic-embed-text) → final top-5:
 首次加载本技能时：
 
 1. 检查 `Loom/wiki/.retrieve-bm25/index.pkl` 是否存在
-   - 不存在 → 提示用户运行 `python D:/Mind/Loom/scripts/setup_retrieve.py --force` 构建索引
+   - 不存在 → 提示用户运行 `python D:/Projects/Poyi/Loom/scripts/setup_retrieve.py --force` 构建索引
 2. 检查 `Loom/wiki/.retrieve-bm25/manifest.json` 中的文件数是否与 wiki 实际 .md 文件数一致
    - 不一致 → 提示增量更新或全量重建
 3. 测试 ollama 是否可用：`ollama list | findstr "nomic-embed-text/|bge-m3"`

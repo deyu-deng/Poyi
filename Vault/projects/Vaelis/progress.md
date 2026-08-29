@@ -26,7 +26,7 @@
 ### 2026-08-21 — brainstorming 定方向
 
 - 完成：与 Marvis 首轮 brainstorming，确定「AI Native 生活系统」顶层构想（人类只负责审核和提出新想法；12 条需求 + 5 项高级扩展），规格落盘 `output/AI-Native-Life-System-Spec-V1.md`
-- 完成：确定 **Mind(D:\Mind) = Vaelis 记忆脑**：运行中学习到的技能/经验/偏好写入 Vault/Loom，任务前检索复用；与 `plugins/memory/mind/` MemoryProvider 适配衔接（P0 provider / P1 +/mind skill / P2 向量增强）
+- 完成：确定 **Mind(D:\Projects\Poyi) = Vaelis 记忆脑**：运行中学习到的技能/经验/偏好写入 Vault/Loom，任务前检索复用；与 `plugins/memory/mind/` MemoryProvider 适配衔接（P0 provider / P1 +/mind skill / P2 向量增强）
 
 ### 2026-08-22 — 底座决策 + 行为学习
 

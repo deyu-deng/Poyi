@@ -53,12 +53,12 @@ Windows 使用盘符（C: / D: / ...）区分物理/逻辑分区：
 | 履历/事件 | `D:\Cloud\Events\` |
 | 媒体资产 | `D:\Cloud\Media\` |
 | 破解版安装包收藏 | `D:\Cloud\Library\`（CAD/Media/Game/Dev 分组） |
-| 知识库核心 | `D:\Mind\Vault\`（notes/journal/meta/projects/inbox） |
-| 知识库笔记 | `D:\Mind\Vault\notes\` |
-| 日记 | `D:\Mind\Vault\journal\` |
-| 知识库决策/工作流 | `D:\Mind\Vault\meta\` |
-| 知识库项目规划 | `D:\Mind\Vault\projects\`（plan.md+progress.md+research.md 三件套） |
-| Skill 权威源 | `D:\Mind\Loom\skills\` |
+| 知识库核心 | `D:\Projects\Poyi\Vault\`（notes/journal/meta/projects/inbox） |
+| 知识库笔记 | `D:\Projects\Poyi\Vault\notes\` |
+| 日记 | `D:\Projects\Poyi\Vault\journal\` |
+| 知识库决策/工作流 | `D:\Projects\Poyi\Vault\meta\` |
+| 知识库项目规划 | `D:\Projects\Poyi\Vault\projects\`（plan.md+progress.md+research.md 三件套） |
+| Skill 权威源 | `D:\Projects\Poyi\Loom\skills\` |
 | 已装软件本地 | `D:\Software\` |
 | 便携工具/脚本 | `D:\Tools\`（Dev/Media/Network/Scripts/System） |
 | 临时中转站 | `D:\Inbox\` 根（扁平化） |
@@ -121,7 +121,7 @@ C 盘满时**第一嫌疑区**：`C:\Users\<user>\Desktop\` 常有卸载备份�
 
 ## computer-map.json
 
-Windows 下 `computer-map.json` 位置：`D:\Mind\Vault\Context\computer-map.json`。由 `D:\Mind\Loom\skills\filesystem\scripts\generate-map.py` 生成，只扫 D 盘。
+Windows 下 `computer-map.json` 位置：`D:\Projects\Poyi\Vault\Context\computer-map.json`。由 `D:\Projects\Poyi\Loom\skills\filesystem\scripts\generate-map.py` 生成，只扫 D 盘。
 
 ---
 
@@ -134,5 +134,5 @@ Windows 下 `computer-map.json` 位置：`D:\Mind\Vault\Context\computer-map.jso
 | `D:\Cloud\` 为核心资产根 | 无 Cloud/，Projects/Research/ 提升到 ~/ 根 |
 | `D:\Software\` 已装软件 | `/Applications/` + `~/Data/<App>/` |
 | `D:\Inbox\` 临时中转 | `~/Downloads/` 替代 |
-| Vault 在 `D:\Mind\Vault\` | Vault 在 `/Users/ciel/Mind` 内 |
+| Vault 在 `D:\Projects\Poyi\Vault\` | Vault 在 `/Users/ciel/Mind` 内 |
 *（内容由AI生成，仅供参考）*

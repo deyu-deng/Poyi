@@ -74,10 +74,10 @@ metadata: {"version": "3.0.0", "owner": "deyu-deng", "last_validated": "2026-08-
 | 层 | 路径（Windows） | 作用 | 内容 |
 |---|---|---|---|
 | **真实工作层** | `D:/Cloud/<type>/{名称}/`（名称以用户给定为准，专有名词与既有编号保留原样） | 实际产出文件 | 代码/素材/数据/文档（见模板 A–F） |
-| **Mind 规划层** | `D:/Mind/Vault/projects/{项目名称}/` | 规划与进度追踪 | `plan.md` + `progress.md`（AGENTS.md §4） |
+| **Mind 规划层** | `D:/Projects/Poyi/Vault/projects/{项目名称}/` | 规划与进度追踪 | `plan.md` + `progress.md`（AGENTS.md §4） |
 
-- `<MIND_ROOT>`：Windows = `D:/Mind`；macOS = `/Users/ciel/Mind`。本文凡写 `D:/Mind` 即 `<MIND_ROOT>`。
-- `D:/Cloud/...` 是**真文件**根；`D:/Mind/Vault/projects/...` 是 **Mind 规划脚手架**，只放规划文档，不放大文件。
+- `<MIND_ROOT>`：Windows = `D:/Projects/Poyi`；macOS = `/Users/ciel/Mind`。本文凡写 `D:/Projects/Poyi` 即 `<MIND_ROOT>`。
+- `D:/Cloud/...` 是**真文件**根；`D:/Projects/Poyi/Vault/projects/...` 是 **Mind 规划脚手架**，只放规划文档，不放大文件。
 - 两层通过 `plan.md` 头部的"真实工作目录"字段互链（见 Step 6）。
 
 > 历史：`project-docs` skill 已于 2026-07-19 合并进本 skill（审计日志 2026-07-19）。三件套文档**由本 skill 内联生成**，不再调用外部 skill。
@@ -470,7 +470,7 @@ project（本文件）（执行：建双根两层）
 对**长期项目**（`engineering` / `research` / `content` / `coursework`）在创建真实工作层后，**额外**于 `<MIND_ROOT>/Vault/projects/` 下建规划脚手架：
 
 ```bash
-mkdir -p D:/Mind/Vault/projects/{项目名称}
+mkdir -p D:/Projects/Poyi/Vault/projects/{项目名称}
 ```
 
 - 目录名以用户给定为准（专有名词/编号/大写连字符均保留）；与 AGENTS.md §4 一致。
@@ -479,7 +479,7 @@ mkdir -p D:/Mind/Vault/projects/{项目名称}
 ### plan.md 模板
 
 ```bash
-cat > D:/Mind/Vault/projects/{项目名称}/plan.md << 'EOF'
+cat > D:/Projects/Poyi/Vault/projects/{项目名称}/plan.md << 'EOF'
 ---
 project: {项目名称}
 title: {项目名}
@@ -522,7 +522,7 @@ summary: {一句话目标}
 - AGENTS.md §4（项目治理）
 EOF
 
-cat > D:/Mind/Vault/projects/{项目名称}/progress.md << 'EOF'
+cat > D:/Projects/Poyi/Vault/projects/{项目名称}/progress.md << 'EOF'
 # {项目名} — Progress
 
 > 最后更新：{YYYY-MM-DD}
@@ -544,7 +544,7 @@ cat > D:/Mind/Vault/projects/{项目名称}/progress.md << 'EOF'
 - 阻塞：
 EOF
 
-cat > D:/Mind/Vault/projects/{项目名称}/research.md << 'EOF'
+cat > D:/Projects/Poyi/Vault/projects/{项目名称}/research.md << 'EOF'
 # {项目名} — Research
 
 > 最后更新：{YYYY-MM-DD}

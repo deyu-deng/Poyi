@@ -40,13 +40,13 @@ DIRECTORY_NOTES = {
     "Cloud/Projects": "核心工程与实验沙盒。无编号扁平 kebab 命名。",
     "Cloud/Projects/_Sandbox": "实验场/Plobi 素材池。空目录多（Drawing/Illustration/Music/Video）。",
     "Cloud/Research": "第二课堂。SRTP/课题文献。",
-    "Cloud/Vault": "⚠️ 历史路径，Vault 已迁至 D:/Mind/Vault。此处仅为旧结构残留记录。",
-    "Cloud/Vault/Skills": "⚠️ 历史路径，skill 权威源已迁至 D:/Mind/Loom/skills。",
-    "Cloud/Vault/Context": "⚠️ 历史路径，computer-map 已迁至 D:/Mind/Vault/Context。",
-    "Cloud/Vault/Plan": "⚠️ 历史路径，规划文档已迁至 D:/Mind/Vault/meta。",
-    "Cloud/Vault/Knowledge": "⚠️ 历史路径，学科知识笔记已迁至 D:/Mind/Vault/notes。",
-    "Cloud/Vault/Journal": "⚠️ 历史路径，日记已迁至 D:/Mind/Vault/journal。",
-    "Cloud/Vault/Research": "⚠️ 历史路径，研究笔记已迁至 D:/Mind/Vault/projects。",
+    "Cloud/Vault": "⚠️ 历史路径，Vault 已迁至 D:/Projects/Poyi/Vault。此处仅为旧结构残留记录。",
+    "Cloud/Vault/Skills": "⚠️ 历史路径，skill 权威源已迁至 D:/Projects/Poyi/Loom/skills。",
+    "Cloud/Vault/Context": "⚠️ 历史路径，computer-map 已迁至 D:/Projects/Poyi/Vault/Context。",
+    "Cloud/Vault/Plan": "⚠️ 历史路径，规划文档已迁至 D:/Projects/Poyi/Vault/meta。",
+    "Cloud/Vault/Knowledge": "⚠️ 历史路径，学科知识笔记已迁至 D:/Projects/Poyi/Vault/notes。",
+    "Cloud/Vault/Journal": "⚠️ 历史路径，日记已迁至 D:/Projects/Poyi/Vault/journal。",
+    "Cloud/Vault/Research": "⚠️ 历史路径，研究笔记已迁至 D:/Projects/Poyi/Vault/projects。",
 
     # ===== D:/Data/ =====
     "Data": "本地软件运行时数据。AppData/Cache/Config 三类。⚠️ 不应污染核心工作区。",
@@ -71,7 +71,7 @@ DIRECTORY_NOTES = {
     "Development/Virtualization": "虚拟化。",
     "Development/Virtualization/WSL": "WSL 发行版数据。",
 
-    # ===== D:/Mind/ =====
+    # ===== D:/Projects/Poyi/ =====
     "Mind": "知识库核心。Loom（skill 权威源）+ Vault（Obsidian 金库）。",
     "Mind/Loom": "Loom 知识库工程（skills 权威源 + 方法论）。",
     "Mind/Loom/skills": "Skill 权威源。Marvis 侧 market 为软链接指向此处。",
@@ -240,7 +240,7 @@ def main():
     parser = ArgumentParser(description="生成 D:\\Cloud\\Vault\\Context\\computer-map.json")
     parser.add_argument("--base", default=r"D:\\", help="扫描根目录（默认 D:\\）")
     parser.add_argument("--depth", type=int, default=2, help="扫描深度（默认 2 层）")
-    parser.add_argument("--output", default=r"D:\Mind\Vault\Context\computer-map.json",
+    parser.add_argument("--output", default=r"D:\Projects\Poyi\Vault\Context\computer-map.json",
                         help="输出文件路径")
     args = parser.parse_args()
 

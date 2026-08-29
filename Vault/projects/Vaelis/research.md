@@ -17,7 +17,7 @@
 ### [灵感] Mind 记忆脑 + AI Native 生活系统
 - 来源:与 Marvis brainstorming 初轮(2026-08-21)
 - 要点:
-  - **Mind(D:\Mind)正式定位为 Vaelis 的记忆脑**:运行中学习到的技能、项目经验、踩坑记录、用户偏好写入 Vault/Loom;任务开始前检索历史经验,实现「越用越懂用户」。与 2026-07-19 的 Mind 原生适配(plugins/memory/mind/)衔接,P0 provider / P1 +/mind skill / P2 向量增强。
+  - **Mind(D:\Projects\Poyi)正式定位为 Vaelis 的记忆脑**:运行中学习到的技能、项目经验、踩坑记录、用户偏好写入 Vault/Loom;任务开始前检索历史经验,实现「越用越懂用户」。与 2026-07-19 的 Mind 原生适配(plugins/memory/mind/)衔接,P0 provider / P1 +/mind skill / P2 向量增强。
   - **AI Native 生活系统顶层构想**:核心原则「人类只负责审核和提出新想法」;12 条需求 + 5 项高级功能扩展(深夜自治 / 被动学习 / 信息猎犬 / 自我诊断升级 / 隐形管家),规格见 output/AI-Native-Life-System-Spec-V1.md。
 
 ## 2026-07-19

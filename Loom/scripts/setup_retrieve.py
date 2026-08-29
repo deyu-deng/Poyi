@@ -192,7 +192,7 @@ def main():
     parser = argparse.ArgumentParser(description="Mind Loom — BM25 Index Builder")
     parser.add_argument("-f", "--force", action="store_true", help="强制重建全量索引")
     parser.add_argument("-i", "--incremental", action="store_true", help="仅对发生变更的文件增量更新")
-    parser.add_argument("-w", "--wiki-path", default=r"D:\Mind\Loom\wiki", help="Loom Wiki 目录物理路径")
+    parser.add_argument("-w", "--wiki-path", default=r"D:\Projects\Poyi\Loom\wiki", help="Loom Wiki 目录物理路径")
     
     args = parser.parse_args()
     

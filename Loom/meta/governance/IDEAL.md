@@ -69,6 +69,6 @@ Mind 不是一个文件仓库，而是一个**能自我维持的个人知识操�
 | 管线运转 | ~8 | mac 端闭环已通：cursor 导出锁库已修；`aggregate_mac.py` 幂等聚合已建；launchd 每日 3:00 机械聚合已装并实测；WorkBuddy 每日 4:00 语义消化自动化已建；21 天全消化、lag=0。残留：语义消化依赖 WorkBuddy App 在 4:00 运行，否则滞后 ≤1 天；Win 脚本仍硬编码 `D:/`（非 mac 关键路径，待统一） |
 | 神经系统（基础设施成熟度） | ~3 | 已补：`git pre-commit` + `verifier.py`（规格↔磁盘一致性审计，对应 claude-obsidian 的 verifier sub-agent / hooks）；系统脚本 15 个。仍缺：transport 抽象层、wiki-lock 多 writer 锁、hybrid retrieval（BM25+rerank）、Canvas 可视化、多 sub-agent（ingest/lint 独立 agent） |
 | 新鲜度 | ~5 | journal 曾断更 26 天（已补）；hot cache 手动刷 |
-| 可信度 | ~8 | 身份矛盾已修；`verifier.py` 自动拦截「项目数/技能数多处声明不一致」；D:\Mind 残留收尾中（Win 脚本待统一） |
+| 可信度 | ~8 | 身份矛盾已修；`verifier.py` 自动拦截「项目数/技能数多处声明不一致」；D:\Projects\Poyi 残留收尾中（Win 脚本待统一） |
 
 > 详细证据与逐项进度见最近一次审计报告。
