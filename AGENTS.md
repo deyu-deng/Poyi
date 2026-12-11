@@ -63,7 +63,7 @@ Mind 在 macOS 与 Windows 双设备通过 Git 同步。为避免写死盘符导
     ├── journal/            ← 日记（2026-03 至今）
     ├── meta/               ← 元文件：Persona / 学期规划 / 电脑地图 / SOUL / decisions / Meta(覆盖层)
     ├── notes/              ← 七大领域笔记（AI/数学/物理/计算机/工程/工具/语言）
-    └── projects/           ← 14 个项目（含 Mind 系统自身）：Animation / Aura / Battery-Box-Cart / Stithy / Kit / Mind / Prism / Resonote / SRTP / Nymo / Nuclide / Personal-Website / Vaelis / Wealth-Lab
+    └── projects/           ← 14 个项目（含 Mind 系统自身）：Animation / Aura / Battery-Box-Cart / Sindri / Kit / Mind / Prism / Resonote / SRTP / Nymo / Nuclide / Personal-Website / Vaelis / Wealth-Lab
         └── INDEX.md        ← 项目导航入口
 ```
 
