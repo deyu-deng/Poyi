@@ -1,0 +1,57 @@
+name: poyi
+# 显示名（界面 与 列表里那一行）：珀忆。i18n 缺省时直接落到这一串。
+display_name: Poyi / 珀忆
+label: Poyi
+version: "0.2.0"
+description: "珀忆：把一份本地数据根（Vault 人读面 ＋ Loom 脑）接成记忆 provider，并提供待批写入的角标与设置段。"
+# 插件 id 即宿主 `memory.provider` 认的那个名字：poyi。
+author: Plobi
+# ── 数据根（P2 插件化新增字段） ─────────────────────────────────
+# 插件**自己声明**自己那份数据根：宿主不再猜家、不再替插件建目录，只在加载时
+# 把这一行的值交给插件。绝对路径，或相对本插件目录的相对路径。
+# 进程里可用 `POYI_DATA_ROOT` 临时盖掉它（开发态指一份沙箱数据）。
+# 根下两半固定：`Vault/`（人读面：notes／diary／dossiers／meta／inbox）、
+# `Loom/`（脑：wiki／raw／skills／meta…）。
+data_root: /Users/ciel/Projects/Poyi
+# ── 记忆 provider 声明（P2 插件化新增字段） ─────────────────────
+# 本插件贡献的 MemoryProvider（`register(ctx)` 里交给宿主的那个）。宿主据此
+# 把它收进插件管理器的行列表，并按 `memory.provider` 单值选中／per-provider 开关启停。
+provides_memory_provider: true
+slots:
+  - slot: chat-card/top-right/mind-pending
+    id: mind-pending
+    position: chat-card
+    region: top-right
+    kind: entry-row
+    order: 30
+    shape: { icon: true, label: false }
+    icon: checklist
+    labelKey: mindPending.title
+    view: mind-pending
+    opens: mind-pending
+    badge: mind-pending
+  # 设置 → 记忆 › 外部服务 里那张「外脑」卡：三项字段原写在宿主的 memory 段里
+  # （四组中的第四组「外脑」）。12-09 起改成插件声明——宿主不再知道外脑有没有、
+  # 叫什么、有哪几项，全靠这一条：
+  #   attachTo: memory   折进「记忆」那一段，不自己占屏、不进导航
+  #   group: external    落到那一段的「外部服务」组里，与 provider 同组
+  # 抬头走 `labelKey`（`settings.pluginBlocks.mind`，四语在宿主 i18n 里）。
+  - slot: settings/sections/mind
+    id: mind
+    position: settings
+    region: sections
+    kind: section
+    order: 61
+    attachTo: memory
+    group: external
+    label: Poyi
+    labelKey: settings.pluginBlocks.mind
+    icon: checklist
+    keys:
+      - memory.mind_enabled
+      - memory.mind_write_approval
+      - memory.mind_write_auto_approve
+toolsets:
+  - key: mind
+    label: Poyi
+    description: 读写长期记忆与待批草稿（`mind_read` / `mind_write` / `learn_observe` / `learn_drafts` / `learn_resolve`）。
