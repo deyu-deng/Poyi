@@ -1,185 +1,231 @@
-"""首席正典的 frontmatter 词表——读脑里那一份真源，不在这里再声明一遍。
+"""写入前校验：抽取器吐出来的东西先在门口过一遍。
 
-为什么需要这一格（``Docs/specs/memory-adapter.md`` §12.6「两条别抄」第 2 条／§12.7 第 1 条）：
-claude-obsidian 自己的 ``page_schema.py`` 记着一起事故——一个 ``type:`` 值在四处声明，并集十二个、
-交集两个，而它的 ``lint_engine`` 只检查字段在不在、从不检查值有没有意义。我们把取值真源放进
-**脑里**（``Mind/wiki/meta/schema.json``，随定时推上私有远端，属于首席正典的一部分），
-两侧读同一份：
+保留旧契约里唯一真正有价值的那条：**词表读不到就用 FALLBACK，绝不放行无人把关的写入**。
+区别是词表的形状换了——旧版读 ``Mind/wiki/meta/schema.json``（人读面的分区／页型／
+状态词表），这里读数据根下的 ``poyi.schema.json``，管的是 SAG 三表用得上的那几个维度：
+事件类别、实体类型、属性维度（role）、长度区间。
 
-- 脑侧 ``scripts/verifier.py`` 的 ``check_page_schema()`` —— 提交前的门（存量缺键＝WARN，值不合法＝BLOCKER）；
-- 这里 —— ``MindWriter`` 落盘前的闸（新页值不合法或缺必填键＝**拒写**，不给人批垃圾）。
+三条判定：
 
-``schema.json`` 读不到时退到 :data:`FALLBACK`（本机那份的副本），并在日志里说明——
-记忆这条腿不能因为没有词表就停掉，但也不能装作词表存在。
+* ``violations()`` —— 值不在词表里／缺必填键／超长：**结构不合格**。这类产出直接丢，
+  不写进候选池（写进去只会污染候选池，还得靠人去清）。
+* ``quality_flags()`` —— 结构合格但有毛病（抽不出实体、短得像噪声、类目是兜底的
+  ``note``）：**不丢**，打上 ``needs_review`` 进候选池，闸门永远不许它自动晋升。
+* 读不到词表 ⇒ FALLBACK ＋ ``vocab_source="fallback"``，让上层能如实说明。
+
+校验只认词表，不猜语义：它不管这句话「有没有意义」，那是闸门和人的事。
 """
-
 from __future__ import annotations
 
 import json
 import logging
-import re
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 logger = logging.getLogger(__name__)
 
-SCHEMA_LOGICAL = "Mind/wiki/meta/schema.json"
+VOCAB_FILENAME = "poyi.schema.json"
 
+#: 读不到 ``poyi.schema.json`` 时的兜底词表。**故意保守**：宁可多记 ``note``／
+#: ``about``，也不许因为词表缺席就把写入拒光（旧契约的老规矩：读不到就 FALLBACK）。
 FALLBACK: Dict[str, Any] = {
-    "checked_dirs": ["wiki/concepts", "wiki/entities", "wiki/sources",
-                     "wiki/comparisons", "wiki/daily", "wiki/memory"],
-    "skip_names": ["INDEX.md", "hot.md", "log.md", "overview.md", "README.md"],
-    "page_types": ["concept", "entity", "source", "comparison", "synthesis",
-                   "decision", "session", "digest"],
-    "source_statuses": ["unreviewed", "active", "superseded", "rejected"],
-    "claim_assessments": ["accepted", "provisional", "contested",
-                          "unsupported", "deprecated"],
-    "evidence_relations": ["supports", "contradicts", "context"],
-    "required_by_dir": {"wiki/concepts": ["type"], "wiki/entities": ["type"],
-                        "wiki/sources": ["type", "status"],
-                        "wiki/comparisons": ["type"],
-                        "wiki/daily": [], "wiki/memory": []},
+    "version": 1,
+    "event_kinds": [
+        "note", "fact", "event", "task", "decision", "preference",
+        "plan", "observation", "removal", "other",
+    ],
+    "entity_types": [
+        "person", "project", "task", "preference", "place", "tool", "topic", "date",
+        "thing",
+    ],
+    "roles": ["subject", "object", "about", "where", "when", "with"],
+    "min_text_chars": 4,
+    "max_text_chars": 4000,
+    "max_entities_per_event": 32,
+    "max_entity_name_chars": 64,
+    "required_event_keys": ["text", "kind", "source", "ts"],
+    "required_entity_keys": ["name", "type"],
 }
 
-_FM_RE = re.compile(r"^---\r?\n(.*?)\r?\n---", re.DOTALL)
-_TOP_KEY_RE = re.compile(r"^([A-Za-z_][A-Za-z0-9_-]*)\s*:\s*(.*)$")
+_LIST_KEYS = ("event_kinds", "entity_types", "roles", "required_event_keys",
+              "required_entity_keys")
+_INT_KEYS = ("min_text_chars", "max_text_chars", "max_entities_per_event",
+             "max_entity_name_chars")
 
 
-def load_schema(root: Optional[Path] = None) -> Dict[str, Any]:
-    """The brain's vocabulary file, or :data:`FALLBACK` with a logged reason."""
-    from .paths import real_target
+class Vocabulary:
+    """词表快照。``source`` 记它从哪来（``file`` / ``fallback``），好如实交代。"""
 
-    text: Optional[str] = None
+    def __init__(self, data: Optional[Dict[str, Any]] = None, *, source: str = "fallback") -> None:
+        merged = dict(FALLBACK)
+        for key, value in (data or {}).items():
+            if key in _LIST_KEYS and isinstance(value, (list, tuple)) and value:
+                merged[key] = [str(v) for v in value]
+            elif key in _INT_KEYS and isinstance(value, int) and value > 0:
+                merged[key] = int(value)
+            elif key == "version":
+                merged[key] = value
+        self._data = merged
+        self.source = source
+
+    # -- 取值 -------------------------------------------------------------
+
+    @property
+    def event_kinds(self) -> Tuple[str, ...]:
+        return tuple(self._data["event_kinds"])
+
+    @property
+    def entity_types(self) -> Tuple[str, ...]:
+        return tuple(self._data["entity_types"])
+
+    @property
+    def roles(self) -> Tuple[str, ...]:
+        return tuple(self._data["roles"])
+
+    @property
+    def min_text_chars(self) -> int:
+        return int(self._data["min_text_chars"])
+
+    @property
+    def max_text_chars(self) -> int:
+        return int(self._data["max_text_chars"])
+
+    @property
+    def max_entities_per_event(self) -> int:
+        return int(self._data["max_entities_per_event"])
+
+    @property
+    def max_entity_name_chars(self) -> int:
+        return int(self._data["max_entity_name_chars"])
+
+    @property
+    def required_event_keys(self) -> Tuple[str, ...]:
+        return tuple(self._data["required_event_keys"])
+
+    @property
+    def required_entity_keys(self) -> Tuple[str, ...]:
+        return tuple(self._data["required_entity_keys"])
+
+    def as_dict(self) -> Dict[str, Any]:
+        out = dict(self._data)
+        out["source"] = self.source
+        return out
+
+
+def load_vocabulary(root: Optional[Path] = None) -> Vocabulary:
+    """读数据根下的 ``poyi.schema.json``；读不到／解析失败一律 FALLBACK。"""
+    if root is None:
+        return Vocabulary()
+    path = Path(root) / VOCAB_FILENAME
     try:
-        path = real_target(SCHEMA_LOGICAL, root)
-        if path.is_file():
-            text = path.read_text(encoding="utf-8")
-    except Exception as exc:  # noqa: BLE001 - a missing table must not stop memory
-        logger.warning("mind schema: %s unreadable (%s); using fallback", SCHEMA_LOGICAL, exc)
-    if not text:
-        logger.info("mind schema: %s absent; using fallback vocabulary", SCHEMA_LOGICAL)
-        return dict(FALLBACK)
+        raw = path.read_text(encoding="utf-8")
+    except OSError:
+        return Vocabulary()
     try:
-        data = json.loads(text)
+        data = json.loads(raw)
     except ValueError as exc:
-        logger.warning("mind schema: %s unparseable (%s); using fallback", SCHEMA_LOGICAL, exc)
-        return dict(FALLBACK)
-    return data if isinstance(data, dict) else dict(FALLBACK)
+        logger.warning("[poyi] %s 不是合法 JSON（%s），改用 FALLBACK 词表", path, exc)
+        return Vocabulary()
+    if not isinstance(data, dict):
+        return Vocabulary()
+    return Vocabulary(data, source="file")
 
 
-def _frontmatter(content: str) -> Optional[Dict[str, str]]:
-    match = _FM_RE.match(content or "")
-    if not match:
-        return None
-    out: Dict[str, str] = {}
-    for line in match.group(1).splitlines():
-        key = _TOP_KEY_RE.match(line)
-        if key:
-            out.setdefault(key.group(1), key.group(2).strip())
+# ---------------------------------------------------------------- 判定
+
+
+def violations_event(draft: Dict[str, Any], vocab: Vocabulary) -> List[str]:
+    """事件草稿的结构性不合格项（非空 ⇒ 不许进候选池）。"""
+    out: List[str] = []
+    for key in vocab.required_event_keys:
+        if key not in draft or draft.get(key) in (None, ""):
+            out.append(f"缺必填键 {key}")
+    text = str(draft.get("text") or "")
+    stripped = text.strip()
+    if not stripped:
+        out.append("正文为空")
+    elif len(stripped) < vocab.min_text_chars:
+        out.append(f"正文太短（{len(stripped)} < {vocab.min_text_chars}）")
+    elif len(stripped) > vocab.max_text_chars:
+        out.append(f"正文太长（{len(stripped)} > {vocab.max_text_chars}）")
+    kind = str(draft.get("kind") or "")
+    if kind and kind not in vocab.event_kinds:
+        out.append(f"未知事件类别 {kind!r}")
+    try:
+        float(draft.get("ts"))
+    except (TypeError, ValueError):
+        out.append("ts 不是数值")
+    entities = draft.get("entities") or []
+    if len(entities) > vocab.max_entities_per_event:
+        out.append(f"实体过多（{len(entities)} > {vocab.max_entities_per_event}）")
     return out
 
 
-def checked_dir_for(logical: str, schema: Dict[str, Any]) -> Optional[str]:
-    """Which canon directory this logical path sits in (None = out of range)."""
-    text = str(logical or "").replace("\\", "/")
-    for rel_dir in schema.get("checked_dirs") or []:
-        needle = f"/{str(rel_dir).strip('/')}/"
-        if needle in f"/{text.lstrip('/')}/" or text.startswith(str(rel_dir)):
-            return str(rel_dir)
-    return None
+def violations_entity(mention: Dict[str, Any], vocab: Vocabulary) -> List[str]:
+    out: List[str] = []
+    for key in vocab.required_entity_keys:
+        if not str(mention.get(key) or "").strip():
+            out.append(f"实体缺必填键 {key}")
+    name = str(mention.get("name") or "").strip()
+    if name and len(name) > vocab.max_entity_name_chars:
+        out.append(f"实体名太长（{len(name)} > {vocab.max_entity_name_chars}）")
+    type_ = str(mention.get("type") or "").strip()
+    if type_ and type_ not in vocab.entity_types:
+        out.append(f"未知实体类型 {type_!r}")
+    role = str(mention.get("role") or "").strip()
+    if role and role not in vocab.roles:
+        out.append(f"未知属性维度 {role!r}")
+    return out
 
 
-def belongs_authority(roots=None) -> List[str]:
-    """``belongs:`` 的取值只从人读面上真有的项目／课程目录名派生（现取，不另列清单）。"""
-    from .paths import resolve_roots
+def quality_flags_event(draft: Dict[str, Any], vocab: Vocabulary) -> List[str]:
+    """结构过得了、但**不该被静默接纳**的毛病。命中即打 ``needs_review``。"""
+    flags: List[str] = []
+    entities = draft.get("entities") or []
+    if not entities:
+        # 抽不出实体 = 这条记忆进了库也连不起来（SAG 的索引层是空的）。
+        flags.append("no-entities")
+    kind = str(draft.get("kind") or "")
+    if kind in ("other", "note") and not entities:
+        flags.append("kind-fallback")
+    if "\ufffd" in str(draft.get("text") or ""):
+        flags.append("mojibake")
+    if len(str(draft.get("text") or "").strip()) >= vocab.max_text_chars // 2:
+        flags.append("too-long")
+    for mention in entities:
+        if str(mention.get("type") or "") == "thing":
+            # 「thing」是抽取器的兜底类型：不是错，但等于没分类。
+            flags.append("entity-type-fallback")
+            break
+    return flags
 
-    roots = roots if roots is not None else resolve_roots()
-    names: List[str] = []
-    # 别用 ``getattr(roots, "surface", None)`` 那种写法：字段一改名它**悄悄**返回 None，
-    # 这道校验就被跳过去了（静默失效比报错更坏）。字段名改了就直接用。
-    base = getattr(roots, "human", None)
-    if not base:
-        return names
-    for sub in ("projects", "courses"):
-        directory = Path(base) / "dossiers" / sub
-        if not directory.is_dir():
+
+def validate(drafts: Iterable[Dict[str, Any]], vocab: Vocabulary) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """把草稿分成 ``(可入池, 被拒)`` 两堆；被拒的带理由，好如实汇报。"""
+    accepted: List[Dict[str, Any]] = []
+    rejected: List[Dict[str, Any]] = []
+    for draft in drafts:
+        reasons = violations_event(draft, vocab)
+        clean_entities: List[Dict[str, Any]] = []
+        for mention in draft.get("entities") or []:
+            bad = violations_entity(mention, vocab)
+            if bad:
+                # 单个实体不合格只丢这个实体，不连坐整条事件（正文才是记忆本身）。
+                reasons_entity = bad
+                logger.debug("[poyi] 丢弃实体 %r：%s", mention.get("name"), reasons_entity)
+                continue
+            clean_entities.append(dict(mention))
+        if reasons:
+            rejected.append({"draft": dict(draft), "reasons": reasons})
             continue
-        for entry in sorted(directory.iterdir()):
-            if entry.name.startswith("."):
-                continue
-            if entry.is_dir() or entry.suffix == ".md":
-                names.append(entry.stem)
-    return names
+        item = dict(draft)
+        item["entities"] = clean_entities
+        item["flags"] = quality_flags_event(item, vocab)
+        accepted.append(item)
+    return accepted, rejected
 
 
-def violations(logical: str, content: str, *, root: Optional[Path] = None,
-               creating: bool = True, schema: Optional[Dict[str, Any]] = None,
-               authority: Optional[List[str]] = None) -> List[str]:
-    """Why this page must not land in the canon (empty list = it may).
-
-    值不合法永远拒；**缺必填键只在新建页时拒**（``creating=True``）——往已有页 append
-    一段话不该被头上那个人类当年没写的键挡住。
-    """
-    schema = schema or load_schema(root)
-    rel_dir = checked_dir_for(logical, schema)
-    if rel_dir is None:
-        return []
-    name = str(logical).replace("\\", "/").rsplit("/", 1)[-1]
-    if name in set(schema.get("skip_names") or []):
-        return []
-
-    meta = _frontmatter(content)
-    required = required_of(schema, rel_dir)
-    if meta is None:
-        # 整页没有 frontmatter：只有「新建 + 那一格确实要求键」才是问题。
-        # 往已有页 append 一段话时内容本来就只是片段，拿它判「没有 frontmatter」＝误伤。
-        if creating and required:
-            return [f"{logical}: 正典页没有 frontmatter（{rel_dir}/ 要求 {required}）"]
-        return []
-
-    reasons: List[str] = []
-    if creating:
-        for key in required:
-            if not meta.get(key):
-                reasons.append(f"{logical}: 正典页缺必填键 {key}（{rel_dir}/）")
-
-    types = set(schema.get("page_types") or [])
-    value = meta.get("type", "")
-    if value and types and value not in types:
-        reasons.append(f"{logical}: type「{value}」不在词表 {sorted(types)} 里")
-
-    statuses = set(schema.get("source_statuses") or [])
-    status = meta.get("status", "")
-    if status and statuses and status not in statuses:
-        reasons.append(f"{logical}: status「{status}」不在词表 {sorted(statuses)} 里")
-
-    assessments = set(schema.get("claim_assessments") or [])
-    assess = meta.get("claim_assessment", "")
-    if assess and assessments and assess not in assessments:
-        reasons.append(f"{logical}: claim_assessment「{assess}」不在词表 {sorted(assessments)} 里")
-
-    relations = set(schema.get("evidence_relations") or [])
-    if relations and "evidence" in (meta or {}):
-        # 词表检查按行扫 evidence 里的 relation: ——frontmatter 里它是列表，取原文判定
-        block = _FM_RE.match(content).group(1)
-        for line in block.splitlines():
-            m = re.search(r"relation\s*:\s*([A-Za-z_]+)", line)
-            if m and m.group(1) not in relations:
-                reasons.append(f"{logical}: evidence.relation「{m.group(1)}」不在词表 {sorted(relations)} 里")
-
-    if "belongs" in meta and meta.get("belongs"):
-        allowed = authority if authority is not None else belongs_authority()
-        for token in re.findall(r"[^,\[\]]+", meta["belongs"]):
-            name_token = token.strip().strip("'\"")
-            if not name_token:
-                continue
-            if allowed and name_token not in allowed:
-                reasons.append(
-                    f"{logical}: belongs「{name_token}」指不出真源"
-                    f"（人读面 projects/courses 现取名单里没有这一格）"
-                )
-    return reasons
-
-
-def required_of(schema: Dict[str, Any], rel_dir: str) -> List[str]:
-    return list((schema.get("required_by_dir") or {}).get(rel_dir) or [])
+__all__ = [
+    "FALLBACK", "VOCAB_FILENAME", "Vocabulary", "load_vocabulary",
+    "quality_flags_event", "validate", "violations_entity", "violations_event",
+]
