@@ -12,7 +12,7 @@ author: Plobi
 # 根下只有一层：`poyi.db`（event / entity / event_entity 三表）、
 # `consent.db`（同意流水与静默痕迹）、`lock`（跨进程写锁）。
 # 没有人读面，也没有机读面——没有 Vault、没有 Loom、没有 wiki 分区。
-data_root: /Users/ciel/Projects/Poyi
+data_root: ~/.plobi/poyi
 # ── 记忆 provider 声明 ────────────────────────────────────────
 provides_memory_provider: true
 # ── 基础记忆能力档位 ──────────────────────────────────────────

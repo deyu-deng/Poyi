@@ -66,6 +66,19 @@ def _declared_data_root() -> Optional[str]:
     return os.path.expanduser(raw)
 
 
+def candidate_data_root(explicit: Union[str, Path, None] = None) -> Optional[str]:
+    """只回答「有没有人声明过数据根」，不管目录在不在。
+
+    宿主要在 ``initialize`` 之前判定接不接这家 provider，那一步若要求目录已存在，
+    首次安装就永远接不上——目录本来要等 ``initialize`` 才建。所以这里只做声明检查，
+    建目录与连库交给 :func:`ensure_data_root`。仍然不猜：没声明就是 ``None``。
+    """
+    for cand in (explicit, os.environ.get(DATA_ROOT_ENV, "").strip(), _declared_data_root()):
+        if cand:
+            return os.path.expanduser(str(cand))
+    return None
+
+
 def resolve_data_root(explicit: Union[str, Path, None] = None) -> Optional[Path]:
     """按优先级解析数据根；解析不到返回 ``None``（不猜）。"""
     candidates: list = [explicit]
@@ -102,15 +115,25 @@ def require_data_root(explicit: Union[str, Path, None] = None) -> Path:
 
 
 def ensure_data_root(explicit: Union[str, Path, None] = None) -> Optional[Path]:
-    """确保数据根存在（只补目录本身，不补任何子结构）。建不出来返回 ``None``。"""
-    root = resolve_data_root(explicit)
-    if root is None:
-        return None
-    try:
-        root.mkdir(parents=True, exist_ok=True)
-    except OSError:
-        return None
-    return root
+    """确保数据根存在（只补目录本身，不补任何子结构）。建不出来返回 ``None``。
+
+    与 :func:`resolve_data_root` 的分工：那边要求目录已存在（读侧不许凭空指向一个
+    不存在的根），这边**按声明建**——插件首次安装时数据根目录本来就不存在，要求它
+    先存在等于永远装不上。先按声明建，建不出来再退回「找已存在的可用目录」。
+    """
+    declared = candidate_data_root(explicit)
+    if declared:
+        try:
+            path = Path(declared).expanduser().resolve()
+        except (OSError, RuntimeError):
+            path = None
+        if path is not None:
+            try:
+                path.mkdir(parents=True, exist_ok=True)
+                return path
+            except OSError:
+                pass
+    return resolve_data_root(explicit)
 
 
 def db_path(root: Union[str, Path, None] = None) -> Path:
@@ -178,6 +201,7 @@ __all__ = [
     "MANIFEST_FILENAME",
     "PoyiUnavailable",
     "UnsafePath",
+    "candidate_data_root",
     "consent_db_path",
     "db_path",
     "ensure_data_root",

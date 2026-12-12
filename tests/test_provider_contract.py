@@ -29,6 +29,7 @@ def test_unavailable_when_data_root_unusable(monkeypatch):
         raise RuntimeError("数据根被删了")
 
     monkeypatch.setattr("plugin.provider.paths.resolve_data_root", boom)
+    monkeypatch.setattr("plugin.provider.paths.candidate_data_root", lambda explicit=None: None)
     provider = PoyiMemoryProvider()
     provider.initialize("s-1")
     assert provider.is_available() is False
@@ -105,3 +106,24 @@ def test_available_before_initialize_when_data_root_resolves(data_root, monkeypa
     provider.initialize("s-1", poyi_data_root=str(data_root))
     assert provider.is_available() is True
     assert json.loads(provider.handle_tool_call("poyi_pending", {}))["count"] >= 0
+
+
+def test_declared_data_root_is_created_on_initialize(tmp_path, monkeypatch):
+    """声明了数据根但目录还不存在时，initialize 要把它建出来。
+
+    首次装插件时数据根目录一定不存在；若坚持「目录已存在才算可用」，插件永远接不上。
+    声明即意图，建目录是 initialize 的活。
+    """
+    target = tmp_path / "poyi-data"
+    monkeypatch.setattr(
+        "plugin.provider.paths.candidate_data_root", lambda explicit=None: str(target)
+    )
+    monkeypatch.setattr(
+        "plugin.provider.paths.resolve_data_root", lambda explicit=None: target if target.exists() else None
+    )
+    provider = PoyiMemoryProvider()
+    assert provider.is_available() is True, "装配期按声明判定，不要求目录已存在"
+    provider.initialize("s-1", poyi_data_root=str(target))
+    assert target.is_dir(), "initialize 必须把声明的数据根建出来"
+    assert (target / "poyi.db").exists()
+    assert provider.is_available() is True

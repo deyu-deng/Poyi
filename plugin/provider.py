@@ -101,7 +101,10 @@ class PoyiMemoryProvider:
         self._capture = bool(kwargs.get("poyi_capture", True))
         self._extractor_name = str(kwargs.get("poyi_extractor") or extractors.DEFAULT_EXTRACTOR)
         try:
-            self._root = paths.resolve_data_root(explicit)
+            root = paths.ensure_data_root(explicit)
+            if root is None:
+                raise paths.PoyiUnavailable("Poyi 数据根未配置")
+            self._root = root
             self._store = db.Store(paths.db_path(self._root)).initialize()
             self._ledger = ConsentLedger(paths.consent_db_path(self._root))
             self._writer = PoyiWriter(self._store, extractor=extractors.get_extractor(self._extractor_name))
@@ -120,8 +123,8 @@ class PoyiMemoryProvider:
         if self._ready():
             return True
         try:
-            return paths.resolve_data_root(None) is not None
-        except Exception:  # 解析失败＝没有可用数据根
+            return paths.candidate_data_root(None) is not None
+        except Exception:  # 拿不到声明＝没有可用数据根
             return False
 
     def _ready(self) -> bool:
