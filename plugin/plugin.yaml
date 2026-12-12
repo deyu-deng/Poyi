@@ -2,7 +2,7 @@ name: poyi
 # 显示名：珀忆。
 display_name: Poyi / 珀忆
 label: Poyi
-version: "0.3.0"
+version: "0.3.1"
 description: "珀忆：SAG 底座的纯记忆插件。事项（event）为唯一存储单位，实体作索引层，检索用 SQL 精确定位＋一跳关联＋BM25 兜底；抽取实时运行但产出只进候选池，经慢晋升与同意闸门才升正式。"
 author: Plobi
 # ── 数据根 ───────────────────────────────────────────────────

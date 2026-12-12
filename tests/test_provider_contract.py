@@ -85,3 +85,23 @@ def test_backup_paths_cover_both_dbs(data_root):
     provider = _provider(data_root)
     paths = provider.backup_paths()
     assert len(paths) == 2 and all(p.endswith(".db") for p in paths)
+
+
+def test_available_before_initialize_when_data_root_resolves(data_root, monkeypatch):
+    """宿主在 initialize 之前就用 is_available() 决定收不收本插件。
+
+    那一步必须能过，否则插件被静默跳过、三个工具一个都挂不上；
+    但此时库还没连，读路径仍要如实报「不可用」而不是空手返回。
+    """
+    monkeypatch.setattr(
+        "plugin.provider.paths.resolve_data_root", lambda explicit=None: data_root
+    )
+    provider = PoyiMemoryProvider()
+    assert provider.is_available() is True, "装配期必须可接纳，否则宿主直接跳过"
+    payload = json.loads(provider.handle_tool_call("poyi_recall", {"query": "x"}))
+    assert "error" in payload, "没 initialize 时不许读库，要如实报未就绪"
+    assert provider.prefetch("任何问题") == ""
+
+    provider.initialize("s-1", poyi_data_root=str(data_root))
+    assert provider.is_available() is True
+    assert json.loads(provider.handle_tool_call("poyi_pending", {}))["count"] >= 0

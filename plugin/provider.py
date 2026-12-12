@@ -110,7 +110,23 @@ class PoyiMemoryProvider:
             self._root = self._store = self._ledger = self._writer = None
 
     def is_available(self) -> bool:
-        return self._store is not None
+        """宿主在 ``initialize`` **之前**就靠这个判定要不要接纳本 provider。
+
+        所以这里不能只看「store 建好没有」——那样在宿主装配阶段永远是 False，
+        插件会被静默跳过、三个工具一个都挂不上。判定改为「数据根解析得到」：
+        能解析出数据根就说明可承载记忆，真正的库连接交给随后的 ``initialize``。
+        读路径就绪与否由 :meth:`_ready` 单独判定，两者不混。
+        """
+        if self._ready():
+            return True
+        try:
+            return paths.resolve_data_root(None) is not None
+        except Exception:  # 解析失败＝没有可用数据根
+            return False
+
+    def _ready(self) -> bool:
+        """库与同意流水都已建好，读路径才允许动库。"""
+        return self._store is not None and self._ledger is not None
 
     def get_tool_schemas(self) -> List[Dict[str, Any]]:
         return [dict(s) for s in TOOL_SCHEMAS]
@@ -132,7 +148,7 @@ class PoyiMemoryProvider:
     # ------------------------------------------------------------ 读
 
     def prefetch(self, query: str, *, session_id: str = "") -> str:
-        if not self.is_available() or not str(query or "").strip():
+        if not self._ready() or not str(query or "").strip():
             return ""
         try:
             hits = retrieval.search(self._store, query, limit=6)
@@ -142,7 +158,7 @@ class PoyiMemoryProvider:
             return ""
 
     def system_prompt_block(self) -> str:
-        if not self.is_available():
+        if not self._ready():
             return ""
         return (
             "你有 Poyi 长期记忆可查（工具 poyi_recall / poyi_entity / poyi_pending）。"
@@ -189,7 +205,7 @@ class PoyiMemoryProvider:
     # ------------------------------------------------------------ 工具实现
 
     def _recall(self, args: Dict[str, Any]) -> Dict[str, Any]:
-        if not self.is_available():
+        if not self._ready():
             return {"error": "Poyi 不可用：数据根未就绪"}
         hits = retrieval.search(
             self._store,
@@ -201,14 +217,14 @@ class PoyiMemoryProvider:
         return {"count": len(hits), "hits": hits}
 
     def _entity(self, args: Dict[str, Any]) -> Dict[str, Any]:
-        if not self.is_available():
+        if not self._ready():
             return {"error": "Poyi 不可用：数据根未就绪"}
         return retrieval.about_entity(
             self._store, str(args.get("name") or ""),
             type_=args.get("type") or None, limit=int(args.get("limit") or 8))
 
     def _pending(self, args: Dict[str, Any]) -> Dict[str, Any]:
-        if not self.is_available():
+        if not self._ready():
             return {"error": "Poyi 不可用：数据根未就绪"}
         from . import gate
 
