@@ -1,264 +1,305 @@
-"""Retrieval over the Mind brain (deterministic, offline-first).
+"""检索：三跳，一路收窄到具体事件，最后用 BM25 补漏。
 
-What this does (P0 + the §12.7 第 3 条 upgrade + WP-MIND-RECALL-FOUNDATION):
-  - case-insensitive keyword grep over every ``.md`` file inside the **memory
-    zones only** (``Mind/wiki/*``; the human side (``Notes/…`` and its siblings)
-    deliberately left this list — user 2026-10-24/25「人读面不要进记忆系统」).
-  - score by deterministic **BM25** (``recall_bm25.py``) instead of raw term
-    counts: IDF + tf saturation + length normalisation, computed over the bounded
-    over-fetch pool. No model, no embedding, no network, byte-identical output
-    for the same input.
-  - pages marked ``status: superseded|rejected|deprecated|contested`` (or named
-    by another page's ``supersedes``) never enter context. This is the
-    invalidation half borrowed from claude-obsidian (§12.6) and is the ground
-    SAG's append-only index needs before it can be layered on top.
-  - over-collect → score → de-duplicate by abstract → then fill the injection
-    budget **tier by tier** (full / overview / abstract). A page that no longer
-    fits its tier falls back to a smaller tier instead of being cut mid-sentence;
-    the budget is projected *before* each append, never after.
+SAG 的「不预建图」就落在这里——图是在查询的时候用 SQL 现算的：
 
-That last part is the borrowed shape: openviking over-fetches ``limit*4``,
-scores, dedupes by ``abstract:{category}:{abstract}``, has three content depths,
-and checks ``projected_chars`` before every append. See
-``Docs/specs/memory-adapter.md`` §12.6/§12.7.
+1. **定点（SQL）**：先把问句里的实体名归一，在 ``entity`` 表里落到 id，再沿
+   ``event_entity`` 取出挂在它们身上的事件。这一步是精确匹配，不掺相似度。
+2. **一跳扩展**：从命中事件的实体出发，把「同一个实体还挂在哪些事件上」捞回来。
+   这就是六度分隔里的一度——不做多跳，多跳既慢又容易把边角料当证据。
+3. **BM25 兜底**：实体没抽到、名字对不上、或者问句本身没有实体时，用 Okapi BM25
+   在正式事件上排一遍，零分直接丢掉（宁可少给，不给噪声）。
 
-Optional P2 upgrade: local ``sentence-transformers`` embeddings + a tiny
-vector index for semantic recall (offline-first, no external service).
+状态机贯穿全程：``active`` 是当前状态；``superseded`` / ``deprecated`` / ``contested``
+是**历史背景**，默认不返回，``include_background=True`` 时才回来且带标记、压分，
+免得把已经被推翻的旧决定当成现在的决定讲出去。``rejected`` 永远不返回。
+
+检索有预算：扫描面按状态 ＋ 时间倒序截断，绝不全表打分。
 """
 from __future__ import annotations
 
+import math
 import re
-from pathlib import Path
-from typing import Dict, List
+import time
+from dataclasses import dataclass, field
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
-from . import recall_bm25
-from .paths import MEMORY_ZONES, real_target
+from . import db
 
-MAX_SNIPPET_CHARS = 1200
-MAX_TOTAL_CHARS = 6000
-SNIPPET_CONTEXT_LINES = 3
+#: 各跳的权重。定点权重最高：能精确落到实体的事件，几乎一定比"字面像"的更相关。
+W_ENTITY = 3.0
+W_LINK = 1.0
+W_BM25 = 2.0
+#: 背景事件压分：仍然可读，但不许冒充当前状态。
+PENALTY_BACKGROUND = 1.0
+#: 新鲜度只做微调，不能盖过证据强度。
+W_RECENCY = 0.15
+RECENCY_HALF_LIFE_DAYS = 90.0
 
-# Three depths, big → small. ``search`` never truncates a page mid-tier: it
-# demotes the page to the next tier down and only stops when even the abstract
-# no longer fits the remaining budget.
-TIER_CHARS = {"full": MAX_SNIPPET_CHARS, "overview": 600, "abstract": 200}
-OVERFETCH_FACTOR = 4
-# How many of the top-ranked pages are allowed to come in at full depth.
-FULL_DEPTH_SLOTS = 2
-
-_TOKEN_RE = re.compile(r"[A-Za-z0-9_]+|[\u4e00-\u9fff]+")
-
-_STOPWORDS = {
-    "the", "and", "for", "are", "was", "you", "your", "our", "with",
-    "that", "this", "from", "have", "has", "not", "but", "all", "can",
-    "just", "like", "they", "them", "their", "what", "when", "where",
-    "who", "how", "why", "its", "were", "will", "would", "should",
-    "such", "also", "more", "most", "some", "than", "into", "only",
-    "even", "about", "after", "before", "between", "these", "those",
-    "there", "here", "which", "while", "still", "might", "much",
-}
+_CJK = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
+_LATIN = re.compile(r"[a-zA-Z][a-zA-Z0-9_\-\.]*")
 
 
-def _tokens(query: str) -> List[str]:
-    tokens = []
-    for t in _TOKEN_RE.findall(query):
-        low = t.lower()
-        if not low:
-            continue
-        if low[0].isascii():
-            # English tokens need real length to avoid noise hits ("no", "it")
-            if len(low) >= 3 and low not in _STOPWORDS:
-                tokens.append(low)
-        else:
-            tokens.append(low)
-    return tokens
+@dataclass
+class Hit:
+    id: str
+    text: str
+    kind: str
+    source: str
+    ts: float
+    status: str
+    score: float = 0.0
+    is_background: bool = False
+    why: List[str] = field(default_factory=list)
+    entities: List[str] = field(default_factory=list)
+
+    def as_dict(self) -> Dict[str, Any]:
+        return {"id": self.id, "text": self.text, "kind": self.kind, "source": self.source,
+                "ts": self.ts, "status": self.status, "score": round(self.score, 4),
+                "is_background": self.is_background, "why": list(self.why),
+                "entities": list(self.entities)}
 
 
-def _read_md(path: Path) -> str:
-    """Read a markdown file, tolerating legacy GBK-encoded surface files."""
-    raw = path.read_bytes()
-    for enc in ("utf-8", "gbk"):
-        try:
-            return raw.decode(enc)
-        except (UnicodeDecodeError, ValueError):
-            continue
-    return raw.decode("utf-8", errors="replace")
+# ---------------------------------------------------------------- 分词与 BM25
 
 
-def _snippet_for(text: str, terms: List[str], max_chars: int = MAX_SNIPPET_CHARS) -> str:
-    """Return a bounded excerpt around the first keyword hit."""
-    lines = text.splitlines()
-    low_lines = [ln.lower() for ln in lines]
-    first = -1
-    for idx, ln in enumerate(low_lines):
-        if any(t in ln for t in terms):
-            first = idx
-            break
-    if first < 0:
-        first = 0
-    start = max(0, first - SNIPPET_CONTEXT_LINES)
-    end = min(len(lines), first + SNIPPET_CONTEXT_LINES + 1)
-    excerpt = "\n".join(lines[start:end]).strip()
-    if len(excerpt) > max_chars:
-        excerpt = excerpt[:max_chars].rstrip() + "\n…"
-    return excerpt
+def tokenize(text: str) -> List[str]:
+    """中日韩按字二元切，拉丁按词切。够用且确定，不引第三方分词器。"""
+    raw = str(text or "")
+    terms: List[str] = [m.group(0).lower() for m in _LATIN.finditer(raw)]
+    cjk = "".join(_CJK.findall(raw))
+    if len(cjk) == 1:
+        terms.append(cjk)
+    terms.extend(cjk[i:i + 2] for i in range(len(cjk) - 1))
+    return terms
 
 
-def _frontmatter_and_body(text: str) -> tuple[str, str]:
-    """Split a page into its leading ``---`` block and the rest."""
-    if not text.startswith("---"):
-        return "", text
-    end = text.find("\n---", 3)
-    if end < 0:
-        return "", text
-    return text[3:end].strip("\n"), text[end + 4:].lstrip("\n")
+def _term_freqs(text: str) -> Dict[str, int]:
+    out: Dict[str, int] = {}
+    for t in tokenize(text):
+        out[t] = out.get(t, 0) + 1
+    return out
 
 
-def _title_of(body: str, meta: str) -> str:
-    for line in meta.splitlines():
-        if line.strip().lower().startswith("title:"):
-            return line.split(":", 1)[1].strip().strip("'\"")
-    for line in body.splitlines():
-        if line.startswith("#"):
-            return line.lstrip("#").strip()
-    return ""
+def bm25_scores(
+    docs: Sequence[Tuple[str, str]], terms: Sequence[str], *, k1: float = 1.2, b: float = 0.75
+) -> Dict[str, float]:
+    """Okapi BM25。``docs`` 是 (id, text)；返回 id → 分（只含正分）。"""
+    query = [t for t in terms if t]
+    if not docs or not query:
+        return {}
+    tfs: Dict[str, Dict[str, int]] = {}
+    lengths: Dict[str, int] = {}
+    for doc_id, text in docs:
+        freq = _term_freqs(text)
+        tfs[doc_id] = freq
+        lengths[doc_id] = sum(freq.values()) or 1
+    n_docs = len(tfs)
+    avgdl = sum(lengths.values()) / n_docs
+    df: Dict[str, int] = {t: sum(1 for f in tfs.values() if t in f) for t in set(query)}
 
-
-def _hit_line(body: str, terms: List[str]) -> str:
-    for line in body.splitlines():
-        low = line.lower()
-        if any(t in low for t in terms):
-            return line.strip().strip("#").strip()
-    first = next((ln.strip() for ln in body.splitlines() if ln.strip()), "")
-    return first
-
-
-def _clip(text: str, max_chars: int) -> str:
-    text = re.sub(r"\s+", " ", text).strip()
-    if len(text) <= max_chars:
-        return text
-    return text[:max_chars].rstrip(" ,;:") + "…"
-
-
-def _nav_names(root: Path) -> frozenset:
-    """Skip-list for navigational pages, read from the same schema the gates use.
-
-    ``index.md`` / ``hot.md`` / ``README.md`` are short, generic lists: they score
-    well on any query (they name everything) and crowd the real pages out of the
-    budget. The list lives in ``wiki/meta/schema.json`` so the vocabulary file stays
-    the one source; if it cannot be read we fall back to the known five.
-    """
-    fallback = frozenset({"INDEX.md", "index.md", "hot.md", "log.md", "overview.md", "README.md"})
-    try:
-        from .schema import load_schema
-
-        names = load_schema(root).get("skip_names") or []
-    except Exception:  # noqa: BLE001 - recall must never die on a metadata read
-        return fallback
-    return frozenset(str(n) for n in names) | fallback if names else fallback
-
-
-def _tiers_for(text: str, terms: List[str]) -> Dict[str, str]:
-    """The same page at three depths, each independently capped.
-
-    ``abstract`` is one line (title + the hitting line) — cheap enough that a
-    long tail of weak matches can still be named instead of dropped; ``overview``
-    is the tight window; ``full`` is what recall used to return for everything.
-    """
-    meta, body = _frontmatter_and_body(text)
-    title = _title_of(body, meta)
-    hit = _hit_line(body, terms)
-    abstract = _clip(f"{title} — {hit}" if title and hit else (title or hit), TIER_CHARS["abstract"])
-    overview = _clip(_snippet_for(body, terms, TIER_CHARS["overview"] * 3), TIER_CHARS["overview"])
-    full = _snippet_for(body, terms, TIER_CHARS["full"])
-    return {"full": full, "overview": overview, "abstract": abstract}
-
-
-def _dedupe_by_abstract(hits: List[Dict]) -> List[Dict]:
-    """Two pages saying the same thing count once (openviking's abstract dedupe)."""
-    seen: set[str] = set()
-    kept: List[Dict] = []
-    for hit in hits:
-        key = hit["tiers"]["abstract"].lower()
-        if key and key in seen:
-            continue
-        seen.add(key)
-        kept.append(hit)
-    return kept
-
-
-def search(mind_root: Path, query: str, limit: int = 5) -> List[str]:
-    """Return relevant Mind markdown snippets for ``query``, within one budget.
-
-    Scans the memory zones (:data:`plobi.mind.paths.MEMORY_ZONES` — the brain's
-    ``Mind/wiki/*``; the human side (``Notes/…``) is not recalled), scores by
-    deterministic BM25, drops pages that have been superseded or rejected,
-    de-duplicates, and returns at most ``limit`` blocks whose
-    combined length never exceeds :data:`MAX_TOTAL_CHARS`. Pages past
-    :data:`FULL_DEPTH_SLOTS` come in as overviews; anything that stops fitting is
-    demoted a tier rather than cut off.
-    """
-    root = Path(mind_root)
-    if not root.is_dir():
-        return []
-
-    terms = _tokens(query)
-    if not terms:
-        return []
-
-    collected: List[Dict] = []
-    overfetch = max(limit * OVERFETCH_FACTOR, limit)
-    nav = _nav_names(root)
-    for prefix in MEMORY_ZONES:
-        if len(collected) >= overfetch:
-            break
-        base = real_target(prefix, root)
-        if not base.is_dir():
-            continue
-        for md in sorted(base.rglob("*.md")):
-            if md.name in nav:
-                continue      # 目录页与门面页不是知识：它们短、泛指，挤掉真页的预算
-            try:
-                text = _read_md(md)
-            except OSError:
+    scores: Dict[str, float] = {}
+    for doc_id, freq in tfs.items():
+        total = 0.0
+        norm = k1 * (1 - b + b * (lengths[doc_id] / avgdl))
+        for term in query:
+            tf = freq.get(term, 0)
+            if not tf:
                 continue
-            low = text.lower()
-            tf = {t: low.count(t) for t in terms}
-            if not any(tf.values()):
-                continue
-            meta, _body = _frontmatter_and_body(text)
-            collected.append({
-                "tf": tf,
-                "doc_len": max(1, len(_TOKEN_RE.findall(low))),
-                "meta": meta,
-                "rel": f"{prefix}/{md.relative_to(base).as_posix()}",
-                "tiers": _tiers_for(text, terms),
+            seen = df.get(term, 0)
+            idf = math.log(1 + (n_docs - seen + 0.5) / (seen + 0.5))
+            total += idf * (tf * (k1 + 1)) / (tf + norm)
+        if total > 0:
+            scores[doc_id] = total
+    return scores
+
+
+# ---------------------------------------------------------------- 状态与加权
+
+
+def _statuses(include_background: bool, include_candidates: bool) -> Tuple[str, ...]:
+    kinds: List[str] = [db.ACTIVE]
+    if include_candidates:
+        kinds.append(db.CANDIDATE)
+    if include_background:
+        kinds.extend(s for s in db.BACKGROUND_STATUSES if s not in kinds)
+    return tuple(kinds)
+
+
+def _recency(ts: float, now: float) -> float:
+    age_days = max(0.0, (now - float(ts or now)) / 86400.0)
+    return W_RECENCY * math.exp(-age_days / RECENCY_HALF_LIFE_DAYS)
+
+
+def _apply(hits: Dict[str, Hit], row: Dict[str, Any], *, now: float,
+           background: bool, why: str, add: float) -> None:
+    event_id = str(row["id"])
+    hit = hits.get(event_id)
+    if hit is None:
+        hit = Hit(id=event_id, text=str(row.get("text") or ""), kind=str(row.get("kind") or ""),
+                  source=str(row.get("source") or ""), ts=float(row.get("ts") or 0.0),
+                  status=str(row.get("status") or ""),
+                  is_background=background or str(row.get("status")) in db.BACKGROUND_STATUSES)
+        hits[event_id] = hit
+    elif background or str(row.get("status")) in db.BACKGROUND_STATUSES:
+        hit.is_background = True
+    hit.score += add + _recency(hit.ts, now)
+    if why not in hit.why:
+        hit.why.append(why)
+
+
+def _entity_names(conn: Any, event_ids: Sequence[str]) -> Dict[str, List[str]]:
+    out: Dict[str, List[str]] = {}
+    for event_id in event_ids:
+        out[event_id] = [str(e.get("name") or "") for e in db.entities_of_event(conn, event_id)]
+    return out
+
+
+# ---------------------------------------------------------------- 主入口
+
+
+def search(
+    store: db.Store,
+    query: str = "",
+    *,
+    entities: Iterable[str] = (),
+    kinds: Optional[Sequence[str]] = None,
+    limit: int = 8,
+    include_background: bool = False,
+    include_candidates: bool = False,
+    scan_limit: int = 2000,
+    now: Optional[float] = None,
+) -> List[Dict[str, Any]]:
+    """检索入口。返回按分降序的命中，字段见 :class:`Hit`。"""
+    current = float(now if now is not None else time.time())
+    statuses = _statuses(include_background, include_candidates)
+    names = [str(n) for n in entities if str(n or "").strip()]
+    names.extend(_guess_entity_names(query))
+    wants = max(1, int(limit))
+
+    hits: Dict[str, Hit] = {}
+    with store.session() as conn:
+        # 1) 定点：实体 → 事件
+        matched_entities: List[Dict[str, Any]] = []
+        if names:
+            # 实体只是索引，候选实体也照样能定位事件；能否被返回由事件状态决定
+            matched_entities = db.find_entities(conn, names, statuses=(db.ACTIVE, db.CANDIDATE))
+            ids = [str(e["id"]) for e in matched_entities]
+            for row in db.events_for_entities(conn, ids, statuses=statuses, limit=scan_limit):
+                weight = float(row.get("link_weight") or 1.0)
+                _apply(hits, row, now=current, background=False,
+                       why=f"实体命中×{weight:g}", add=W_ENTITY * weight)
+
+        # 2) 一跳扩展：同实体挂着的其他事件
+        if matched_entities:
+            seen_events = list(hits.keys())
+            seeds: List[str] = []
+            for event_id in seen_events:
+                for ent in db.entities_of_event(conn, event_id):
+                    eid = str(ent.get("id") or "")
+                    if eid and eid not in seeds:
+                        seeds.append(eid)
+            if seeds:
+                for row in db.events_for_entities(
+                    conn, seeds, statuses=statuses, limit=scan_limit, exclude=seen_events
+                ):
+                    _apply(hits, row, now=current, background=False,
+                           why="一跳关联", add=W_LINK)
+
+        # 3) 兜底：BM25
+        terms = tokenize(query)
+        if terms:
+            pool = db.scan_events(conn, statuses=statuses, limit=scan_limit, kinds=kinds)
+            pool = [r for r in pool if not kinds or str(r.get("kind")) in kinds]
+            scores = bm25_scores([(str(r["id"]), str(r.get("text") or "")) for r in pool], terms)
+            if scores:
+                top = max(scores.values()) or 1.0
+                for row in pool:
+                    score = scores.get(str(row["id"]))
+                    if not score:
+                        continue
+                    _apply(hits, row, now=current, background=False, why="BM25 兜底",
+                           add=W_BM25 * (score / top))
+
+        if kinds:
+            filtered = {k: h for k, h in hits.items() if h.kind in set(kinds)}
+            hits = filtered or hits
+
+        ent_names = _entity_names(conn, list(hits.keys())[: wants * 4])
+
+    ranked = sorted(hits.values(), key=lambda h: (-(h.score - (PENALTY_BACKGROUND if h.is_background else 0.0)), -h.ts))
+    out: List[Dict[str, Any]] = []
+    for hit in ranked[:wants]:
+        if hit.is_background:
+            hit.score -= PENALTY_BACKGROUND
+        hit.entities = ent_names.get(hit.id, [])
+        out.append(hit.as_dict())
+    return out
+
+
+def _guess_entity_names(query: str) -> List[str]:
+    """从问句里捞可能当实体用的词：@提及、引号内、以及连续拉丁词。中文实体交给 BM25。"""
+    raw = str(query or "")
+    picks: List[str] = []
+    picks.extend(re.findall(r"[@＠]([^\s，。；、:：]{1,24})", raw))
+    picks.extend(re.findall(r"[「『\"'“”]([^」』\"'“”]{1,32})[」』\"'“”]", raw))
+    picks.extend(m.group(0) for m in _LATIN.finditer(raw) if len(m.group(0)) >= 2)
+    seen: Dict[str, None] = {}
+    for item in picks:
+        key = db.normalize_name(item)
+        if key and key not in seen:
+            seen[key] = None
+    return list(seen)
+
+
+def about_entity(
+    store: db.Store,
+    name: str,
+    *,
+    type_: Optional[str] = None,
+    limit: int = 10,
+    include_background: bool = True,
+) -> Dict[str, Any]:
+    """某个实体的来龙去脉：当前状态在前，历史背景在后。"""
+    statuses = _statuses(include_background, False)
+    with store.session() as conn:
+        found = db.find_entities(conn, [name], types=[type_] if type_ else None,
+                                 statuses=(db.ACTIVE, db.CANDIDATE, db.REJECTED))
+        if not found:
+            return {"entity": None, "events": [], "query": str(name)}
+        entity = found[0]
+        rows = db.events_for_entities(conn, [str(entity["id"])], statuses=statuses, limit=limit)
+        events = []
+        for row in rows:
+            events.append({
+                "id": row["id"], "text": row["text"], "kind": row["kind"],
+                "source": row["source"], "ts": row["ts"], "status": row["status"],
+                "is_background": str(row["status"]) in db.BACKGROUND_STATUSES,
             })
-            if len(collected) >= overfetch:
-                # over-fetch a bounded multiple, then stop — a big grep must not
-                # turn recall into a full-tree read. BM25 statistics are computed
-                # on this bounded pool (see recall_bm25.py).
-                break
+        return {
+            "entity": {k: entity.get(k) for k in ("id", "name", "type", "status", "first_ts", "last_ts")},
+            "events": events,
+            "query": str(name),
+        }
 
-    ranked = _dedupe_by_abstract(recall_bm25.rank(collected, terms))[:limit]
 
-    results: List[str] = []
-    total = 0
-    for idx, hit in enumerate(ranked):
-        rel = hit["rel"]
-        tiers = hit["tiers"]
-        order = ("full", "overview", "abstract") if idx < FULL_DEPTH_SLOTS else ("overview", "abstract")
-        for tier in order:
-            body = tiers.get(tier) or ""
-            if not body:
-                continue
-            block = f"### Mind: {rel}\n\n{body}"
-            projected = total + len(block) + (2 if results else 0)
-            if projected > MAX_TOTAL_CHARS:
-                continue  # demote: try the next, smaller depth instead of truncating
-            if results:
-                total += 2
-            results.append(block)
-            total = projected
+def render_block(hits: Sequence[Dict[str, Any]], *, max_chars: int = 1200) -> str:
+    """把命中渲染成给模型看的一段纯文本（``prefetch`` 用）。预算硬截断。"""
+    if not hits:
+        return ""
+    lines: List[str] = []
+    used = 0
+    for idx, hit in enumerate(hits, 1):
+        tag = "[背景]" if hit.get("is_background") else "[当前]"
+        ent = "、".join(hit.get("entities") or []) or "-"
+        line = f"{idx}. {tag}{hit.get('text','')}（实体：{ent}；来源：{hit.get('source') or '-'}）"
+        if used + len(line) > max_chars:
             break
-    return results
+        lines.append(line)
+        used += len(line)
+    if not lines:
+        return ""
+    return "Poyi 记忆（按证据强度排序，[背景] 为已被取代的历史状态，不可当作现状）：\n" + "\n".join(lines)
+
+
+__all__ = ["Hit", "RECENCY_HALF_LIFE_DAYS", "W_BM25", "W_ENTITY", "W_LINK", "about_entity",
+           "bm25_scores", "render_block", "search", "tokenize"]
