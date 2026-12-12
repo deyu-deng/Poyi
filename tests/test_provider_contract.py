@@ -1,0 +1,87 @@
+"""provider 契约：只读档、工具三件套、写入只进候选池。"""
+from __future__ import annotations
+
+import json
+
+from conftest import db, seed_event
+from plugin.provider import PoyiMemoryProvider
+
+CAT = "decision"
+
+
+def _provider(data_root):
+    provider = PoyiMemoryProvider()
+    provider.initialize("s-1", poyi_data_root=str(data_root))
+    return provider
+
+
+def test_declares_read_tier_only(data_root):
+    provider = _provider(data_root)
+    assert provider.basic_memory_access == "read", "Poyi 只声明只读，不抢宿主的写档"
+    assert provider.name
+    assert provider.is_available() is True
+
+
+def test_unavailable_when_data_root_unusable(monkeypatch):
+    """数据根解析不出来时要安静降级，不许把宿主启动带崩。"""
+
+    def boom(*_a, **_kw):
+        raise RuntimeError("数据根被删了")
+
+    monkeypatch.setattr("plugin.provider.paths.resolve_data_root", boom)
+    provider = PoyiMemoryProvider()
+    provider.initialize("s-1")
+    assert provider.is_available() is False
+    assert provider.prefetch("任何问题") == ""
+    payload = json.loads(provider.handle_tool_call("poyi_recall", {"query": "x"}))
+    assert "error" in payload, "不可用时要报错，不许假装有记忆"
+
+
+def test_tool_schemas_are_the_three_tools(data_root):
+    provider = _provider(data_root)
+    names = {s["name"] for s in provider.get_tool_schemas()}
+    assert names == {"poyi_recall", "poyi_entity", "poyi_pending"}
+
+
+def test_sync_turn_lands_in_candidate_pool_only(data_root):
+    provider = _provider(data_root)
+    provider.sync_turn(
+        "我们决定把 Plobi 的记忆底座换成 SQLite。",
+        "好的，那按 event / entity / event_entity 三表来设计。",
+        session_id="s-1",
+    )
+    store = provider._store
+    with store.session() as conn:
+        rows = db.list_candidates(conn, limit=50)
+        live = db.scan_events(conn, statuses=(db.ACTIVE,))
+    assert rows, "一轮对话必须抽出候选"
+    assert live == [], "没经过闸门的东西一条都不许进正式库"
+    assert {r["source"] for r in rows} == {"turn"}
+
+
+def test_on_memory_write_is_ignored_not_mirrored(data_root):
+    provider = _provider(data_root)
+    with provider._store.session() as conn:
+        before = db.list_candidates(conn, limit=100)
+    provider.on_memory_write("add", "profile", "宿主自己的记忆内容")
+    with provider._store.session() as conn:
+        after = db.list_candidates(conn, limit=100)
+    assert len(after) == len(before), "只读档不许跟着宿主回写"
+
+
+def test_recall_tool_returns_renderable_evidence(data_root):
+    provider = _provider(data_root)
+    seed_event(provider._store, event_id="e1", text="决定：记忆底座改用 SQLite。",
+               kind=CAT, ts=1_700_000_000.0, status=db.ACTIVE, entities=["SQLite"])
+    payload = json.loads(provider.handle_tool_call("poyi_recall", {"query": "SQLite"}))
+    assert payload["count"] >= 1, "实体/词面命中要给结果"
+    assert payload["hits"][0]["text"]
+
+    unknown = json.loads(provider.handle_tool_call("nope", {}))
+    assert "error" in unknown
+
+
+def test_backup_paths_cover_both_dbs(data_root):
+    provider = _provider(data_root)
+    paths = provider.backup_paths()
+    assert len(paths) == 2 and all(p.endswith(".db") for p in paths)
