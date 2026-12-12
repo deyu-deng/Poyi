@@ -1,57 +1,27 @@
 name: poyi
-# 显示名（界面 与 列表里那一行）：珀忆。i18n 缺省时直接落到这一串。
+# 显示名：珀忆。
 display_name: Poyi / 珀忆
 label: Poyi
-version: "0.2.0"
-description: "珀忆：把一份本地数据根（Vault 人读面 ＋ Loom 脑）接成记忆 provider，并提供待批写入的角标与设置段。"
-# 插件 id 即宿主 `memory.provider` 认的那个名字：poyi。
+version: "0.3.0"
+description: "珀忆：SAG 底座的纯记忆插件。事项（event）为唯一存储单位，实体作索引层，检索用 SQL 精确定位＋一跳关联＋BM25 兜底；抽取实时运行但产出只进候选池，经慢晋升与同意闸门才升正式。"
 author: Plobi
-# ── 数据根（P2 插件化新增字段） ─────────────────────────────────
-# 插件**自己声明**自己那份数据根：宿主不再猜家、不再替插件建目录，只在加载时
-# 把这一行的值交给插件。绝对路径，或相对本插件目录的相对路径。
-# 进程里可用 `POYI_DATA_ROOT` 临时盖掉它（开发态指一份沙箱数据）。
-# 根下两半固定：`Vault/`（人读面：notes／diary／dossiers／meta／inbox）、
-# `Loom/`（脑：wiki／raw／skills／meta…）。
+# ── 数据根 ───────────────────────────────────────────────────
+# 插件自己声明自己那份数据根：宿主不猜家、不替插件建目录，加载时把这一行的值
+# 交给插件。绝对路径，或相对本插件目录的相对路径。进程里可用 `POYI_DATA_ROOT`
+# 临时盖掉（开发态指一份沙箱数据）。
+# 根下只有一层：`poyi.db`（event / entity / event_entity 三表）、
+# `consent.db`（同意流水与静默痕迹）、`lock`（跨进程写锁）。
+# 没有人读面，也没有机读面——没有 Vault、没有 Loom、没有 wiki 分区。
 data_root: /Users/ciel/Projects/Poyi
-# ── 记忆 provider 声明（P2 插件化新增字段） ─────────────────────
-# 本插件贡献的 MemoryProvider（`register(ctx)` 里交给宿主的那个）。宿主据此
-# 把它收进插件管理器的行列表，并按 `memory.provider` 单值选中／per-provider 开关启停。
+# ── 记忆 provider 声明 ────────────────────────────────────────
 provides_memory_provider: true
-slots:
-  - slot: chat-card/top-right/mind-pending
-    id: mind-pending
-    position: chat-card
-    region: top-right
-    kind: entry-row
-    order: 30
-    shape: { icon: true, label: false }
-    icon: checklist
-    labelKey: mindPending.title
-    view: mind-pending
-    opens: mind-pending
-    badge: mind-pending
-  # 设置 → 记忆 › 外部服务 里那张「外脑」卡：三项字段原写在宿主的 memory 段里
-  # （四组中的第四组「外脑」）。12-09 起改成插件声明——宿主不再知道外脑有没有、
-  # 叫什么、有哪几项，全靠这一条：
-  #   attachTo: memory   折进「记忆」那一段，不自己占屏、不进导航
-  #   group: external    落到那一段的「外部服务」组里，与 provider 同组
-  # 抬头走 `labelKey`（`settings.pluginBlocks.mind`，四语在宿主 i18n 里）。
-  - slot: settings/sections/mind
-    id: mind
-    position: settings
-    region: sections
-    kind: section
-    order: 61
-    attachTo: memory
-    group: external
-    label: Poyi
-    labelKey: settings.pluginBlocks.mind
-    icon: checklist
-    keys:
-      - memory.mind_enabled
-      - memory.mind_write_approval
-      - memory.mind_write_auto_approve
+# ── 基础记忆能力档位 ──────────────────────────────────────────
+# 宿主 Plobi 提供 none / read / write 三档（默认 none，write 档同一时刻只允许
+# 一个持有者、且删除权归宿主）。Poyi **只声明 read**：它读宿主的记忆面做参照，
+# 不回写宿主的记忆文件；Poyi 自己的写入全部落在自己数据根的候选池里，由闸门
+# 决定是否升正式。宿主若没实现这一档位（老版本），本字段被忽略，行为退回默认。
+basic_memory_access: read
 toolsets:
-  - key: mind
+  - key: poyi-memory
     label: Poyi
-    description: 读写长期记忆与待批草稿（`mind_read` / `mind_write` / `learn_observe` / `learn_drafts` / `learn_resolve`）。
+    description: 检索长期记忆（poyi_recall / poyi_entity）与查看待批候选（poyi_pending）。全部只读；写入只能经候选池与同意闸门。
