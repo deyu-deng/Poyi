@@ -31,6 +31,11 @@ W_LINK = 1.0
 W_BM25 = 2.0
 #: 背景事件压分：仍然可读，但不许冒充当前状态。
 PENALTY_BACKGROUND = 1.0
+#: 助手回声压分。回声**不是证据**：它是模型自己刚说过的话，字面上却跟问句极像
+#: （甚至把用户问句里的词原样复述），BM25 分天生就高。真实链路里它就是这么以
+#: 2.15 压过 1.18 的用户事实的。所以：缺省不召回，显式要回来时也要扣掉一截，
+#: 让「用户亲口说的」天然排在前面。
+PENALTY_ASSISTANT = 2.5
 #: 新鲜度只做微调，不能盖过证据强度。
 W_RECENCY = 0.15
 RECENCY_HALF_LIFE_DAYS = 90.0
@@ -48,15 +53,21 @@ class Hit:
     ts: float
     status: str
     score: float = 0.0
+    speaker: str = ""
     is_background: bool = False
     why: List[str] = field(default_factory=list)
     entities: List[str] = field(default_factory=list)
 
+    @property
+    def is_echo(self) -> bool:
+        """助手回声。压分与标注都看这一条，不各写一份判断。"""
+        return self.speaker == db.SPEAKER_ASSISTANT
+
     def as_dict(self) -> Dict[str, Any]:
         return {"id": self.id, "text": self.text, "kind": self.kind, "source": self.source,
                 "ts": self.ts, "status": self.status, "score": round(self.score, 4),
-                "is_background": self.is_background, "why": list(self.why),
-                "entities": list(self.entities)}
+                "speaker": self.speaker, "is_background": self.is_background,
+                "why": list(self.why), "entities": list(self.entities)}
 
 
 # ---------------------------------------------------------------- 分词与 BM25
@@ -138,6 +149,7 @@ def _apply(hits: Dict[str, Hit], row: Dict[str, Any], *, now: float,
         hit = Hit(id=event_id, text=str(row.get("text") or ""), kind=str(row.get("kind") or ""),
                   source=str(row.get("source") or ""), ts=float(row.get("ts") or 0.0),
                   status=str(row.get("status") or ""),
+                  speaker=str(row.get("speaker") or ""),
                   is_background=background or str(row.get("status")) in db.BACKGROUND_STATUSES)
         hits[event_id] = hit
     elif background or str(row.get("status")) in db.BACKGROUND_STATUSES:
@@ -145,6 +157,15 @@ def _apply(hits: Dict[str, Hit], row: Dict[str, Any], *, now: float,
     hit.score += add + _recency(hit.ts, now)
     if why not in hit.why:
         hit.why.append(why)
+
+
+def _penalty(hit: Hit) -> float:
+    """要被扣掉的总分：背景 ＋ 回声。背景与回声可以叠扣——一句话既过时又是我自己说的，
+    那就更不该当证据。"""
+    total = PENALTY_BACKGROUND if hit.is_background else 0.0
+    if hit.is_echo:
+        total += PENALTY_ASSISTANT
+    return total
 
 
 def _entity_names(conn: Any, event_ids: Sequence[str]) -> Dict[str, List[str]]:
@@ -166,12 +187,19 @@ def search(
     limit: int = 8,
     include_background: bool = False,
     include_candidates: bool = False,
+    include_assistant: bool = False,
     scan_limit: int = 2000,
     now: Optional[float] = None,
 ) -> List[Dict[str, Any]]:
-    """检索入口。返回按分降序的命中，字段见 :class:`Hit`。"""
+    """检索入口。返回按分降序的命中，字段见 :class:`Hit`。
+
+    ``include_assistant=False``（缺省）时**助手回声根本不进候选**：它不参与打分，
+    也不占 ``limit`` 名额。要回声必须显式打开，且打开后仍要按
+    :data:`PENALTY_ASSISTANT` 压分——可见，但压不过用户事实。
+    """
     current = float(now if now is not None else time.time())
     statuses = _statuses(include_background, include_candidates)
+    speakers = db.speaker_filter(include_assistant)
     names = [str(n) for n in entities if str(n or "").strip()]
     names.extend(_guess_entity_names(query))
     wants = max(1, int(limit))
@@ -184,7 +212,8 @@ def search(
             # 实体只是索引，候选实体也照样能定位事件；能否被返回由事件状态决定
             matched_entities = db.find_entities(conn, names, statuses=(db.ACTIVE, db.CANDIDATE))
             ids = [str(e["id"]) for e in matched_entities]
-            for row in db.events_for_entities(conn, ids, statuses=statuses, limit=scan_limit):
+            for row in db.events_for_entities(conn, ids, statuses=statuses, limit=scan_limit,
+                                              speakers=speakers):
                 weight = float(row.get("link_weight") or 1.0)
                 _apply(hits, row, now=current, background=False,
                        why=f"实体命中×{weight:g}", add=W_ENTITY * weight)
@@ -200,7 +229,8 @@ def search(
                         seeds.append(eid)
             if seeds:
                 for row in db.events_for_entities(
-                    conn, seeds, statuses=statuses, limit=scan_limit, exclude=seen_events
+                    conn, seeds, statuses=statuses, limit=scan_limit, exclude=seen_events,
+                    speakers=speakers,
                 ):
                     _apply(hits, row, now=current, background=False,
                            why="一跳关联", add=W_LINK)
@@ -208,7 +238,8 @@ def search(
         # 3) 兜底：BM25
         terms = tokenize(query)
         if terms:
-            pool = db.scan_events(conn, statuses=statuses, limit=scan_limit, kinds=kinds)
+            pool = db.scan_events(conn, statuses=statuses, limit=scan_limit, kinds=kinds,
+                                  speakers=speakers)
             pool = [r for r in pool if not kinds or str(r.get("kind")) in kinds]
             scores = bm25_scores([(str(r["id"]), str(r.get("text") or "")) for r in pool], terms)
             if scores:
@@ -226,11 +257,13 @@ def search(
 
         ent_names = _entity_names(conn, list(hits.keys())[: wants * 4])
 
-    ranked = sorted(hits.values(), key=lambda h: (-(h.score - (PENALTY_BACKGROUND if h.is_background else 0.0)), -h.ts))
+    ranked = sorted(hits.values(), key=lambda h: (-(h.score - _penalty(h)), -h.ts))
     out: List[Dict[str, Any]] = []
     for hit in ranked[:wants]:
-        if hit.is_background:
-            hit.score -= PENALTY_BACKGROUND
+        # 扣分落在返回分数上：调用方看到的 score 就是排序用的那个分，不留两套算法。
+        # 下限归零：降权表达的是"这条证据不硬"，不是"这条证据是负数"，负分在
+        # 上游展示（``poyi_recall`` 的 JSON、render_block）里只会变成噪声。
+        hit.score = max(0.0, hit.score - _penalty(hit))
         hit.entities = ent_names.get(hit.id, [])
         out.append(hit.as_dict())
     return out
@@ -273,6 +306,7 @@ def about_entity(
             events.append({
                 "id": row["id"], "text": row["text"], "kind": row["kind"],
                 "source": row["source"], "ts": row["ts"], "status": row["status"],
+                "speaker": str(row.get("speaker") or ""),
                 "is_background": str(row["status"]) in db.BACKGROUND_STATUSES,
             })
         return {
@@ -289,7 +323,12 @@ def render_block(hits: Sequence[Dict[str, Any]], *, max_chars: int = 1200) -> st
     lines: List[str] = []
     used = 0
     for idx, hit in enumerate(hits, 1):
-        tag = "[背景]" if hit.get("is_background") else "[当前]"
+        tags = ""
+        if hit.get("is_background"):
+            tags += "[背景]"
+        if str(hit.get("speaker") or "") == db.SPEAKER_ASSISTANT:
+            tags += "[回声]"
+        tag = tags or "[当前]"
         ent = "、".join(hit.get("entities") or []) or "-"
         line = f"{idx}. {tag}{hit.get('text','')}（实体：{ent}；来源：{hit.get('source') or '-'}）"
         if used + len(line) > max_chars:
@@ -298,8 +337,9 @@ def render_block(hits: Sequence[Dict[str, Any]], *, max_chars: int = 1200) -> st
         used += len(line)
     if not lines:
         return ""
-    return "Poyi 记忆（按证据强度排序，[背景] 为已被取代的历史状态，不可当作现状）：\n" + "\n".join(lines)
+    return ("Poyi 记忆（按证据强度排序，[背景] 为已被取代的历史状态、[回声] 为助手自己"
+            "说过的话，均不可当作现状）：\n" + "\n".join(lines))
 
 
-__all__ = ["Hit", "RECENCY_HALF_LIFE_DAYS", "W_BM25", "W_ENTITY", "W_LINK", "about_entity",
-           "bm25_scores", "render_block", "search", "tokenize"]
+__all__ = ["Hit", "PENALTY_ASSISTANT", "RECENCY_HALF_LIFE_DAYS", "W_BM25", "W_ENTITY", "W_LINK",
+           "about_entity", "bm25_scores", "render_block", "search", "tokenize"]

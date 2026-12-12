@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import json
+import logging
 
 from conftest import db, seed_event
+
 from plugin.provider import PoyiMemoryProvider
 
 CAT = "decision"
@@ -127,3 +129,98 @@ def test_declared_data_root_is_created_on_initialize(tmp_path, monkeypatch):
     assert target.is_dir(), "initialize 必须把声明的数据根建出来"
     assert (target / "poyi.db").exists()
     assert provider.is_available() is True
+
+
+# ---------------------------------------------------------------- 读档消费
+#
+# 声明 `basic_memory_access = "read"` 却一次都没调 `read_basic_memory_snapshot`，
+# 等于占了宿主的档位白拿权限。这里钉死：快照非空就必须真的进上下文，
+# 快照取不到／为空／读崩时安静降级成空串，不报错不阻塞。
+class _FakeSnapshot:
+    def __init__(self, scopes):
+        self._scopes = scopes
+
+    def by_scope(self):
+        return self._scopes
+
+
+class _FakeContext:
+    def __init__(self, snapshot=None, *, boom=False):
+        self.snapshot = snapshot
+        self.boom = boom
+        self.calls = 0
+
+    def read_basic_memory_snapshot(self):
+        self.calls += 1
+        if self.boom:
+            raise RuntimeError("宿主快照读不出来")
+        return self.snapshot
+
+
+def test_basic_memory_snapshot_reaches_prefetch(data_root):
+    provider = _provider(data_root)
+    ctx = _FakeContext(_FakeSnapshot({"global": ["全局规矩：先给结论"], "user": ["偏好：用中文"]}))
+    provider.basic_memory_context = ctx
+
+    block = provider.prefetch("")
+
+    assert ctx.calls == 1, "声明了 read 档就必须真读一次"
+    assert "Poyi 基础记忆" in block
+    assert "[global] 全局规矩：先给结论" in block
+    assert "[user] 偏好：用中文" in block
+
+
+def test_basic_memory_degrades_quietly(data_root, caplog):
+    provider = _provider(data_root)
+
+    # ① 宿主没挂上下文（档位不足 read）：不报错，只是没有这段。
+    assert provider.basic_memory_context is None
+    assert provider.prefetch("") == ""
+
+    # ② 快照为空：空串，并且日志里留下痕迹。
+    with caplog.at_level(logging.DEBUG):
+        provider.basic_memory_context = _FakeContext(_FakeSnapshot({}))
+        assert provider.prefetch("") == ""
+    assert any("基础记忆" in rec.getMessage() for rec in caplog.records), "安静降级也要留痕"
+
+    # ③ 读的时候抛错：吞掉、返回空串，不许把本轮对话带崩。
+    caplog.clear()
+    with caplog.at_level(logging.DEBUG):
+        provider.basic_memory_context = _FakeContext(boom=True)
+        assert provider.prefetch("任何问题") == ""
+    assert any("基础记忆" in rec.getMessage() for rec in caplog.records)
+
+
+def test_speaker_column_migrates_old_database_without_losing_rows(tmp_path):
+    """老库（没有 speaker 列）打开后补列，既有记忆按「来源不明」照常可读。"""
+    import sqlite3
+
+    path = tmp_path / "old" / "poyi.db"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(path)
+    conn.executescript(
+        """
+        CREATE TABLE event (
+          id TEXT PRIMARY KEY, ts REAL NOT NULL, created_ts REAL NOT NULL,
+          text TEXT NOT NULL, kind TEXT NOT NULL DEFAULT 'note',
+          source TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'candidate',
+          session_id TEXT NOT NULL DEFAULT '', content_sha TEXT NOT NULL DEFAULT '',
+          meta TEXT NOT NULL DEFAULT '{}'
+        );
+        """
+    )
+    conn.execute(
+        "INSERT INTO event (id, ts, created_ts, text, kind, source, status, content_sha)"
+        " VALUES ('e_old', 1700000000.0, 1700000000.0, '老库里的一条记忆', 'note',"
+        " 'turn', 'active', 'x')"
+    )
+    conn.commit()
+    conn.close()
+
+    provider = PoyiMemoryProvider()
+    provider.initialize("s-1", poyi_data_root=str(path.parent))
+
+    with db.Store(path).session() as session_conn:
+        rows = db.scan_events(session_conn, statuses=[db.ACTIVE])
+    assert [r["id"] for r in rows] == ["e_old"], "补列不许把老行弄丢"
+    assert rows[0]["speaker"] == db.LEGACY_SPEAKER

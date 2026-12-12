@@ -43,11 +43,12 @@ def writer(store: db.Store) -> PoyiWriter:
 
 def seed_event(store: db.Store, *, event_id: str, text: str, kind: str = "note",
                ts: float = 1_700_000_000.0, status: str = db.CANDIDATE,
-               entities: Any = (), meta: Dict[str, Any] | None = None) -> str:
+               entities: Any = (), meta: Dict[str, Any] | None = None,
+               speaker: str = db.SPEAKER_USER) -> str:
     """直接往库里塞一条事件（可带实体），绕过抽取器，供检索/闸门用例造数据。"""
     with store.transaction() as conn:
         db.insert_event(conn, event_id=event_id, text=text, kind=kind, source="test",
-                        ts=ts, meta=meta or {})
+                        ts=ts, meta=meta or {}, speaker=speaker)
         for name in entities:
             entity_id, _ = db.upsert_entity(conn, name=name, type_="thing", source="test", ts=ts)
             db.link_event_entity(conn, event_id=event_id, entity_id=entity_id,

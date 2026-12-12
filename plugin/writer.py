@@ -31,13 +31,19 @@ logger = logging.getLogger(__name__)
 
 @dataclass(frozen=True)
 class WriteRequest:
-    """一次写入请求。``kind`` 是**用户声明**的类别（可空，空则由抽取器判）。"""
+    """一次写入请求。``kind`` 是**用户声明**的类别（可空，空则由抽取器判）。
+
+    ``speaker`` 是**这份文本是谁说的**：``user`` / ``assistant`` / ``system``。
+    写入器原样盖章、不做判断——判断谁说的属于调用方（谁握着对话）的事，
+    而检索侧靠这一列把助手回声挡在缺省召回面之外。
+    """
 
     text: str
     source: str = "tool"
     kind: Optional[str] = None
     ts: Optional[float] = None
     session_id: str = ""
+    speaker: str = db.SPEAKER_USER
     metadata: Dict[str, Any] = field(default_factory=dict)
 
 
@@ -173,12 +179,15 @@ class PoyiWriter:
                     item["ts"] = request.ts or current
                 if not item.get("kind"):
                     item["kind"] = request.kind or "note"
+                # 说话人一律由请求盖章：抽取器只看得见文本，没资格猜是谁说的。
+                item["speaker"] = str(request.speaker or db.SPEAKER_USER)
                 meta = dict(item.get("meta") or {})
                 if request.session_id and "session_id" not in meta:
                     meta["session_id"] = request.session_id
                 for key, value in (request.metadata or {}).items():
                     meta.setdefault(key, value)
-                meta["request"] = {"source": request.source, "session_id": request.session_id}
+                meta["request"] = {"source": request.source, "session_id": request.session_id,
+                                   "speaker": item["speaker"]}
                 item["meta"] = meta
                 drafted.append(item)
             accepted, rejected = schema.validate(drafted, vocab)
@@ -219,8 +228,9 @@ class PoyiWriter:
         text = str(item.get("text") or "").strip()
         ts = float(item.get("ts") or now)
         source = str(item.get("meta", {}).get("request", {}).get("source") or request_source or "")
+        speaker = str(item.get("speaker") or db.SPEAKER_USER)
         flags = list(item.get("flags") or [])
-        event_id = db.event_id_for(source, text, ts)
+        event_id = db.event_id_for(source, text, ts, speaker)
         meta = dict(item.get("meta") or {})
         meta["flags"] = flags
         # 抽歪的痕迹留在候选行上：闸门读到它就不许静默晋级。
@@ -232,6 +242,7 @@ class PoyiWriter:
             text=text,
             kind=str(item.get("kind") or "note"),
             source=source,
+            speaker=speaker,
             status=db.CANDIDATE,
             ts=ts,
             created_ts=now,
@@ -239,7 +250,7 @@ class PoyiWriter:
             meta=meta,
         )
         if not inserted:
-            outcome.skipped.append({"event_id": event_id, "reason": "重复（同来源同正文同时间）"})
+            outcome.skipped.append({"event_id": event_id, "reason": "重复（同来源同正文同时间同说话人）"})
             return
         outcome.inserted.append(event_id)
         if flags:

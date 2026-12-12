@@ -117,7 +117,84 @@ _PREFERENCE = re.compile(
     r"(?:喜欢|偏好|习惯|更愿意|prefer[s]?)\s*(?:用|看|吃|喝|读)?\s*([^，。；、\s]{2,24})",
     re.IGNORECASE,
 )
-_PERSON = re.compile(r"([\u4e00-\u9fff]{2,3})(?:说|认为|负责|决定|同意|要求|喜欢)")
+
+# ---------------------------------------------------------------- 人名判据
+#
+# 旧判据是「谓语前面的 2-3 个汉字就是人名」：`([\u4e00-\u9fff]{2,3})(?:说|认为|...)`。
+# 谓语本身在中文里没有主语标记，这条规则实际上会把人名前的位置当成一个"槽"，
+# 而槽里填什么它都认——真实链路里「还要过同意闸门」就被抽成了 person「还要过」。
+#
+# 新判据反过来：**先看候选像不像名字**，再看它旁边有没有说话的动词。
+#   1. 形态证据：常见姓氏开头（张伟 / 欧阳修）、老·小·阿＋姓（老张）、
+#      以及"名字＋职称"（王经理 / 李老师）。
+#   2. 邻接证据：必须紧邻"说写类"谓语，或者带职称后缀。
+#   3. 否决：候选里出现任何中文功能词／助词（的、了、过、还、要、是、在……）直接拒绝。
+#
+# 三条都过才归 person；否则一律不入实体（不是把人名降级成 thing，而是根本不该
+# 进来——错的实体比缺的实体更坏，它会把无关事件连成假图）。
+_SPEECH_VERBS = ("说", "认为", "提到", "表示", "强调", "写道", "回复", "告诉", "觉得",
+                 "负责", "决定", "要求", "提出", "指出", "确认", "解释", "同意", "喜欢")
+_PERSON_TITLES = ("工程师", "先生", "女士", "小姐", "老师", "教授", "经理", "总监", "主管",
+                  "主任", "博士", "医生", "律师", "同学", "同志", "哥", "姐", "总")
+_PERSON_TITLE_ALT = "|".join(_PERSON_TITLES)
+_SPEECH_ALT = "|".join(_SPEECH_VERBS)
+_PERSON_LIKE = re.compile(
+    rf"([\u4e00-\u9fff]{{2,4}})(?:{_PERSON_TITLE_ALT}|{_SPEECH_ALT})"
+)
+
+#: 常见单字姓氏。不做穷举——漏掉的只是"该认的没认"，代价是一条事件少个索引，
+#: 而错认的代价是往图里连假的边，两者不对称。
+_SURNAMES = frozenset(
+    "赵钱孙李周吴郑王冯陈褚卫蒋沈韩杨朱秦尤许何吕施张孔曹严华金魏陶姜戚谢邹喻"
+    "柏水窦章云苏潘葛奚范彭郎鲁韦昌马苗凤花方俞任袁柳鲍史唐费廉岑薛雷贺倪汤滕"
+    "殷罗毕郝邬安常乐于时傅皮卞齐康伍余元卜顾孟平黄和穆萧尹姚邵汪祁毛禹狄米贝"
+    "明臧计伏成戴谈宋茅庞熊纪舒屈项祝董梁杜阮蓝闵席季麻强贾路娄危江童颜郭梅盛"
+    "林刁钟徐邱骆高夏蔡田樊胡凌霍虞万支柯管卢莫房裘解应宗丁宣邓郁单杭洪包诸左"
+    "石崔吉钮龚程邢裴陆荣翁荀羊惠甄曲封储靳段富焦巴侯全班秋仲伊宫宁仇甘厉祖武"
+    "符刘景詹束龙叶幸司黎薄印宿白怀蒲邰鄂索咸赖卓蔺屠蒙池乔胥闻党翟谭贡劳姬申"
+    "扶冉雍桑牛寿通边燕冀浦尚农温别庄晏柴瞿阎慕连茹习艾鱼容向古易慎戈廖终居衡"
+    "步耿满匡国文寇广沃利蔚越隆师巩聂晁融冷辛简饶曾沙鞠丰巢关相查后荆红游权盖"
+    "益桓公"
+)
+#: 复姓。四字候选必须落在复姓上才算人名（欧阳修 / 上官婉儿），否则一律拒绝。
+_COMPOUND_SURNAMES = frozenset({
+    "欧阳", "太史", "端木", "上官", "司马", "东方", "独孤", "南宫", "万俟", "闻人",
+    "夏侯", "诸葛", "尉迟", "公羊", "赫连", "澹台", "皇甫", "宗政", "濮阳", "公冶",
+    "太叔", "申屠", "公孙", "慕容", "仲孙", "钟离", "长孙", "宇文", "司徒", "鲜于",
+    "司空", "闾丘", "子车", "亓官", "司寇", "巫马", "公西", "颛孙", "壤驷", "公良",
+    "漆雕", "乐正", "宰父", "谷梁", "拓跋", "夹谷", "轩辕", "令狐", "段干", "百里",
+    "呼延", "东郭", "南门", "羊舌", "微生", "梁丘", "左丘", "东门", "西门",
+})
+#: 出现在候选里就说明这不可能是名字：功能词、助词、量词、代词。
+#: 这一条是「还要过」的正面拦截点——三个字全在表里。
+_NAME_STOP_CHARS = frozenset(
+    "的了着过们这那哪什么怎吗呢吧啊呀哦嗯嘛"
+    "还就要会能可很太更最都也又再才只仅并且或与和及跟同在对从向把被让给为以于至"
+    "上下里外后前中边次回点样多少几个件"
+    "是不没别莫勿未非无"
+    "我你他她它您咱自"
+)
+#: 「老张」「小李」「阿强」这类称呼：前缀加姓氏。
+_INFORMAL_PREFIXES = frozenset("老小阿")
+
+
+def person_name(candidate: str) -> Optional[str]:
+    """候选是不是一个像样的人名。是就返回清洗后的名字，不是就返回 ``None``。"""
+    name = str(candidate or "").strip().strip("的了")
+    if not 2 <= len(name) <= 4:
+        return None
+    # 否决先做：只要混进一个功能词，形态再像也不认。
+    if any(ch in _NAME_STOP_CHARS for ch in name):
+        return None
+    if name[:2] in _COMPOUND_SURNAMES:
+        return name if 3 <= len(name) <= 4 else None
+    if name[0] in _INFORMAL_PREFIXES and len(name) == 2 and name[1] in _SURNAMES:
+        return name
+    if name[0] in _SURNAMES:
+        # 单姓：两字名最常见，三字名（张三丰）也认，四字必须走复姓（上面已处理）。
+        return name if len(name) in (2, 3) else None
+    return None
+
 _PATH = re.compile(r"([A-Za-z0-9_./\-]+\.(?:py|md|json|ya?ml|toml|ts|tsx|js|txt|csv))")
 _DATE = re.compile(r"(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}月\d{1,2}日)")
 # 拉丁专名：Plobi / SQLite / Postgres 这类词在中文句子里没有语法标记，只能靠
@@ -182,8 +259,12 @@ def _mentions(sentence: str) -> List[EntityMention]:
         add(match.group(1), "project", "subject", 1.4)
     for match in _PREFERENCE.finditer(sentence):
         add(match.group(1), "preference", "object", 1.3)
-    for match in _PERSON.finditer(sentence):
-        add(match.group(1), "person", "subject", 1.4)
+    for match in _PERSON_LIKE.finditer(sentence):
+        # 邻接谓语只是"必要条件"，不是"充分条件"：形态不过关就当没抽到，
+        # **不**降级成 thing 落库——错的实体比缺的实体更坏。
+        name = person_name(match.group(1))
+        if name:
+            add(name, "person", "subject", 1.4)
     for match in _PATH.finditer(sentence):
         add(match.group(1), "tool", "object", 1.1)
     for match in _DATE.finditer(sentence):

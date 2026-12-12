@@ -54,6 +54,33 @@ BACKGROUND_STATUSES = frozenset({SUPERSEDED, DEPRECATED, CONTESTED})
 #: 状态读不出来时宁可按活着处理（宁可多说一句，不许悄悄藏掉一条记忆）。
 LIVE_STATUSES = frozenset({ACTIVE, CANDIDATE})
 
+# ---------------------------------------------------------------- 说话人
+
+#: 说话人／来源区分。记忆的价值不在「谁说过这句话」，而在「这是谁的事实」：
+#: 用户亲口说出的是事实，助手自己的回声不是。所以这一列**不丢数据**——回声照存
+#: （完整性第一），只是缺省不召回，要显式要，且要回来也压分。
+SPEAKER_USER = "user"
+SPEAKER_ASSISTANT = "assistant"
+SPEAKER_SYSTEM = "system"
+SPEAKERS: Tuple[str, ...] = (SPEAKER_USER, SPEAKER_ASSISTANT, SPEAKER_SYSTEM)
+#: 历史行（本列还不存在时写下的）``speaker`` 为空串：**按用户事实同权**对待，
+#: 不许因为一列迁移就把既有记忆悄悄藏掉。
+LEGACY_SPEAKER = ""
+#: 缺省召回面：用户事实 ＋ 系统事实。``assistant`` 故意不在里面。
+DEFAULT_SPEAKERS: Tuple[str, ...] = (SPEAKER_USER, SPEAKER_SYSTEM)
+
+
+def speaker_filter(include_assistant: bool = False) -> Tuple[str, ...]:
+    """检索用的说话人白名单。缺省只放 ``user``（＋历史空值＋``system``）。
+
+    这是「回声不压过用户事实」的唯一开关：要回声必须显式 ``include_assistant=True``，
+    并且由检索侧给 ``assistant`` 记一笔降权（见 :data:`plugin.retrieval.PENALTY_ASSISTANT`）。
+    """
+    out: List[str] = [SPEAKER_USER, LEGACY_SPEAKER, SPEAKER_SYSTEM]
+    if include_assistant:
+        out.append(SPEAKER_ASSISTANT)
+    return tuple(out)
+
 # ---------------------------------------------------------------- schema DDL
 
 SCHEMA_SQL = """
@@ -64,6 +91,7 @@ CREATE TABLE IF NOT EXISTS event (
   text        TEXT NOT NULL,
   kind        TEXT NOT NULL DEFAULT 'note',
   source      TEXT NOT NULL DEFAULT '',
+  speaker     TEXT NOT NULL DEFAULT '',
   status      TEXT NOT NULL DEFAULT 'candidate',
   session_id  TEXT NOT NULL DEFAULT '',
   content_sha TEXT NOT NULL DEFAULT '',
@@ -118,9 +146,13 @@ def sha_text(text: str) -> str:
     return hashlib.sha256(str(text or "").encode("utf-8")).hexdigest()
 
 
-def event_id_for(source: str, text: str, ts: float) -> str:
-    """事件 id 由「来源＋正文＋时间」定死 ⇒ 同一次抽取重放不会插出两条。"""
-    seed = "\x00".join([str(source or ""), str(text or ""), f"{float(ts):.3f}"])
+def event_id_for(source: str, text: str, ts: float, speaker: str = "") -> str:
+    """事件 id 由「来源＋正文＋时间＋说话人」定死 ⇒ 同一次抽取重放不会插出两条。
+
+    ``speaker`` 进 id 种子：同一句「好的」由用户说和由助手说**不是同一条记忆**，
+    若无条件同 id，后写的那条会被 ``INSERT OR IGNORE`` 静默吃掉（等于丢数据）。
+    """
+    seed = "\x00".join([str(source or ""), str(text or ""), f"{float(ts):.3f}", str(speaker or "")])
     return "evt_" + hashlib.sha256(seed.encode("utf-8")).hexdigest()[:16]
 
 
@@ -166,6 +198,26 @@ def connect(path: Path) -> sqlite3.Connection:
 
 def ensure_schema(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA_SQL)
+    _migrate_event_speaker(conn)
+
+
+def _migrate_event_speaker(conn: sqlite3.Connection) -> None:
+    """老库补 ``event.speaker`` 列。
+
+    **只加列、不回填**：老行的 ``speaker`` 留空，检索侧按「来源不明＝与用户事实同权」
+    处理（见 :func:`speaker_filter`），所以既有记忆一条都不会因为这次改结构而被藏掉。
+    回填等于凭空判断历史文本是谁说的，那才是真丢信息。
+
+    索引也在这里建、**不在** ``SCHEMA_SQL`` 里建：老库上 ``CREATE TABLE IF NOT EXISTS``
+    不会加列，``SCHEMA_SQL`` 里那条 ``idx_event_speaker`` 会先于补列执行而整段报
+    ``no such column: speaker``，把老库直接打死。补列在先，索引在后，新库老库都过。
+    """
+    columns = set()
+    for row in conn.execute("PRAGMA table_info(event)").fetchall():
+        columns.add(str(row["name"] if isinstance(row, sqlite3.Row) else row[1]))
+    if "speaker" not in columns:
+        conn.execute("ALTER TABLE event ADD COLUMN speaker TEXT NOT NULL DEFAULT ''")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_event_speaker ON event(speaker, ts DESC)")
 
 
 class Store:
@@ -259,15 +311,20 @@ def insert_event(
     ts: float,
     created_ts: Optional[float] = None,
     session_id: str = "",
+    speaker: str = SPEAKER_USER,
     meta: Optional[Dict[str, Any]] = None,
 ) -> bool:
-    """插一条事件；同 id 已存在则跳过（返回 ``False``）。"""
+    """插一条事件；同 id 已存在则跳过（返回 ``False``）。
+
+    ``speaker`` 由写入方**如实标注**（用户 / 助手 / 系统）；缺省按用户事实记，
+    这样所有老调用点都不必改，也不会把来路不明的东西冒充成助手回声。
+    """
     cur = conn.execute(
         "INSERT OR IGNORE INTO event"
-        " (id, ts, created_ts, text, kind, source, status, session_id, content_sha, meta)"
-        " VALUES (?,?,?,?,?,?,?,?,?,?)",
+        " (id, ts, created_ts, text, kind, source, speaker, status, session_id, content_sha, meta)"
+        " VALUES (?,?,?,?,?,?,?,?,?,?,?)",
         (event_id, float(ts), float(created_ts if created_ts is not None else time.time()),
-         str(text), str(kind or "note"), str(source or ""), str(status),
+         str(text), str(kind or "note"), str(source or ""), str(speaker or ""), str(status),
          str(session_id or ""), sha_text(text), dump_meta(meta)),
     )
     return cur.rowcount > 0
@@ -297,6 +354,21 @@ def link_event_entity(
 # ---------------------------------------------------------------- 读
 
 
+def _row_speaker(row: sqlite3.Row) -> str:
+    """取说话人；老库补列后老行为空串，按「来源不明」交给检索侧与 user 同权。
+
+    ``sqlite3.Row`` 的 ``in`` 判的是**值**不是列名，所以这里只能过 ``keys()``，
+    写成 ``name in dict.keys()`` 会被 SIM118 拦下——用 ``set(keys())`` 表达同一件事。
+    """
+    try:
+        keys = set(row.keys())
+    except AttributeError:  # 某些包装行没有 keys()
+        return ""
+    if "speaker" not in keys:
+        return ""
+    return str(row["speaker"] or "")
+
+
 def _row_to_event(row: sqlite3.Row) -> Dict[str, Any]:
     return {
         "id": row["id"],
@@ -305,6 +377,8 @@ def _row_to_event(row: sqlite3.Row) -> Dict[str, Any]:
         "text": row["text"],
         "kind": row["kind"],
         "source": row["source"],
+        # 老库补列后老行为空串；按「来源不明」交给检索侧与 user 同权。
+        "speaker": _row_speaker(row),
         "status": row["status"],
         "session_id": row["session_id"],
         "content_sha": row["content_sha"],
@@ -404,11 +478,13 @@ def stats(conn: sqlite3.Connection) -> Dict[str, Any]:
 
 __all__ = [
     "ACTIVE", "BACKGROUND_STATUSES", "CANDIDATE", "CONTESTED", "DEAD_STATUSES",
-    "DEPRECATED", "ENTITY_STATUSES", "EVENT_STATUSES", "LIVE_STATUSES", "REJECTED",
-    "SCHEMA_SQL", "SUPERSEDED", "Store", "activate_entities", "connect", "dump_meta",
-    "ensure_schema", "entities_of_event", "entity_id_for", "event_id_for", "fetch_entity",
-    "fetch_events", "insert_event", "link_event_entity", "list_candidates", "load_meta",
-    "normalize_name", "set_event_status", "sha_text", "stats", "upsert_entity",
+    "DEFAULT_SPEAKERS", "DEPRECATED", "ENTITY_STATUSES", "EVENT_STATUSES", "LEGACY_SPEAKER",
+    "LIVE_STATUSES", "REJECTED", "SCHEMA_SQL", "SPEAKERS", "SPEAKER_ASSISTANT",
+    "SPEAKER_SYSTEM", "SPEAKER_USER", "SUPERSEDED", "Store", "activate_entities", "connect",
+    "dump_meta", "ensure_schema", "entities_of_event", "entity_id_for", "event_id_for",
+    "fetch_entity", "fetch_events", "insert_event", "link_event_entity", "list_candidates",
+    "load_meta", "normalize_name", "set_event_status", "sha_text", "speaker_filter", "stats",
+    "upsert_entity",
 ]
 
 
@@ -451,8 +527,13 @@ def events_for_entities(
     statuses: Sequence[str],
     limit: int = 50,
     exclude: Sequence[str] = (),
+    speakers: Optional[Sequence[str]] = None,
 ) -> List[Dict[str, Any]]:
-    """沿实体取事件：``statuses`` 由调用方给，好让同一条查询分别取「当前」和「背景」。"""
+    """沿实体取事件：``statuses`` 由调用方给，好让同一条查询分别取「当前」和「背景」。
+
+    ``speakers`` 是说话人白名单（见 :func:`speaker_filter`）。不传就不过滤——那是
+    「我要全部证据」的语义，检索路径永远显式传，免得助手回声从实体边溜回召回面。
+    """
     ids = [str(i) for i in entity_ids if i]
     if not ids or not statuses:
         return []
@@ -465,6 +546,9 @@ def events_for_entities(
         f" AND ev.status IN ({smarks})"
     )
     args: List[Any] = [*ids, *statuses, *statuses]
+    if speakers:
+        sql += f" AND ev.speaker IN ({','.join('?' for _ in speakers)})"
+        args.extend([str(s) for s in speakers])
     if exclude:
         sql += f" AND ev.id NOT IN ({','.join('?' for _ in exclude)})"
         args.extend([str(x) for x in exclude])
@@ -479,6 +563,7 @@ def scan_events(
     statuses: Sequence[str],
     limit: int = 2000,
     kinds: Optional[Sequence[str]] = None,
+    speakers: Optional[Sequence[str]] = None,
 ) -> List[Dict[str, Any]]:
     """BM25 兜底用的扫描面。只取允许的状态，按时间倒序截断（检索有预算）。"""
     if not statuses:
@@ -489,6 +574,9 @@ def scan_events(
     if kinds:
         sql += f" AND kind IN ({','.join('?' for _ in kinds)})"
         args.extend([str(k) for k in kinds])
+    if speakers:
+        sql += f" AND speaker IN ({','.join('?' for _ in speakers)})"
+        args.extend([str(s) for s in speakers])
     sql += " ORDER BY ts DESC LIMIT ?"
     args.append(max(1, int(limit)))
     return [dict(r) for r in conn.execute(sql, args).fetchall()]

@@ -9,7 +9,8 @@
 from __future__ import annotations
 
 import pytest
-from conftest import db, gate, extractors, seed_event
+from conftest import db, extractors, gate, seed_event
+
 from plugin.writer import PoyiWriter, WriteRequest
 
 CAT = "decision"
@@ -113,3 +114,25 @@ def test_writer_refuses_second_process_while_lock_held(store):
             writer.write_one("决定：锁被别的进程占着，这条写不进去。" * 2, source="tool", kind=CAT)
     with store.session() as conn:
         assert db.list_candidates(conn) == []
+
+
+# ---------------------------------------------------------------- 实体错抽
+#
+# 真实链路里 `还要过同意闸门` 被抽成 person `还要过`：旧判据「谓语前面 2-3 个汉字
+# 就是人名」把动宾短语的主语位当成万能槽。新判据要求名字先「像名字」。
+def test_object_verb_phrase_never_becomes_person():
+    extraction = extractors.RuleExtractor().extract("还要过同意闸门才能升正式库。", kind=CAT)
+
+    persons = [m.name for d in extraction.drafts for m in d.entities if m.type == "person"]
+    assert persons == [], f"动宾短语不许进 person：{persons}"
+    assert extractors.person_name("还要过") is None
+
+
+def test_person_needs_name_shape_and_speech_context():
+    extraction = extractors.RuleExtractor().extract(
+        "张伟说候选池要走慢晋升闸门，李老师认为先跑测试。", kind=CAT)
+
+    persons = {m.name for d in extraction.drafts for m in d.entities if m.type == "person"}
+    assert {"张伟", "李老师"} <= persons, f"像人名的要认出来：{persons}"
+    for bad in ("还要过", "同意闸门", "候选池", "负责", "同意", "决定", "认为"):
+        assert extractors.person_name(bad) is None, f"{bad} 不具人名形态"

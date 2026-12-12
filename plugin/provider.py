@@ -3,6 +3,11 @@
 这个插件只声明 ``basic_memory_access = "read"``——所以：
 
 * 对宿主记忆**只读**，不通过 ``on_memory_write`` 往宿主的记忆面写任何东西；
+* 声明了的读能力**真的用**：宿主装配时把 ``BasicMemoryContext`` 挂到
+  ``provider.basic_memory_context``，:meth:`PoyiMemoryProvider.prefetch` 每轮调
+  ``read_basic_memory_snapshot()``，把 GLOBAL / USER / MEMORY 三面快照并进上下文。
+  取不到、为空、或读的时候抛错，一律安静降级成空串并留日志——基础记忆是附加信息，
+  缺了顶多少点背景，不许让对话失败；
 * 宿主没有向我们暴露模型调用通道（``MemoryProvider`` 的 ``initialize(**kwargs)``
   里没有 llm/client 之类的键，插件钩子 ``pre_llm_call`` 也不给模型对象），所以
   抽取器走 :mod:`poyi.extractors` 的抽象接口，缺省实现是**规则式**的
@@ -12,6 +17,11 @@
 写路径全部落在我们自己的候选池：``sync_turn`` / 工具调用 → ``PoyiWriter`` →
 ``candidate`` → 人在闸门上批了才动 ``active``。所以抽取抽歪了，最坏结果是候选池
 里多几条待批噪音，不会污染正式记忆。
+
+写入时**如实标说话人**：用户说的记 ``user``，我们自己说的记 ``assistant``。
+助手回声在字面上最像问句（它常把用户的话原样复述回来），不标出来的话 BM25 会让
+它压过用户事实——真实链路里就是 2.15 压 1.18。所以检索缺省只认 ``user`` /
+``system``，回声要显式开口子才回来，且回来也挨压分。
 """
 from __future__ import annotations
 
@@ -47,6 +57,10 @@ TOOL_SCHEMAS: List[Dict[str, Any]] = [
                 "include_background": {
                     "type": "boolean", "description": "是否把历史背景一起取回，默认否",
                 },
+                "include_assistant": {
+                    "type": "boolean",
+                    "description": "是否把助手自己说过的话（回声）一起取回，默认否；开了也会降权",
+                },
             },
             "required": ["query"],
         },
@@ -79,6 +93,10 @@ class PoyiMemoryProvider:
     """纯记忆 provider。只读宿主的记忆档位，只写自己的候选池。"""
 
     basic_memory_access = "read"
+
+    #: 宿主在装配期按档位构造 ``BasicMemoryContext`` 后挂到这里（read 档才有
+    #: ``read_basic_memory_snapshot``）。没有就是"没挂上"，不是错误。
+    basic_memory_context: Any = None
 
     def __init__(self) -> None:
         self._session_id = ""
@@ -151,21 +169,80 @@ class PoyiMemoryProvider:
     # ------------------------------------------------------------ 读
 
     def prefetch(self, query: str, *, session_id: str = "") -> str:
-        if not self._ready() or not str(query or "").strip():
+        """每轮上下文注入点：基础记忆快照 ＋ 本轮召回，两段拼起来给模型。"""
+        if not self._ready():
+            return ""
+        parts: List[str] = []
+        base = self._basic_memory_block()
+        if base:
+            parts.append(base)
+        if str(query or "").strip():
+            try:
+                hits = retrieval.search(self._store, query, limit=6)
+                block = retrieval.render_block(hits)
+            except Exception as exc:
+                logger.debug("Poyi prefetch 失败（本轮只丢召回，不影响对话）：%s", exc)
+                block = ""
+            if block:
+                parts.append(block)
+        return "\n\n".join(parts)
+
+    # ------------------------------------------------------------ 基础记忆（read 档）
+
+    def _basic_memory_block(self) -> str:
+        """把宿主的基础记忆快照并进上下文——``basic_memory_access = "read"`` 的消费点。
+
+        三种"读不到"都走安静降级：宿主没注入上下文（档位不是 read）、上下文不接受
+        ``read_basic_memory_snapshot``、快照为空。再加上读的时候抛错被吞掉。
+        全部只留一条日志、返回空串：基础记忆是**附加**信息，缺了少点背景而已，
+        绝不能因为它让本轮对话失败或阻塞。
+        """
+        ctx = getattr(self, "basic_memory_context", None)
+        if ctx is None:
+            logger.debug("Poyi 未拿到宿主基础记忆上下文（档位可能不足 read），本轮跳过")
+            return ""
+        reader = getattr(ctx, "read_basic_memory_snapshot", None)
+        if not callable(reader):
+            logger.debug("Poyi 的基础记忆上下文不支持 read_basic_memory_snapshot，本轮跳过")
             return ""
         try:
-            hits = retrieval.search(self._store, query, limit=6)
-            return retrieval.render_block(hits)
-        except Exception as exc:
-            logger.debug("Poyi prefetch 失败：%s", exc)
+            snapshot = reader()
+        except Exception as exc:  # 读失败不阻塞
+            logger.warning("Poyi 读基础记忆快照失败，本轮跳过（不影响对话）：%s", exc)
             return ""
+        if snapshot is None:
+            logger.debug("Poyi 基础记忆快照为空，本轮跳过")
+            return ""
+        try:
+            by_scope = dict(snapshot.by_scope() or {})
+        except Exception as exc:  # 宿主快照形状变了也照样降级
+            logger.warning("Poyi 解析基础记忆快照失败，本轮跳过（不影响对话）：%s", exc)
+            return ""
+
+        # 已知 scope 按固定顺序排（global → user → memory），其余按名排在后面：
+        # 顺序稳定，模型每轮看到的骨架是同一套。
+        order = [s for s in ("global", "user", "memory") if s in by_scope]
+        order.extend(sorted(s for s in by_scope if s not in order))
+        lines: List[str] = []
+        for scope in order:
+            for text in by_scope.get(scope) or ():
+                piece = str(text or "").strip()
+                if piece:
+                    lines.append(f"[{scope}] {piece}")
+        if not lines:
+            logger.debug("Poyi 基础记忆快照无有效条目，本轮跳过")
+            return ""
+        logger.debug("Poyi 并入基础记忆快照：%d 条", len(lines))
+        return ("Poyi 基础记忆（宿主记忆面的只读快照，不是本轮检索结果）：\n"
+                + "\n".join(lines))
 
     def system_prompt_block(self) -> str:
         if not self._ready():
             return ""
         return (
             "你有 Poyi 长期记忆可查（工具 poyi_recall / poyi_entity / poyi_pending）。"
-            "记忆按「事项」存，每条带状态：[当前] 是可用的现状，[背景] 是已被取代的历史，不得当现状用。"
+            "记忆按「事项」存，每条带状态：[当前] 是可用的现状，[背景] 是已被取代的历史，不得当现状用；"
+            "[回声] 是你自己过去说过的话，默认不返回，需要时用 include_assistant 显式取回，且不要当作用户事实。"
             "只读：你无法写入或删除长期记忆。"
         )
 
@@ -185,15 +262,31 @@ class PoyiMemoryProvider:
         messages: Optional[List[Dict[str, Any]]] = None,
         **kwargs: Any,
     ) -> None:
-        """一轮对话结束后抽取。产出只进候选池，等闸门。"""
+        """一轮对话结束后抽取。产出只进候选池，等闸门。
+
+        用户和助手**分开写**，各自盖章说话人。合成一条的话，回声和用户事实就成了
+        同源同权重的两条记录，检索时只能靠字面分高下——正是缺陷一的成因。
+        先写用户再写助手，顺序只影响时间戳，不影响判定。
+        """
         if not self._capture or self._writer is None:
             return
-        text = f"用户：{user_content}\n助手：{assistant_content}".strip()
-        if len(text) < 8:
+        requests: List[WriteRequest] = []
+        for content, speaker, label in (
+            (user_content, db.SPEAKER_USER, "用户"),
+            (assistant_content, db.SPEAKER_ASSISTANT, "助手"),
+        ):
+            body = str(content or "").strip()
+            if not body:
+                continue
+            text = f"{label}：{body}"
+            if len(text) < 8:
+                continue
+            requests.append(WriteRequest(text=text, source="turn", speaker=speaker,
+                                         session_id=session_id or self._session_id))
+        if not requests:
             return
         try:
-            self._writer.write([WriteRequest(text=text, source="turn",
-                                             session_id=session_id or self._session_id)])
+            self._writer.write(requests)
         except Exception as exc:  # 抽取失败不能影响对话
             logger.warning("Poyi 抽取写入失败（本轮丢弃，不影响对话）：%s", exc)
 
@@ -216,6 +309,7 @@ class PoyiMemoryProvider:
             entities=args.get("entities") or (),
             limit=int(args.get("limit") or 6),
             include_background=bool(args.get("include_background")),
+            include_assistant=bool(args.get("include_assistant")),
         )
         return {"count": len(hits), "hits": hits}
 
