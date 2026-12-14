@@ -1,85 +1,30 @@
 # ============================================
-# Mind GitIgnore（覆盖 Loom + Vault）
+# Poyi（珀忆）记忆插件
+# 旧 mind 仓库的 Vault/Loom 双根结构已废弃，数据仅留本地，不入版本库
 # ============================================
+/Loom/
+/Vault/
 
-# Obsidian 本地设置（不同设备不同）
-Loom/.obsidian/
-.obsidian/
-
-# Claude Code 会话记录
-Loom/.claude/sessions/
-Loom/.claudian/sessions/
-
-# Beacon SDK
-Loom/.beacon/
-
-# Agent 临时写入
-Loom/_Inbox/
-
-# 临时文件
-*.tmp
-*.log
-*.bak
-
-# Python 缓存
+# Python
 __pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
 
-# 聚合/采集运行日志（collect_mac.sh + launchd 输出，本机运行产物不入仓）
-Loom/scripts/logs/
+# SQLite WAL 运行产物（真实库在 ~/.plobi/poyi/）
+*.db-shm
+*.db-wal
 
-# === 数据源分层（隐私分级）===
-# Win raw 导出：Win 是处理节点，raw 数据已在管线脚下，不需要上云。
-# Mac 采集产物走 digested/（_sessions_extract.json），仍跟踪——靠 Git 传输到 Win。
-Loom/raw/*/raw/
-
-# chat-logs 产物分层（mac 端只 push 采集+聚合中间态，LLM 消化产物由 win 端写）
-# AGENTS §0 边界：mac = 采集/解析；win = LLM 消化
-Loom/raw/chat-logs/digested/*/decisions.json
-Loom/raw/chat-logs/digested/*/knowledge.json
-Loom/raw/chat-logs/digested/*/preferences.json
-Loom/raw/chat-logs/digested/*/summary.md
-
-# 管线账本（本地运行状态，不入库）
-**/_pending_digestion.json
-
-# 临时展示文件（Phase A 字段恢复对照样例，本机查看不入仓）
-Loom/raw/chat-logs/sample_field_recovery.md
-Loom/raw/chat-logs/sample_*.md
-
-# 幽灵目录防线：chat-logs 只允许存在于 Loom/raw/ 下（AGENTS.md §1）
-# 旧版 launchd 任务曾误写 Loom/chat-logs/，此规则防止其污染 git status
-Loom/chat-logs/
-# 重构后已删除的 flat 脚本目录；若被旧路径 launchd 任务误写则无视
-Loom/raw/chat-logs/scripts/
-
-# 系统文件
+# 编辑器与本地配置
 .DS_Store
 Thumbs.db
-
-# 审计/回滚护栏产物（编辑引擎的幂等账本，本机写入，不入库）
-# 注：管线脚本目前在 .audit-backup-2026-08-20/ 暂存，恢复后生效
-**/_applied.json
-**/_claim_ledger.json
-**/_source_ledger.json
-# 本地审计备份目录（含未入库的管线原件副本）
-.audit-backup-*/
-
-# === social 原始数据（private，不进 git）===
-# IM 类源（wechat/dingtalk）含私人聊天，按 data-sources.json 隐私分级为 private。
-# 仅 README 作为采集说明入仓；exports/digested/media 等运行产物不入仓。
-Loom/raw/social/*
-!Loom/raw/social/README.md
-
-# 平台与设备绑定配置 (不进行 Git 同步)
-.claudian
-.UTSystemConfig/
-.agents/
-start_mind.ps1
-
-
-# Machine-local agent config (moved from Documents)
+.obsidian/
 .claude/
-.beacon/
-
-# WorkBuddy agent config
+.claudian/
+.agents/
 .workbuddy/
+.UTSystemConfig/
+
+# 本地审计备份
+.audit-backup-*/
